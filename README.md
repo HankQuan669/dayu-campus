@@ -1,12 +1,14 @@
 # 大余中学 · 老校区增补版（基于 [JelsonWang/dayu-campus](https://github.com/JelsonWang/dayu-campus)）
 
+## [进入校园漫游 →](https://hankquan669.github.io/dayu-campus/)
+
+手机和电脑都能直接在浏览器里进入增补版，无需下载。首次进入会先制作纪念校牌，之后会自动读取本机保存的校牌。
+
 我借用 [JelsonWang/dayu-campus](https://github.com/JelsonWang/dayu-campus) 的源码和模型，结合实拍照片、卫星影像和校园回忆，改进了大余中学老校区的部分场景。
 
-**[下载增补版离线漫游](https://github.com/HankQuan669/dayu-campus/raw/refs/heads/main/preview/dayu-campus.html)**　·　[原项目](https://github.com/JelsonWang/dayu-campus)　·　[原版在线漫游](https://jelsonwang.github.io/dayu-campus/)
+按 J 看 92 个取景点，按 M 打开校园地图。电脑用 WASD 移动，手机用左侧摇杆移动、右侧滑动转向。在「操作」里可把移动速度调到 1～2 倍，默认 1.3 倍，每次调节 0.1 倍。浏览器会记住设置，自动导览单独调速。
 
-用 Chrome 或 Edge 打开下载好的 HTML 文件。首次进入会先制作纪念校牌，已有校牌在本机自动读取。按 J 看 92 个取景点，按 M 打开校园地图。电脑用 WASD 移动，手机用左侧摇杆移动、右侧滑动转向。在「操作」里可把移动速度调到 1～2 倍，默认 1.3 倍，每次调节 0.1 倍。浏览器会记住设置，自动导览单独调速。
-
-![车棚、楼后小路、弯道景石和食堂南门](preview/yard.jpg)
+[![点击进入校园漫游。图为车棚、楼后小路、弯道景石和食堂南门](preview/yard.jpg)](https://hankquan669.github.io/dayu-campus/)
 
 ## 老校区改动
 
@@ -34,7 +36,9 @@ npm ci
 npm run build
 ```
 
-输出目录为 `outputs/`。`大余中学·双校区漫游3.0.html` 是正式版。`老校区·快速检查.html` 供本地检查模型使用，直接进入校园，不办理校牌。修改模型后可用 `npm run build:all` 更新缩略图、影像对照和楼距图。仓库的 `docs/` 保留原作发布页。
+输出目录为 `outputs/`。`大余中学·双校区漫游3.0.html` 是正式版。`老校区·快速检查.html` 供本地检查模型使用，直接进入校园，不办理校牌。修改模型后可用 `npm run build:all` 更新缩略图、影像对照和楼距图。
+
+增补版由 GitHub Pages 从 `gh-pages` 分支的根目录发布。更新时将正式版同步到 `main` 分支的 `preview/dayu-campus.html` 和 `gh-pages` 分支的 `index.html`。`docs/` 保留[原作发布页](https://jelsonwang.github.io/dayu-campus/)。
 
 ## 署名与许可
 
