@@ -1,3 +1,4 @@
+import {roadSection} from './academyRoad.js'
 import {schoolAxis,courtFront} from './dimensions.js'
 export const PI=Math.PI, TAU=2*PI, D=PI/180, clamp=(a,x,y)=>Math.max(x,Math.min(y,a)), mix=(a,b,t)=>a+(b-a)*t, smooth=t=>(t=clamp(t,0,1),t*t*(3-2*t))
 export function rng(n){return ()=>{ n=(n+0x6D2B79F5)|0; let t=Math.imul(n^n>>>15,1|n);t=(t+Math.imul(t^t>>>7,61|t))^t;return ((t^t>>>14)>>>0)/4294967296 }}
@@ -78,26 +79,42 @@ export function courtHeight(x,z){
  return -drop*depth
 }
 // 局部地形断面与台阶共用折点，走过两处平台时不越过中间斜墙。
-const ridge=[[145,.324],[158,1.087],[174,3.743],[177,3.743],[192,6.942],[195.5,6.942],[203,9.571],[211,9.571]]
-export const terraceKnots=ridge.map(p=>-p[0]).reverse()
-export const terraceBanks=[-86,-81,-77,-70,-53,-36,-29,-25,-20]
+const ridge=[[135.8,0],[145,.324],[158,1.087],[174,3.743],[177,3.743],[192,6.942],[195.5,6.942],[203,9.571],[211,9.571]]
+export const terraceKnots=[-249,-247,-245,...ridge.map(p=>-p[0]).reverse()].concat(Array.from({length:76},(_,i)=>-134-i*2))
+export const terraceBanks=[-86,-81,-77,-70,-53,-36,-29,-25,-20].concat(Array.from({length:76},(_,i)=>-144+i*2))
 import {yardHeight} from './fitnessPlan.js'
 export function ground(x,z,which) {
  if(which==='old')return courtHeight(x,z)
  const edge=smooth((-x-137.7)/13), center=1-smooth((Math.abs(x)-16)/14)
  const top=mix(2.4+10.6*center,34,edge),bottom=mix(10+20*center,51,edge)
- const entry=-3.6*clamp((z-top)/(bottom-top),0,1), east=1-smooth((x-33)/16), west=smooth((x+150)/24)
- let rise=9.6*smooth((-z-134)/100)*west*east
- let hill=6*smooth((-z-258)/44),back=4*smooth((-z-236)/44)
- const d=-z,r=Math.abs(x+53)
- if(r<33&&d>=145&&d<=211){
-  let j=1
-  while(j+1<ridge.length&&ridge[j][0]<d)j++
-  const [a,u]=ridge[j-1],[b,v]=ridge[j]
-  const factor=(1-smooth((r-24)/9))*smooth((211-d)/8)
-  rise=mix(rise,mix(u,v,(d-a)/(b-a)),factor)
- }
- return entry+yardHeight(x,d,Math.max(rise,back+hill))
+ const entry=-3.6*clamp((z-top)/(bottom-top),0,1)
+ const d=-z
+ if(x<=-126||x>=30||d<=132||d>=265)return entry+yardHeight(x,d,0)
+ // 书院是独立山包。中轴按台阶断面升到院基，北侧在食堂横路前收坡。
+ let j=1
+ while(j+1<ridge.length&&ridge[j][0]<d)j++
+ const [a,u]=ridge[j-1],[b,v]=ridge[j]
+ const crest=mix(u,v,clamp((d-a)/(b-a),0,1))
+ const road=roadSection(x,z,1)
+ const east=smooth((30-x)/59)
+ const toe=265-6.5*smooth((x+32)/16)
+ const core=crest*east*smooth((x+102)/25)*smooth((toe-d)/20)
+ // 路肩以内接山顶，外侧直接落至平地，避免沿路挖出一道沟。
+ const westBank=smooth((x+126)/19)
+ const northBank=smooth((toe-d)/7)
+ const eastBank=smooth((30-x)/35)
+ const shoulder=road.h*westBank*northBank*eastBank
+ // 北墙和环路间只有几米，山体在院基下收紧，不能让墙脚悬空。
+ const foundation=Math.hypot(Math.max(0,Math.abs(x+53)-23.5),Math.max(0,d-245))
+ const support=smooth((d-224)/16)*(1-smooth(foundation/5))
+ const join=smooth((road.distance-5)/mix(12,1.4,support))*(1-.25*support*smooth((d-239)/6))
+ const landing=1-smooth((x+60)/10)*(1-smooth((x+36)/2))*(1-smooth((d-205)/10))
+ const hill=mix(core,shoulder,(1-join)*landing)
+ // 东北弯外侧按弧形路肩向下收坡，避免在草地上再次隆起。
+ const bend=Math.hypot(Math.max(0,x+38),Math.max(0,d-225))-28
+ if(bend<=5)return hill
+ const outside=shoulder*(1-smooth((bend-5)/28))
+ return mix(hill,outside,smooth((x+38)/12)*smooth((d-225)/12))
 }
 function place(id,name,x,z,h,vx,vz,tx,tz,pitch,desc,rank=3) {
  return {id,name,x,z,h,vx,vz,tx,tz,pitch:pitch*D,desc,rank}

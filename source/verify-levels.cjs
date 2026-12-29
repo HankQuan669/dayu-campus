@@ -144,8 +144,10 @@ for(let id of ['old','new']){
      }
      check(w,route3(w,gate,office),'校门至办公室')
      check(w,route3(w,office,gate),'办公室至校门')
-     const arm=[k*45,z,third],outer=[s.outer.main,-51,third]
-     for(const p of [arm,outer,[s.main,-45,third]]){
+     const arm=[k*45,z,third]
+     const outerX=(k>0?south.slots.at(-1):south.slots[0]).x
+     for(const z of [-51,-49])if(stepY(w,outerX,z,third)!=null||inPassage(w,outerX,z,third))bad("已拆外廊仍可通行",outerX,z)
+     for(const p of [arm,[s.main,-45,third]]){
       if(!inPassage(w,...p)||stepY(w,...p)!==third)bad('环廊三层落点',p)
       if(stepY(w,p[0],p[1],second)!=null)bad('旧二楼廊道',p)
       const hit=roomRay(w,{x:p[0],y:third+1.6,z:p[1]},{x:0,y:-1,z:0},third)

@@ -10,12 +10,6 @@ export const skyFloor=2,skyY=homeY+skyFloor*southBlock.H
 const width=3.72,officeEdge=courtFront.officeWidth/2,hallWidth=8.8,hallHalf=4.2,officeDepth=5.6
 const pearl='#f9f8f1',red='#984939',iron='#445765',slate='#505c69'
 
-// 前排外侧的廊道对准南楼最外间教室前的中间一跨。
-export function outerBay(b){
- if(!b.modern||b.id!==b.mapId||b.id==='emei')return null
- const r=b.x>0?b.slots.at(-1):b.slots[0]
- return {x:r.x,half:r.w/6}
-}
 function plan(south,north){
  const side=Math.sign(south.x),edge=side>0?south.left:-south.right
  const main=side*(edge-width/2)
@@ -30,8 +24,6 @@ function plan(south,north){
   const door=s.hall-hallHalf
   s.office={x:side*(edge-hallWidth/2),door,back:door-officeDepth}
   s.boardZ=(s.office.back+1+north.front)/2
-  const {x,half}=outerBay(south)
-  s.outer={name:name+'庭院',side,main:x,half,parts:[],walls:[],b:south,entry:[x,south.hall,skyY]}
  }
  return s
 }
@@ -39,9 +31,9 @@ export function onLink(w,x,z,y,r=.31){
  if(!w.sky||Math.abs(y-skyY)>.241)return null
  for(const s of w.sky){
   if(x*s.side<0)continue
-  const u=x*s.side,t=u>s.edge?s.outer:s
-  if(!t?.parts.some(([a,b,c,d])=>u>=a&&u<=b&&z>=c&&z<=d))continue
-  if(!t.walls.some(([a,b,c,d])=>u>a-r-.16&&u<b+r+.16&&z>c-r-.16&&z<d+r+.16))return t
+  const u=x*s.side
+  if(!s.parts.some(([a,b,c,d])=>u>=a&&u<=b&&z>=c&&z<=d))continue
+  if(!s.walls.some(([a,b,c,d])=>u>a-r-.16&&u<b+r+.16&&z>c-r-.16&&z<d+r+.16))return s
  }
  return null
 }
@@ -214,21 +206,21 @@ function lobby(s,north){
 }
 function draw(s){
  const [north,south]=s.branches.map(t=>t.b)
- const {side:k,edge:b,outer}=s,a=b-width
- const c=outer?s.hall+hallHalf:north.hall-width/2
+ const {side:k,edge:b,office}=s,a=b-width
+ const c=office?s.hall+hallHalf:north.hall-width/2
  const tower=k>0?courtFront.east:courtFront.west
- const d=outer?courtFront.towerZ-tower.d/2:south.hall+width/2
+ const d=office?courtFront.towerZ-tower.d/2:south.hall+width/2
  W.part=s.name+' · 三层环廊'
  deck(s,a,b,c,d)
  tileStrip(s.main,c,d,width+1.1)
  panel(s,a,c,a,d)
- panel(s,b,outer?c:north.F,b,south.N)
+ panel(s,b,office?c:north.F,b,south.N)
  panel(s,b,south.N,b,south.front,'wall')
  panel(s,b,south.F,b,d)
  // 楼厅的拱券承托第一跨，南侧不在拱口再立一排柱。
- supports(s,a,b,outer?c+6.1:c+.65,d-.65)
+ supports(s,a,b,office?c+6.1:c+.65,d-.65)
  for(const t of s.branches)opening(s,t.b)
- if(!outer){
+ if(!office){
   panel(s,a,c,b,c)
   panel(s,a,d,b,d)
   panel(s,b,c,b,north.front,'wall')
@@ -236,12 +228,6 @@ function draw(s){
  }
  panel(s,a,d,b,d,'wall')
  lobby(s,north)
- const l=Math.abs(outer.main)-outer.half,r=l+2*outer.half,end=courtFront.z-courtFront.depth/2
- deck(outer,l,r,south.F,end)
- tileStrip(outer.main,south.F,end,r-l+1.1)
- for(const u of [l,r])panel(outer,u,south.F,u,end)
- panel(outer,l,end,r,end,'wall')
- supports(outer,l,r,south.F+1,end-1)
 }
 export function links(){
  // 以同名南北楼为一组，丽泽楼和梅国楼之间没有高架通路。

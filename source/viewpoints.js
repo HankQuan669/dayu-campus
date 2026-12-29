@@ -158,7 +158,7 @@ export const shots=[
  {id:'classplate',site:'new',name:'高二（8）班 · 门口',source:'校友实拍 · 班牌',desc:'银色包边，左上角有校徽，向走廊两侧都能看到班号。按照片复原牌式，所在教室按班序推排。',walk:[-83.75,-72.86,1.27,.118,52],portrait:[-83.75,-72.86,1.185,.142,54],level:8.213},
  {id:'examdesk',site:'new',name:'考前 · 讲台边',source:'校友实拍 · 教室',desc:'桌面已经收空。电子屏右侧写着考场提示，柜机靠在门边，讲台前露出一排蓝边桌椅。',walk:[-81.74,-77.314,1.197,-.101,63],portrait:[-80.125,-79.505,1.57,-.044,81],level:8.213},
  {id:'newlesson',site:'new',name:'萤竹楼 · 教室',source:'校友实拍 · 课堂',desc:'从课桌间看讲台。电子屏上是数学例题，左右留出两块书写板。',poi:'room'},
- {id:'foodhall',site:'new',name:'学生食堂',source:'校园图集',link:newAlbum,desc:'沿坡向北走，食堂入口朝向教学区，外墙在这里转成圆弧。',poi:'food'},
+ {id:'foodhall',site:'new',name:'学生食堂',source:'校园图集',link:newAlbum,desc:'沿校道向北走，食堂入口朝向教学区，外墙在这里转成圆弧。',poi:'food'},
  {id:'stoneflag',site:'new',name:'田径场 · 夜色里的旗台',source:'校友实拍 · 田径场',desc:'沿路望向三根旗杆。石栏背后是跑道，再远处是山脚下的主席台。',walk:[-134.54,-60.21,1.687,.094,52],portrait:[-134.54,-60.21,1.69,.192,76],night:true},
  {id:'comingofage',site:'new',name:'十八而志 · 高三成人礼',source:'校友实拍 · 成人礼',desc:'主席台上写着校牌入学三年后的届别。红旗和蓝边座椅参照 2026 届实拍，排数为推演。按 C 可收起会场。',walk:[-169.36,-55.264,1.479,.06,24],portrait:[-170,-62,1.571,.059,57],ceremony:true},
  {id:'dragon',site:'new',name:'成人礼 · 双龙拱门',source:'校友实拍 · 成人礼',desc:'在舞台前沿球场中线回望，双龙拱门后是教学区与连廊。',walk:[-236.79,-62,-1.515,.125,32],portrait:[-231.85,-62,-1.57,.087,60],ceremony:true},

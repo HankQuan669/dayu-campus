@@ -1,5 +1,5 @@
 // 生活区东侧以宿舍端墙和梅国楼北楼配准。边界来自鸟瞰圈注，尺寸和坡度为推算值。
-export const yardLevel=10
+export const yardLevel=0
 export const yardFrame={x:66.4,z:-294,a:Math.PI/6}
 const {x,z,a}=yardFrame,c=Math.cos(a),s=Math.sin(a)
 export const yardXY=(u,v)=>[x+u*c+v*s,z-u*s+v*c]
@@ -18,10 +18,6 @@ export const yardRoads={
  teaching:[[46,-139],[46,-151],[42,-163],[42,-224],south],
  east:[east,[112,-245],[119,-241],[126.95,-232],[132.35,-222],[135,-212]]
 }
-const clamp=u=>Math.min(1,Math.max(0,u))
-const smooth=u=>{u=clamp(u);return u*u*(3-2*u)}
-const blend=(a,b,r)=>a+(b-a)*r
-
 // 同一个弯道切面用于铺路和计算高度，内弯不会在两段路之间跳变。
 export function roadAxes(pts){
  const normals=pts.slice(1).map(([x,z],i)=>{
@@ -33,27 +29,6 @@ export function roadAxes(pts){
   return [(a+c)*k,(b+d)*k]
  })
 }
-// 从操场东南角到教学区东侧，按弯道中心线的里程定高。两侧路肩等高，坡脚避开教学楼。
-let eastLength=0
-const eastAxes=roadAxes(yardRoads.east)
-const eastSegments=yardRoads.east.slice(1).map(([x,z],i)=>{
- const [a,b]=yardRoads.east[i],dx=x-a,dz=z-b,l=Math.hypot(dx,dz),start=eastLength
- eastLength+=l
- return {a,b,dx,dz,l,start,inlet:eastAxes[i],outlet:eastAxes[i+1]}
-})
-function eastHeight(x,z,h){
- let distance=9,along=0
- for(const {a,b,dx,dz,l,start,inlet,outlet} of eastSegments){
-  const u=x-a,v=z-b,t=clamp((u*dx+v*dz)/(l*l))
-  distance=Math.min(distance,Math.hypot(u-t*dx,v-t*dz))
-  const from=u*inlet[1]-v*inlet[0],to=(dx-u)*outlet[1]-(dz-v)*outlet[0]
-  if(from>=0)along=start+(to>0?l*from/(from+to):l)
- }
- const level=yardLevel*clamp((eastLength-along)/(eastLength-4.3))
- const clear=smooth(Math.hypot(Math.max(0,x-124.7),Math.max(0,-z-226.2))/1.65)
- return blend(h,level,smooth((9-distance)/4.95)*clear)
-}
-
 // 切去原有平地中停车场的投影，四片斜面和底板在 fitness.js 中按相同折线补齐。
 const rim=[yardXY(u0,v0),yardXY(u0,v3),yardXY(u3,v3),yardXY(u3,v0)]
 const lo=[0,1].map(i=>Math.min(...rim.map(p=>p[i])))
@@ -80,7 +55,7 @@ export function outsideParking(poly){
  }
  return pieces
 }
-// 高地与宿舍同标高。南面在教学楼后收坡，保留三层环廊下的地面通道。
+// 宿舍、健身操场和教学区同高，仅护栏外的停车场下沉。
 // 浏览器和独立模型在相同的坡折处细分网格。
 export const yardBanks=[10,20,38,46,48.5,50.8,78,94,98,99,104,109,112,115,117,119,121,123,124.7,126,128,130,132,134,136,138,140,144]
 export const yardKnots=[-300,-286,-271,-261,-257,-253,-250,-247,-245,-243,-241,-239,-238,-236,-234,-232,-230,-228,-226.2,-224,-222,-220,-216,-212,-209,-195,-161,-156,-147]
@@ -90,10 +65,5 @@ export function yardHeight(x,d,base){
   const k=Math.min((u-u0)/(u1-u0),(u3-u)/(u3-u2),(v-v0)/(v1-v0),(v3-v)/(v3-v2),1)
   if(k>0)return yardLevel-depth*k
  }
- if(x<=10||x>=144||d<=135||d>=302)return base
- const ramp=yardLevel*clamp((d-161)/77)
- const bank=blend(base,yardLevel,smooth((d-226)/12))
- const approach=blend(bank,ramp,clamp((x-33)/5)*clamp((50.8-x)/4.8)*smooth((d-135)/11))
- const h=blend(base,approach,clamp((x-10)/10)*clamp((139-x)/24))
- return x>85&&d>203&&d<256?eastHeight(x,-d,h):h
+ return base
 }

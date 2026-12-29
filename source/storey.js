@@ -280,11 +280,7 @@ function galleryPath(w,a,b){
  return w.galleryNav.route(u,v)?.map(([x,z])=>[x,z,skyY])??null
 }
 function newRoute(w,a,d,A,B){
- // 庭院外廊只从南楼进入。先回到对应的三层走廊，再决定是否需要换楼。
  const S=onLink(w,...a,.21),T=onLink(w,...d,.21)
- if(S?.b&&S===T)return [a,d]
- if(S?.b)return join([a,[S.main,a[1],skyY],S.entry],openRoute(w,S.entry,d))
- if(T?.b)return join(openRoute(w,a,T.entry),[T.entry,[T.main,d[1],skyY],d])
  const network=K=>K&&w.sky.find(s=>s.branches.some(t=>t.b===K.b))
  const left=S||network(A),right=T||network(B)
  function access(p,K,v,side){

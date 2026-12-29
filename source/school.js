@@ -9,7 +9,7 @@ import {W,at,cyl,box,ell,item,beam,face,sign,zone,floorplan,block,pad,shadow,mar
 import {PI,TAU,mix,clamp,rng} from './data.js'
 import {arch,centreArch,pitched,glass,footing} from './architecture.js'
 import {initDecks,barrier} from './storey.js'
-import {skyFloor,outerBay} from './skyway.js'
+import {skyFloor} from './skyway.js'
 import {classroom,stacks,lampRow} from './interior.js'
 import {cooling,guangRear,liDetails,yingDetail} from './details.js'
 import {floorLabel,firstRise,frogSpot} from './decks.js'
@@ -349,10 +349,8 @@ function frontModule(b,r,f){
  let lip=mei?'#e9e1dc':old
  const across=li&&f<2&&Math.abs(x-b.x)<6
  const balcony=b.terrace&&f>=b.terrace.first&&f<=b.terrace.last&&l<b.terrace.right
- const bay=m&&f===skyFloor&&outerBay(b)
- const opening=bay&&bay.x===x
  const start=balcony?Math.min(u,b.terrace.right):l
- if(!across&&!opening&&u>start)box((start+u)/2,y-.062,z,u-start+.016,.33,.369,li?'#eeede7':lip,li?'flat':'cream')
+ if(!across&&u>start)box((start+u)/2,y-.062,z,u-start+.016,.33,.369,li?'#eeede7':lip,li?'flat':'cream')
  if(!m&&!across)box(x,y-.228,z+.139,w,.044,.156,mei?'#b79986':'#b6aca0')
  let type='plaster'
  if(mei)type='wire'
@@ -360,10 +358,7 @@ function frontModule(b,r,f){
  if(m)type='thin'
  if(guang&&f===4&&r.key!=='s'&&r.index>0&&r.index<4)type='plaster'
  if(f){
-   if(opening){
-    rail(b,f,start,x-bay.half,z,type)
-    rail(b,f,x+bay.half,u,z,type)
-   }else if(!(li&&f===1&&Math.abs(x-b.x)<6))rail(b,f,start,u,z,type)
+   if(!(li&&f===1&&Math.abs(x-b.x)<6))rail(b,f,start,u,z,type)
    if(m||ying){
     let n=m?Math.max(1,Math.round(w/3.22)):Math.max(1,Math.round(w/5.25))
     for(let j=0;j<n;j++){
@@ -378,7 +373,7 @@ function frontModule(b,r,f){
     }
     if(m){
      box(x,y+H-.312,z,w,.338,.297,white)
-     if(!opening)box(x,y+.088,z+.126,w,.181,.188,white)
+     box(x,y+.088,z+.126,w,.181,.188,white)
     }else{
      if(f<5){
        box((start+u)/2,y+1.106,z+.092,u-start,.073,.286,tile,'cream')
@@ -445,7 +440,7 @@ function frontModule(b,r,f){
     box(t,y+H-.357,b.hall,.168,.037,1.493,'#e8e5da')
     box(t,y+H-.381,b.hall,.12,.022,1.452,'#fffde8','light')
    }
-   if(f>=1&&r.key==='r'&&(r.index+f)%2===0&&!opening)windowGarden(b,r,f)
+   if(f>=1&&r.key==='r'&&(r.index+f)%2===0)windowGarden(b,r,f)
  }
  if(r.key==='r'){
   if(!m&&!(li&&f===0&&r.index===2))box(r.x,y+H-.372,b.hall,.241,.356,b.F-b.front,edge)
