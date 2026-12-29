@@ -170,10 +170,13 @@ export function outbox(el,{backId,onBack,onSent,onRecord,desk=false}){
   }
  }
  $('relay').onclick=()=>sendSpare()
- async function sendSpare(direct=false){
-  if(!canForward||!token||sending||done)return
+ async function sendSpare(mode='retry',saved=''){
+  const auto=mode==='auto',direct=mode==='direct'
+  if(!canForward||!token||done||(sending&&!auto))return
   const n=number,copy=local,record=refs,value=token
-  if(direct){
+  if(auto){
+   paint('主站未确认，正在备用投递…','正在通过 Formspree 转寄同一份密封信，无需再点投信。','busy')
+  }else if(direct){
    paint('正在备用投递…','密封信正由 Formspree 转寄，不用再点投信。','busy')
    await keep(copy,'pending')
    if(n!==number)return
@@ -205,6 +208,11 @@ export function outbox(el,{backId,onBack,onSent,onRecord,desk=false}){
    const desk=el.closest('#postOffice')
    if(desk)desk.scrollTop=0
    else el.closest('#composer')?.scrollIntoView({block:'start',behavior:'instant'})
+  }else if(auto){
+   paint('两种投递都未收到确认','请检查网络后重试。'+saved,'fail')
+   $('original').hidden=!copy
+   fallback()
+   $('relay').textContent='重试备用投递'
   }else if(direct){
    paint('备用站没有确认收信','请重试备用投递，或改用主站。原文可在下方复制或保存。','fail')
    $('original').hidden=!copy
@@ -246,6 +254,8 @@ export function outbox(el,{backId,onBack,onSent,onRecord,desk=false}){
    onSent(relay,published)
   }else{
    const saved=safe?' 原文已存入「本机信夹」，可随时找回。':copy?' 本机信夹未能保存，请先复制原文或保存到文件。':' 请保存密封文件后再离开。'
+   // 只转交本次投递已经密封的原件，候选公开字段仅供主站审核。
+   if(canForward)return sendSpare('auto',saved)
    paint('还没确认收信',problem+saved,'fail')
    $('original').hidden=!copy
    fallback()
@@ -276,8 +286,8 @@ export function outbox(el,{backId,onBack,onSent,onRecord,desk=false}){
   refs=forward?null:value.refs
   local=refs?localCopy(value,content):null
   if(!relay&&classify(content)==='auto')candidate=extract(content)
-  if(forward)paint('确认投递密封信','只能由收件人打开正文。请确认你已得到写信人同意。','ready')
-  else if(backup)sendSpare(true)
+  if(forward)paint('确认投递密封信','只能由收件人打开正文。请确认你已得到写信人同意。主站未回执时，Formspree 会自动转寄密文。','ready')
+  else if(backup||value.forwarded)sendSpare('direct')
   else send()
  }}
 }

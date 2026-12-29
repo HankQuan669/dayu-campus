@@ -309,7 +309,7 @@ function showWriter(){
  text('formTitle',board?'写一封寄语':'把细节写下来')
  $('body').maxLength=board?noteLimit:placeLimit
  $('body').placeholder=board?'亲爱的余中校友，':'请描述具体的方向、位置和用途。'
- text('allowText',board?consent:'投递即同意审核后公开署名、年份、地点和正文，含公开仓库。备用投递由 Formspree 转寄密文。')
+ text('allowText',board?consent:'投递即同意审核后公开署名、年份、地点和正文，含公开仓库。主站未回执时，自动由 Formspree 转寄密文。')
  $('addLocation').hidden=$('proof').hidden=$('uncertain').hidden=board
  const data=drafts.get(page)||(board?{}:destination)
  if(!board)pickSite(data.site,data.spot)

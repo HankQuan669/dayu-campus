@@ -54,7 +54,7 @@
 
 写好后点「投信」或「备用投递」即可，无需账号。投递即同意审核后公开。看到「已公开」就能在[留言板](https://dayucampus.github.io/dayu-campus/join.html#board)读到自己的信。符合规则的寄语会自动公开，遇到拿不准的内容则显示「等待审核」。催审、更正或撤下时，请将回执号发给 [jelson@qq.com](mailto:jelson@qq.com)。
 
-主站连接不畅时，可以直接点「备用投递」，由 Formspree 将密封信转寄给维护者人工审核。看到「备用站已接收密封信」就不用再寄。要找回之前的信，在原设备、原浏览器打开[本机信夹](https://dayucampus.github.io/dayu-campus/join.html?recover=1#board)，展开未收到回执的信即可再次投递。详见[投稿说明](CONTRIBUTING.md)。
+点一次「投信」即可。主站没有返回有效回执时，网页会自动通过 Formspree 把同一份密封信转寄给维护者人工审核。也可以直接选「备用投递」。看到「备用站已接收密封信」就不用再寄。要找回之前的信，在原设备、原浏览器打开[本机信夹](https://dayucampus.github.io/dayu-campus/join.html?recover=1#board)，展开未收到回执的信即可再次投递。详见[投稿说明](CONTRIBUTING.md)。
 
 校园地图右上角的「校友寄语」在三维画面无法启动时也能用。只想写信或读信，也可以[直接打开留言板](https://dayucampus.github.io/dayu-campus/join.html#board)，跳过签收和领校牌。投递和读信时需要联网。
 

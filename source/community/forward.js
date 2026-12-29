@@ -1,9 +1,16 @@
-// 备用表单仅接收由写信人主动转交的同一个密封件。无链接跳转、明文或表单署名。
+// 自动转寄和手动备用投递只发送同一个密封件。本机信夹与投信页共用进行中的请求。
 import service from './service.json'
 import {checkSeal} from './mail.cjs'
 export const canForward=/^[a-z0-9]{8,16}$/.test(service.formId||'')
-export async function forwardSeal(envelope){
- if(!canForward)return false
+const pending=new Map()
+export function forwardSeal(envelope){
+ if(!canForward)return Promise.resolve(false)
+ if(!pending.has(envelope)){
+  pending.set(envelope,post(envelope).finally(()=>pending.delete(envelope)))
+ }
+ return pending.get(envelope)
+}
+async function post(envelope){
  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),10000)
  try{
   const body=new URLSearchParams({message:checkSeal(envelope)})

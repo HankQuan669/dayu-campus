@@ -9,7 +9,7 @@ const scratch='dayu.letter.draft.v1',copies='dayu.letter.copies.v1'
 const original={alias:'模拟',title:'放学以后',year:'',body:'放学以后，教室外面的梧桐树在风里摇晃。'.repeat(26),contact:'private@example.org',writtenOn:'2022-06-08',started:Date.now()}
 async function test(browser){
  const page=await browser.newPage({viewport:{width:360,height:550},reducedMotion:'reduce',hasTouch:true,isMobile:true,serviceWorkers:'block'})
- page.setDefaultTimeout(9000)
+ page.setDefaultTimeout(15000)
  const errors=[]
  page.on('pageerror',e=>errors.push(e.message))
  await page.route('**/*',r=>{
@@ -42,6 +42,7 @@ async function test(browser){
  mail.fail='offline'
  await post('fail')
  assert.equal(mail.sent.length,1)
+ if(require('./service.json').formId)assert.deepEqual(mail.relayed,mail.sent)
  assert(!(await page.innerText('#delivery')).includes(original.contact))
  assert(!(await page.getAttribute('[data-field=quick]','href')).includes(original.contact))
  assert(!(await page.getAttribute('[data-field=quick]','href')).includes('body='))
@@ -76,7 +77,9 @@ async function test(browser){
  assert((await get(copies)).some(x=>x.value.body.startsWith('另一篇文字')))
  await page.fill('#contact',original.contact)
  mail.fail=''
+ const beforeOk=mail.relayed.length
  await post('ok')
+ assert.equal(mail.relayed.length,beforeOk)
  assert.equal(mail.sent.at(-1),token)
  assert.equal(await get(scratch),null)
  const delivered=(await get(copies))[0]
@@ -99,33 +102,24 @@ async function test(browser){
  // 备用表单不应收到姓名、题目、正文、联系方式或初审字段。
  const formId=require('./service.json').formId
  if(formId){
-  const sent=[]
-  let accept=false
-  await page.route('https://formspree.io/f/**',async route=>{
-   const req=route.request()
-   assert.equal(req.url(),'https://formspree.io/f/'+formId)
-   assert.equal(req.method(),'POST')
-   assert(!req.headers()['referer']&&!req.headers()['cookie'])
-   const form=new URLSearchParams(req.postData())
-   assert.deepEqual([...form.keys()],['message'])
-   sent.push(form.get('message'))
-   await route.fulfill({json:{ok:accept},headers:{'Access-Control-Allow-Origin':'*'}})
-  })
+  const sent=mail.relayed
+  sent.length=0
   await go()
   await page.fill('#bodyInk',original.body)
   mail.fail='offline'
   await post('fail')
-  assert.equal(sent.length,0)
+  assert.deepEqual(sent,[mail.sent.at(-1)])
+  assert.match(await page.innerText('[data-field=headline]'),/两种投递/)
   await page.tap('[data-field=relay]')
   await page.waitForSelector('[data-field=relayStatus]:has-text("也没有确认")')
   assert.equal((await get(copies))[0].state,'pending')
-  accept=true
+  mail.acceptSpare=true
   await page.tap('[data-field=relay]')
   await page.waitForSelector('#sendStatus[data-phase=forwarded]')
   assert.equal((await get(copies))[0].state,'forwarded')
   assert(await page.isHidden('[data-field=receipt]'))
   assert(await page.isHidden('[data-field=retry]'))
-  assert.deepEqual(sent,[mail.sent.at(-1),mail.sent.at(-1)])
+  assert.deepEqual(sent,Array(3).fill(mail.sent.at(-1)))
   assert.equal((await get(scratch)).body,original.body)
   assert(!(await page.innerText('#delivery')).includes(original.contact))
   await go()
@@ -135,23 +129,23 @@ async function test(browser){
   await page.tap('#spare')
   await page.waitForSelector('#sendStatus[data-phase=forwarded]')
   assert.equal(mail.sent.length,count)
-  assert.equal(sent.length,3)
+  assert.equal(sent.length,4)
   assert.equal(sent.at(-1),(await get(copies))[0].packet.envelope)
   assert(await page.isVisible('#edit'))
   await page.tap('#edit')
   assert.equal(await page.inputValue('#body'),'备用投递可以直接发出。')
   await page.tap('#spare')
   await page.waitForSelector('#sendStatus[data-phase=forwarded]')
-  assert.equal(sent.length,3)
+  assert.equal(sent.length,4)
   assert(!(await page.innerText('#delivery')).includes(original.contact))
   await go()
   await page.fill('#bodyInk','未确认的信能从本机信夹寄出。')
-  accept=false
+  mail.acceptSpare=false
   await post('fail')
   const stored=mail.sent.at(-1)
   await go()
   await page.tap('.pocketPanel details:first-of-type summary')
-  accept=true
+  mail.acceptSpare=true
   await page.tap('.pocketPanel .pocketControls button:has-text("备用投递")')
   await page.waitForSelector('.pocketNotice:has-text("已接收")')
   assert.equal(sent.at(-1),stored)
@@ -160,7 +154,26 @@ async function test(browser){
   const postedId=(await get(copies))[0].id
   assert((await get('dayu.letter.sent.v1')).some(pair=>pair[1]===postedId))
   console.log('PASS direct and pocket retry with same sealed file and no extra primary delivery')
-  console.log('PASS encrypted backup only after click, negative and positive responses, no false primary receipt')
+  for(const fail of ['offline','blocked','wrong','busy','timeout']){
+   await go()
+   const initial=mail.sent.length,prior=sent.length
+   await page.fill('#bodyInk','愿母校越来越好。'+'！'.repeat(initial))
+   await page.fill('#contact',original.contact)
+   mail.fail=fail
+   await post('forwarded')
+   assert.equal(mail.sent.length,initial+1)
+   assert.deepEqual(sent.slice(prior),[mail.sent.at(-1)])
+   assert.equal((await get(copies))[0].state,'forwarded')
+   assert(await page.isHidden('[data-field=receipt]'))
+   assert(await page.isHidden('[data-field=retry]'))
+   assert(!(await page.innerText('#delivery')).includes(original.contact))
+   if(fail==='offline')await picture('forwarded')
+   await go()
+   await post('forwarded')
+   assert.equal(mail.sent.length,initial+1)
+   assert.equal(sent.length,prior+1)
+  }
+  console.log('PASS one tap, same sealed letter, offline, 403, wrong receipt, 429 and timeout, no repeat after reload')
  }
  assert.deepEqual(errors,[])
  assert.deepEqual(mail.errors,[])

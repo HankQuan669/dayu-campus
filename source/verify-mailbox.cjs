@@ -149,6 +149,7 @@ async function run(browser,mobile){
   assert.equal(mail.sent.length,1)
   assert.equal(await get('#dispatchBody .extraInk').count(),110)
   const sealed=mail.sent[0]
+  if(require('./community/service.json').formId)assert.deepEqual(mail.relayed,[sealed])
   assert(sealed.split('.')[3].length<=5700)
   const saved=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('dayu.letter.draft.v1')))
   assert.equal((await saved()).body,body)
@@ -172,6 +173,7 @@ async function run(browser,mobile){
   mail.fail=''
   await tap('[data-field=retry]');await show('#dispatchStatus[data-phase=ok]')
   assert.equal(mail.sent.length,3)
+  if(require('./community/service.json').formId)assert.deepEqual(mail.relayed,[sealed,sealed])
   assert.equal(await saved(),null)
   assert.equal(mail.sent.at(-1),sealed)
   await mail.check(sealed,get('.postReceipt'))
