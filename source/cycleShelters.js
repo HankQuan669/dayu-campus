@@ -1,5 +1,7 @@
 import {W,at,box,ell,beam,face,wall,mark,shadow,sign,pad,block,zone} from './world.js'
 import {PI,TAU} from './data.js'
+import {osmanthus} from './flowerBeds.js'
+import {spreadingCamphor} from './riversideCourt.js'
 import {tree} from './landscape.js'
 import {repeat} from './interior.js'
 const iron='#646e72'
@@ -13,6 +15,12 @@ export const yardRoofs=[
  [40.95,-53,-22.62],[46.95,-53,-22.62],[54.25,-53,-22.62],[60.15,-53.1,-22.62],
  [65.6,-53.15,-22.62],[71.05,-53.2,-22.62],[77.62,-52.35,-22.62],[84.1,-50.6,-21.28],
  [90.43,-49,-21.28],[96.55,-47,-21.28],[102.65,-44.75,-21.28],[108.45,-42.45,-21.28,4.65]
+]
+// 课堂后排与编号棚相交。洞位单列，横梁、车列和顶板都要让开树干。
+export const shelterTrees=[
+ {roof:11.75,x:11,z:-31.5,half:.396,height:8.718},
+ {roof:17.6,x:19.4,z:-31.5,half:.444,height:8.38},
+ {roof:84.1,x:85.42,z:-37.9,half:.872,height:17.51,large:true}
 ]
 function ring(x,y,z,r){
  for(let i=0;i<10;i++){
@@ -35,7 +43,9 @@ function shelter(x,z,angle,length,width,finish,number,seed){
  const r=width/2,end=length/2,blue=finish==='blue',n=Math.ceil(length/4.5)
  // 3566 里穿过 13 号棚的树和食堂柱前的临路大樟分开建。
  const hole=number===13?-end+1.12:null
- const color=blue?'#739dc1':'#e2e8ec',trim=blue?'#9fbfda':'#f6f8f8'
+ const plant=angle===0&&shelterTrees.find(v=>v.roof===x)
+ const gap=plant&&{x:plant.x-x,v:plant.z-z,r:plant.half}
+ const color=blue?'#739dc1':'#a5afb5',trim=blue?'#9fbfda':'#c8cfd3'
  at(x,z,angle,()=>{
   pad(0,0,width,length,.109,'#afafaa','block')
   mark(0,0,width,length,blue?'#739abe':'#acb8be',3.25,.12)
@@ -49,25 +59,45 @@ function shelter(x,z,angle,length,width,finish,number,seed){
    pad(0,hole,1.52,1.52,.176,'#796855','stone')
    block(0,hole,1.86,1.86,.39)
   }
+  if(plant){
+   if(plant.large)spreadingCamphor(gap.x,gap.v,plant.height,2.526,968,true)
+   else osmanthus(gap.x,gap.v,plant.height)
+   const d=gap.r-.044
+   pad(gap.x,gap.v,2*d,2*d,.154,'#735941','stone')
+   block(gap.x,gap.v,2*d,2*d,.30)
+   for(const k of [-1,1]){
+    box(gap.x+k*d,.211,gap.v,.074,.189,2*d+.073,'#beb9af','stone')
+    box(gap.x,.211,gap.v+k*d,2*d,.189,.074,'#beb9af','stone')
+   }
+  }
   for(const s of [-1,1]){
    const e=s*r,y=u=>3.17-.56*u/r
    const sheet=(a,b,l,h)=>{
+    if(b-a<.001||h-l<.001)return
     const p=(u,v)=>[s*u,y(u),v]
-    face([p(a,l),p(a,h),p(b,h),p(b,l)],color)
+    face([p(a,l),p(a,h),p(b,h),p(b,l)],color,'metal')
     for(let j=0;j<Math.ceil(r/.24);j++){
      const u=(j+.25)*r/Math.ceil(r/.24)
      if(u>=a&&u<b)box(s*u,y(u)+.012,(l+h)/2,.044,.041,h-l,trim,'metal')
     }
    }
-   if(hole===null)sheet(0,r,-end,end)
-   else{
-    sheet(0,r,-end,hole-.79)
-    sheet(.79,r,hole-.79,hole+.79)
-    sheet(0,r,hole+.79,end)
+   let prev=-end
+   if(hole!==null){
+    sheet(0,r,prev,hole-.79);sheet(.79,r,hole-.79,hole+.79)
+    prev=hole+.79
    }
+   if(gap&&s*gap.x>0){
+    const a=s*gap.x-gap.r,b=s*gap.x+gap.r,l=gap.v-gap.r,h=gap.v+gap.r
+    sheet(0,r,prev,l);sheet(0,a,l,h);sheet(b,r,l,h)
+    for(let u of [a,b])box(s*u,y(u)+.012,gap.v,.046,.066,h-l,'#8e989a','metal')
+    for(let v of [l,h])beam([s*a,y(a)+.018,v],[s*b,y(b)+.018,v],.037,'#8e989a','metal',5)
+    prev=h
+   }
+   sheet(0,r,prev,end)
    box(e,2.604,0,.088,.142,length+.05,'#a9b6bc','metal')
    for(let i=0;i<=n;i++){
-    const v=(length-.36)*(i/n-.5)
+    let v=(length-.36)*(i/n-.5)
+    if(gap&&Math.abs(v-gap.v)<gap.r+.135)v=gap.v+(v<gap.v?-1:1)*(gap.r+.155)
     beam([0,3.13,v],[e,2.565,v],.052,iron,'metal',6)
     beam([0,2.543,v],[e,2.543,v],.043,iron,'metal',6)
     beam([e*.56,2.543,v],[e*.11,3.08,v],.032,iron,'metal',5)
@@ -75,10 +105,14 @@ function shelter(x,z,angle,length,width,finish,number,seed){
    }
    if(width<4&&s<0)continue
    const rail=e-s*.215,centre=e-s*1.031
-   for(const h of [.33,.601])box(rail,h,0,.052,.052,length-.36,iron,'metal')
-   block(rail,0,.055,length-.36,.64)
+   const intervals=gap&&Math.abs(gap.x-rail)<gap.r+.053?[[-end+.18,gap.v-gap.r],[gap.v+gap.r,end-.18]]:[[-end+.18,end-.18]]
+   for(const [a,b] of intervals){
+    for(const h of [.33,.601])box(rail,h,(a+b)/2,.052,.052,b-a,iron,'metal')
+    block(rail,(a+b)/2,.055,b-a,.64)
+   }
    for(let i=0;i<n;i++){
     const v=(length-.36)*((i+.5)/n-.5)
+    if(gap&&s*gap.x>0&&Math.abs(v-gap.v)<gap.r+1.79)continue
     if((seed+3*i+s+7)%6===0||hole!==null&&Math.abs(v-hole)<2.35)continue
     const count=(length-.36)/n>3.53?4:3
     // repeat 只平移，键中保留屋脊方位、左右侧和车数，防止跨棚共用错误朝向。

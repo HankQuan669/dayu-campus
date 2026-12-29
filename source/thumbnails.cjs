@@ -1,10 +1,13 @@
 // 为离线视点和对照册生成同一组模型画面，无外部图像与数据请求。
 const fs=require('node:fs'),{run}=require('./dev.cjs')
 run(async({page,call,ready,wait})=>{
- const list=await call('viewset'),pics={}
+ const list=await call('viewset'),choice=new Set(process.argv.slice(3))
+ const pics=choice.size?JSON.parse(fs.readFileSync('thumbs.js','utf8').split('export const thumbs=')[1]):{}
+ if(choice.size&&(!list.every(s=>pics[s.id])||[...choice].some(id=>!list.some(s=>s.id===id))))throw Error('需要先完整生成一轮视点，或提供有效视点编号')
  let logged='old'
  await page.keyboard.press('h')
  for(let {site,id} of list){
+  if(choice.size&&!choice.has(id))continue
   if(site!==logged){await call('site',site);await ready();logged=site}
   const ok=await call('position',id)
   if(!ok)throw Error('view '+id)

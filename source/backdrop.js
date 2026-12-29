@@ -17,6 +17,11 @@ function mound(sign){
   let a=line(border,z),x=a+sign*u
   const q=.76+.21*Math.sin(z*.026)+.095*Math.sin(u*.08+z*.017)+.16*Math.cos(.016*u-.043*z)
   let h=g(x,z)-.14+.46*Math.min(120,u)*q+8*smooth((u-6)/65)+.1*Math.max(0,u-120)
+  if(sign<0){
+   // 主席台背后的山坡向南端降低，北半段露出一段红土切坡。
+   const field=smooth((z+216)/104)*smooth((98-z)/70)
+   h=g(x,z)-.14+(h-g(x,z)+.14)*(1-field*(.62+.29*smooth((z+95)/55)))
+  }
   return [x,h,z]
  }
  let rows=[]
@@ -38,6 +43,7 @@ function mound(sign){
     let u=mix(edges[i-1],edges[i],R()),p=point(u,z+R(-1,5))
     let r=i<4?R(2.63,4.1):R(4.45,8)*(i>9?1.24:1)
     let color=choose(i<9&&R()<.58?leaf:dark)
+    if(sign<0&&z>-158&&z<30)r*=.47
     ell(p[0],p[1]+r*.12,p[2],r,r*R(.79,1.38),r*R(.74,1.16),color,'canopy','grove',R(0,TAU))
    }
   }

@@ -39,7 +39,10 @@
   el('num').textContent=pad(i+1)+' / '+shots.length
   el('prev').disabled=i===0
   el('next').disabled=i===shots.length-1
-  el('enter').href='scene.html?still=1#'+(s.id==='B202'?s.id:s.site+'/view/'+s.id)
+  const hash=s.id==='B202'?s.id:s.site+'/view/'+s.id
+  el('enter').href='scene.html?walk=1#'+hash
+  el('stationary').href='scene.html?still=1#'+hash
+  el('contribute').href='join.html?site='+s.site+'&'+(s.id==='B202'?'room=B202':'spot=view-'+s.id)+'#add'
  }
  function choose(i,save=true){
   if(!shots[i])return

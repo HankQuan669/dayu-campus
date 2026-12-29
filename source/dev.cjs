@@ -2,6 +2,7 @@ const fs=require('node:fs'),esp=require('esbuild'),path=require('node:path'),{pa
 const mock=fs.readFileSync('app.js','utf8')+`
 window.art={
  viewset:()=>shots, position:k=>positionShot(k,false),
+ fortVisit:()=>fortVisit,
  jump:(id,f,unit,pitch=null)=>{let b=w.buildings.find(q=>q.id===id);if(b&&f){let r=b.levels[f-1].rooms.find(o=>o.index+1===unit);jump(r?roomPose(b,f-1,r):hallPose(b,f-1),false)}else jump(points.get(id),false);if(pitch!==null)foot.pitch=pitch;markDirty()},
  view:(x,z,yaw,pitch=0,y=null,fov=68)=>{if(!walk())jump(c.points[0],false);let h=y??floorY(w,x,z);Object.assign(foot,{x,z,level:h,y:h+eye,yaw,pitch,fov});current=null;guide=null;refresh()},
  look:(yaw,pitch=0,fov=68)=>{Object.assign(foot,{yaw,pitch,fov});markDirty()},
@@ -12,12 +13,13 @@ window.art={
  still:()=>{viewer.frame(camera(),performance.now()/1000);drawHUD();dirty=false},
  time:i=>{time=i;viewer.setTime(i);refresh()},
  site:id=>loadSite(id),
- session:()=>({c,w,viewer,foot,points,guide,buildings:w.buildings,moveBy,route3,enterPath,pose,jump,tickTrip,tickManual,drawHUD,stepY,roomPose,hallPose,inspectFloor,syncLevel,markDirty,camera,refresh})
+ access:style=>roleAccess(w,{style}),
+ session:()=>({c,w,viewer,foot,story:activeStory,points,guide,routeTo,washApproach,wrongSide,buildings:w.buildings,moveBy,route3,enterPath,pose,jump,tickTrip,tickManual,advanceGait,drawHUD,stepY,roomPose,hallPose,inspectFloor,syncLevel,markDirty,camera,refresh})
 }
 `
 function write(){
  const js=esp.buildSync({stdin:{contents:mock,resolveDir:__dirname,loader:'js'},bundle:true,minify:false,legalComments:'none',charset:'utf8',write:false,format:'iife',target:['es2020']}).outputFiles[0].text
- const code=fs.readFileSync('index.html','utf8').replace('<html ', '<html data-local-review ').replace('/*STYLE*/',()=>fs.readFileSync('style.css','utf8')+fs.readFileSync('floor.css','utf8')+fs.readFileSync('people/issue.css','utf8')+fs.readFileSync('controls.css','utf8')+fs.readFileSync('people/club.css','utf8')).replace('/*APP*/',()=>js.replace(/<\/script/gi,'<\\/script'))
+ const code=fs.readFileSync('index.html','utf8').replace('<html ', '<html data-local-review ').replace('/*STYLE*/',()=>fs.readFileSync('style.css','utf8')+fs.readFileSync('floor.css','utf8')+fs.readFileSync('people/issue.css','utf8')+fs.readFileSync('people/mail.css','utf8')+fs.readFileSync('controls.css','utf8')+fs.readFileSync('people/club.css','utf8')).replace('/*APP*/',()=>js.replace(/<\/script/gi,'<\\/script'))
  fs.mkdirSync('captures',{recursive:true});fs.writeFileSync('captures/dev.html',require('./art/brand.cjs')(code))
 }
 async function run(fn,opt={}){

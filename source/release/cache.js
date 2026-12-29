@@ -68,10 +68,11 @@ function openStorage(name){
 }
 export function client(embedded){
  const {config:c}=embedded,origin=[c.owner,c.repo,c.branch].join('/')
- const site='https://'+c.owner.toLowerCase()+'.github.io/'+c.repo+'/'
- const raw='https://raw.githubusercontent.com/'+origin+'/docs/'
+ const siteOwner=c.siteOwner||c.owner
+ const site='https://'+siteOwner.toLowerCase()+'.github.io/'+c.repo+'/'
+ const raw='https://raw.githubusercontent.com/'+[siteOwner,c.repo,c.branch].join('/')+'/docs/'
  const sources=[site,raw]
- const repo='https://github.com/'+c.owner+'/'+c.repo
+ const repo='https://github.com/'+siteOwner+'/'+c.repo
  const run=openStorage('dycampus-updates.'+c.owner+'.'+c.repo+'.'+c.key.slice(-29))
  let key,started=false,writable=true
  const supported=!!globalThis.crypto?.subtle

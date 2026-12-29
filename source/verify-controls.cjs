@@ -20,6 +20,7 @@ async function check(){
   await p.goto(base+(process.argv.includes('real')?'':'#old/east'),{timeout:65000,waitUntil:'domcontentloaded'})
   if(!base.startsWith('file:')||process.argv.includes('real')){
    await $('#issue[open]').waitFor()
+   await require('./people/sign.cjs')(p,'小禾',2022)
    await hit('#idNext')
    await $('[name=nickname]').fill('小禾')
    await $('[name=entry]').fill('2022');await $('[name=group]').fill('6')
@@ -34,15 +35,15 @@ async function check(){
   await hit('#help');assert(await $(touch?'#touchGuide':'#mouseGuide').isVisible())
   assert(await $(touch?'#mouseGuide':'#touchGuide').isHidden())
   await pic(touch?'help-touch':'help-desk')
-  assert.equal(await $('#speedMove').inputValue(),'1.3')
-  for(const n of [1,1.6,2]){
+  assert.equal(await $('#speedMove').inputValue(),'1')
+  for(const n of [.5,1,1.6,2,2.5]){
    await $('#speedMove').fill(String(n))
    assert.equal(await $('#moveRead').textContent(),n.toFixed(1)+'×')
    assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('dayu.control.v1')).moveSpeed),n)
   }
   await $('#speedLook').fill('135')
   assert.equal(await $('#speedRead').textContent(),'135%')
-  await hit('#resetLook');assert.equal(await $('#speedMove').inputValue(),'1.3');await hit('#closeHelp')
+  await hit('#resetLook');assert.equal(await $('#speedMove').inputValue(),'1');await hit('#closeHelp')
   if(touch){
    assert(await $('#stick').isVisible())
    await pic('touch')
@@ -53,19 +54,27 @@ async function check(){
    let a=await rot()
    await finger('touchStart',[[x,y]])
    await finger('touchMove',[[x,y-34]])
+   await p.waitForFunction(()=>document.querySelector('#thumb').style.transform.includes('translate'))
+   assert(!await $('#stick.sprinting').count())
    await finger('touchStart',[[x,y-34],[285,425]])
-   for(let i=0;i<8;i++){await finger('touchMove',[[x,y-37],[284-9*i,425+i*2]]);await tick(42)}
+   for(let i=0;i<8;i++){await finger('touchMove',[[x,y-55],[284-9*i,425+i*2]]);await tick(42)}
    await tick(280)
    assert.notEqual(await rot(),a)
    assert.match(await $('#thumb').getAttribute('style'),/translate/)
+   assert(await $('#stick.sprinting').isVisible())
+   await pic('touch-sprint')
+   await finger('touchMove',[[x,y-24],[221,439]])
+   await p.waitForFunction(()=>!document.querySelector('#stick.sprinting'))
    await finger('touchEnd');await tick(230)
    assert(!(await $('#thumb').getAttribute('style')||'').includes('translate'))
    await hit('#idBtn');await hit('#holdingHelp');assert(await $('#touchGuide').isVisible());await hit('#closeHelp');await hit('#putAway')
    for(let [w,h]of [[320,620],[360,740],[390,844],[710,870],[720,800],[812,375],[568,320],[1050,720]]){
     await p.setViewportSize({width:w,height:h});await tick(250)
     const bad=await p.evaluate(()=>{
-     let keys=['brand','switcher','moments','utilities','rail','dock','stick','localFloor'].map(k=>document.getElementById(k)).filter(e=>e?.offsetWidth)
+     let keys=['brand','switcher','moments','utilities','rail','dock','stick','jumpBtn','localFloor'].map(k=>document.getElementById(k)).filter(e=>e?.offsetWidth)
      let out=[]
+     const mid=id=>{const r=document.getElementById(id).getBoundingClientRect();return r.y+r.height/2}
+     if(Math.abs(mid('stick')-mid('jumpBtn'))>1)out.push('jump button alignment')
      for(let [i,x]of keys.entries()){
       let a=x.getBoundingClientRect()
       if(a.left<-1||a.right>innerWidth+1||a.top<-1||a.bottom>innerHeight+1)out.push(x.id+' overflow')

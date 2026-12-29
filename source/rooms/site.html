@@ -33,10 +33,10 @@
 <p>老校区教学楼参考<a href="https://ygteacher.com/article/90db555a7907ebe15fe106047338a68a.html" target="_blank" rel="noreferrer">2024 年春季考点图</a>和<a href="https://www.bilibili.com/video/BV1mJ41157Eq/" target="_blank" rel="noreferrer">校园航拍</a>。老校区以高中迁校前的布局为主。不同年份有变化时，请加上学年，旧萤竹楼的记忆也可以单列。</p>
 <p>虚线只划分大致位置，含萤竹楼六层、主路南侧、生活区和新校区等。可补充真实房数、门的朝向、楼层变化或一间跨多格的情况。请勿填写个人姓名和住宿名单。</p>
 </details>
-<section id="own"><h2>我记得的地方 <span id="ownCount"></span></h2><p id="notice">内容只留在这台设备上。填完后请复制文字发回群里。</p><div id="mine"></div></section>
+<section id="own"><h2>我记得的地方 <span id="ownCount"></span></h2><p id="notice">内容只留在这台设备上。填完后请复制文字发回群里。</p><p><a id="joinRooms" href="https://dayucampus.github.io/dayu-campus/join.html#add" target="_blank" rel="noopener noreferrer">把房间记忆交给共建组 ↗</a>　可导入标注文件，逐条选取。</p><div id="mine"></div></section>
 <div class="exportRow"><button id="json">导出标注文件</button><button id="saveTxt">保存文字</button><button id="importer">读回标注文件</button><input type="file" id="myFile" accept=".json" hidden></div>
 <div id="onLinks" class="exportRow" hidden><a href="print/old.pdf">老校区 14 页</a>　<a href="print/new.pdf">新校区 19 页</a>　<a href="print/campuses.pdf">两个校区共 33 页</a></div>
-<footer class="noteBottom">非官方校园复原项目　·　正面图　<a id="project" href="https://github.com/JelsonWang/dayu-campus" target="_blank" rel="noopener noreferrer">项目主页 ↗</a></footer>
+<footer class="noteBottom">非官方校园复原项目　·　正面图　<a id="project" href="https://github.com/DayuCampus/dayu-campus" target="_blank" rel="noopener noreferrer">项目主页 ↗</a></footer>
 </main>
 <div class="dock"><div><div><b id="status">还没填</b><span>复制后发回群里</span></div><button id="review">看回复</button><button id="copy" class="accent">复制发群</button></div></div>
 <dialog id="edit">
@@ -47,6 +47,7 @@
  <label>班级、用途或门牌 <input name="usage" maxlength="90" autocomplete="off" placeholder="高一（　）班、办公室、化学准备室……"></label>
  <label>位置或分间的补充 <textarea name="detail" maxlength="220" placeholder="例如，这格其实有两间，西边是……东边是……"></textarea></label>
  <label class="guess"><input type="checkbox" name="guess"> 这条记得不太准</label>
+ <p><a id="joinRoom" target="_blank" rel="noopener noreferrer">补充到共建页 ↗</a>　只带房间号，未保存的内容请先记下。</p>
  <p class="error" id="editorError" role="alert"></p>
  <div class="row end"><button id="remove" type="button">删除这条</button><button type="button" data-close>取消</button><button class="accent" type="submit">记下这一处</button></div>
 </form>

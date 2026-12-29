@@ -1,6 +1,6 @@
-import {W,random as R,choose,loc,pos,at,mark,lineMark,block,item,box,ell,cyl,beam,face,sign,seg,strip,arc,rounded,pad,shadow,zone} from './world.js'
+import {W,random as R,choose,loc,pos,at,mark,lineMark,block,stair,item,box,ell,cyl,beam,face,sign,seg,strip,arc,rounded,pad,shadow,zone} from './world.js'
 import {rostrum} from './arrival.js'
-import {PI,TAU,D,oldCourt,courtEast,trackSite} from './data.js'
+import {PI,TAU,D,oldCourt,courtEast,sportsFlag,trackSite,oldGoal} from './data.js'
 import {lamp,smallTree,flag,bench,hedge} from './landscape.js'
 const white='#fff6e1'
 function courtLine(points,w=.093,y=.138,c=white){
@@ -37,6 +37,37 @@ export function oldCourts(){
   pad(-113.76,-82.8,.102,95.72,.126,'#b48673','worn')
   for(let i=0;i<3;i++)pad(-104.92,-67.023-31.879*i,17.533,.117,.126,'#bc9787','worn')
  },-drop)
+ courtFlag()
+}
+
+function courtFlag(){
+ const {x,z,angle,side}=sportsFlag
+ at(x,z,angle,()=>{
+  W.part='篮球场 · 方砖升旗台'
+  const n=5,tile=side/n
+  for(let i=0;i<3;i++){
+   const d=side+(2-i)*.49,y=.052+(i+1)*.154
+   box(0,y-.086,0,d,.168,d,'#6e3c2c','stone')
+   box(0,y-.018,0,d+.032,.026,d+.032,i===2?'#4f3027':'#a66948','stone')
+   stair(0,0,d,d,y,y)
+   for(const k of [-1,1])for(let j=1;j<n;j++){
+    const edge=k*(d/2+.004),u=(j/n-.5)*d
+    box(u,y-.095,edge,.012,.13,.009,'#c39c79')
+    box(edge,y-.095,u,.009,.13,.012,'#c39c79')
+   }
+  }
+  // 大块棕色瓷砖，台上接缝与正面的分缝对齐。
+  const palette=['#98593e','#9a593c','#915038','#a16144','#985334']
+  for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){
+   box(i*tile,.519,j*tile,tile-.014,.027,tile-.014,palette[(i*i+3*j+11)%5],'flat')
+  }
+  mark(0,0,side+.98,side+.98,'#94563a',6)
+  mark(0,0,1.03,1.03,'#f6ece1',7)
+  zone('courtflag',0,0,side+.98,side+.98,13.1)
+  flag(0,0,12.34,'national',.533)
+  for(const k of [-1,1])cyl(.206,.834,.071*k,.009,.56,'#c1b396','metal',.009,6)
+  beam([.206,1.08,0],[.099,12.995,0],.009,'#e4d9c1','flat',5)
+ })
 }
 
 function olderHoop(){
@@ -137,6 +168,33 @@ function goals(w,d){
   box(0,h+.15,z,gw,.127,.135,white);block(0,z+1.7,gw,.11,1.1)
  })
 }
+// 田径场东侧旗台。沿车道的一面有五扇石栏板，跑道一面留出入口。
+function flagRailing(){
+ const stone='#ddd7c6',shade='#b3aa9b',width=7.36,z=-.794
+ function post(x,z){
+  box(x,.848,z,.197,1.318,.201,stone,'stone')
+  for(const y of [.269,1.365])box(x,y,z,.242,.107,.242,'#cec7b7','stone')
+  cyl(x,1.539,z,.123,.107,stone,'stone',.097,8)
+ }
+ const step=width/5
+ for(let j=0;j<=5;j++)post(step*(j-2.5),z)
+ function panel(w){
+  box(0,.683,0,w,.826,.118,stone,'stone')
+  for(const h of [.304,.99,1.14])box(0,h,0,w,.078,.166,'#eee7d5','stone')
+  box(0,.646,-.064,w-.36,.485,.026,shade,'stone')
+  for(let i=-2;i<=2;i++){
+   const dx=i*.16
+   ell(dx,.645+.084*Math.cos(2.47*i),-.082,.153,.086,.033,stone,'stone','tiny')
+  }
+  block(0,0,w+.151,.219,1.46)
+ }
+ for(let j=-2;j<=2;j++)at(j*step,z,0,()=>panel(step))
+ for(const k of [-1,1]){
+  post(k*width/2,-z)
+  at(k*width/2,0,k*PI/2,()=>panel(-2*z))
+ }
+}
+
 export function stadium(x,z,angle,modern){
  at(x,z,angle,()=>{
   W.part='田径场与看台'
@@ -192,12 +250,14 @@ export function stadium(x,z,angle,modern){
      face([[0,.108,L/2],[r*Math.cos(a),.108,L/2+r*Math.sin(a)],[r*Math.cos(b),.108,L/2+r*Math.sin(b)]],'#b24c49','sport')
     }
     face([[-r,.115,L/2],[0,.115,L/2+4.01],[r,.115,L/2]],'#71a955','grass')
+    const {z:line,half,bar,brace,post,spot}=oldGoal
     for(let f of [-1,1]){
-     box(f*3.1,1.293,32,.11,2.41,.113,'#909184')
-     block(f*3.1,32,.12,.12,2.52)
-     beam([f*3.1,2.48,32],[f*3.1,.124,33.56],.041,'#93928a','metal',6)
+     box(f*half,1.293,line,post*2,2.41,.113,'#909184')
+     block(f*half,line,.12,.12,2.52)
+     beam([f*half,bar,line],[f*half,.124,line+brace],.041,'#93928a','metal',6)
     }
-    box(0,2.48,32,6.33,.112,.125,'#93948e')
+    box(0,bar,line,half*2+.13,.112,.125,'#93948e')
+    cyl(0,.098,spot,.148,.009,white,'line',.148,24)
     pad(19.77,54.61,29.738,26.227,.045,'#d1c2ae','paving')
     for(let a=0;a<30;a++)for(let b=0;b<26;b++)if((a+b)%2===0){
        let x=5.373+a*.976,z=42.161+b*.981
@@ -218,7 +278,16 @@ export function stadium(x,z,angle,modern){
     block(0,0,.32,.32,h)
     W.flares.push([loc(0,h,.5),13])
   })
-  if(modern)at(-54,0,PI/2,rostrum)
+  if(modern){
+   at(-54,0,PI/2,rostrum)
+   // 成人礼照片里，正对中线的三根旗杆在跑道和教学区之间。
+   at(51.72,0,-PI/2,()=>{
+    pad(0,0,7.638,1.89,.193,'#b2afab','stone',.139)
+    for(const j of [-1,0,1])flag(j*2.32,0,j?12.89:13.86,!j&&'national',.167,2.72)
+    flagRailing()
+    zone('fieldstaff',0,0,7.638,1.89,13.86)
+   })
+  }
   zone(modern?'sports':'track',0,0,outer,L+outer,.25)
  },modern?0:-oldCourt.drop)
 }

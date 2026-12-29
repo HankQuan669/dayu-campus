@@ -2,17 +2,11 @@ import * as T from 'three'
 import {stepY,floorY} from '../storey.js'
 import {byCode} from '../rooms/catalog.js'
 import {cellInfo,arrive} from '../rooms/doors.js'
-import {figure,appearance} from './figure.js'
-import {address,normalize} from '../roles/profile.js'
+import {figure} from './figure.js'
+import {nameTag} from './nameTag.js'
+import {address} from '../roles/profile.js'
 const TAU=Math.PI*2
 const $=id=>document.getElementById(id)
-function sample(id,name,site,point,look,idle,greet,words){
- return normalize({id,name,place:{site,point},when:'示例角色',look,idle,greet,words})
-}
-export const examples=[
- sample('demo_tree','阿禾','old','tree',{kit:1,style:1,hair:4,glasses:2,bag:1},1,4,['还认得这棵樟树吗？','从穿堂走出去，就是丽泽楼前的主路。']),
- sample('demo_ball','小远','new','court',{kit:0,style:0,hair:0},2,6,['还差一个人，来不来？','打完这场，一起去食堂。'])
-]
 const distance=(a,x,z)=>Math.hypot(a.x-x,a.z-z)
 function clear(w,x,z,y,r=.25){
  const h=stepY(w,x,z,y,r)
@@ -127,7 +121,7 @@ export function friends(w,scene,items,mark){
   now=t;near(t,view,allow)
   const visible=others.filter(p=>{
    p.d3=Math.hypot(view.x-p.x,view.y-p.y-1.25,view.z-p.z)
-   if(p.model){p.model.root.visible=false;p.shadow.visible=false}
+   if(p.model){p.model.root.visible=false;p.shadow.visible=false;p.tag.sprite.visible=false}
    return p.d3<62
   }).sort((a,b)=>a.d3-b.d3).slice(0,18)
   for(let p of visible){
@@ -137,7 +131,9 @@ export function friends(w,scene,items,mark){
     m.root.rotation.y=p.dir
     p.shadow=simpleShadow()
     p.shadow.position.set(p.x,p.y+.053,p.z)
-    group.add(m.root,p.shadow)
+    p.tag=nameTag(p.q.name)
+    p.tag.sprite.position.set(p.x,p.y+2.048,p.z)
+    group.add(m.root,p.shadow,p.tag.sprite)
    }
    const {q,model}=p
    const face=!q.place.face&&p.d3<6
@@ -146,6 +142,7 @@ export function friends(w,scene,items,mark){
    model.root.rotation.y=face?dir:k+Math.atan2(Math.sin(dir-k),Math.cos(dir-k))*.22
    const greet=p===current&&q.greet>0&&now-(p.since||0)<3.51
    model.root.visible=p.d3>.36;p.shadow.visible=model.root.visible
+   p.tag.update(view,p.d3,model.root.visible&&allow&&view.ground&&Math.abs((view.level??view.y-1.685)-p.y)<.9)
    model.pose(t,greet?q.greet-1:q.idle)
   }
   for(let p of others)if(p.model&&!visible.includes(p)&&p.d3>83)remove(p)
@@ -153,7 +150,7 @@ export function friends(w,scene,items,mark){
  function remove(p){
   if(!p.model)return
   group.remove(p.model.root,p.shadow);p.model.dispose();p.shadow.geometry.dispose();p.shadow.material.dispose()
-  p.model=null;p.shadow=null
+  p.tag.dispose();p.model=null;p.shadow=null;p.tag=null
  }
  function active(v){
   return v?.ground&&others.some(p=>distance(p,v.x,v.z)<16&&Math.abs(v.y-p.y)<7)

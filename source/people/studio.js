@@ -1,9 +1,13 @@
 import * as T from 'three'
+import {localPreview} from './localPreview.js'
 import {figure,appearance} from './figure.js'
 export function photoStudio(canvas,rect=[450,600]){
  canvas.width=rect[0];canvas.height=rect[1]
- let r=new T.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:true})
- r.outputColorSpace=T.SRGBColorSpace
+ const options={antialias:true,alpha:true,preserveDrawingBuffer:true}
+ let context
+ try{context=canvas.getContext('webgl2',options)}catch{}
+ const r=context?new T.WebGLRenderer({canvas,context,...options}):localPreview(canvas)
+ if(context)r.outputColorSpace=T.SRGBColorSpace
  const scene=new T.Scene()
  let ratio=canvas.width/canvas.height
  const cam=new T.OrthographicCamera(-ratio/2,ratio/2,.5,-.5,.01,10)
@@ -28,7 +32,7 @@ export function photoStudio(canvas,rect=[450,600]){
   r.render(scene,cam)
   return canvas
  }
- return {show,close(){model?.dispose();r.dispose();r.forceContextLoss()}}
+ return {show,software:!context,close(){model?.dispose();r.dispose?.();r.forceContextLoss?.()}}
 }
 export function portrait(studio,q){
  const sticker=document.createElement('canvas')

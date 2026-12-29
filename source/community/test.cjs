@@ -1,0 +1,432 @@
+// 用临时的内存留言册、模拟 API 和只读页面走完投递流程。不会向 GitHub 发议题。
+'use strict'
+const assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs')
+const {chromium}=require('playwright-core')
+const {readFile,parseIssue,issueText,readContent,publicEntry}=require('./mail.cjs')
+const {checkBoard,validatePlace}=require('./validate.cjs')
+const {accepted,openLetter,fingerprint}=require('./review.cjs')
+const owner=process.argv.includes('--owner'),live=process.argv.includes('--live')
+const docs=path.resolve(__dirname,'../../docs'),screens=path.resolve(__dirname,'../test-images')
+const {kid}=require('./mailbox.json')
+const host='https://dayucampus.github.io/dayu-campus/'
+const base=host+'join.html'
+const example={schema:'dayu.mail.1',site:'old',type:'note',alias:'小纸条',year:'2019 级',room:'B202',spot:'',body:'临时测试用文字',allow:true,evidence:'',guess:false}
+const stamp='2026-12-28',writtenOn='2024-02-29'
+const key=owner?require('./key.cjs').openKey():null
+const sample=i=>publicEntry({...example,body:i===1?'<strong>样例文本</strong>':'第 '+i+' 行'},i.toString(16).padStart(32,'0'),stamp)
+const board={schema:'dayu.board.1',entries:Array.from({length:11},(_,i)=>sample(i+1))}
+board.entries.push({...sample(12),type:'place',room:'',spot:'view-kuixing'})
+checkBoard(board)
+const sampleNote=readContent({...example,writtenOn,title:'记一场雨',body:'雨'.repeat(1000),contact:'alumni@example.com'})
+assert.equal(sampleNote.contact,'alumni@example.com')
+const safe=publicEntry(sampleNote,sample(1).id,stamp)
+assert.equal(safe.title,'记一场雨')
+assert.equal(safe.writtenOn,writtenOn)
+assert.equal(safe.date,stamp)
+assert(!Object.hasOwn(sample(1),'writtenOn'))
+for(const invalid of ['2023-02-29','2024-06-31','2024-01-00','02-29',123,null]){
+ assert.throws(()=>readContent({...example,writtenOn:invalid}),/年月日/)
+}
+assert(!Object.hasOwn(safe,'contact'))
+checkBoard({schema:'dayu.board.1',entries:[safe]})
+assert.throws(()=>checkBoard({schema:'dayu.board.1',entries:[{...safe,contact:sampleNote.contact}]}))
+assert.equal(readContent({...example,type:'place',body:'雨'.repeat(400)}).body.length,400)
+for(const mistake of [{allow:false},{body:''},{body:'请联系 sample@example.com'},{body:'网站 https://example.com'},{body:'一'.repeat(1126)},{body:'一'.repeat(1111),title:'一行'},{body:'一二三四五六\n'.repeat(75)+'月'},{type:'place',body:'一'.repeat(401)},{title:'一'.repeat(33)},{title:'sample@example.com'},{contact:'一'.repeat(65)},{type:'place',room:''},{alias:'@aaa'},{body:'\u202E换向符'},{site:'new',room:'B202'}]){
+ assert.throws(()=>validatePlace(readContent({...example,...mistake})))
+}
+for(const extra of [{evidence:'不公开'},{room:'Q999'},{unknown:1},{id:'a'}]){
+ assert.throws(()=>checkBoard({schema:board.schema,entries:[{...sample(1),...extra}]}))
+}
+assert.throws(()=>checkBoard({...board,entries:[sample(1),sample(1)]}))
+const scratch=async(page,id)=>{
+ await page.evaluate(()=>document.fonts.ready)
+ const bad=await page.evaluate(()=>[document.documentElement.scrollWidth-innerWidth,Array.from(document.querySelectorAll('button,a,input,select,textarea')).filter(n=>n.getBoundingClientRect().right>innerWidth+2&&n.offsetWidth).map(e=>e.id||e.tagName)])
+ assert(bad[0]<=2&&bad[1].length===0,'页面出现横向滚动 '+id+' '+JSON.stringify(bad))
+ if(!live)await page.screenshot({path:path.join(screens,'community-'+id+'.jpg'),type:'jpeg',quality:90,fullPage:true})
+}
+async function draft(page,source,kind,mail){
+ mail.fail=kind==='note'?'wrong':''
+ await page.fill(kind==='note'?'#bodyInk':'#body',source)
+ assert.equal(await page.locator('#allow').count(),0)
+ await page.click('#seal')
+ await page.waitForSelector('#delivery:not([hidden]),#error:not([hidden])')
+ assert.equal(await page.innerText('#error'),'')
+ await page.waitForSelector('#sendStatus[data-phase="'+(mail.fail?'fail':'ok')+'"]')
+ await page.click('#sentPaper summary')
+ assert.equal(kind==='note'?await page.textContent('#preview .gridText'):await page.innerText('#preview'),source)
+ const token=mail.sent.at(-1)
+ if(mail.fail)await page.click('.postBackup summary')
+ else await mail.check(token,page.locator('.postReceipt'))
+ assert(!token.includes(source)&&!token.includes('仅用来核对的出处'))
+ assert.equal(token,parseIssue(issueText(token).replaceAll('\n','\r\n')))
+ const hdr=JSON.parse(Buffer.from(token.split('.')[0],'base64url').toString('utf8'))
+ assert.deepEqual(hdr,{alg:'RSA-OAEP-256',enc:'A256GCM',typ:'dayu.mail.1',kid})
+ if(owner){
+  const letter=await openLetter(token,key)
+  assert.equal(letter.content.body,source)
+  assert.equal(letter.content.type,kind)
+  assert.equal(letter.content.alias,kind==='note'?'同桌':'')
+  if(kind==='note')for(const k of ['site','room','spot'])assert(!Object.hasOwn(letter.content,k))
+  if(kind==='place'){
+   assert.equal(letter.content.room,'C504')
+   assert(letter.content.guess)
+   assert.equal(letter.content.evidence,'仅用来核对的出处')
+  }
+  assert.throws(()=>accepted([],letter,'旧内容',stamp))
+  const rows=accepted([],letter,fingerprint(token),stamp)
+  assert.equal(rows.length,1)
+  if(kind==='note')assert.equal(rows[0].writtenOn,writtenOn)
+  else assert(!Object.hasOwn(rows[0],'writtenOn'))
+  assert(!Object.hasOwn(rows[0],'evidence')&&!Object.hasOwn(rows[0],'contact'))
+  assert.throws(()=>accepted(rows,letter,letter.version,stamp))
+  checkBoard({schema:'dayu.board.1',entries:rows})
+ }
+ return token
+}
+// 用虚构的一段正文演练双信排版，不需要未发表的信件或真实投递。
+async function paired(browser){
+ const tab=await browser.newPage({viewport:{width:320,height:680}})
+ try{
+  const code=require('esbuild').buildSync({stdin:{
+   contents:`import {specialLetters} from './special.js'
+    import issue from './special.json'
+    const mail=specialLetters(document.querySelector('section'),{desk:true,letters:{...issue,
+     author:{title:"测试用稿",name:"测试署名",role:"样例",paragraphs:["一段文字"]}}})
+    document.body.append(mail.pinned())`,
+   resolveDir:__dirname},bundle:true,write:false,charset:'utf8'}).outputFiles[0].text
+  await tab.setContent('<section></section>')
+  await tab.addScriptTag({content:code})
+  assert.equal(await tab.locator('.pinnedLetter').count(),1)
+  await tab.click('.pinnedLetter')
+  const ps=tab.locator('.postscript')
+  assert.equal(await ps.innerText(),'你好人类，点我看看呗')
+  await ps.click()
+  assert.equal(await tab.innerText('.specialBy b'),'ChatGPT')
+  await ps.click()
+  assert.equal(await tab.innerText('.specialBy b'),'测试署名')
+  assert.equal(await tab.innerText('.campusNote p'),'一段文字')
+  await tab.click('.specialHead .returnToBoard')
+  assert(!await tab.isVisible('.campusNote'))
+ }finally{await tab.close()}
+}
+async function checkLetterGrid(paper){
+ // 核对每个字所在的行和列。用长信末行也能检出逐行累积的误差。
+ const result=await paper.locator('.gridArea').evaluate(area=>{
+  const style=getComputedStyle(area),num=name=>parseFloat(style.getPropertyValue('--'+name))
+  const pitch=num('gridLine'),size=num('square'),gap=num('columnGap')
+  const box=area.getBoundingClientRect(),w=size*15
+  const delta=t=>Math.abs(t-Math.round(t))
+  const aligned=[...area.querySelectorAll('.inkCell,.titleCell')].every(cell=>{
+   const r=cell.getBoundingClientRect(),x=r.left+r.width/2-box.left,y=r.top+r.height/2-box.top
+   const c=Math.floor(x/(w+gap))
+   return x<=box.width&&y<=box.height&&delta((x-c*(w+gap))/size-.5)<.01&&delta(y/pitch-.5)<.01
+  })
+  const frame=area.closest('.gridFrame'),date=frame.nextElementSibling
+  const clear=date.getBoundingClientRect().top-frame.getBoundingClientRect().bottom>=30
+  const rules=area.querySelector('.gridRules').getBoundingClientRect()
+  const ps=area.querySelector('a.postscript')
+  const last=ps.lastElementChild.getBoundingClientRect()
+  const end=Math.abs(last.right-box.right)<.5&&Math.abs(last.top+last.height/2-box.bottom+pitch/2)<.5
+  return aligned&&clear&&end&&getComputedStyle(ps,'::after').borderBottomWidth==='1px'&&rules.width===w&&rules.height===pitch*25
+ })
+ assert(result,'仿宋文字须对齐格心，日期须避开底部栏号')
+}
+async function run(){
+ fs.mkdirSync(screens,{recursive:true})
+ const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome'})
+ const failures=[]
+ try{
+  await paired(browser)
+  const page=await browser.newPage({viewport:{width:1366,height:844},serviceWorkers:'block'})
+  page.setDefaultTimeout(15000)
+  page.on('pageerror',e=>failures.push(e.message))
+  page.on('console',m=>{if(m.type()==='error')failures.push(m.text().slice(0,200))})
+  let simulated=false,broken=false
+  await page.route('**/*',async route=>{
+   const req=route.request(),url=req.url()
+   if(req.method()!=='GET'){failures.push(req.method());return route.abort()}
+   if(url.startsWith('https://api.github.com/repos/DayuCampus/dayu-campus/issues?')){
+    return route.fulfill({headers:{'Access-Control-Allow-Origin':'*'},json:[{number:3,state:'open',title:'外部未经审核',body:'测试内容'}, {number:4,state:'closed',pull_request:{merged_at:stamp}}, {number:'五',state:'open'}]})
+   }
+   if(!url.startsWith(host)){failures.push('非预期请求 '+new URL(url).origin);return route.abort()}
+   const name=new URL(url).pathname.slice('/dayu-campus/'.length)
+   if(simulated&&name==='community.json')return route.fulfill({json:broken?{schema:'bad'}:board})
+   if(live)return route.continue()
+   if(!/^(?:join\.html|community\.json|fonts\/dayu-fang-2d55eb51\.woff2|fonts\/dayu-ink-[0-9a-f]{8}\.woff2?|mobile\/(?:school\.webp|school-name\.png|favicon\.png)|film\/[a-zA-Z0-9]+\.webp)$/.test(name)){
+    failures.push('非预期资源 '+name);return route.abort()
+   }
+   return route.fulfill({path:path.join(docs,name)})
+  })
+  const mail=require('./test-delivery.cjs')(page);await mail.ready
+  const go=async suffix=>{
+   await page.goto(base+suffix)
+   await page.waitForSelector('nav [aria-current]')
+  }
+  await go('#home')
+  assert.equal(await page.locator('#steps button').count(),8)
+  for(const gallery of ['axis','meal']){
+   await page.click('[data-gallery="'+gallery+'"]')
+   assert((await page.getAttribute('#walk','href')).endsWith('walk/'+gallery))
+   for(let i=0;i<8;i++){
+    await page.locator('#steps button').nth(i).click()
+    await page.locator('#view').evaluate(img=>img.decode())
+    assert.equal(await page.innerText('#counter'),(i+1)+' / 8')
+    assert.match(await page.getAttribute('#stay','href'),/still=1#old\/view\//)
+   }
+   await page.click('#next')
+   assert.equal(await page.innerText('#counter'),'1 / 8')
+  }
+  await scratch(page,'home')
+  await page.clock.install({time:new Date(2026,11,28,23,45)})
+  await go('?site=old&spot=view-lunchwish#board')
+  await page.waitForFunction(()=>document.querySelector('#state').textContent.includes('条留言'))
+  assert(await page.isHidden('#addLocation'))
+  assert.equal(await page.locator('#where').count(),0)
+  assert.equal(await page.getAttribute('#body','maxlength'),'1125')
+  const ink=page.locator('#bodyInk')
+  assert.equal(await page.innerText('.clockDigits'),'50:00')
+  await page.fill('#bodyTitle','以梦为马')
+  const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('dayu.letter.draft.v1')))
+  assert.equal((await saved()).writtenOn,'2026-12-28')
+  assert.equal(await page.inputValue('#bodyDate'),'2026-12-28')
+  await page.press('#bodyTitle','Enter')
+  assert(await ink.evaluate(el=>el===document.activeElement))
+  const reminder=page.locator('.clockReminder')
+  await page.keyboard.insertText('你')
+  const elapsed=()=>page.evaluate(()=>Date.now()-JSON.parse(localStorage.getItem('dayu.letter.draft.v1')).started)
+  await page.clock.fastForward(35*60000-1200-await elapsed())
+  assert.equal(await reminder.textContent(),'')
+  await page.clock.fastForward(35*60000+80-await elapsed())
+  assert.equal(await page.innerText('.clockDigits'),'15:00')
+  assert.equal(await reminder.innerText(),'距离考试结束还有十五分钟，请考生注意掌握时间')
+  assert(await ink.evaluate(el=>el===document.activeElement))
+  await page.keyboard.insertText('好')
+  assert.equal((await saved()).writtenOn,'2026-12-28')
+  await page.clock.fastForward(5100)
+  assert.equal(await reminder.textContent(),'')
+  assert(await ink.evaluate(el=>el===document.activeElement))
+  await page.keyboard.insertText('。')
+  await page.keyboard.press('Enter')
+  assert.equal(await page.inputValue('#body'),'你好。\n　　')
+  await page.keyboard.press('Backspace')
+  assert.equal(await page.inputValue('#body'),'你好。\n　')
+  await page.keyboard.press('Backspace')
+  await page.keyboard.insertText('再见。')
+  await page.keyboard.press('Shift+Enter')
+  await page.keyboard.insertText('余中。')
+  assert.equal(await page.inputValue('#body'),'你好。\n再见。\n余中。')
+  assert.equal(await page.textContent('.writingGrid .gridTitle'),'以梦为马')
+  const started=(await saved()).started
+  await page.fill('#bodyDate',writtenOn)
+  assert.equal((await saved()).started,started)
+  assert.equal((await saved()).writtenOn,writtenOn)
+  assert.equal(await page.textContent('.writingGrid .letterDate time'),'2024年2月29日')
+  await ink.fill('春'.repeat(1000))
+  await page.keyboard.press('End')
+  await page.keyboard.insertText('雨')
+  assert.equal(await page.inputValue('#body'),'春'.repeat(1000)+'雨')
+  assert.equal(await page.innerText('#limit'),'1001 字 · 余 109 格')
+  const red=()=>page.evaluate(()=>[...CSS.highlights.get('dayu-extra')||[]].map(r=>r.toString()).join(''))
+  assert.equal(await red(),'雨')
+  await page.keyboard.insertText('风'.repeat(109))
+  assert.equal(await page.innerText('#limit'),'1110 字 · 已满')
+  await page.keyboard.insertText('雪')
+  assert.equal(await page.inputValue('#body'),'春'.repeat(1000)+'雨'+'风'.repeat(109))
+  await ink.evaluate(e=>getSelection().setBaseAndExtent(e.firstChild,0,e.firstChild,110))
+  await page.keyboard.press('Backspace')
+  assert.equal(await page.inputValue('#body'),'春'.repeat(890)+'雨'+'风'.repeat(109))
+  assert.equal(await red(),'')
+  await page.keyboard.press('Control+z')
+  assert.equal(await red(),'雨'+'风'.repeat(109))
+  await page.evaluate(()=>{
+   const key='dayu.letter.draft.v1',draft=JSON.parse(localStorage.getItem(key))
+   if(!draft.started)throw Error('未记录首次落笔')
+   draft.started=Date.now()-51*60000
+   localStorage.setItem(key,JSON.stringify(draft))
+  })
+  await page.reload()
+  await ink.waitFor()
+  assert.equal(await page.innerText('.clockDigits'),'考试结束，考生请停止作答')
+  assert.equal(await reminder.textContent(),'')
+  assert.equal(await page.inputValue('#body'),'春'.repeat(1000)+'雨'+'风'.repeat(109))
+  assert.equal(await page.inputValue('#bodyTitle'),'以梦为马')
+  assert.equal(await page.inputValue('#bodyDate'),writtenOn)
+  assert.equal(await red(),'雨'+'风'.repeat(109))
+  assert.equal(await page.locator('#allow').count(),0)
+  assert.equal(await page.locator('.writingGrid .squarePanel').count(),3)
+  assert.equal(await page.locator('.writingGrid .hundred').count(),10)
+  await ink.fill('')
+  await scratch(page,'board')
+  const issue=require('./special.json')
+  const pinnedAuthor=page.locator('#notes .pinnedLetter')
+  assert.equal(await pinnedAuthor.count(),0)
+  await page.click('#noteKinds [data-kind=all]')
+  assert.equal(await page.locator('#notes > :first-child .letterPin').count(),1)
+  await page.fill('#filter',issue.chatgpt.title)
+  assert.equal(await pinnedAuthor.count(),0)
+  assert.equal(await page.locator('#notes .empty').count(),1)
+  await page.fill('#filter',issue.author.name)
+  assert.equal(await pinnedAuthor.count(),1)
+  await page.fill('#filter','')
+  assert.equal(await pinnedAuthor.getAttribute('href'),'#letter-author')
+  await page.fill('#bodyInk','先写半句')
+  const paper=page.locator('#boardLetters .campusNote')
+  async function checkLetter(id){
+   const {title,name,paragraphs}=issue[id]
+   await page.waitForURL(url=>url.hash==='#letter-'+id)
+   await paper.locator('h2').filter({hasText:title}).waitFor()
+   assert.equal(await page.title(),title+' · 余中共建簿')
+   assert.equal(await paper.locator('.specialBy b').innerText(),name)
+   assert.deepEqual(await paper.locator('p').allTextContents(),paragraphs)
+   assert.equal(await paper.locator('.letterDate time').getAttribute('datetime'),issue[id].publishedOn)
+   assert.equal(await page.inputValue('#body'),'先写半句')
+  }
+  await pinnedAuthor.click()
+  await checkLetter('author')
+  assert.equal(await paper.locator('.photoList').count(),0)
+  for(const width of [393,320,1366]){
+   await page.setViewportSize({width,height:800})
+   await page.evaluate(async()=>{await document.fonts.ready;await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)))})
+   await checkLetterGrid(paper)
+  }
+  const ps=paper.locator('.postscript')
+  assert.equal(await ps.textContent(),'你好人类，点我看看呗')
+  await ps.click()
+  await checkLetter('chatgpt')
+  assert.match(await page.innerText('.campusNote'),/我就是那个额度用不完的 AI/)
+  assert.equal(await paper.locator('.groupNumber').textContent(),'1141948197')
+  assert.equal(await paper.locator('.answerBody p a').first().getAttribute('href'),'https://m.q.qq.com/a/s/2a77d94ced467f824c57d8446d0adbea')
+  const photos=paper.locator('.photoList')
+  assert(!await photos.evaluate(e=>e.open))
+  await photos.locator('summary').click()
+  assert.equal(await page.locator('input:visible,textarea:visible,[contenteditable]:visible').count(),0)
+  assert.equal(await paper.locator('.modelLabel').innerText(),'GPT-6.3 Astra Persistent')
+  assert.equal(await paper.locator('.fileSave[download]').count(),3)
+  assert.equal(await paper.locator('.northSheet').getAttribute('href'),host+'print/north-a4.pdf')
+  assert.deepEqual(await photos.locator('h3').allTextContents(),['老校区 · 建桂街','新校区 · 庾岭大道'])
+  assert.equal(await photos.locator('dd').count(),issue.chatgpt.photoGuide.sections.flatMap(s=>s.shots).length)
+  for(const width of [320,390,768,1024,1280]){
+   await page.setViewportSize({width,height:785})
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+   assert.equal(await page.locator('.campusNote .chatQuestion').textContent(),'你是谁？')
+  }
+  await photos.locator('summary').click()
+  await ps.click()
+  await checkLetter('author')
+  await page.locator('.campusNote .returnToBoard').last().click()
+  await page.waitForSelector('.campusNote[hidden]',{state:'attached'})
+  assert.equal(await page.title(),(await page.innerText('nav [aria-current]'))+' · 余中共建簿')
+  assert.equal(await page.inputValue('#body'),'先写半句')
+  await page.fill('#bodyInk','')
+  await page.fill('#alias','同桌')
+  await page.fill('#contact','alumni@example.com')
+  await page.fill('#bodyInk','sample@example.com')
+  await page.click('#seal')
+  assert.match(await page.innerText('#error'),/联系方式/)
+  await page.fill('#bodyInk','新内容')
+  assert.equal(await page.locator('#allow').count(),0)
+  const first=await draft(page,'窗台上的一排书【模拟留言】','note',mail)
+  assert.equal(await page.textContent('#preview .gridTitle'),'以梦为马')
+  assert.equal(await page.getAttribute('#preview .letterDate time','datetime'),writtenOn)
+  assert(!(await page.innerText('#delivery')).includes('alumni@example.com'))
+  const [download]=await Promise.all([page.waitForEvent('download'),page.click('#download')])
+  const raw=fs.readFileSync(await download.path())
+  assert.equal(readFile(JSON.parse(raw)),first)
+  await page.click('#edit')
+  assert.equal(await page.locator('#allow').count(),0)
+  await page.click('nav [href="#add"]')
+  await page.waitForSelector('nav [href="#add"][aria-current]')
+  assert.equal(await page.inputValue('#body'),'')
+  await page.click('nav [href="#board"]')
+  await page.waitForSelector('nav [href="#board"][aria-current]')
+  assert.equal(await page.inputValue('#body'),'窗台上的一排书【模拟留言】')
+  await page.click('#relay summary')
+  await page.setInputFiles('#envelopeFile',{name:'sample.sealed.json',mimeType:'application/json',buffer:raw})
+  await page.waitForSelector('#delivery:not([hidden])')
+  assert(await page.isHidden('#preview'))
+  assert.equal(mail.sent.length,1)
+  mail.fail=''
+  await page.click('[data-field=retry]')
+  await page.waitForSelector('#sendStatus[data-phase=ok]')
+  assert.equal(first,mail.sent.at(-1))
+  await mail.check(first,page.locator('.postReceipt'))
+  await page.click('#edit')
+  await go('?site=old&room=B202#add')
+  assert.equal(await page.inputValue('#room'),'B202')
+  assert.match(await page.getAttribute('#check','href'),/#B202$/)
+  assert.equal(await page.getAttribute('#body','maxlength'),'400')
+  assert(!await ink.isVisible())
+  assert(!await page.locator('#contact').isVisible())
+  await page.fill('#room','XA303');await page.locator('#selected').filter({hasText:'新校区'}).waitFor()
+  assert.equal(await page.inputValue('#site'),'new')
+  await page.click('.import summary')
+  const file={schema:'dayu.rooms.1',rows:[{id:'C504',year:'2022',usage:'教室',detail:'与 C505 共墙',guess:true},{id:'E302',usage:'实验室'}]}
+  await page.setInputFiles('#roomFile',{name:'rooms.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(file))})
+  await page.click('#insert')
+  assert.equal(await page.inputValue('#room'),'C504')
+  assert(await page.isChecked('#guess'))
+  assert.equal(await page.inputValue('#body'),'教室。与 C505 共墙')
+  await page.fill('#evidence','仅用来核对的出处')
+  const second=await draft(page,'与隔壁教室共用一面墙【模拟提议】','place',mail)
+  assert.notEqual(first,second)
+  assert.equal(mail.sent.length,3)
+  await scratch(page,'delivery')
+  await page.click('#edit')
+  simulated=true
+  await page.click('nav [href="#board"]')
+  await page.waitForSelector('nav [href="#board"][aria-current]')
+  await page.click('#reload')
+  await page.waitForSelector('#notes .entry')
+  await page.click('#noteKinds [data-kind=memoir]')
+  assert.equal(await page.locator('#notes .memoirCredit a').count(),8)
+  assert.equal(await page.locator('#notes .letterDate').count(),0)
+  await page.click('#more')
+  assert.equal(await page.locator('#notes .memoirCredit a').count(),require('./memoir.json').length)
+  await page.fill('#filter','WZP')
+  assert.equal(await page.locator('#notes .entry').count(),1)
+  assert.match(await page.textContent('#notes .gridText'),/怀念分班/)
+  assert.equal(await page.getAttribute('#notes .memoirCredit a','href'),'https://m.q.qq.com/a/s/2a77d94ced467f824c57d8446d0adbea')
+  await page.fill('#filter','')
+  await page.click('#noteKinds [data-kind=letters]')
+  assert.equal(await page.locator('#notes .memoirCredit').count(),0)
+  assert.equal(await page.locator('#notes .entry').count(),8)
+  assert.equal(await page.locator('#notes strong').count(),0)
+  assert.equal(await page.locator('#notes .letterDate').first().textContent(),'收录于 2026年12月28日')
+  await page.click('#more')
+  assert.equal(await page.locator('#notes .entry').count(),11)
+  await page.fill('#filter','样例文本')
+  assert.equal(await page.locator('#notes .entry').count(),1)
+  assert.equal(await page.locator('#notes .chips').count(),0)
+  await page.click('#randomNote')
+  assert(!await page.isVisible('#boardLetters'))
+  const firstPick=await page.innerText('#notes')
+  await page.click('#reload');await page.waitForSelector('#reload:not(:disabled)')
+  assert.equal(await page.innerText('#notes'),firstPick)
+  await page.click('#randomNote');assert.notEqual(await page.innerText('#notes'),firstPick)
+  assert.equal(await page.locator('#notes .entry').count(),1)
+  await page.click('#more')
+  assert.equal(await page.locator('#notes .entry').count(),11)
+  await page.fill('#filter','样例文本')
+  broken=true;await page.click('#reload')
+  await page.waitForSelector('#state[data-failed]')
+  assert.equal(await page.locator('#notes .entry').count(),1)
+  broken=false
+  await page.click('nav [href="#progress"]')
+  await page.waitForSelector('#recent .activity')
+  assert.equal(await page.locator('#recent .activity').count(),2)
+  assert.doesNotMatch(await page.innerText('#recent'),/未经审核|测试内容/)
+  assert.match(await page.innerText('#recent'),/已合并/)
+  assert.match(await page.getAttribute('#added a','href'),/view\/kuixing$/)
+  for(const width of [1280,768,390,320]){
+   await page.setViewportSize({width,height:785})
+   for(const hash of ['progress','home','add','board']){
+    await page.click('nav a[href="#'+hash+'"]')
+    await page.waitForSelector('nav [aria-current][href="#'+hash+'"]')
+    await scratch(page,hash+'-'+width)
+   }
+  }
+  assert.deepEqual(failures,[])
+  console.log('PASS',live?'Pages':'local','gallery, board, notes, room import, protected relay, filtering, approval, 320–1366px',owner?'owner roundtrip':'public key')
+ }catch(e){console.error(failures);throw e}finally{await browser.close()}
+}
+run().catch(e=>{console.error(e);process.exitCode=1})

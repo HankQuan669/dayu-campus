@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self' data:; style-src 'unsafe-inline'; font-src 'self' data: https://dayucampus.github.io/dayu-campus/fonts/dayu-fang-2d55eb51.woff2; script-src 'sha256-__HASH__'; connect-src https://formspree.io/f/ 'self' https://dayucampus.github.io/dayu-campus/print/ https://api.github.com https://dayu-campus-mail.jelsonwang.chatgpt.site/api/deliver https://dayu-campus-mail.jelsonwang.chatgpt.site/api/submit https://dayu-campus-mail.jelsonwang.chatgpt.site/api/board">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f5ed">
+<title>余中共建簿 · 江西省大余中学</title>
+<meta name="description" content="和校友一起记下大余中学的旧模样。在图上找回一间教室，从南门走到宿舍，给老同学留几句话。">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="wrap top">
+ <a class="brand" href="#home"><img src="__SCHOOL_EMBLEM__" alt="大余中学校徽"><span>余中共建簿</span></a>
+ <nav aria-label="共建簿"><a href="#home">看校园</a><a href="#add">补充细节</a><a href="#board">校友留言板</a><a href="#progress">共建进度</a></nav>
+ <a class="return" href="./index.html">回到漫游 <span aria-hidden="true">↗</span></a>
+</div></header>
+<main class="wrap">
+<noscript>需要开启 JavaScript 才能选择地点、查看留言或密封投稿。</noscript>
+<section data-page="home" hidden>
+ <div class="hero">
+  <div class="intro">
+   <p class="eyebrow">大余中学　/　双校区三维漫游</p>
+   <h1>一起走一遍，<br>把记忆补回来。</h1>
+   <p>那扇门通向哪儿，哪一间是你的教室？<br>从熟悉的地方开始，写下你记得的样子。</p>
+   <div class="actions"><a class="solid" href="#add">补充一处细节</a><a href="#board" class="outline">翻开留言板</a></div>
+  </div>
+  <figure>
+   <img id="view" alt="" width="1280" height="720" fetchpriority="high">
+   <figcaption><span id="place"></span><span class="arrows"><button id="prev" aria-label="上一张">←</button><span id="counter"></span><button id="next" aria-label="下一张">→</button></span></figcaption>
+  </figure>
+ </div>
+ <div class="heading"><div><p class="eyebrow">建桂街　/　沿路看一看</p><h2 id="title"></h2></div>
+ <div class="tabs" aria-label="选择路线"><button data-gallery="axis">南门中轴</button><button data-gallery="meal">老食堂</button></div></div>
+ <p id="summary"></p><div class="strip" id="steps" aria-label="选择画面"></div>
+ <div class="caption"><p id="caption" aria-live="polite"></p><div class="actions"><a class="text" id="walk">走这条路 ↗</a><a class="text" id="stay">在这里静看 ↗</a><a id="suggest" class="outline">补充此处</a></div></div>
+ <aside class="prompt"><div><h3>想起的是另一栋楼？</h3><p>在双校区的房间图上找位置。已经填过图的同学，也可以从导出的文件中选一条补充。</p></div><a class="text" href="./rooms.html">去找我的教室 ↗</a></aside>
+</section>
+<section id="writing" hidden>
+ <div class="heading">
+  <div><p class="eyebrow">大余中学　/　校友共建</p><h1 id="writingTitle"></h1></div>
+  <a id="alternative" class="text"></a>
+ </div>
+ <button id="toWrite" class="solid" hidden>写一封寄语</button>
+ <div class="split">
+  <div class="left" id="feed" hidden>
+   <div class="feedHead"><button id="randomNote" class="text" type="button">随机抽信</button>
+    <label class="sr" for="filter">筛选留言</label><input id="filter" type="search" placeholder="搜标题、作者、正文或年份" maxlength="40"><button id="reload" class="text">刷新</button>
+   </div>
+   <div class="letterKinds" id="noteKinds" role="group" aria-label="留言来源"></div>
+   <p class="sub" id="state" role="status">正在翻开留言册…</p>
+   <section id="boardLetters" aria-label="给校友的信" hidden></section>
+   <div id="notes"></div><button id="more" hidden class="outline">再看一些</button>
+   <p class="tip">通过审核的留言会显示在这里。页面会定时刷新。催审请联系 <a href="mailto:jelson@qq.com?subject=校友寄语催审">jelson@qq.com</a>，请注明回执号或投递日期。</p>
+  </div>
+  <div class="left" id="placeHelp" hidden>
+   <figure class="sample"><img src="./film/lunchwish.webp" alt="老食堂打饭窗下的红横幅" loading="lazy"><figcaption>老食堂　·　靠肠粉那一头</figcaption></figure>
+   <h2>站在哪里，往哪边看？</h2>
+   <p>写清你在学校的年份和当时的朝向，能帮大家把位置对上。比如“站在图书馆里，面朝丽泽楼，西边的打印室和库房在左手”。</p>
+   <p>有些地方，几届同学记得的样子可能不同。想不起准确时间，也可以写个大概。</p>
+   <a class="text" href="./rooms.html" target="_blank" rel="noopener">打开房间图 ↗</a>
+   <details class="import"><summary>从房间回忆文件导入</summary>
+    <label>选择房间回忆 JSON<input type="file" id="roomFile" accept=".json,application/json"></label>
+    <label id="chooseRow" hidden>挑选一条填入表单<select id="rows"></select></label>
+    <button type="button" class="text" id="insert" hidden>填入这条标注</button><p class="tip" id="importStatus" role="status">文件只在本机读取。每次选一条，确认后再投递。</p>
+   </details>
+  </div>
+  <section tabindex="-1" id="composer" class="paper" aria-labelledby="formTitle">
+   <div id="letterMark" hidden>
+    <img src="__SCHOOL_EMBLEM__" width="51" height="51" alt="">
+    <div><em class="schoolInk">江西省大余中学</em><span>校友信箱</span></div>
+   </div>
+   <h2 id="formTitle"></h2>
+   <form id="compose" autocomplete="off">
+    <div id="addLocation"><div class="pair"><label>校区<select id="site"><option value="old">老校区</option><option value="new">新校区</option></select></label>
+     <label>房间号 <span>选填</span><input id="room" placeholder="如 B202" maxlength="12" spellcheck="false" autocapitalize="characters"></label></div>
+    <label>地点<select id="spot"></select></label>
+    <div class="picked"><span id="selected"></span><a class="text" id="check" target="_blank" rel="noopener">到这里看 ↗</a></div></div>
+    <div class="pair" id="sender">
+     <label><b id="aliasTitle">署名</b><span class="optionalTitle"> 选填</span><input id="alias" placeholder="选填，可用昵称" maxlength="16"></label>
+     <label><b id="yearTitle">年份或届别</b><span class="optionalTitle"> 选填</span><input id="year" title="选填，如届别、班级" placeholder="如 2022 届" maxlength="32"></label>
+     <label class="privateLine" hidden>联系方式<input id="contact" title="选填，仅维护者可见" autocomplete="off" spellcheck="false" maxlength="64"></label>
+    </div>
+    <div id="writingBody"><div class="rowLabel"><label for="body" id="ask"></label><output id="limit" for="body"></output></div>
+     <textarea id="body" rows="5" required aria-describedby="limit"></textarea></div>
+    <label id="proof" hidden>回忆或照片出处 <span>选填，仅供审核</span><textarea id="evidence" rows="2" maxlength="150" placeholder="如 2019 年入学时的记忆，或公开相册的页码"></textarea></label>
+    <label class="box" id="uncertain" hidden><input id="guess" type="checkbox">有些细节记不太准</label>
+    <p class="tip" id="postTip">请用自己的话，别填他人的姓名、电话、学号或私密链接。无需账号，内容在本机加密，审核通过后才会展示。</p>
+    <p class="tip" id="allowText"></p>
+    <p class="warning" role="alert" id="error" hidden></p>
+    <div class="sendChoices"><button type="submit" class="solid" aria-describedby="allowText" id="seal">投信</button><button type="submit" class="outline" aria-describedby="allowText" id="spare">备用投递</button></div>
+   </form>
+   <div id="delivery" hidden>
+    <div id="sendStatus"></div>
+    <details class="sentPaper" id="sentPaper"><summary>查看这封信</summary>
+     <p id="envelopeInfo" class="eyebrow"></p><p id="signature"></p>
+     <blockquote id="preview"></blockquote>
+    </details>
+   </div>
+   <details id="relay"><summary>投递已保存的密封文件</summary>
+    <p>仅选择自己的信件或同学委托你转交的信件。选择文件后，点击确认投递才会寄出。</p>
+    <label>密封留言 JSON<input type="file" id="envelopeFile" accept=".json,application/json"></label><p class="warning" id="relayStatus" role="alert"></p>
+   </details>
+  </section>
+ </div>
+</section>
+<section data-page="progress" hidden>
+ <div class="heading"><div><p class="eyebrow">大余中学　/　共建进度</p><h1>大家一起补上的地方</h1></div><a class="text" href="https://github.com/DayuCampus/dayu-campus" target="_blank" rel="noopener">开源仓库 ↗</a></div>
+ <div class="records" id="records"></div>
+ <div class="split updates"><div>
+  <h2>已经采纳的补充</h2><p class="sub" id="addedState"></p><div id="added"></div><button id="morePlaces" class="outline" hidden>再看一些</button>
+ </div><div class="paper">
+  <div class="rowLabel"><h2>协作动态</h2><button class="text" id="sync">刷新</button></div>
+  <p>这里显示近期的议题和代码提案编号。审核后才会把内容写进共建簿，关闭议题并不代表已经上线。</p>
+  <p class="sub" role="status" id="recentStatus"></p><div id="recent"></div>
+  <div class="actions"><a class="text" href="https://github.com/DayuCampus/dayu-campus/issues" target="_blank" rel="noopener">查看议题 ↗</a><a class="text" href="https://github.com/DayuCampus/dayu-campus/pulls" target="_blank" rel="noopener">代码提案 ↗</a></div>
+  <hr><h3>参与建模或写代码</h3><p>受邀协作者可在主仓库建分支，其他同学可以从自己的副本提交改动。由维护者审核合并后，网页随主分支更新。</p>
+  <a class="text" href="https://github.com/DayuCampus/dayu-campus/blob/main/CONTRIBUTING.md">阅读共建指南 ↗</a>
+ </div></div>
+</section>
+</main>
+<footer><div class="wrap"><span>大余中学　·　校友共建项目</span><div><a href="./watch.html">看短片</a><a href="./guide.html">影像对照</a><a href="./atlas.html">校园图</a></div></div></footer>
+<script>/*APP*/</script>
+</body></html>

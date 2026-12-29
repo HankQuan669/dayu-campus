@@ -12,7 +12,12 @@ for(let [k,,v,,edge,centre]of rows){
  const [a,b]=[k,v].map(key=>data.find(b=>b.key===key))
  let u=Math.abs(a.x-b.x),w=Math.abs(a.z-b.z)
  assert(Math.abs(Math.hypot(u,w)-Number(centre))<.0501)
- assert(Math.abs(Math.hypot(Math.max(0,u-(a.width+b.width)/2),Math.max(0,w-(a.depth+b.depth)/2))-Number(edge))<.0501)
+ let best=Infinity
+ for(const l of [a,a.porch].filter(Boolean))for(const r of [b,b.porch].filter(Boolean)){
+  const dx=Math.max(0,Math.abs(l.x-r.x)-(l.width+r.width)/2),dz=Math.max(0,Math.abs(l.z-r.z)-(l.depth+r.depth)/2)
+  best=Math.min(best,Math.hypot(dx,dz))
+ }
+ assert(Math.abs(best-Number(edge))<.0501)
  assert(/^(\d+)\.\d$/.test(edge))
 }
 fs.mkdirSync('test-images',{recursive:true})
@@ -28,7 +33,7 @@ fs.mkdirSync('test-images',{recursive:true})
   await p.goto(file)
   if(errors.length)throw Error(errors.join('\n'))
   assert.equal(await p.locator('.front').count(),2)
-  assert.equal(await p.locator('#edge').textContent(),'33.5')
+  assert.equal(await p.locator('#edge').textContent(),'29.5')
   assert.equal(await p.locator('#centre').textContent(),'46.2')
   await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(1)))))
   await p.screenshot({path:'test-images/map'+width+'.jpg',quality:92})

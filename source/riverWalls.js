@@ -1,23 +1,16 @@
 import {W,seg,box,face,ell,block,lineMark,stair,mark} from './world.js'
+import {edgeOf,riversideWall} from './historicWall.js'
 import {oldWalls,oldCourt,rng} from './data.js'
 
 // 卫星图上的校墙内缘、转折和校友标出的坡顶。外侧留出约四米净宽供电瓶车通行。
 const width=4.6,level=3-oldCourt.drop
 const inner=[[-79.2,-337.78],...oldWalls.river,...oldWalls.bank.slice(1,4),[114.7,-67.1]]
-const normals=inner.slice(1).map(([x,z],i)=>{
- const dx=x-inner[i][0],dz=z-inner[i][1],d=Math.hypot(dx,dz)
- return [dz/d,-dx/d]
-})
-// 顶面、挡墙与行走线共用转角，斜接处不留三角形缺口。
-function row(i,d){
- const [x,z]=inner[i],a=normals[i-1]||normals[i],b=normals[i]||a
- const k=d/(1+a[0]*b[0]+a[1]*b[1])
- return [x+k*(a[0]+b[0]),z+k*(a[1]+b[1])]
-}
+const row=edgeOf(inner)
 export const riverDeck=inner.map((p,i)=>row(i,width/2))
 export const historicBank=[[140.38,-63.66],[147.37,-60.27],[156.42,-57.55],[165.55,-55.74],[183.67,-51.61],[198.84,-50.04],[205.5,-48.05],[215.34,-43.61],[225.82,-40.09],[247.87,-27.34],[263.26,-20.3],[270.72,-17.88],[282.34,-12.54],[290.47,-10.47],[291.13,-12.69]]
 export function riverWalls(){
- W.part='章水 · 新城墙与下坡口'
+ riversideWall()
+ W.part='章水 · 沿河坝道与下坡口'
  const masonry='#aaa69c',cap='#d1ccbf'
  for(let i=1;i<inner.length;i++){
   const y=i===inner.length-1?0:level
@@ -31,8 +24,8 @@ export function riverWalls(){
   band(0,width,.056,.056,'#adaca6','paving')
   for(const s of [0,width]){
    const a=s?width-.24:.24
-   band(s,s,-3.1,.1,masonry,'greyBrick')
-   // 校侧有矮路缘，临水一边设连续压顶与石栏。坡道末端在车棚后方接地。
+   band(s,s,-3.1,.1,masonry,'agedBrick')
+   // 校侧贴老城墙，临水一边设连续压顶与石栏。坡道末端在车棚后方接地。
    const top=s?.92:.19
    band(s,s,.04,top,'#9f9b90','stone')
    band(a,a,.04,top,'#a6a398','stone')
@@ -56,10 +49,10 @@ export function riverWalls(){
  const rand=rng(1500)
  for(let i=1;i<historicBank.length;i++)seg(historicBank[i-1],historicBank[i],l=>{
   const n=Math.ceil(l/2.45)
-  box(0,.604,0,l+.17,1.388,1.08,'#99958b','greyBrick')
+  box(0,.604,0,l+.17,1.388,1.08,'#99958b','agedBrick')
   for(let j=0;j<n;j++){
    const x=l*((j+.5)/n-.5),h=1.5+(rand()-.5)*.095
-   box(x,(h+1.27)/2,0,l/n+.006,h-1.27,1.102,j%3?'#a29d90':'#89887e','greyBrick')
+   box(x,(h+1.27)/2,0,l/n+.006,h-1.27,1.102,j%3?'#a29d90':'#89887e','agedBrick')
    if(rand()<.49)ell(x,h-.08,.55,.221+rand()*.495,.138+rand()*.226,.182,'#697d49','hedge','bush')
   }
   block(0,0,l+.14,1.08,1.51)

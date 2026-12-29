@@ -11,7 +11,7 @@ function render(id){
  return 'data:image/webp;base64,'+fs.readFileSync(file).toString('base64')
 }
 const wings=oldBlocks.map(b=>({name:b.name,id:b.id,w:b.width,H:b.H,d:b.d,rows:b.levels.map(({cells})=>cells.filter(r=>r.key==='r').map(r=>[r.exam||r.short,r.unit,r.exam]))}))
-const content={shots:shots.map(({site,id,link,name,source,desc,party,night})=>({site,id,link,name,source,desc,party,night,jpg:render(id)})),wings,overlay,holdout:JSON.parse(fs.readFileSync('calibration/engineering/holdout.json','utf8'))}
+const content={shots:shots.map(({site,id,link,name,source,desc,party,night,dusk,ceremony})=>({site,id,link,name,source,desc,party,night,dusk,ceremony,jpg:render(id)})),wings,overlay,holdout:JSON.parse(fs.readFileSync('calibration/engineering/holdout.json','utf8'))}
 const dir=path.resolve('../outputs')
 fs.mkdirSync(dir,{recursive:true})
 let source=fs.readFileSync('guide.template.html','utf8')

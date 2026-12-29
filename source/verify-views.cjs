@@ -12,7 +12,10 @@ async function check(){
   p.on('request',r=>{if(/^https?:/.test(r.url()))problems.push(r.url())})
   p.setDefaultTimeout(35000)
  }
- const wait=p=>p.waitForSelector('#loading[hidden]',{state:'attached',timeout:50000})
+ const wait=async p=>{
+  await p.waitForSelector('#loading[hidden]',{state:'attached',timeout:50000})
+  await p.waitForSelector('#idBtn:not([hidden])',{state:'attached'})
+ }
  try{
  let p=await browser.newPage({offline:true,viewport:{width:1280,height:780},deviceScaleFactor:1})
  log(p)
@@ -26,10 +29,23 @@ async function check(){
  await key('j');await shot('gallery')
  let count=0
  for(let site of ['old','new']){
-  let expected=site==='old'?74:18
+  let expected=site==='old'?125:26
   if(site==='new') await c('viewNew')
   let ids=await p.locator('[data-view]').evaluateAll(bs=>bs.map(b=>b.dataset.view))
   assert.equal(ids.length,expected)
+  assert(!ids.some(id=>id==='coral'||id==='orange'),'彩蛋不应出现在影像视点')
+  // 沿相册逐屏滑过，确保启用懒加载的缩略图实际进入可见区域后再检查解码。
+  await p.locator('#thumbnails img').evaluateAll(async imgs=>{
+   let bottom=-Infinity
+   for(const img of imgs){
+    const y=img.getBoundingClientRect().top
+    if(y<=bottom)continue
+    img.scrollIntoView({block:'center',behavior:'instant'})
+    bottom=img.getBoundingClientRect().top+Math.max(1,img.height*.5)
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
+   }
+   imgs[0]?.scrollIntoView({block:'center',behavior:'instant'})
+  })
   await p.waitForFunction(()=>Array.from(document.querySelectorAll('#thumbnails img')).every(i=>i.naturalWidth>=250))
   assert.equal(await p.locator('#thumbnails img').count(),expected)
   assert.equal(await p.locator('#thumbnails a[href],#thumbnails .photoCredit:not([href])').count(),expected)
@@ -41,6 +57,17 @@ async function check(){
     assert(!await p.locator('body').evaluate(e=>e.classList.contains('no3d')))
     if(id==='courtsteps')assert.equal(await text('miniName'),'光华楼后 · 四级台阶')
     if(id==='libraryrocks')assert.equal(await text('miniName'),'图书馆北 · 树下景石')
+    if(id==='comingofage'||id==='dragon'||id==='sportsday'){
+     const active=id!=='sportsday'
+     assert.equal(await p.getAttribute('#festival','aria-pressed'),String(active))
+     assert.equal(await p.getAttribute('#festival','aria-label'),'成人礼')
+     if(id==='comingofage'){
+      await shot('ceremony')
+      await key('c');assert.equal(await p.getAttribute('#festival','aria-pressed'),'false')
+      await c('festival');assert.equal(await p.getAttribute('#festival','aria-pressed'),'true')
+      assert((await text('subtitle')).includes('成人礼'))
+     }
+    }
     if(id==='arcade'){
       assert.equal(await p.getAttribute('#festival','aria-pressed'),'true')
       await key('c');assert.equal(await p.getAttribute('#festival','aria-pressed'),'false')
@@ -75,14 +102,37 @@ async function check(){
  }
  await toNorth()
  await c('speed');await c('speed')
- await p.waitForFunction(()=>document.querySelector('#locationText').textContent.includes('二层连廊'),null,{timeout:44000})
+ await p.waitForFunction(()=>document.querySelector('#locationText').textContent.includes('三层环廊'),null,{timeout:44000})
  await p.waitForTimeout(1958);await key('Escape')
- assert((await text('locationText')).includes('连廊'))
+ assert((await text('locationText')).includes('三层环廊'))
  await shot('bridge')
  await toNorth()
  await p.waitForSelector('#travel[hidden]',{state:'attached',timeout:80000})
  assert.equal(await text('locationText'),'丽泽楼北楼 · 二层 · 201')
- console.log('PASS cross the bridge, stop and choose a classroom again')
+ console.log('PASS walk via the third floor, stop and choose a classroom again')
+ for(const [id,name] of [['westclassN','萤竹楼'],['eclassN','丽泽楼']]){
+   await c('floors');await menu('[data-block="'+id+'"]');await menu('[data-level="3"]')
+   await c('gallery-office');await c('visitNow')
+   await p.waitForFunction(t=>document.querySelector('#locationText').textContent===t,name+'北楼 · 三层办公室')
+   await c('floors');await menu('[data-block="'+id+'"]');await menu('[data-level="3"]')
+   await c('gallery-passage');await c('visitNow')
+   await p.waitForFunction(()=>document.querySelector('#locationText').textContent==='芷宾楼 · 三层内廊')
+ }
+ console.log('PASS both gallery offices and central passage')
+ for(const [id,name,side] of [['westclass','萤竹楼','西'],['eclass','丽泽楼','东']]){
+   for(const wing of [id,id+'N']){
+    await c('floors');await menu('[data-block="'+wing+'"]');await menu('[data-level="1"]')
+    assert.equal(await p.locator('#gallery-grades').count(),Number(wing!==id))
+    await c('gallery-exit');await c('visitNow')
+    await p.waitForFunction(t=>document.querySelector('#locationText').textContent===t,name+(wing===id?'南':'北')+'楼 · 一层 · 走廊')
+   }
+   for(const [key,label] of [['grades',name+'北楼 · 年级成绩单'],['door','芷宾楼 · '+side+'侧门']]){
+    await c('floors');await menu('[data-block="'+id+'N"]');await menu('[data-level="1"]')
+    await c('gallery-'+key);await c('visitNow')
+    await p.waitForFunction(t=>document.querySelector('#miniName').textContent===t,label)
+   }
+ }
+ console.log('PASS ground exits, grade boards and office side doors')
  await p.close()
  let m=await browser.newPage({offline:true,viewport:{width:375,height:800},deviceScaleFactor:1,hasTouch:true,isMobile:true})
  log(m)

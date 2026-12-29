@@ -9,7 +9,7 @@ const {data,reference}=cfg
 const index=new Map(data.map(b=>[b.key,b])),get=k=>index.get(k)
 const standalone=location.protocol==='file:'
 const scene=standalone?'大余中学·双校区漫游3.0.html':'scene.html'
-const group=standalone?'大余中学·房间回忆标注.html':'https://jelsonwang.github.io/dayu-campus/rooms.html'
+const group=standalone?'大余中学·房间回忆标注.html':'https://dayucampus.github.io/dayu-campus/rooms.html'
 const controls=[$('origin'),$('target')]
 const plates=b=>sections.find(t=>t.code===b.code)
 const setState=(b,v)=>b.setAttribute('aria-pressed',String(v))
@@ -66,7 +66,7 @@ function message(m,a,b){
  if(a.uncertain||b.uncertain)return '沿河宿舍按卫星图上的屋顶轮廓估算，楼间距会受拍摄角度影响。'
  if(m.edge<.05)return '东西两段共用一条分界线，最近间距记为 0。中心距按两段各自的中点计算。'
  const k=[a.key,b.key].sort().join('')
- if(k==='BF')return '从丽泽楼穿堂出发，隔着主干道就是图书馆背面。绕到南门一侧，才到图书馆正面。'
+ if(k==='BF')return '最近间距从丽泽楼向外凸出的门厅量至图书馆北墙。门厅进深按实拍推算，中心距仍按两栋主体计算。'
  if(k==='CD')return '两楼之间是连廊。数值量到两边的主体墙面，经过连廊可直接走过去。'
  if(k==='AE')return '光华楼的连拱面向主路。穿过主路，先到第二实验楼的背面，再往南是车棚。'
  if(k==='CJ')return '从萤竹楼往北，穿过灰砖自行车场可到食堂。图上选的是两排楼体相对的边。'

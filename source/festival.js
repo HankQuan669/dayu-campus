@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {guangTrees} from './guangFront.js'
 import {PI,TAU,rng} from './data.js'
 import {oldBlocks} from './decks.js'
 import {paper} from './materials.js'
@@ -43,10 +44,10 @@ export function birthday(){
  }
  // 光华楼挂幅主要密集在右侧题字两旁，丽泽楼中间圆窗和萤竹楼楼名留空。
  const [guang,li,ying,mei]=oldBlocks
- for(let i=0;i<17;i++)ribbon(guang.left+6.84+2.25*i,guang.y(4)-.11,4.527,guang.F+.248,1.37)
- for(let i=0;i<4;i++)ribbon(guang.stairs[1].x+3.11+2.372*i,guang.y(4)-.11,4.453,guang.F+.248,1.326)
+ for(let i=0;i<26;i++)ribbon(guang.left+1.49+i*1.672,guang.y(3)+1.04,4.613,guang.F+.371,1.078,.216)
+ for(let i=0;i<6;i++)ribbon(guang.stairs[1].x+2.863+1.748*i,guang.y(3)+1.04,4.613,guang.F+.371,1.087,.213)
  for(let s of [-1,1]){
-  for(let i=0;i<6;i++)ribbon(li.x+s*(11.158+i*2.638),li.y(3),3.759,li.F+.268,1.283)
+  for(let i=0;i<6;i++)ribbon(li.x+s*(12.45+i*2.58),li.y(3),3.759,li.F+.268,1.283)
   for(let i=0;i<7;i++)ribbon(ying.x+s*(8.442+i*3.917),ying.y(4)+.57,4.283,ying.F+.923,1.29,.619)
  }
  for(let i=0;i<18;i++)ribbon(mei.left+2.28+i*2.52,mei.y(4)+.21,4.205,mei.F+.285,1.348,1.223)
@@ -59,6 +60,10 @@ export function birthday(){
  fabric.receiveShadow=true;fabric.castShadow=true;g.add(fabric)
  const art=fair(g,seed)
  const {lantern,line}=art
+ for(const [x,z,h] of guangTrees)for(let i=0;i<6;i++){
+  const a=i*TAU/6,tip=4.46+Math.sin(2*a+x)*.641
+  lantern(x+1.58*Math.cos(a),tip,z+1.278*Math.sin(a),h*.588-tip,.283+i%3*.053)
+ }
  let points=[]
  for(let x of [-135,-126,-113,-95,-86,-66,-56,-28,-16,5,20,38,54,71,87,102,119]){
   let y=6.637+seed()*.511,z=8.177+seed()*.253
@@ -70,7 +75,7 @@ export function birthday(){
  }
  for(let j=1;j<points.length;j++)line(points[j-1],points[j])
  for(let p of [points[0],points.at(-1)])line(p,[p[0],8.98,10])
- for(let x of [li.x-2.733,li.x+2.733])lantern(x,2.957,li.F+.301,.832,.216)
+ for(let x of [li.x-2.733,li.x+2.733])lantern(x,3.062,li.lobby.porch.front+.288,.832,.216)
  for(let s of [-1,1]){
   for(let i=0;i<5;i++)lantern(-42+s*6.374,4.487,41.726+i*8.742,1.415,.426)
   line([-42+s*6.374,5.899,40.24],[-42+s*6.374,5.899,79.09])

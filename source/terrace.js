@@ -40,7 +40,7 @@ export function terrace(){
    flight(12.566*i,177,192,4.28,23,warm)
    for(let j=0;j<2;j++)tree(22.3*i,-158-j*26,5.28+j*1.2,'regular',g(158+j*26)-.025)
    for(let d of [159,165.2,171.8,178.7,186.5,193.51,197.6,201.3]){
-    let x=(d<174?6.08:d>195?8.17:18)*i
+    let x=(d<174?6.976:d>195?8.59:18)*i
     if(d>=177&&d<=192)x=i*16.65
     const y=g(d)
     for(let j=0;j<6;j++){

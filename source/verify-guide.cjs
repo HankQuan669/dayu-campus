@@ -20,7 +20,7 @@ fs.mkdirSync('test-images',{recursive:true})
   const show=async s=>{await a.evaluate(s=>document.getElementById(s).scrollIntoView({block:'start'}),s);await shot(s)}
   await a.goto(url)
   await a.waitForSelector('#rooms a')
-  assert.equal(await a.locator('#cards article').count(),92)
+  assert.equal(await a.locator('#cards article').count(),151)
   await shot('home');await show('compare')
   assert.equal(await a.locator('#proof circle').count(),83)
   await a.click('.fieldcheck summary');await show('check')
@@ -40,9 +40,9 @@ fs.mkdirSync('test-images',{recursive:true})
   assert.equal(urls.length,85)
   const digs=urls.map(s=>s.match(/exam\/(\d+)\/walk$/)).filter(Boolean).map(a=>Number(a[1]))
   assert.deepEqual(digs.sort((x,y)=>x-y),Array.from({length:74},(_,i)=>i+1))
-  console.log('PASS 98 points and 74 room numbers,',urls.length,'positions')
+  console.log('PASS 151 viewpoints with classroom links,',urls.length,'positions')
   await show('look')
-  for(let [group,num] of [['guang',9],['new',18],['old',65],['party',10],['all',92]]){
+  for(let [group,num] of [['guang',14],['new',26],['old',111],['party',12],['ceremony',2],['all',151]]){
    await a.click('#pickTabs [data-id='+group+']')
    assert.equal(await a.locator('#cards article').count(),num)
   }
@@ -67,6 +67,7 @@ fs.mkdirSync('test-images',{recursive:true})
     const [pg]=await Promise.all([a.waitForEvent('popup'),a.locator(selector).first().click()])
     await pg.waitForSelector('#loading[hidden]',{state:'attached',timeout:60000})
     assert.equal(await pg.locator('body.no3d').count(),0)
+    await pg.waitForSelector('#idBtn:not([hidden])',{state:'attached'})
     return pg
   }
   const pg=await follow('.hero a.btn')

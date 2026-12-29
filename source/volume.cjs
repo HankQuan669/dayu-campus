@@ -102,11 +102,19 @@ for(let id of ['old','new']){
       const path=stairFlight(b,s,f)
       check(path,'梯间 '+(f+1))
       for(const offset of [-.34,.34]){
-       const [p,q]=s.entry&&f===0?path.slice(6,8):path.slice(3,5)
+       const [p,q]=path.slice(3,5)
        check([p,q].map(([x,z,y])=>[x,z+offset,y]),'转弯平台 '+(f+1))
       }
     }
-    check([[l.left+.86,b.hall,l.y],[l.right-.86,b.hall,l.y]],'整条走廊')
+    if(b.lobby&&f===1){
+     const p=b.stairs.map(s=>s.x-s.dir*1.02),z=b.lobby.exit
+     check([[l.left+.86,b.hall],[p[0],b.hall],[p[0],z],[p[1],z],[p[1],b.hall],[l.right-.86,b.hall]].map(p=>p.concat(l.y)),'二层梯前横廊')
+    }else if(b.dining&&f===0)check([[l.left+1,-77,l.y],[l.right-.47,-77,l.y]],'穿过东侧通道')
+    else check([[l.left+.86,b.hall,l.y],[l.right-.86,b.hall,l.y]],'整条走廊')
+    if(f===0)for(const s of b.stairs)if(s.rear||s.entry){
+     const x=s.entry?.pass??s.x-s.dir*s.w/4
+     for(const k of [-.14,0,.14])check([[x+k,b.N-1.65,l.y],[x+k,b.hall,l.y]],'楼梯后门')
+    }
    }
    console.log(b.name,'paths',paths-p0,'probes',tests-n0,'hits',hits.size)
  }

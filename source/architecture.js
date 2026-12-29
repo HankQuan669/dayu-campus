@@ -2,14 +2,18 @@ import {W,random as R,choose,loc,pos,at,mark,polyMark,block,curb,item,box,ell,cy
 import {PI,TAU,D} from './data.js'
 import {lamp,bench,flowerbed} from './landscape.js'
 export const ivory='#f5efdc', white='#faf8ef',dark='#344655',tile='#edece3',blue='#718e93',red='#ac5140',brick='#b3624e',roof='#586369',gold='#e7ba55',iron='#536467'
-export function glass(x,y,z,w,h,a=0,lit=false,trim=true) {
+export function glass(x,y,z,w,h,a=0,lit=false,trim=true,clear=false) {
  if(w<=0||h<=0)return
  at(x,z,a,()=>{
   if(trim)box(0,y,0,w+.21,h+.21,.18,ivory,'trim')
-  box(0,y,.099,w,h,.066,choose(['#c1c8c8','#dddedd','#d3dadc','#b2babc','#dce5dc','#eff1ed']),lit||R()>.72?'lampglass':'glass')
+  const tint=choose(['#c1c8c8','#dddedd','#d3dadc','#b2babc','#dce5dc','#eff1ed']),warm=lit||R()>.72
+  box(0,y,.099,w,h,clear?.018:.066,tint,clear?'clearPane':warm?'lampglass':'glass')
   if(w>3&&trim)box(0,y-h/2-.111,.1,w+.36,.106,.41,ivory,'trim')
  })
 }
+import {brushDesk} from './brushDesk.js'
+import {libraryBay} from './libraryBay.js'
+import {libraryInterior} from './libraryInterior.js'
 import {southCourt} from './dimensions.js'
 import {inscription} from './art/inscription.js'
 import {libraryScript} from './art/oldPlaques.js'
@@ -34,30 +38,29 @@ function libraryEntrance(){
 }
 export function library(){
  const {width:w,depth:d}=southCourt,h=15.42
+ libraryInterior(W.buildings.find(b=>b.id==='library'))
+ brushDesk()
+ at(southCourt.x-12,southCourt.z+9.409,PI,services)
+ at(southCourt.x+15,southCourt.z,0,readingRoom)
  at(southCourt.x,southCourt.z,PI,()=>{
   W.part='图书馆'
   zone('library',0,0,w,d,h+4);floorplan(w,d,0,0,'#9b856c')
   footing(w,d)
   libraryColonnade(d)
-  at(-12,0,PI,()=>{readingRoom();services()})
-  W.part='图书馆'
-  wall(-20.75,0,5.5,d,h,tile)
-  box(-12,9.66,0,12.2,11.51,d,tile,'cream')
-  wall(-12,7.21,12,1.021,.91,white)
-  wall(14.75,0,17.5,d,h,tile)
-  box(0,9.66,0,12,11.54,d,tile,'cream')
   for(let j=0;j<2;j++)at(0,0,j*PI,()=>{
    for(let side of [-1,1]){
     for(let i=0;i<4;i++)at(side*13,7.712,0,()=>{
-     if(i===0&&side===(j===0?-1:1))return
-     windowRow(12.6,4,2.15+i*3.83,0,2.23,3.03,false,false)
+     if(j===0)at(1.172*side,0,0,()=>windowRow(7.906,3,2.15+i*3.83,0,2.23,2.428,false,false))
+     else windowRow(12.6,4,2.15+i*3.83,0,2.23,3.03,false,false)
     })
-    box(side*20,h*.56,6.43,5.14,h*1.12,4.72,tile,'cream')
-    for(let i=0;i<4;i++)glass(side*23.54,i*3.82+2.1,0,5.86,2.03,side*PI/2)
+    // 端部楼塔靠室内一边留出阅览室和内廊。
+    if(j===0)at(side*20.94,7.681,0,()=>libraryBay(side))
+    else box(side*20.89,h*.56,7.461,4.99,h*1.12,2.43,tile,'cream')
+    if(j===1)for(let i=side===-1?1:0;i<4;i++)glass(side*23.54,i*3.82+2.1,0,5.86,2.03,side*PI/2)
    }
    if(j===0){for(let i=1;i<4;i++)windowRow(12.1,4,2.1+i*3.8,7.74,1.83,2.82)}
   })
-  // 阅览室仍在东翼。双拱、门廊、楼名与庭院统一朝南。
+  // 双拱、门廊、楼名与庭院统一朝南，北侧可直望丽泽楼。
   at(0,0,PI,()=>{
   libraryEntrance()
   pad(0,9.84,30.4,6.62,.184,'#dfded3','stone')
@@ -167,20 +170,12 @@ export function utilWing(x,z,w,d,n,theta=0,id='',name='',type='old',dy=0){
   }
  },dy)
 }
-export function readingRoom(){
- W.part='图书馆 · 示意阅览室'
- let w=12,d=13.5,h=4
- pad(0,0,w,d,.148,'#e8e2cf','floor')
- box(0,h-.075,0,w,.151,d,white)
- wall(0,-6.67,12,.18,1.02,ivory);box(0,3.5,-6.67,12,1.04,.2,white)
- for(let x=-5.85;x<6;x+=1.97)box(x,2,-6.67,.13,2.16,.16,dark)
- block(0,-6.67,12,.18,h);wall(0,2.286,12,.184,h,ivory);wall(5.91,0,.2,d,h,ivory)
- for(let k of [-1,1])wall(-5.92,k*3.99,.184,5.53,h,white)
- box(-5.92,3.52,0,.18,.96,2.7,white)
- sign('阅览室',-6.032,3.49,0,1.32,.41,white,'#31645d',-PI/2,'sans')
- for(let k of [0,1])at(5.43,-4.61+k*4,-PI/2,()=>shelf())
- for(let k of [-1,0,1])at(k*3.6,2.14,PI,()=>shelf())
- for(let i of [-1,1])at(i*2.23,-3.029,0,()=>{
+function readingRoom(){
+ W.part='图书馆 · 阅览室'
+ for(const [x,z,a]of [[-4.35,-4.79,PI/2],[7.816,-4.36,-PI/2],[-2.13,-7.03,0],[1.68,-7.03,0],[5.61,-7.03,0]]){
+  at(x,z,a,()=>shelf())
+ }
+ for(let i of [-1,1])at(i<0?-2.26:3.672,-4.448,0,()=>{
   box(0,.965,0,2.76,.105,1.08,'#ecd2a3','wood')
   for(let s of [-1,1]){
    box(s*1.17,.547,0,.153,.831,.92,white)
@@ -194,7 +189,7 @@ export function readingRoom(){
   box(0,1.129,0,.98,.24,.142,'#f0ecdf')
   block(0,0,2.76,2.34,1.27)
  })
- for(let i=0;i<4;i++)box(0,3.82,-4.5+i*3,9,.11,.175,'#fffcec','light')
+ for(const i of [-2.25,3.67])box(i,3.721,-4.448,2.82,.09,.185,'#fffcec','light')
 }
 function shelf(){
  const wood='#d6b583'
@@ -341,16 +336,16 @@ export function balustrade(x,y,z,w,h=1.03,c=white,style='rail'){
  box(x,y+h,z,w,.077,.236,'#a4a999','metal')
 }
 // 拱腹保持开口，立面和地面通道各自建网。
-export function arch(x,z,r,base,h,d,c=ivory,mat='cream',lip=.12) {
+export function arch(x,z,r,base,h,d,c=ivory,mat='cream',lip=.12,rise=r) {
  const n=20
- if(h<base+r)h=base+r
+ if(h<base+rise)h=base+rise
  for(let i=0;i<n;i++){
   let a=i*PI/n,b=(i+1)*PI/n
-  let u=x+r*Math.cos(a),v=x+r*Math.cos(b),p=base+Math.sin(a)*r,q=base+Math.sin(b)*r
+  let u=x+r*Math.cos(a),v=x+r*Math.cos(b),p=base+Math.sin(a)*rise,q=base+Math.sin(b)*rise
   for(let side of [1,-1]){
    let t=z+side*d/2
    face([[u,p,t],[v,q,t],[v,h,t],[u,h,t]],c,mat,[[u,p],[v,q],[v,h],[u,h]])
-   if(lip)face([[u,p,t+side*.018],[v,q,t+side*.018],[x+(r+lip)*Math.cos(b),base+(r+lip)*Math.sin(b),t+side*.018],[x+(r+lip)*Math.cos(a),base+(r+lip)*Math.sin(a),t+side*.018]],white,'flat')
+   if(lip)face([[u,p,t+side*.018],[v,q,t+side*.018],[x+(r+lip)*Math.cos(b),base+(rise+lip)*Math.sin(b),t+side*.018],[x+(r+lip)*Math.cos(a),base+(rise+lip)*Math.sin(a),t+side*.018]],white,'flat')
   }
   face([[u,p,z+d/2],[v,q,z+d/2],[v,q,z-d/2],[u,p,z-d/2]],c,'flat')
  }
@@ -517,24 +512,12 @@ function desk(x,z,modern){
  }
  block(x+.26,z,1.04,.745,1.12)
 }
-// 图书馆一楼朝南两个开间。门的位置依照左右次序，设备陈设按用途推演。
+// 图书馆西翼，打印室、库房的门朝向馆内。设备陈设按用途推演。
 function services(){
  W.part='图书馆 · 打印室及课本库房'
- wall(0,4.998,.187,5.31,3.97,tile)
  for(let side of [-1,1])at(side*3.0,0,0,()=>{
    const paper='#f3eddd',steel='#626b6d',beige='#d8d8c9'
-   pad(0,5,5.88,5.59,.148,'#d4d7ce','floor')
-   box(0,3.76,5.231,2.5,.088,.197,'#fbf7db','light')
-   box(0,3.385,7.606,6,1.17,.205,tile,'cream')
-   for(const s of [-1,1]){
-     wall(s*1.96,7.603,2.096,.214,2.798,tile)
-     glass(s*1.96,1.87,7.75,1.43,1.39)
-     box(s*.928,1.47,7.723,.091,2.78,.168,steel,'metal')
-   }
-   box(0,2.759,7.718,1.92,.104,.16,steel,'metal')
-   box(0,2.961,7.752,1.83,.485,.065,'#24483f')
-   wall(-2.942,5,.114,5.21,3.97,white)
-   wall(2.942,5,.114,5.21,3.97,white)
+   box(0,3.724,5.231,2.5,.088,.197,'#fbf7db','light')
    if(side===-1){
      for(let i=0;i<2;i++)at(-1.74+i*1.91,3.47,0,()=>{
        wall(0,0,1.24,1.035,1.293,beige)
@@ -581,9 +564,9 @@ function services(){
  })
  // F103 靠墙留两台设备，中间三道门保持畅通。
  for(let i=0;i<2;i++){
-  const x=-6.58,z=-4.89+i*1.53
-  wall(x,z,.748,1.22,1.337,'#878f8b')
-  box(x-.39,.937,z,.035,.472,1.041,'#4f625f')
+  const x=-6.457,z=2.817+i*1.054
+  wall(x,z,.748,.986,1.337,'#878f8b')
+  box(x-.39,.937,z,.035,.472,.899,'#4f625f')
   for(let j=-2;j<=2;j++)box(x-.421,.916+j*.057,z,.02,.023,.77,'#adbbb6')
  }
 }

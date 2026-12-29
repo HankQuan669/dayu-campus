@@ -1,15 +1,19 @@
 import {W,random as R,choose,loc,pos,at,mark,polyMark,lineMark,block,curb,item,box,ell,cyl,beam,face,sign,seg,strip,arc,rounded,pad,shadow,wall,zone,floorplan,stair} from './world.js'
 import {TAU,PI,D,clamp,mix,rng,inside,ground} from './data.js'
+import {academyFlowers} from './flowerBeds.js'
+import {orangeSpot,courtFront} from './dimensions.js'
 import {gate,flagIsland} from './newGate.js'
 import {inscription as script} from './art/inscription.js'
 import {officeLetters} from './art/office.js'
 import {tree,smallTree,planter,hedge,bench,flowerbed,lamp,flag,fence,street,rowTrees,parking} from './landscape.js'
 import {terrace} from './terrace.js'
-import {links} from './skyway.js'
+import {links,officeCore,skyFloor} from './skyway.js'
 import {schoolBlocks} from './school.js'
 import {classroom,utilWing,steps,balustrade,glass,windowRow,paneDoor,pitched,arch,ivory,white,blue,tile,gold,roof,iron,footing} from './architecture.js'
 import {inscription,busStop} from './arrival.js'
 import {stadium,basketball,ballFence} from './sports.js'
+import {fitness} from './fitness.js'
+import {yardRoads} from './fitnessPlan.js'
 const brick='#b4614c',brickDeep='#9e4636',pearl='#f7f4ec',gray='#c2c4c0',pave='#ebe6d8',slate='#525c67'
 const gh=(x,z)=>ground(x,z,'new')
 function pillar(x,z,w,d,h,b=0){
@@ -64,13 +68,14 @@ function backCampus(){
     for(let j=-w/2;j<w/2-5;j+=20)planter(j,-7.99,10.2,3.85,1.12)
    },10)
  }
- hillsideRoad([[133,-228],[115,-249],[67,-269],[44,-309],[38,-354],[34,-392],[10,-433],[-17,-474],[-41,-513],[-57,-548]],8)
+ fitness()
+ hillsideRoad([yardRoads.dorm[0],[34,-392],[10,-433],[-17,-474],[-41,-513],[-57,-548]],8)
  hillsideRoad([[-47,-269],[-48,-317],[-74,-358],[-86,-400],[-115,-443],[-140,-487],[-158,-530],[-155,-546],[-55,-547]],7)
- hillsideRoad([[-219,-245],[-208,-257],[-164,-261],[-134,-273],[-98,-277],[-60,-270],[-35,-263],[33,-263],[66,-272]],7.56)
- hillsideRoad([[-84,-334],[-61,-324],[-46,-323],[41,-323]])
- hillsideRoad([[-76,-366],[-16,-366],[37,-366],[55,-331],[44,-310]])
+ hillsideRoad([[-219,-245],[-208,-257],[-164,-261],[-134,-273],[-98,-277],[-60,-270],[-35,-263],yardRoads.west[0]],7.56)
+ hillsideRoad([[-84,-334],[-61,-324],[-46,-323],yardRoads.cross[0]])
+ hillsideRoad([[-76,-366],[-16,-366],yardRoads.dorm[0]])
  hillsideRoad([[-144,-142],[-128,-155],[-115,-171],[-109,-190],[-108,-226],[-95,-254],[-73,-270]],7.13)
- hillsideRoad([[43,-139],[20,-151],[9,-176],[9,-206],[23,-231],[33,-264]],6.78)
+ hillsideRoad([[43,-139],[20,-151],[9,-176],[9,-206],[12,-216]],6.78)
  hillsideRoad([[-53,-133],[-53,-145],[-53,-158]],9.61,'#ddd4c3','paving')
  hillsideRoad([[-98,-241],[-58,-258],[-23,-245],[12,-216]],3.37,'#d5c2a3','paving')
  at(-117,-320,.51,()=>{
@@ -101,7 +106,6 @@ function backCampus(){
    if(Math.abs(x+53)<32.48||(x<-132&&z>-230)||Math.abs(x+109)<8||x>4)continue
    smallTree(x,z,R(5,10),h-.22)
  }
- for(let i=0;i<3;i++)bench(114-i*24,-246,PI,gh(114,-246))
 }
 function edges(){
  W.part='校前广场与停车区'
@@ -141,9 +145,10 @@ function edges(){
  for(let i=0;i<37;i++){let z=R(-193,20);smallTree((z>-121?-272.6:-268)+R(-2,5),z,R(5,9),gh(-268,z))}
  fence([[-260,-156],[-260,33],[-151,33],[-145,14]],2.2,'#496153','#ab603f')
 }
+import {letterboxes} from './community/letterboxes.js'
 export function newSite(){
  W.part='教学区与连廊'
- quadrangle();W.part='正大门';gate();W.part='场地'
+ quadrangle();W.part='正大门';gate();letterboxes('new');W.part='场地'
  stadium(-199,-62,0,true)
  street([[-138,1],[-140,-148],[-147,-153],[-195,-156],[-235,-154]],5.2,.092)
  street([[-149,-150],[-147,-229],[-160,-243],[-220,-244]],4.68,.094)
@@ -159,7 +164,7 @@ export function newSite(){
  for(let i=0;i<6;i++)lamp(-232+18.442*i,-202.95,7.737)
  for(let i=0;i<3;i++)tree(-212+i*26,-161,6.28)
  utilWing(-187,-259,34,14.5,1,0,'','','old',gh(-187,-259))
- academy();backCampus();edges();W.seal()
+ academy();backCampus();edges();academyFlowers();W.seal()
 }
 function chineseRoof(w,d,y,h,lift=1.74){
  const s='#424b4e',wd=w/2,dep=d/2
@@ -284,6 +289,7 @@ function academy(){
    mark(0,14.7,15,4.8,'#685f56',4)
   },B)
  })
+ block(orangeSpot.x,orangeSpot.z,.602,.615,orangeSpot.y+1.407,orangeSpot.y)
  terrace()
 }
 function quadrangle(){
@@ -320,19 +326,15 @@ function quadrangle(){
  edgeDrive()
  schoolBlocks()
  links()
- academic(0,-117.9,74,23.6,6,'office','',{office:true})
+ academic(0,-117.9,courtFront.officeWidth,23.6,6,'office','',{office:true})
  for(let i of [-1,1]){
-  academic(i*96,-33.9,68,19.75,4,i===1?'eastwing':'west',i===1?'东风楼':'光华楼',{front:true})
-  bridge(i*52.7,-53.626,33.837,PI/2,3.958)
-  bridge(i*43.934,-111.556,13.78,0,3.958)
-  bridge(i*57.55,-34,10.97)
-  if(i===1)tower(55,-34,10.1,10.1,26.47,'东风楼',true)
-  if(i===-1)tower(-57.1,-34,7.68,7.94,9.892,'',false)
-  bridge(i*122,-57,27.84,PI/2,4.35)
+  academic(i*96,courtFront.z,68,courtFront.depth,4,i===1?'eastwing':'west',i===1?'东风楼':'光华楼',{front:true})
+  // 南端塔楼贴着前排山墙，三层环廊直接收在塔楼北面。
+  const {x,w,d,h}=i>0?courtFront.east:courtFront.west
+  tower(x,courtFront.towerZ,w,d,h,i>0?'东风楼':'',i>0)
   for(let k=0;k<5;k++)tree(i*(68+k*13),-18.692,5.24)
  }
- street([[136,-128],[135,-229],[133,-253]],7.25,.084,false,true)
- street([[46,-134],[46,-228]],6.82,.08)
+ street([[136,-128],[135,-212]],7.25,.084,false,true)
  pad(90,-195,71,24,.036,'#d6d0bb','paving')
  planter(90,-195,48,12,4.35)
  for(let k=-2;k<=2;k++)tree(92+k*9,-195,R(5,8))
@@ -355,7 +357,8 @@ function academic(x,z,w,d,n,id,name,opt={}){
    wall(0,-d/2,12.1,.16,.96,pearl)
    box(0,3.54,-d/2,12.1,1,.29,pearl)
    block(0,-d/2,12.5,.22,4)
-  }else wall(0,0,w,d,h,col,'brick')
+  }else if(e)officeCore(w,d,h,col)
+  else wall(0,0,w,d,h,col,'brick')
   for(let j=0;j<2;j++)at(0,0,PI*j,()=>{
    let F=d/2,ww=w-12.54,sections=e?15:Math.round(ww/4.277),gap=ww/sections
    if(room&&j===0){
@@ -412,13 +415,21 @@ function academic(x,z,w,d,n,id,name,opt={}){
   })
   for(let side of [-1,1])at(w/2*side,0,side*PI/2,()=>{
    box(0,h-H/2,.08,d,H,.35,pearl)
-   box(0,.481,.132,d,.96,.29,'#d5d6d1','block')
+   if(!e)box(0,.481,.132,d,.96,.29,'#d5d6d1','block')
    box(0,h-H,.154,d+.34,.314,.567,white)
    for(let k of [-1,1]){
      box(k*(d/2-.86),h*.498,.13,.45,h,.482,white)
-     for(let i=0;i<n-1;i++)glass(k*d*.265,2.351+i*H,.036,2.36,2.08,0,false,true)
+     if(!(side<0&&id==='west'))for(let i=0;i<n-1;i++){
+      if(e&&(i===skyFloor||i===0)&&k===-side)continue
+      glass(k*d*.265,2.351+i*H,.036,2.36,2.08,0,false,true)
+     }
    }
-   if(name)sign(name,0,h-2.101,.281,Math.min(d*.81,name.length*1.94),1.611,'#ac6b32')
+   if(id==='west'&&side===-1){
+    for(let i=0;i<n;i++)glass(-1.043,2.34+i*H,.215,2.156,2.18,0,false,true)
+    for(let j of [-1,1])box(-1.043+j*1.1,h/2,.248,.136,h,.16,white)
+    for(let i=1;i<n;i++)box(-1.043,i*H,.26,2.36,.106,.102,white)
+    box(0,h-.16,.184,d+.71,.265,.737,white)
+   }else if(name)sign(name,0,h-2.101,.281,Math.min(d*.81,name.length*1.94),1.611,'#ac6b32')
    else windowRow(d-1,Math.round(d/2.48),h-1.85,.232,1.97,1.66,false,false)
   })
   if(e){
@@ -468,26 +479,6 @@ function academic(x,z,w,d,n,id,name,opt={}){
    box(s*w*.285,h+1.675,-1.853,6.51,3.14,4.28,ivory,'cream')
    box(s*w*.285,h+3.365,-1.853,6.93,.26,4.729,pearl)
   }
- })
-}
-function bridge(x,z,len,a=0,h=4.53){
- at(x,z,a,()=>{
-  let n=Math.max(1,Math.round(len/5.5))
-  for(let j of [-1,1]){
-   box(0,h+.264,j*2.185,len,.583,.37,brickDeep,'brick')
-   box(0,h+3.334,j*2.21,len,.41,.47,white)
-   for(let i=0;i<=n;i++){
-    let u=(i/n-.5)*len
-    if(i%2===0||i===n)pillar(u,j*1.984,.441,.41,h)
-    box(u,h+1.913,j*2.18,.493,2.927,.31,pearl)
-    if(i<n)glass(u+len/n/2,h+1.864,j*2.143,len/n-.37,2.228,j===1?0:PI,false,false)
-   }
-  }
-  box(0,h,0,len,.47,4.98,white)
-  box(0,h+3.655,0,len,.4,5.38,pearl)
-  box(0,h+3.971,0,len,.31,5.38,slate,'slate')
-  mark(0,0,len,4.88,'#d7b198',3.7)
-  for(let i of [-1,1])shadow(0,i*1.96,len*1.34,6,.45,.119)
  })
 }
 function tower(x,z,w,d,h,name,clock=false){
@@ -623,6 +614,7 @@ function flank(){
   let l=Math.hypot(a[0]-b[0],a[1]-b[1])
   for(let i=0;i<l;i+=co){
    let x=mix(a[0],b[0],i/l)+dx,z=mix(a[1],b[1],i/l)
+   if(x>117&&x<144&&z<-211&&z>-254)continue
    smallTree(x,z,R(5,8.25),gh(x,z)-.06)
   }
  }
@@ -650,18 +642,15 @@ function flank(){
   },gh(x,z))
  }
  hillsideRoad([[272,19],[189,19],[180,5],[157,-45],[156,-124],[144,-181],[137,-209]],4.4,'#a3a495')
- hillsideRoad([[151,-232],[131,-242],[86,-247],[47,-251],[34,-264]],5.6)
  // 围墙外小街与绿带。
  for(let j=0;j<56;j++){
   let z=R(-181,-2),x=R(145,182)
   if(x<153||x>159)smallTree(x,z,R(4.7,10),gh(x,z))
  }
- for(let i=0;i<38;i++){
-  let z=R(-277,-226),x=R(49,134)
-  if(Math.abs(z+247)<5.53||Math.abs(x-135)<5.5)continue
-  smallTree(x,z,R(5,8.75),gh(x,z))
+ for(let x=58;x<119;x+=7.46){
+  let z=R(-237,-232)
+  smallTree(x,z,R(5,7.68),gh(x,z))
  }
- for(let k=0;k<2;k++)treeside([33,-276],[77,-286],k*4,7)
 }
 
 function edgeDrive(){

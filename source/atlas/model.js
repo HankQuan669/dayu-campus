@@ -1,11 +1,11 @@
 import {oldBlocks} from '../decks.js'
-import {flagCourt,trackSite,campuses} from '../data.js'
+import {flagCourt,sportsFlag,trackSite,campuses} from '../data.js'
 import {oldHalls,pavilion,brickHouse} from '../dimensions.js'
 import meters from './measurements.json'
 const ids=['A','B','C','D']
 const front=[
- ['arcade','五层。主干道看连拱，篮球场看北窗。中间九组窗位于两处楼梯间之间。'],
- ['archway','两端四层，中部五层。双楼梯夹着穿堂，穿过三拱门可走到樟树下。'],
+ ['arcade','五层。主干道看连拱，篮球场看北窗。中间九组窗位于两处楼梯间之间，梯下可走到球场。'],
+ ['lizelow','两端四层，中部五层。三扇圆窗下的门厅向主路伸出约 4 米，进深按两侧实拍推算。沿穿堂往北可到樟树下。'],
  ['ying','六层，顶楼有浅色竖格栅。一楼是阅览室，东侧连梅国楼。'],
  ['mei','五层。两处楼梯都向楼后的车场开门，主楼与萤竹楼之间有连廊。']
 ]
@@ -22,8 +22,9 @@ const rows=[
  ['N','dormN','宿舍东段','riversky','位于中排以东，靠近食堂。与中排是否有室内联系还待确认。','N','dorm3']
 ]
 export function buildings(){
- const data=oldBlocks.map(({id,name,x,z,width,d,H,n},i)=>({
+ const data=oldBlocks.map(({id,name,x,z,width,d,H,n,lobby},i)=>({
   key:ids[i],name,x,z,width,depth:d,H,floors:n,code:ids[i],view:front[i][0],note:front[i][1],
+  porch:lobby?{x,z:lobby.porch.front-lobby.porch.depth/2,width:lobby.porch.half*2,depth:lobby.porch.depth}:undefined,
   measured:id==='li'?meters.licrown:meters[id],fit:id,cap:id==='li'?meters.li:undefined
  }))
  for(let [key,id,name,view,note,code=key,m=id]of rows){
@@ -31,4 +32,4 @@ export function buildings(){
  }
  return data.sort((a,b)=>a.key[0].localeCompare(b.key[0]))
 }
-export const reference={flagCourt,pavilion,brickHouse,trackSite,angle:campuses.old.angle}
+export const reference={flagCourt,sportsFlag,pavilion,brickHouse,trackSite,angle:campuses.old.angle}

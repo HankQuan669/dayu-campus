@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#154d43">
 <meta name="referrer" content="no-referrer">
-<title>大余中学 · 双校区漫游</title>
+<title>江西省大余中学 · 双校区漫游</title>
 <style>
 :root{font:14px system-ui,"Microsoft YaHei UI","PingFang SC",sans-serif;color:#143f36;--pine:#125648;--paper:#fcfcf6;--line:#d3dfd6;--fade:#60736b}
 *{box-sizing:border-box}
@@ -37,7 +37,8 @@ main{position:relative;display:flex;flex-direction:column;flex:1;min-height:0}
 iframe{position:absolute;inset:0;border:none;width:100%;height:100%;display:block;flex:1;background:#f1f4ed}
 #standby{position:absolute;inset:0;display:grid;place-content:center;gap:17px;padding:22px;background:#f0f4ed;color:var(--pine);text-align:center}
 #standby img{width:70px;height:70px;border-radius:50%;margin:0 auto;box-shadow:0 8px 23px #1652481a}
-#standby b{font:600 30px SimSun,serif;letter-spacing:.14em}
+#standby .schoolInk{width:min(382px,80vw,89vh);margin:auto}
+#standby p{margin-inline:auto}
 #standby p{color:#52685f;line-height:1.75;font-size:14px;max-width:335px}
 #standby>div{display:flex;justify-content:center;gap:8px}
 dialog{padding:21px 24px 22px;width:min(474px,94vw);max-height:90vh;max-height:90dvh;border:0;border-radius:20px;margin:auto;background:var(--paper);color:inherit;box-shadow:0 16px 46px #0e312854}
@@ -58,16 +59,22 @@ dialog .line{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:9px 0
 @media(max-width:752px){#bar #banner{display:none}#bar button,nav a{padding-inline:9px}#bar{padding-left:max(7px,env(safe-area-inset-left));padding-right:max(7px,env(safe-area-inset-right))}}
 @media(max-width:515px){#bar{gap:3px;padding-block:calc(4px + env(safe-area-inset-top)) 4px}#bar button,nav a{padding-inline:7px;font-size:12px;gap:2px}#bar nav{gap:0}#bar #versions{padding-inline:7px}#bar #shrink{width:24px;padding:0;margin:0}#bar nav svg,.extra{display:none}dialog{padding:15px 17px}}
 @media(max-width:375px){#bar button,nav a{font-size:11.5px;padding-inline:4.8px}#bar #versions{font-size:11px;padding-inline:6px}#bar{padding-inline:4px}#light{width:5px;height:5px}}
+#bar #join{color:#84432d}
+@media(max-width:880px){#bar #banner{display:none}}
+@media(max-width:600px){#bar nav svg,.extra{display:none}}
+@media(max-width:410px){#bar button,nav a{padding-inline:5px}}
+@media(max-width:352px){#bar button,nav a{padding-inline:3.2px;font-size:11px}#bar #versions{padding-inline:4px}}
 </style>
 </head>
 <body>
-<div id="bar">
+<div id="bar" hidden>
 <nav aria-label="校园工具">
 <button data-page="scene" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M2 8l10-5 10 5M5 10h14M7 11v6m5-6v6m5-6v6M4 19h16M2 22h20"/></svg>漫游</button>
 <button data-page="atlas"><span class="extra">老校</span>楼距</button>
 <button data-page="guide">影像<span class="extra">对照</span></button>
 <button data-page="role">角色卡</button>
 <a id="annotate" href="#" target="_blank" rel="noopener noreferrer">标房间<span class="extra"> ↗</span></a>
+<a id="join" href="#" target="_blank" rel="noopener noreferrer">共建<span class="extra">留言 ↗</span></a>
 </nav>
 <div class="actions">
 <span id="banner"></span>
@@ -77,7 +84,10 @@ dialog .line{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:9px 0
 </div>
 <button id="expand" aria-label="显示导航栏" title="显示导航栏" hidden><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button>
 <main id="pages">
-<div id="standby" role="status"><img alt="" src="__SCHOOL_EMBLEM__"><b>江西省大余中学</b><p id="message">准备打开两座校园</p><div><button id="retry" hidden>重试</button><button id="return" hidden>回到漫游</button></div><noscript>请在支持 JavaScript 与 WebGL 2 的浏览器打开。</noscript></div>
+<div id="streamGate"></div>
+<script>/*GATE*/</script>
+<!--FIRST_DESK-->
+<div id="standby" role="status"><img alt="" src="__SCHOOL_EMBLEM__"><b><em class="schoolInk">江西省大余中学</em></b><p id="message">准备打开两座校园</p><div><button id="retry" hidden>重试</button><button id="return" hidden>回到漫游</button></div><noscript>请在支持 JavaScript 与 WebGL 2 的浏览器打开。</noscript></div>
 </main>
 <dialog id="settings" aria-labelledby="versionTitle">
 <header><h2 id="versionTitle">版本与下载</h2><button id="back" aria-label="关闭">×</button></header>

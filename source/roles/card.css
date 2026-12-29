@@ -12,7 +12,10 @@ header{background:#12483f;color:#fffdf0}
 header>div,main{max-width:1030px;margin:auto;padding:0 24px}
 header>div,.intro,.row,.actions,.inline,#actions,#tabs,#demo,.id{display:flex;align-items:center;gap:10px}
 header>div{height:62px}
-header b{font:700 23px var(--song);letter-spacing:.12em}
+header b{display:flex;align-items:center;flex-shrink:1;min-width:0}
+header .schoolInk{width:clamp(116px,28vw,174px);filter:brightness(0) invert(1)}
+header :is(span,button){flex:none}
+@media(max-width:375px){header b img{display:none}}
 header span{border-left:1px solid #fff5;padding-left:12px;color:#eed7a4;font-size:13px;letter-spacing:.12em}
 #readBtn{margin-left:auto;background:transparent;border:1px solid #fff6;color:white;font-size:13px}
 .intro,#actions,.row,.id{justify-content:space-between}

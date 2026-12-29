@@ -1,5 +1,6 @@
 import {W,at,box,wall,pad,mark,seg,shadow,beam,strip,block} from './world.js'
 import {PI,rng,oldCourt,oldWalls} from './data.js'
+import {riverCourt} from './riversideCourt.js'
 import {car} from './landscape.js'
 import {pitched,glass} from './architecture.js'
 
@@ -72,15 +73,10 @@ export function annexes(){
  boundary([[146,29.8],[177.7,29.8],[177.7,35.69]])
  boundary([[181.6,19.4],[188.16,20.65],[188.16,29.8],[183,29.8]])
 
- W.part='食堂东侧 · 临河附房'
- // 考点图在食堂东侧标有卫生间，具体用途按图推定。
- // 附房后墙嵌入新城墙。树冠遮住了屋面，沿墙开间及檐高按影像估计。
- seg(oldWalls.bank[1],oldWalls.bank[3],()=>{
-  wing(10.1,5.57,0,16.4,11.3,3.6,'#616368',1,true)
-  for(const s of [-1,1])box(10.1+s*8.21,1.04,5.6,.18,2.08,11.39,'#99958a','greyBrick')
- })
- // 校友标出的沿河校墙在车棚背后折返，城上路一段接到东门。
- boundary(oldWalls.bank.slice(3))
+ riverCourt()
+ W.part='东门 · 临河院墙'
+ // 河岸旧墙沿车棚延伸至东门前，余下一段南北院墙接门房。
+ boundary(oldWalls.bank.slice(-2))
  // 食堂东门到南侧横路是连续开敞的院子。
  pad(56.66,-74.6,17.63,16.2,.072,'#dbd0b8','paving')
  W.part='南门西侧 · 附房与院墙'

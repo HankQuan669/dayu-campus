@@ -108,6 +108,7 @@ function open(code,i=-1){
  let c=locationOf(code)
  if(!c)return
  let row=items[i]||{},f=$('editor').elements
+ $('joinRoom').href='https://dayucampus.github.io/dayu-campus/join.html?site='+c.building.site+'&room='+encodeURIComponent(c.id)+'#add'
  cursor=i;edited=c.id;text('editorCode',c.id)
  text('title',c.building.name+' · '+(c.extra?'补画位置':floorCN(c.f)+(c.label?' '+c.label:'')))
  text('sub',c.legacy?'这是旧图编号，已另行保留。请注明当年的位置或方向。':c.extra?'请写哪一层、哪个方向，或最靠近图上的哪一格。':i>=0?'编辑这条。其他年份的记录保持原样。':items.some(v=>v.id===c.id)?'这里已填过。可再添一个年份，也可回到下面的列表改原记录。':c.loose?'这格是大致区域。可以连写它有几间、分别作什么用。':'按当时的记忆填。图中编号只用来定位。')

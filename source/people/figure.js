@@ -1,19 +1,9 @@
+import {sampleMotion} from './motion.js'
 import * as T from 'three'
 const pi=Math.PI,TAU=pi*2,V=T.Vector3
-export const choices={
- style:['男生','女生'],hair:['短碎发','偏分短发','寸头','齐耳短发','高马尾','丸子头','披肩发'],
- glasses:['不戴','黑色方框','细圆框','半框','浅色椭圆框'],
- kit:['新校服 · 薄荷青','老校服 · 白衣藏青领'],bag:['不背包','双肩包','斜挎包'],
- skin:['浅肤色','自然肤色','小麦色','深肤色'],action:['站立','看书','拍球','挥手','点头','招手']
-}
-const max=(n,d,m)=>Number.isFinite(+n)?Math.max(0,Math.min(m,Math.round(+n))):d
-export function appearance(q={}){
- const o={}
- for(let k of ['style','hair','glasses','kit','bag','skin'])o[k]=max(q[k],k==='skin'?1:0,choices[k].length-1)
- o.build=max(q.build,50,100)
- return o
-}
-function loft(profile,num=28){
+import {appearance} from './profile.js'
+export {choices,appearance} from './profile.js'
+export function loft(profile,num=28){
  const p=[],i=[]
  for(let [y,w,d,z=0,x=0]of profile){
   for(let a=0;a<num;a++)p.push(x+w*Math.sin(TAU*a/num),y,z+d*Math.cos(TAU*a/num))
@@ -27,7 +17,7 @@ function loft(profile,num=28){
  return g
 }
 // 把随同一关节移动的实色小部件合并。眼睛、头、手臂和道具仍可单独活动。
-function consolidate(pivot,mat){
+export function consolidate(pivot,mat){
  let data=[],norm=[],rgb=[],index=[],parts=pivot.children.filter(o=>o.isMesh)
  if(parts.length<2)return
  for(let part of parts){
@@ -47,7 +37,7 @@ function consolidate(pivot,mat){
  for(let [k,v]of [['position',data],['normal',norm],['color',rgb]])geom.setAttribute(k,new T.Float32BufferAttribute(v,3))
  geom.setIndex(index);pivot.add(new T.Mesh(geom,mat))
 }
-export function figure(input={}){
+export function figure(input={},animatedLegs=false){
  let q=appearance(input)
  const root=new T.Group(),skin=['#f4cfb0','#edb38a','#cd8e63','#9f6847'][q.skin],rosy=['#e4a688','#d68a6a','#b26d4d','#88503b'][q.skin]
  let mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.79,metalness:0}),variants={},segments=[]
@@ -216,14 +206,31 @@ export function figure(input={}){
   curve(clothes,'#604c3a',.021,[[-.126,.513,-.093],[-.139,.527,.072],[-.074,.405,.147],[.112,.185,.14],[.194,.076,.06]])
   ball(clothes,'#af7950',.171,.073,-.018,.105,.114,.086)
  }
+ const legs=[]
  for(let s of [-1,1]){
-  const leg=group(base,.094*s*tw,0,s*.021)
+  const hip=animatedLegs?group(base,.094*s*tw,.80,s*.021):null
+  const knee=hip&&group(hip,0,-.37,.018)
+  const leg=knee?group(knee,0,-.43,-.018):group(base,.094*s*tw,0,s*.021)
+  const ankle=hip&&group(leg,0,.09,0)
+  const shoe=ankle?group(ankle,0,-.09,0):leg
+  if(hip)legs.push({hip,knee,ankle,s})
   leg.rotation.z=-s*.03;leg.rotation.y=s*.085
-  H(leg,pants,[[.087,.055,.056],[.107,.066,.063],[.15,.072,.068],[.174,.063,.064],[.376,.072,.079,.012],[.443,.079,.074,.032],[.511,.076,.089,.014],[.68,.085*factor,.095],[.79,.097*tw,.113],[.81,.072*tw,.09]])
-  for(let i of [-1,1])curve(leg,trim,.0046,[[s*.067,.137,.012*i],[s*.077,.438,.028+.012*i],[s*.094*factor,.784,.012*i]])
-  H(leg,'#eeeae0',[[.012,.066,.136,.052],[.04,.073,.141,.052],[.064,.073,.135,.052],[.09,.06,.082,.009],[.129,.057,.071,.002]])
-  H(leg,'#9ea59f',[[0,.063,.135,.052],[.02,.075,.144,.052],[.031,.075,.14,.052]])
-  for(let i=0;i<3;i++)line(leg,blue,.0043,[-.043,.093-i*.008,.052+.019*i],[.043,.093-i*.008,.053+.019*i])
+  const seam=[[.087,.055,.056],[.107,.066,.063],[.15,.072,.068],[.174,.063,.064],[.376,.072,.079,.012],[.443,.079,.074,.032],[.511,.076,.089,.014],[.68,.085*factor,.095],[.79,.097*tw,.113],[.81,.072*tw,.09]]
+  if(hip){
+   const thigh=group(hip,0,-.8,0)
+   H(thigh,pants,seam.slice(4));H(leg,pants,seam.slice(0,6))
+   ball(knee,pants,0,.006,.007,.078,.083,.078)
+   for(let i of [-1,1]){
+    curve(leg,trim,.0046,[[s*.067,.137,.012*i],[s*.072,.30,.012*i],[s*.077,.438,.028+.012*i]])
+    curve(thigh,trim,.0046,[[s*.077,.438,.028+.012*i],[s*.081,.58,.015+.012*i],[s*.094*factor,.784,.012*i]])
+   }
+  }else{
+   H(leg,pants,seam)
+   for(let i of [-1,1])curve(leg,trim,.0046,[[s*.067,.137,.012*i],[s*.077,.438,.028+.012*i],[s*.094*factor,.784,.012*i]])
+  }
+  H(shoe,'#eeeae0',[[.012,.066,.136,.052],[.04,.073,.141,.052],[.064,.073,.135,.052],[.09,.06,.082,.009],[.129,.057,.071,.002]])
+  H(shoe,'#9ea59f',[[0,.063,.135,.052],[.02,.075,.144,.052],[.031,.075,.14,.052]])
+  for(let i=0;i<3;i++)line(shoe,blue,.0043,[-.043,.093-i*.008,.052+.019*i],[.043,.093-i*.008,.053+.019*i])
  }
  H(base,pants,[[.724,.091*tw,.09],[.75,.152*tw,.111],[.78,.178*tw,.127],[.814,.181*tw,.121],[.849,.16*tw,.099]])
  const arms=[]
@@ -304,5 +311,71 @@ export function figure(input={}){
   }
  }
  pose(0,0,true)
- return {root,pose,head,dispose(){root.traverse(o=>o.geometry?.dispose());mat.dispose();for(let c of Object.values(variants))c.dispose()}}
+ // 玩家和跑向栏杆的同学使用活动髋膝，常驻同学保留合批模型。
+ const frame=animatedLegs?new Float32Array(31):null
+ function locomotion(t,state){
+  sampleMotion(frame,t,state)
+  const {flight,bend}=state
+  const air=Math.sin(pi*flight)
+  book.visible=basketball.visible=false
+  for(const e of eyes)e.scale.y=Math.max(.08,Math.min(1,Math.abs((t+.85)%3.4-.14)*16))
+  chest.rotation.set((frame[1]-.12)*.76,frame[2]*.72,frame[3]*.55,'YXZ')
+  head.rotation.set(-.67*chest.rotation.x,-.75*chest.rotation.y,-.7*chest.rotation.z)
+  const inverse=chest.quaternion.clone().invert()
+  const direction=i=>new V().fromArray(frame,i).normalize()
+  let support=0
+  for(const {s,hip,knee,ankle} of legs){
+   const i=s<0?4:17
+   const thigh=direction(i),calf=direction(i+3)
+   const h=Math.atan2(-thigh.z,-thigh.y),k=Math.atan2(-calf.z,-calf.y)
+   hip.rotation.set(h,0,Math.asin(thigh.x)*.72,'XZY')
+   const shin=new T.Quaternion().setFromEuler(new T.Euler(k,0,Math.asin(calf.x)*.72,'XZY'))
+   knee.quaternion.copy(hip.quaternion).invert().multiply(shin)
+   const toe=Math.max(-.32,Math.min(1.35,frame[i+6]-.43))
+   ankle.rotation.x=toe-k
+   const reach=new V(0,-.37,.018).applyQuaternion(hip.quaternion)
+    .add(new V(0,-.34,-.018).applyQuaternion(shin))
+   support=Math.max(support,-reach.y+.09*Math.cos(toe)+Math.max(.18*Math.sin(toe),-.08*Math.sin(toe)))
+  }
+  // 保留跑步双脚腾空的阶段，支撑时按校服角色腿长校正脚底。
+  const clearance=Math.max(0,frame[30]-.1-support)*state.weight*state.run
+  base.position.set(frame[0]*.8,(support-.8+clearance)*(1-air)+bend,0)
+  for(const {s,upper,fore,hand} of arms){
+   const i=s<0?11:24
+   // 原骨架跳跃时双臂近乎平展，缩小横向伸展以适应校服肩宽。
+   const arm=direction(i),lower=direction(i+3)
+   const spread=Math.max(0,Math.abs(arm.x)-.34)
+   arm.x*=.78
+   arm.y-=spread*.97
+   lower.x*=.75
+   lower.y-=spread*.62
+   arm.normalize().applyQuaternion(inverse)
+   lower.normalize().applyQuaternion(inverse)
+   const shoulder=new V(s*.211*tw,.465,0)
+   const elbow=shoulder.clone().addScaledVector(arm,.295)
+   const wrist=elbow.clone().addScaledVector(lower,.255)
+   bone(upper,shoulder,elbow);bone(fore,elbow,wrist)
+   hand.position.copy(wrist)
+   hand.quaternion.setFromUnitVectors(new V(0,-1,0),lower)
+    .multiply(new T.Quaternion().setFromEuler(new T.Euler(pi,s*1.405,0,'YXZ')))
+  }
+ }
+ function run(t,strength,look,phase,cheer){
+  pose(t,cheer&&look>.79?3:0)
+  const a=Math.sin(phase),b=Math.cos(phase)
+  base.position.y=strength*(.045*a*a-.014)
+  chest.rotation.x=.17*strength
+  chest.rotation.y=.12*a*strength
+  head.rotation.x=-.43*look-.084*strength
+  head.rotation.y=.18*look+.073*Math.cos(t*1.7)
+  for(const {s,hip,knee} of legs){
+   hip.rotation.x=(-.51*s*a-.22)*strength
+   knee.rotation.x=(.14+.97*Math.max(0,s*b))*strength
+  }
+  if(strength>.001)for(const arm of arms){
+   const x=arm.s,drive=-a*x
+   solve(arm,new V(x*.237*tw,-.045+strength*(.231+.139*drive),.05+strength*(.16+.192*drive)),new V(.098*x,-.26,-.69),[2.31,x*1.45,x*.21])
+  }
+ }
+ return {root,pose,run,locomotion,head,dispose(){root.traverse(o=>o.geometry?.dispose());mat.dispose();for(let c of Object.values(variants))c.dispose()}}
 }

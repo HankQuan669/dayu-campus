@@ -1,6 +1,6 @@
 import {W,at,box,cyl,beam,ell,item,loc,sign,face,block,shadow,wall} from './world.js'
 import {PI,TAU} from './data.js'
-import {glass,arch} from './architecture.js'
+import {arch} from './architecture.js'
 const white='#f1f0e9',edge='#c1bdb6',mid='#847f77',iron='#576561'
 export function cooling(x,y,z,a=0){
  at(x,z,a,()=>{
@@ -13,20 +13,29 @@ export function cooling(x,y,z,a=0){
   beam([.39,y-.14,-.129],[.617,y-.275,-.179],.027,'#ece4d4')
  })
 }
-function upperWindow(x,y,z,w,h=1.953,back=false){
- let r=w/2
- at(x,z,back?PI:0,()=>{
-  box(0,y-.191,0,w,h-.37,.097,'#aac3ce','glass')
-  for(let i=0;i<14;i++){
-   let a=i*PI/14,b=a+PI/14
-   face([[0,y+.421,.046],[Math.cos(a)*r,y+.421+Math.sin(a)*.982,.046],[Math.cos(b)*r,y+.421+Math.sin(b)*.982,.046]],'#5f727d')
-   beam([Math.cos(a)*r,y+.421+Math.sin(a)*.982,.071],[Math.cos(b)*r,y+.421+Math.sin(b)*.982,.071],.04,mid,'metal',6)
+function upperWindow(x,y,z,w,H){
+ const r=w/2,h=y+2.292,t=y+1.065
+ at(x,z,0,()=>{
+  for(let k of [-1,1])box(k*(1.687+r)/2,y+H/2,0,1.687-r,H,.324,white,'cream')
+  box(0,y+.533,0,w,1.066,.324,white,'cream')
+  arch(0,0,r,h,y+H,.324,white,'cream',.046)
+  face([[-r,t,.097],[-r,h,.097],[r,h,.097],[r,t,.097]],'#4e8db0','clearPane')
+  for(let i=0;i<20;i++){
+   const pt=a=>[Math.cos(a)*r,h+Math.sin(a)*r,.097]
+   const a=pt(i*PI/20),b=pt((i+1)*PI/20)
+   face([[0,h,.097],a,b],'#4e8db0','clearPane')
+   beam(a,b,.04,mid,'metal',6)
   }
-  for(let j of [-1,1])box(j*r,y-.34,.08,.068,1.66,.051,iron)
-  box(0,y+.421,.082,w,.065,.061,iron)
-  box(0,y-.226,.082,w,.056,.067,iron)
-  box(0,y+.099,.082,.064,2.568,.066,iron)
-  for(let j of [-1,1])box(j*r*.52,y-.33,.084,.054,1.514,.061,iron)
+  for(let j=-2;j<=2;j++)box(j*r/2,(t+h)/2,.112,.046,h-t,.065,iron)
+  for(const v of [t,t+.357,t+.716,h])box(0,v,.113,w,.045,.071,iron)
+  for(let j=1;j<8;j++){
+   const a=PI*j/8
+   beam([0,h,.13],[Math.cos(a)*r,h+Math.sin(a)*r,.13],.015,'#a7afae','metal',6)
+  }
+  for(let j=0;j<12;j++){
+   const pt=a=>[Math.cos(a)*r*.57,h+Math.sin(a)*r*.57,.133]
+   beam(pt(PI*j/12),pt(PI*(j+1)/12),.018,'#a7afae','metal',6)
+  }
  })
 }
 export function guangRear(b){
@@ -52,14 +61,19 @@ export function guangRear(b){
   }
  }
  for(let s of b.stairs){
-  box(s.x,b.y(2.5),z-.066,3.587,b.n*b.H-.088,.649,white,'cream')
-  for(let f=0;f<4;f++)glass(s.x,b.y(f+.5)+1.587,z-.407,2.013,1.893,PI)
   for(let dx of [-1,1]){
-   box(s.x+dx*1.613,b.y(2.49),z-.447,.214,b.n*b.H-.186,.222,edge)
+   box(s.x+dx*1.702,b.y(2.49),z-.447,.214,b.n*b.H-.186,.222,edge)
    cyl(s.x+dx*1.931,b.y(2.49),z-.299,.068,b.n*b.H-.136,mid,'metal',.068,8)
   }
-  box(s.x,1.317,z-.431,2.76,2.519,.123,'#475655','glass')
-  for(let dx of [-1,0,1])box(s.x+dx*1.362,1.32,z-.514,.075,2.59,.077,iron)
+  // 球场侧的两扇玻璃门靠边敞开，门洞正中和转台下方连通。
+  box(s.x,2.39,z-.514,3.396,.129,.095,iron)
+  for(const k of [-1,1]){
+   const hinge=s.x+k*1.678
+   box(s.x+k*1.66,1.24,z-.514,.082,2.39,.077,iron)
+   box(hinge,1.25,z+.17,.071,2.19,1.27,'#97adae','glass')
+   for(const v of [-.47,.81])box(hinge,1.25,z+v,.084,2.21,.063,iron)
+   for(const v of [.17,1.11,2.335])box(hinge,v,z+.17,.091,.067,1.31,iron)
+  }
   // 北门的半圆雨棚只向球场一侧悬挑，楼梯平台一侧没有穿墙的圆盘。
   for(let j=0;j<16;j++){
    let a=j*PI/16,b=(j+1)*PI/16
@@ -75,53 +89,44 @@ export function liDetails(b){
  let x=b.x,z=b.F,y=b.y(4)
  for(let j=-2;j<=2;j++){
   let u=x+j*3.374
-  box(u,y+1.782,z+.183,3.385,3.775,.324,white,'cream')
-  upperWindow(u,y+1.967,z+.367,2.113)
-  if(Math.abs(j)===2){
-   box(u,y-1.903,z+.178,3.383,3.746,.322,white,'cream')
-   upperWindow(u,y-1.805,z+.369,2.107)
-
-  }
+  upperWindow(u,y,z+.183,2.113,b.H)
+  if(Math.abs(j)===2)upperWindow(u,y-b.H,z+.183,2.107,b.H)
  }
  for(let s of [-1,1]){
-  for(let f=1;f<4;f++){
-   let u=b.stairs[s>0?1:0].x,n=b.N-1.154
-   box(u,b.y(f)+1.937,n,2.332,2.28,.054,'#7c92b0','glass')
-   for(let j of [-1,0,1])box(u+1.166*j,b.y(f)+1.937,n-.043,.077,2.363,.077,white)
-   box(u,b.y(f)+2.487,n-.044,2.341,.082,.087,white)
-   for(let j of [-1,1]){
-    let dx=u+j*1.44
-    box(dx,b.y(f)+1.926,n+.263,.862,2.255,.133,'#7c95b5','glass',j*.82)
-    box(dx,b.y(f)+.477,n+.269,.91,1.02,.174,white,'cream',j*.82)
-    box(dx,b.y(f)+3.383,n+.261,.91,.712,.178,white,'cream',j*.82)
-   }
-  }
   let a=x+s*1.683
   box(a,1.027,b.front+.375,.38,1.75,.445,'#777773')
   box(a,1.827,b.N-.097,.487,3.39,.305,white,'cream')
   box(a,.663,b.N-.097,.498,1.087,.318,'#77797a')
-  for(let j=0;j<6;j++)box(x+s*(4.46+j*.29),1.734,b.N-1.003,.028,1.176,.074,'#4e5c5f')
-  box(x+s*5.182,1.741,b.N-1,1.753,1.234,.027,'#627779','glass')
-  box(x+s*5.664,.709,b.N-.464,3.329,1.399,1.139,'#777674')
+  const stair=b.stairs[s>0?1:0],gate=stair.entry,p=stair.x+s*.55,n=b.N-1
+  for(let j=0;j<6;j++)box(p+s*(j-2.5)*.29,1.734,b.N-1.003,.028,1.176,.074,'#4e5c5f')
+  face([[p-.9,1.393,n],[p-.9,2.514,n],[p+.9,2.514,n],[p+.9,1.393,n]],'#7598a3','clearPane')
+  box(p,.709,b.N-.464,2.53,1.399,1.139,'#777674')
+  for(let k of [-1,1])box(gate.pass+k*.54,1.35,b.N-1.056,.075,2.36,.123,iron)
+  box(gate.pass,2.455,b.N-1.05,1.148,.119,.129,iron)
   box(x+s*1.683,1.848,b.front+.607,.35,.674,.051,s===1?'#467d83':'#335579')
   for(let j=0;j<4;j++)box(x+s*1.683,2.058-j*.127,b.front+.637,.289,.017,.013,'#d9d9c8')
  }
  cooling(x+2.396,4.722,b.N-.394,PI)
- cooling(x+4.994,4.359,z+.811)
- beam([x+5.634,4.368,z+.897],[x+5.634,.198,z+.897],.058,edge)
+ z=b.lobby.porch.front-.494
+ cooling(x+5.994,4.359,z+.811)
+ beam([x+6.634,4.368,z+.897],[x+6.634,.198,z+.897],.058,edge)
  // 3410 中东墙的配电箱和遮雨板紧靠落水管，入口中间保持净空。
- box(x+5.057,3.757,z+.688,1.612,.125,.934,mid,'metal')
+ box(x+6.057,3.757,z+.688,1.612,.125,.934,mid,'metal')
  for(const offset of [-.31,.31]){
-  const u=x+5.05+offset
+  const u=x+6.05+offset
   box(u,2.56,z+.632,.587,1.063,.322,'#b5bcbb','metal')
   box(u,2.54,z+.8,.539,.949,.035,'#e6e6dc','metal')
   box(u+.163,2.54,z+.833,.047,.133,.041,iron,'metal')
+  const hazard=(r,depth,c)=>face([[u,2.689+r,z+depth],[u-r,2.689-r*.74,z+depth],[u+r,2.689-r*.74,z+depth]],c)
+  hazard(.192,.823,'#1a2a31');hazard(.142,.827,'#f4cf48')
+  box(u,2.714,z+.83,.033,.107,.013,'#192432')
+  box(u,2.624,z+.83,.033,.027,.013,'#192432')
   for(let i=0;i<3;i++)box(u,2.171+i*.055,z+.827,.302,.014,.015,mid)
   beam([u,2.04,z+.559],[u,.167,z+.559],.039,iron,'metal')
  }
- box(x+5.046,3.165,z+.762,1.412,.098,.698,'#608c88','metal')
- beam([x+4.673,4.32,z+.86],[x+3.32,4.32,z+.553],.03,iron,'metal')
- beam([x+3.32,4.32,z+.553],[x+4.112,3.69,z+.551],.032,iron,'metal')
+ box(x+6.046,3.165,z+.762,1.412,.098,.698,'#608c88','metal')
+ beam([x+5.673,4.32,z+.86],[x+4.32,4.32,z+.553],.03,iron,'metal')
+ beam([x+4.32,4.32,z+.553],[x+5.112,3.69,z+.551],.032,iron,'metal')
  box(x,3.581,b.N-.183,.182,.144,.317,white)
  box(x,3.579,b.N-.349,.137,.085,.029,iron)
 }

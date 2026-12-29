@@ -1,3 +1,5 @@
+import {wrongSide} from './washroomPlan.js'
+import {ceremonyBlocked} from './ceremonyPlan.js'
 import {PI,TAU,clamp,inside,ground,len,rng,oldWalkEdge} from './data.js'
 import {oldHalls} from './dimensions.js'
 export let W
@@ -70,7 +72,9 @@ export function face(pts,col,mat='flat',uv=null) {
 }
 export function sign(t,x,y,z,w,h,col='#e9c982',bg='',a=0,font='kai',vertical=false,horizontal=false) {
  if(!W.render)return
- W.signs.push({t,p:loc(x,y,z),w,h,col,bg,a:a+W.a,font,vertical,horizontal,part:W.part})
+ const entry={t,p:loc(x,y,z),w,h,col,bg,a:a+W.a,font,vertical,horizontal,part:W.part}
+ W.signs.push(entry)
+ return entry
 }
 // 校徽与校旗共享图样，直径和旋转角按实物分别设置。
 export function medallion(x,y,z,diameter,angle=0,gilt=false){
@@ -108,8 +112,22 @@ export function zone(id,x,z,w,d,h){
 }
 // 楼体范围包含后窗凸出部分。树干位置固定，只修到碰墙的一侧。
 export function envelopes(w){
- const areas=(w.buildings||[]).map(b=>[b.left-.44,b.right+.44,b.N-(b.id==='li'?1.46:.43),b.F+.61,b.H*b.n+1])
+ const areas=(w.buildings||[]).filter(b=>!b.interior).map(b=>[b.left-.44,b.right+.44,b.N-(b.id==='li'?1.46:.43),b.F+.61,b.H*b.n+1])
+ for(const b of w.buildings||[])if(b.lobby){
+  const p=b.lobby.porch
+  areas.push([b.x-p.half-.32,b.x+p.half+.32,b.F,b.lobby.porch.front+.64,b.y(2)+1.5])
+ }
+ for(const b of w.buildings||[])if(b.terrace){
+  const t=b.terrace
+  areas.push([t.left-.3,t.right+.3,b.F,t.front+.3,b.y(t.last+1)+.1])
+ }
  if(w.data.id==='old')for(const b of Object.values(oldHalls))areas.push([b.x-b.width/2-.44,b.x+b.width/2+.44,b.z-b.depth/2-.6,b.z+b.depth/2+.6,b.H*b.floors+1])
+ // 旗杆上方须留出净空。树冠可以遮住花坛，不能穿过旗面和旗绳。
+ const flags=w.zones.find(z=>z.id==='flags')
+ if(flags&&w.data.id==='old'){
+  const [x,,z]=flags.p
+  areas.push([x-2.1,x+2.1,z-2.38,z+2.38,flags.h])
+ }
  return areas
 }
 function trimPlants(w){
@@ -146,7 +164,7 @@ function trimPlants(w){
 }
 class World {
  constructor(c) {
-  this.data=c; this.rand=rng(c.id==='old'?821053:73928);this.batches={};this.faces={};this.plan=[];this.signs=[];this.zones=[];this.spatial={};this.obs=[];this.steps=[];this.shades=[];this.flags=[];this.badges=[];this.flares=[];this.trees=[];this.drawings=[];this.render=true
+  this.data=c; this.rand=rng(c.id==='old'?821053:73928);this.batches={};this.faces={};this.plan=[];this.signs=[];this.zones=[];this.spatial={};this.obs=[];this.steps=[];this.shades=[];this.flags=[];this.badges=[];this.flares=[];this.trees=[];this.benches=[];this.drawings=[];this.render=true
   this.a=this.ox=this.oy=this.oz=this.s=0;this.c=1;this.pool=null
   this.bounds=c.bounds.slice();this.edge=c.edge.map(p=>p.slice())
   if(c.id==='old') {
@@ -186,8 +204,9 @@ class World {
    if(Math.abs(u)<=s.w/2&&Math.abs(v)<=s.d/2)h=Math.max(h,s.low+(s.high-s.low)*(.5-(s.axis?u/s.w:v/s.d)))
   }return h
  }
- solid(x,z,r=.4,margin=0) {
-  if(this.celebration&&x>=189){
+ solid(x,z,r=.4,margin=0,landing=null) {
+  if(this.celebration&&this.data.id==='new'&&ceremonyBlocked(x,z,r))return true
+  if(this.celebration&&this.data.id==='old'&&x>=189){
     if(x>=191.78-r&&x<=192.47+r&&Math.abs(Math.abs(z+9)-4.58)<.83+r)return true
     if(x>=193.11-r&&x<=194.068+r&&Math.abs(z+18)<3.56+r)return true
     if(x>=191.635-r&&x<=192.57+r&&Math.abs(z+35.377)<11.399+r)return true
@@ -197,10 +216,14 @@ class World {
   for(let o of list) {
    let dx=x-o.x,dz=z-o.z,u=Math.abs(dx*o.c-dz*o.s)-o.w,v=Math.abs(dx*o.s+dz*o.c)-o.d
    if(u>=r||v>=r)continue
-   if((u<=0||v<=0||u*u+v*v<r*r)&&(!margin||o.h>margin))return true
+   if(u>0&&v>0&&u*u+v*v>=r*r)continue
+   if(landing){
+    if(o.h>landing.feet+.00001||o.h>landing.ground+.7)return true
+    landing.top=Math.max(landing.top,o.h)
+   }else if(!margin||o.h>margin)return true
   }return false
  }
- walk(x,z,r=.4) {return inside(this.edge,x,z)&&!this.solid(x,z,r)}
+ walk(x,z,r=.4,landing=null) {return !wrongSide(this,x,z)&&inside(this.edge,x,z)&&!this.solid(x,z,r,0,landing)}
  safe(x,z,limit=12,r=.43) {
   if(this.walk(x,z,r))return [x,z]
   for(let d=.4;d<=limit;d+=.35)for(let a=0;a<TAU;a+=.45/d){

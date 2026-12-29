@@ -145,7 +145,10 @@ dialog::backdrop{background:#142d2a6e;backdrop-filter:blur(5px)}
 #picked .actions{margin-top:11px}
 #picked button{min-width:61px;padding:0 8px}
 #about[open]{display:flex;flex-direction:column;width:min(570px,93vw);max-height:min(84dvh,762px);height:auto}
-#about h2{font:700 20px var(--song)}
+#about h2{display:flex;align-items:center;font:700 20px var(--song);gap:0}
+#about .windowTop .schoolInk{width:clamp(138px,42vw,185px)}
+#about .windowTop small{margin-left:15px;padding-left:14px;color:#51695f;font:500 14px/1.5 system-ui,sans-serif;letter-spacing:.06em;border-left:1px solid #144c4333}
+@media(max-width:470px){#about .windowTop small{display:none}}
 #pages{padding:0 23px;border-bottom:1px solid #dfe5de;display:flex;gap:25px}
 #pages button{font-size:13px;height:41px;border-radius:0;color:var(--dim);border-bottom:2px solid transparent}
 #pages button[aria-pressed=true]{color:var(--green);border-color:var(--green)}
@@ -163,7 +166,14 @@ kbd{background:#f2f5ef;color:#25463b;border:1px solid #d2ded4;box-shadow:0 1px 0
 #loading{background:radial-gradient(ellipse at 50% 40%,#fcfdf7,#e6f1eb)}
 #loading .progress b{background:#3dabaa}
 @media(max-width:368px){#about .manualBadge{height:1.25em;width:1.25em;margin-right:.33em}}
-#loading h1{font-size:30px;margin:0 0 16px;letter-spacing:.2em;text-indent:.2em}
+#loading h1{margin:0 0 20px}
+#loading .schoolInk{width:min(382px,80vw,89vh)}
+#loading.quick .schoolInk{width:min(294px,74vw,64vh)}
+.logotype .schoolInk{width:166px}
+@media(max-width:880px),(max-height:640px){.logotype .schoolInk{width:139px}}
+@media(max-width:715px){.logotype .schoolInk{width:clamp(97px,48vw - 64px,139px)}}
+@media(max-width:389px){#utilities #time span{display:none}}
+@media(max-width:370px){.logotype .schoolInk{width:clamp(95px,48vw - 50px,124px)}}
 #loadText{color:#567368;letter-spacing:.1em;font-size:13px}
 .progress{background:#dbe6da;margin-top:20px;width:140px;height:3px;border-radius:2px;overflow:hidden}
 .progress b{display:block;width:57px;height:3px;background:#337d69;border-radius:2px;animation:slide 1.06s ease-in-out alternate infinite}
@@ -174,7 +184,7 @@ kbd{background:#f2f5ef;color:#25463b;border:1px solid #d2ded4;box-shadow:0 1px 0
 .no3d #bar button:not(#places),.no3d #rail,.no3d #utilities button:not(#help),.no3d #utilities .divider,.no3d #mini,.no3d #picked .actions,.no3d #pins{display:none}
 .no3d #hint{white-space:normal;text-align:center}
 .no3d #view{cursor:pointer}
-noscript{position:fixed;inset:25%;z-index:99;background:white;padding:32px}
+noscript{position:fixed;bottom:7vh;left:5%;width:90%;z-index:99;text-align:center;padding:10px;font-size:14px;color:#3a5d52}
 @media (hover:hover){
  button:hover{background-color:#e5eee8}
  button.primary:hover,#switcher button[aria-pressed=true]:hover,.actions .primary:hover{background:#0a493e}

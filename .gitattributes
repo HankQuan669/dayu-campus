@@ -1,9 +1,10 @@
 * text=auto eol=lf
+*.cmd text eol=crlf
 docs/*.html -text -diff
-preview/*.html -text -diff
 docs/channel.json -text
 *.png binary
 *.jpg binary
 *.pdf binary
 *.webp binary
 *.mp4 binary
+docs/mobile/*.bin binary

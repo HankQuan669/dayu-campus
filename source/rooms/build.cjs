@@ -4,7 +4,7 @@ process.chdir(__dirname)
 const OUT=path.resolve('../../outputs'),dir=path.join(OUT,'房间编号图')
 const read=p=>fs.readFileSync(p,'utf8')
 const channel=JSON.parse(read('../release/channel.json'))
-const url='https://'+channel.owner.toLowerCase()+'.github.io/'+channel.repo+'/rooms.html'
+const url='https://'+(channel.siteOwner||channel.owner).toLowerCase()+'.github.io/'+channel.repo+'/rooms.html'
 const pack=(key,options={})=>esbuild.buildSync({absWorkingDir:__dirname,entryPoints:[key],write:false,bundle:true,charset:'utf8',target:'es2020',legalComments:'none',...options}).outputFiles[0].text
 function get(what){
  let module={exports:{}}
@@ -63,7 +63,7 @@ async function paper(){
     const cards=sections.filter(b=>keys.includes(b.code))
     await page.setContent(html(summary(cards,code(keys[0]),[title,sub])))
     await page.evaluate(()=>document.fonts.ready)
-    const overflow=await page.locator('.frontCell').evaluateAll(ns=>ns.filter(p=>{let r=p.querySelector('.plaque').getBBox(),b=p.querySelector('text').getBBox();return b.x<r.x||b.x+b.width>r.x+r.width}).map(p=>p.dataset.id))
+    const overflow=await page.locator('.frontCell').evaluateAll(ns=>ns.filter(p=>{const r=p.querySelector('.plaque').getBBox();return Array.from(p.querySelectorAll('text')).some(t=>{const b=t.getBBox();return b.x<r.x||b.x+b.width>r.x+r.width})}).map(p=>p.dataset.id))
     if(overflow.length)throw Error('过宽 '+overflow.slice(0,10))
     console.log(name,await page.locator('.summary').boundingBox())
     await page.locator('.summary').screenshot({path:path.join(dir,name),scale:'device'})

@@ -1,0 +1,219 @@
+/* 信箱在门卫室和校门台阶旁。三处信箱收发同一批寄语。 */
+#ui #moments #campusBoard{
+ position:fixed;right:var(--right);top:inherit;min-width:max-content;width:auto;height:39px;
+ padding:0 14px;gap:0;font-size:13px;letter-spacing:.04em;color:#0d584b;border-radius:22px
+}
+#campusBoard i{margin-right:7px}
+#campusBoard i svg{width:19px;height:19px}
+#ui #moments #campusBoard:hover,#manual .campusLinks #postOfficeLink:hover{background:#dcf7e9;color:#095146}
+#manual .campusLinks #postOfficeLink{padding:8px 11px;background:#18594e;color:white;font-size:13px;border-radius:12px}
+#boxTap{top:0;left:0;background:#0f594ff2;border:1px solid #fbf3ce96;box-shadow:0 3px 12px #092c263d;
+ font:600 13px var(--ui);border-radius:40px;min-height:35px;color:#fff9dd;gap:6px;padding:6px 12px}
+body:has(#postOffice[open]) #boxTap{display:none}
+#boxTap:after{content:"";position:absolute;top:100%;left:50%;width:1px;height:15px;background:#fff6db}
+#boxTap kbd{font:600 11px var(--ui);border:1px solid #fff9dd87;border-radius:4px;padding:1px 4px}
+#boxTap i svg{width:17px;height:17px}
+#postOffice{
+ --line:#87b3a880;--ink:#194a41;--soft:#566b61;--faint:#e3eee9;
+ position:fixed;width:min(686px,94vw);max-height:calc(100dvh - max(32px,env(safe-area-inset-top) + env(safe-area-inset-bottom) + 14px));
+ max-width:none;outline:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
+ border:1px solid #fff8e4;box-shadow:0 17px 54px #052c2654;
+ background:linear-gradient(115deg,#fffef8 28%,#faf7ec);color:var(--ink);border-radius:15px;font:14px/1.55 var(--ui)
+}
+#postOffice[open]{animation:deskIntro .32s ease-out}
+@keyframes deskIntro{from{opacity:0;transform:translateY(12px) rotate(-.45deg)}to{opacity:1;transform:none}}
+#postOffice::backdrop{background:#1a2b2880;backdrop-filter:blur(8px)}
+#postOffice a{color:#0c655c;text-decoration:underline;text-underline-offset:3px}
+#postOffice button,#postOffice .primary{min-height:39px;font-size:14px;font-weight:600;padding:8px 16px;border-radius:8px}
+#postOffice button:not(.primary):hover{background:var(--faint)}
+#postOffice .primary{display:inline-flex;align-items:center;justify-content:center;background:#10594e;color:#fffdf2;text-decoration:none}
+#postOffice .primary:hover{background:#09473e}
+#postOffice .deskHead{
+ position:sticky;top:0;background:#f6f4e9;border-bottom:1px solid #c5d4ca;z-index:2;
+ display:flex;align-items:center;justify-content:space-between;padding:10px 19px;gap:8px
+}
+#postOffice .deskHead nav{display:flex;align-items:center;gap:4px}
+#postOffice .deskHead #myLetters[hidden]{display:none}
+@media(max-width:475px){
+ #postOffice .deskHead:has(#myLetters:not([hidden])){padding-inline:7px;gap:3px}
+ #postOffice .deskHead nav:has(#myLetters:not([hidden])){flex:1;display:grid;grid-template-columns:3fr 4fr 4fr 3fr;gap:1px}
+ #postOffice .deskHead nav:has(#myLetters:not([hidden])) button{padding:6px 2px;font-size:clamp(12px,3.5vw,14px);white-space:nowrap;letter-spacing:0}
+ #postOffice .deskHead nav:has(#myLetters:not([hidden])) svg{display:none}
+}
+#postOffice .deskHead nav button{padding-inline:18px;color:#475f56;gap:6px;border-radius:25px}
+#postOffice .deskHead nav button[aria-pressed=true]{background:#154f46;color:#fffef9}
+#postOffice #closeDesk{padding:0;flex:none;width:38px;height:38px;min-height:0;border-radius:50%;font:400 26px/1 var(--ui)}
+#letterSheet{padding:0 clamp(19px,4.7vw,45px) 15px;text-align:left}
+#letterSheet p{margin:0}
+.letterhead{position:relative;display:flex;align-items:center;gap:13px;padding:23px 0 19px;margin-bottom:19px;
+ border-bottom:3px double #609389a3}
+.letterhead>svg:first-child{width:56px;height:56px}
+.letterhead>div{max-width:calc(100% - 172px)}
+.letterhead em.schoolInk{width:193px}
+#letterWhere{display:block;color:#62756a;font-size:12px;letter-spacing:.065em;margin-top:5px;font-weight:500}
+.letterhead .gateStamp{position:absolute;width:102px;height:77px;right:0;top:10px;opacity:.8;color:#a44936;transform:rotate(12deg)}
+#letterSheet .letterSalute{display:block;margin-bottom:6px;color:#154c43;font:600 18px/1.6 var(--song);letter-spacing:.075em}
+#postOffice input,#postOffice textarea{appearance:none;outline:none;padding:0;width:100%;border:0;box-shadow:none;border-radius:0;background:none;color:#203f39;user-select:text;font:inherit}
+#postOffice #noteBody,#postOffice .ruledText{
+ --rh:33px;color:#233934;font:500 17px/var(--rh) var(--song);letter-spacing:.04em;overflow-wrap:anywhere;white-space:pre-wrap;
+ display:block;background:repeating-linear-gradient(transparent 0 calc(var(--rh) - 1px),var(--line) calc(var(--rh) - 1px) var(--rh));
+ min-height:calc(var(--rh) * 6);width:100%;resize:vertical;scrollbar-width:thin;user-select:text
+}
+#postOffice #noteBody{height:calc(var(--rh) * 6);max-height:55dvh}
+#postOffice :is(input,textarea)::placeholder{color:#748379}
+#postOffice #noteBody:focus{--line:#659b90}
+#postOffice .postmarkRow,#postOffice .writeBottom,.deskSubhead,.readerTools{display:flex;justify-content:space-between;gap:12px;align-items:center}
+#postOffice .postmarkRow{font-size:12px;color:#6d7d73;margin:9px 0 15px}
+#noteLength{white-space:nowrap;font-family:Georgia,serif;letter-spacing:.07em;font-size:14px}
+.sender{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.sender label{display:flex;align-items:center;gap:12px;white-space:nowrap;font-size:14px;font-weight:600}
+#postOffice .sender input{border-bottom:1px solid #65847790;padding:5px 4px 7px;min-width:0;font-weight:400;font-size:15px}
+#postOffice .sender input:focus{border-color:#185c52}
+#postOffice .allowPost{font:13px/1.6 var(--ui);margin:20px 0 14px;color:#344e43}
+#postOffice .sendChoices{display:flex;align-items:center;gap:8px;flex:none}
+#postOffice #letterSpare{min-height:44px;padding:0 14px;background:#fffdf5;color:#175147;border:1px solid #17514777}
+#postOffice #letterForm .sendChoices button{min-height:44px}
+#letterSheet #noteError{color:#9a2d1c;margin-bottom:10px;font-weight:600}
+#postOffice .writeBottom{color:var(--soft);font-size:13px;flex-wrap:wrap}
+#postOffice .sendChoices{margin-left:auto}
+#postOffice #letterSeal{height:43px;padding:0 24px;letter-spacing:.04em}
+#postOffice #letterSheet .noteAuthor{text-align:right;overflow-wrap:anywhere;font:600 15px/1.6 var(--song);color:#244a42;margin-top:15px}
+#postOffice .deskSubhead{margin:0 0 12px}
+.deskSubhead h3{font:700 19px/1.4 var(--song);margin:0;color:#175147}
+#postOffice .deskSubhead button{color:#19594e;border:1px solid #28635849}
+#postOffice .readerTools button:not(.primary){background:#e3eee6}
+#letterSheet #findLetter{padding:9px 13px;margin-bottom:12px;border:1px solid var(--line);border-radius:9px;background:#fffef7;font-size:15px}
+#letterSheet #findLetter:focus{border-color:#397568}
+#letterIndex{border-top:1px solid var(--line)}
+#letterSheet #letterIndex button{display:grid;width:100%;min-width:0;text-align:left;justify-content:stretch;
+ white-space:normal;overflow-wrap:anywhere;gap:7px;font-weight:400;border-bottom:1px solid var(--line);padding:16px 8px;border-radius:0;line-height:1.45}
+#letterIndex button div{display:flex;justify-content:space-between;gap:12px;align-items:center}
+#letterIndex time,#letterIndex small{font-size:12px;color:var(--soft)}
+#letterIndex time{white-space:nowrap;font-family:Georgia,serif;letter-spacing:.06em}
+#letterIndex button span{display:-webkit-box;color:#31443c;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+#letterIndex .emptyDesk{font:17px/1.6 var(--song);text-align:center;margin:32px auto 8px}
+#postOffice .readerTools{justify-content:center;margin:20px auto 10px}
+#letterSheet #readState,.deskFoot{font-size:12px;color:var(--soft);text-align:center;letter-spacing:.015em}
+#letterSheet #readState{padding:8px 0}
+.deskFoot{border-top:1px dashed var(--line);padding-top:13px;margin-top:16px}
+@media(prefers-reduced-motion:reduce){#postOffice[open]{animation:none}}
+@media(max-width:715px) and (min-height:541px){
+ #ui #moments #campusBoard{position:static;min-width:49px;font-size:12px;padding:0 8px;height:38px}
+ #ui #moments #campusBoard :is(i,span){display:none}
+ #ui #moments{gap:4px}
+ #ui #moments button:not(#campusBoard){width:36px}
+ #ui #switcher button{min-width:clamp(46px,16vw,70px)}
+}
+@media(max-width:380px) and (min-height:541px){
+ #ui #moments{gap:3px}
+ #ui #moments button:not(#campusBoard){width:33px}
+ #ui #moments #campusBoard{min-width:43px;height:35px;padding:0 6px}
+ #ui #switcher button{min-width:clamp(44px,calc(50vw - 113px),63px);font-size:12px;padding:0}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #ui #moments #campusBoard{height:34px;font-size:12px;padding:0 10px}
+ #ui #moments #campusBoard i{margin-right:5px}
+}
+@media(max-width:715px),(max-height:540px){
+ #boxTap kbd{display:none}
+ #boxTap{font-size:12px;padding:5px 9px;min-height:33px}
+ #postOffice{width:min(586px,96vw);max-height:calc(100dvh - max(14px,env(safe-area-inset-top) + env(safe-area-inset-bottom)));border-radius:13px}
+ #postOffice .deskHead{padding:8px 12px}
+ #postOffice button,#postOffice .primary{font-size:13px;padding:7px 12px}
+ #postOffice .deskHead nav button{padding:8px 12px;font-size:13px;gap:5px;min-height:36px}
+ #postOffice #closeDesk{width:33px;height:33px}
+ #letterSheet{padding:0 19px 14px}
+ .letterhead{gap:8px;margin-bottom:14px;padding:18px 0 15px}
+ .letterhead>div{max-width:calc(100% - 125px)}
+ .letterhead>svg:first-child{width:44px;height:44px}
+ .letterhead em.schoolInk{width:min(152px,44vw)}
+ .letterhead .gateStamp{width:71px;height:61px;top:10px}
+ #letterWhere{font-size:11px}
+ #letterSheet .letterSalute{font-size:16px}
+ #postOffice #noteBody,#postOffice .ruledText{--rh:29px;font-size:16px;min-height:calc(var(--rh) * 5)}
+ #postOffice .postmarkRow{font-size:11px;margin:7px 0 10px}
+ #noteLength{font-size:12px}
+ .sender{gap:12px}
+ .sender label{font-size:13px;gap:5px}
+ #postOffice .sender input{font-size:16px;padding-inline:0}
+ #postOffice .sender input::placeholder{font-size:12px}
+ #postOffice .allowPost{font-size:12px;line-height:1.6;margin:14px 0}
+ #postOffice .writeBottom{font-size:11.5px}
+ #postOffice #letterSeal{padding:0 17px;height:40px}
+ .deskFoot{margin-top:14px;padding-top:10px;font-size:11px}
+ #letterSheet #findLetter{font-size:16px}
+}
+@media(max-width:369px){
+ #postOffice .deskHead{gap:2px;padding-inline:7px}
+ #postOffice .deskHead nav{gap:0}
+ #postOffice .deskHead nav button{font-size:12px;padding:8px 9px}
+ #letterSheet{padding-inline:14px}
+ #postOffice #letterSeal{padding:0 11px}
+ #postOffice .sender input::placeholder{font-size:11px}
+ .sender{gap:8px}
+ #postOffice #noteBody{height:calc(var(--rh) * 5)}
+}
+@media(max-height:540px){
+ #postOffice .deskHead{padding:5px 8px}
+ .letterhead{padding:9px 0;margin-bottom:10px}
+ .letterhead .gateStamp{top:3px}
+ #postOffice #noteBody{min-height:calc(var(--rh) * 3);height:calc(var(--rh) * 4)}
+}
+
+#letterSheet:has(#letterWrite:not([hidden]) [data-phase=ok]) .deskFoot{display:none}
+
+#mapMail{display:none}
+.no3d #mapMail{display:inline-flex;width:auto;flex:none;white-space:nowrap;align-items:center;gap:6px;background:#0d594b;color:white;font-size:14px;padding:9px 13px;border-radius:24px;margin-left:auto;margin-right:0}
+.no3d #mapMail svg{width:17px;height:17px}
+@media(max-width:390px){.no3d #mapMail{font-size:13px;padding:8px}.no3d #mapMail i{display:none}}
+
+@media(max-width:366px){.no3d #atlas .windowTop{gap:6px}.no3d #atlas .windowTop>div{flex-direction:column-reverse;gap:0}.no3d #atlas .windowTop h2{font-size:16px}}
+/* 与教室里的双人课桌同色。背景借用该校区相册的视角，虚焦只作用于卷面以外。 */
+#writingClassroom{display:none;position:fixed;inset:-22px;z-index:2147483646;pointer-events:none;background:#606352;overflow:hidden}
+#writingClassroom img{width:100%;height:100%;object-fit:cover;filter:blur(11px) saturate(.84) brightness(.87)}
+body:has(#postOffice[open] #letterWrite:not([hidden]) #letterForm:not([hidden])) #writingClassroom{display:block}
+#postOffice:has(#letterWrite:not([hidden]) #letterForm:not([hidden]))::backdrop{background:#19271e29;backdrop-filter:none}
+#postOffice:has(#letterWrite:not([hidden]) #letterForm:not([hidden])){
+ --greenInk:#183a33;--wood:#dfbb86;--soft:#463a2d;
+ border:3px solid #355783;border-bottom-width:5px;border-radius:15px;
+ box-shadow:0 0 0 1px #243c59,0 9px 0 -3px #20395b,0 25px 38px #21150669,inset 0 1px 2px 1px #fff5ce96;
+ background-color:var(--wood);
+ background-image:linear-gradient(105deg,#fff5d526,#f3c77409 45%,#7e482319),
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='495' height='356'%3E%3Cfilter id='g' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .23' numOctaves='4' seed='28' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .38 0 0 0 0 .19 0 0 0 0 .04 .6 .3 .1 0 -.34'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.52' filter='url(%23g)'/%3E%3C/svg%3E"),
+ repeating-linear-gradient(179.9deg,#fff2ca1c,#ffeac107 10px,#8a52220d 11px,#f3d4a000 18px,#a9713011 29px,#ffe9c122 43px);
+ scrollbar-color:#8868466e transparent;
+}
+#postOffice:has(#letterWrite:not([hidden]) #letterForm:not([hidden])) .deskHead{background:#fff9e9f7;border-color:#81542652;box-shadow:0 2px 6px #69381013}
+#postOffice:has(#letterWrite:not([hidden]) #letterForm:not([hidden])) .specialCover{border:1px solid #71532f44;background:#fff9eae8;box-shadow:0 1px 2px #5d3a1a22}
+#postOffice:has(#letterWrite:not([hidden]) #letterForm:not([hidden])) .specialCover:hover{background:#fffef8}
+#postOffice #letterForm .examPaper{box-shadow:inset 0 0 3px #fffef2b8,0 1px #e2dac5,0 2px #faf8ea,0 3px #c6b89e,1px 6px 8px #55391439,1px 12px 24px #59360e22}
+#postOffice #letterForm :is(.inputGuide,.gridHint,.allowPost,.gridWarning,.gridPrompt,.subjectField,#noteLength){color:#362d20}
+#postOffice #letterForm .gridTopic{font-weight:700;color:#2d3022}
+#postOffice #letterForm .subjectField input{border:1px solid #85623999;background:#fffef6ee}
+#postOffice #letterForm .subjectField input:focus{border-color:#174b3e}
+#postOffice #letterForm :is(.discardDraft,.failed,#noteLength.extraCount,.gridWarning){color:#80251b}
+#postOffice #letterForm .discardDraft:hover{background:none;color:#591108}
+#postOffice #letterForm .allowPost{margin:8px 0}
+#postOffice #letterForm .writeBottom{margin-top:8px}
+#postOffice #letterSheet:has(#letterWrite:not([hidden]) #letterForm:not([hidden])) .deskFoot{border-color:#75522666;color:#57402d}
+#postOffice #letterSheet:has(#letterWrite:not([hidden]) #letterForm:not([hidden])) .deskFoot a{color:#173c33}
+@media(min-width:950px){
+ #postOffice:has(#letterWrite:not([hidden]) #letterForm:not([hidden])){max-height:calc(100dvh - 20px)}
+ #postOffice #letterForm .examPaper{padding-block:9px 12px}
+ #postOffice #letterForm .manuscript .gridHint{font-size:13px}
+ #postOffice #letterForm .gridPrompt{column-gap:11px}
+}
+@media(max-width:620px){
+ #postOffice:has(#letterWrite:not([hidden]) #letterForm:not([hidden])){width:calc(100vw - 8px);border-width:2px}
+ #postOffice #letterForm .inputGuide{padding-inline:5px}
+}
+
+/* 以内嵌浏览器真正留给网页的高度为限，卷末和关闭按钮都能滑到。 */
+#postOffice{max-height:calc(100vh - 28px);max-height:calc(var(--mailViewport,100dvh) - max(24px,env(safe-area-inset-top) + env(safe-area-inset-bottom) + 12px))}
+#postOffice:has(#letterRead.excerpt:not([hidden])):not(:has(.campusNote:not([hidden]))) #approvedBy{padding-inline:8px}
+#letterSheet #readState:not([hidden]){margin:0 auto 10px;background:#e7f1eb;color:#285d51;border-radius:7px}
+#letterSheet #readState[hidden]{display:none}
+@media(max-height:700px){
+ #postOffice .deskHead{padding-block:5px}
+ #postOffice .authorNote .specialHead{padding:2px 0 4px}
+}

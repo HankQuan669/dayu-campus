@@ -30,7 +30,18 @@ async function run(){
   let path=v.startsWith('new')?'#new/main':v.startsWith('room')?'#A303':v.startsWith('walk')?'#old/east':''
   await page.goto(target+path,{timeout:85000,waitUntil:'commit'})
   await page.waitForFunction(f=>f?window.painted:window.entered,v.includes('fresh'),{timeout:60000})
-  if(v.includes('fresh'))await page.waitForFunction(()=>window.entered,null,{timeout:65000})
+  if(v.includes('fresh')){
+   await page.locator('#mailYearInput').fill('2023')
+   await page.locator('#mailName').fill('同学')
+   await page.evaluate(()=>performance.mark('typed'))
+   if(process.env.FINISH_VISIT){
+    await require('./people/sign.cjs')(page,'同学',2023,mobile)
+    await page.locator('#idNext').click()
+    await page.locator('[name=group]').fill('8')
+    await page.locator('#idNext').click();await page.locator('#idNext').click()
+    await page.waitForFunction(()=>window.entered,null,{timeout:65000})
+   }
+  }
   await page.waitForTimeout(700)
   console.log(v,await page.evaluate(()=>JSON.stringify({events:times,nav:Math.round(performance.getEntriesByType('navigation')[0].responseEnd),marks:performance.getEntriesByType('mark').map(x=>[x.name,Math.round(x.startTime)]),mb:Math.round(performance.memory.usedJSHeapSize/1048576)})))
   await ctx.close()

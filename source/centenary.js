@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {paper} from './materials.js'
-import {PI,TAU,flagCourt} from './data.js'
+import {PI,TAU,flagCourt,flagTrees} from './data.js'
 
 const v=p=>new T.Vector3(...p),up=new T.Vector3(0,1,0),axis=new T.Vector3(0,0,1)
 const kai='"STXingkai","KaiTi","STKaiti","Kaiti SC","Noto Serif SC",serif'
@@ -42,10 +42,10 @@ export function fair(g,seed){
  const silk=new T.MeshLambertMaterial({color:0xd3381f,emissive:0xf51203})
  const light=new T.MeshBasicMaterial({color:0xffffff}),emitted=[[clay,0,.259],[red,.11,.83],[silk,.08,.681],[brass,.13,.95]]
  let root=new T.Matrix4(),rotation=new T.Quaternion(),unit=new T.Quaternion()
- function at(x,z,a,fn){
+ function at(x,z,a,fn,scale=1,height=0){
   const prior=root,R=rotation
   const local=new T.Quaternion().setFromAxisAngle(up,a)
-  root=root.clone().multiply(new T.Matrix4().compose(v([x,0,z]),local,v([1,1,1])))
+  root=root.clone().multiply(new T.Matrix4().compose(v([x,height,z]),local,v([scale,scale,scale])))
   rotation=rotation.clone().multiply(local)
   fn()
   root=prior;rotation=R
@@ -54,7 +54,7 @@ export function fair(g,seed){
  function put(geo,material,col,p,scale,q=unit){
   const kind=geo.id+'|'+material.id
   if(!groups.has(kind))groups.set(kind,{geo,material,list:[]})
-  groups.get(kind).list.push([new T.Matrix4().compose(point(p),rotation.clone().multiply(q),v(scale)),new T.Color(col)])
+  groups.get(kind).list.push([new T.Matrix4().compose(v(p),q,v(scale)).premultiply(root),new T.Color(col)])
  }
  const block=(p,s,c,m=clay,q=unit)=>put(box,m,c,p,s,q)
  const ball=(p,s,c,m=clay)=>put(bulb,m,c,p,s)
@@ -66,7 +66,7 @@ export function fair(g,seed){
  }
  const glowP=[],glowS=[],glowC=[]
  function halo(p,r,col){
-   glowP.push(...point(p).toArray());glowS.push(r);glowC.push(...new T.Color(col).toArray())
+   glowP.push(...point(p).toArray());glowS.push(r*root.getMaxScaleOnAxis());glowC.push(...new T.Color(col).toArray())
  }
  function tube(a,b,r=.029,c=0xffbb63){
    line(a,b,r,c,light)
@@ -116,7 +116,7 @@ export function fair(g,seed){
    const m=new T.MeshBasicMaterial({map,transparent:true,alphaTest:.012,depthWrite:false})
    m.userData.free=true
    let node=new T.Mesh(new T.PlaneGeometry(w,h),m)
-   node.position.copy(point([x,y,z]));node.quaternion.copy(rotation)
+   node.position.copy(point([x,y,z]));node.quaternion.copy(rotation);node.scale.setScalar(root.getMaxScaleOnAxis())
    g.add(node);emitted.push([m,1,factor])
    return map
  }
@@ -201,7 +201,11 @@ export function fair(g,seed){
   })
  })
  // 面对旗台，左侧金色五瓣花，中央展开的书页，右侧镂空年号。
- at(flagCourt.x,flagCourt.z,PI,()=>{
+ const size=flagCourt.width/11.84
+ at(flagCourt.x,flagCourt.z,PI+flagCourt.angle,()=>{
+  at(0,.35,0,book,size,.545-.25*size)
+ })
+ function book(){
   block([0,.516,.98],[11.77,.544,1.57],0x982119,red)
   for(let i of [-1,1]){
    for(let j=2;j>=0;j--){
@@ -237,9 +241,8 @@ export function fair(g,seed){
    halo([x,.938,1.317],2.165,0xff8327)
    line([x,.88,1.587],[x,.94,1.484],.084,0xffea99,light)
   }
-  grove(-7.327,5.553,-1.66,3.79,4.483,33)
-  grove(7.604,5.448,-1.983,3.822,4.491,42)
- })
+ }
+ for(const [i,[x,z]] of flagTrees.entries())grove(x,4.76,z,3.91,3.98,i?42:33)
  // 环形水池的喷头按固定初速和重力算出抛物线。分段的水滴顺着弧线下落。
  let drops=[],flows=[],lengths=[]
  at(140,-10,PI/2,()=>{

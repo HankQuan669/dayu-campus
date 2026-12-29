@@ -50,7 +50,7 @@ export function survey({world,data,reference},canvas,choose){
    note('章　水',61,-144)
    if(!all||mode!=='whole'){
     note('篮球场',-118,-65)
-    note('灰砖堡',reference.brickHouse.x,reference.brickHouse.z,11)
+    note('烽火台',reference.brickHouse.x,reference.brickHouse.z,11)
     note('乒乓球区',-119,-157,11)
     note('看台舞台',-118,-191,11)
     note('老城墙',-39,-128,11)
@@ -61,6 +61,7 @@ export function survey({world,data,reference},canvas,choose){
   if(scale>1.85){
    const ft=reference.flagCourt
    note('升旗台',ft.x,ft.z+3,11)
+   if(scale>2.55)note('球场升旗台',reference.sportsFlag.x,reference.sportsFlag.z+3.6,11)
    note('金球',140,-11,11)
    note('古樟',-40,-34,11)
    note('大樟树',-73.32,-54.95,11)
@@ -78,6 +79,13 @@ export function survey({world,data,reference},canvas,choose){
    if(b.uncertain)g.setLineDash([3,3])
    g.stroke();g.setLineDash([])
    hits.push({b,cx:X(b.x),cz:Z(b.z),hw:Math.max(bw/2,9),hh:Math.max(bh/2,7)})
+   if(b.porch){
+    const p=b.porch,h=p.depth*scale,w=p.width*scale,l=X(p.x)-w/2,t=top+bh
+    g.fillStyle=k<0?'#e0e9d9':color
+    g.fillRect(l,t-1,w,h+1)
+    g.beginPath();g.moveTo(l,t);g.lineTo(l,t+h);g.lineTo(l+w,t+h);g.lineTo(l+w,t);g.stroke()
+    hits.push({b,cx:X(p.x),cz:Z(p.z),hw:w/2,hh:h/2})
+   }
   }
   const visible=m.edge*scale
   if(visible>.1){

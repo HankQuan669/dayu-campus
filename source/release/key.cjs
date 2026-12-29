@@ -23,7 +23,7 @@ function dpapi(bytes,encode){
   '$p=[Security.Cryptography.ProtectedData]::'+op+'($b,$null,[Security.Cryptography.DataProtectionScope]::CurrentUser)',
   '[Console]::Out.Write([Convert]::ToBase64String($p))'
  ].join(';')],{input:bytes.toString('base64'),encoding:'utf8',windowsHide:true})
- if(proc.status!==0||!proc.stdout)throw Error('Windows 当前用户无法访问签名密钥')
+ if(proc.status!==0||!proc.stdout)throw Error('Windows 当前用户无法访问本机密钥')
  return Buffer.from(proc.stdout.trim(),'base64')
 }
 function create(owner,repo){
@@ -73,4 +73,4 @@ if(require.main===module){
  else if(action==='restore')restore(...args)
  else throw Error('请指定 create、check、backup 或 restore')
 }
-module.exports={keyName,exportPublic,load}
+module.exports={keyName,exportPublic,load,dpapi}

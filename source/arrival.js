@@ -109,7 +109,14 @@ export function rostrum(){
     }
     block(x,3.128,.121,4.94,4)
   }
-  for(let i=0;i<6;i++){
+  const line=s<0?'文明其精神　野蛮其体魄':'发展体育运动　增强人民体质'
+  for(let i=0;i<line.length;i++){
+   if(line[i]==='　')continue
+   const p=x+(i-(line.length-1)/2)*26.5/line.length
+   box(p,8.076,-7.302,26.5/line.length-.046,1.515,.183,bright)
+   sign(line[i],p,8.076,-7.191,1.573,1.38,'#a12127','',0,'sans')
+  }
+  if(W.collect)for(let i=0;i<6;i++){
    let u=s*(22.553+5.236*i)
    cyl(u,4.282,3.6,.034,2.811,iron,'metal',.025,6)
    let c=['#e1cc35','#dc5637','#53a096','#ca588a','#d98541','#658eca'][i]
@@ -151,9 +158,11 @@ export function rostrum(){
   block(x,-6.268,.81,1.144,9.212)
  }
  // 运动会照片中的横幅与圆形校徽悬在后排立柱前。
+ if(W.collect){
  box(0,6.796,-5.638,30.751,1.425,.07,'#cf3027','silk')
  for(let y of [6.088,7.511])box(0,y,-5.598,30.779,.032,.032,red)
  sign('江西省大余中学第六十二届田径运动会',0,6.802,-5.581,28.631,1.127,'#ffcd55','',0,'sans')
+ }
  beam([0,8.764,-5.951],[0,8.764,-4.94],1.218,bright,'paint',52)
  medallion(0,8.764,-4.913,2.299)
  for(let j=0;j<5;j++){

@@ -1,0 +1,157 @@
+
+.postReply{padding:17px 18px;margin:14px 0 8px;color:#19483e;background:#e5f2eaa1;border-left:3px solid #317764;line-height:1.7;overflow-wrap:anywhere}
+.postReply h3{margin:0 0 .32em;font-size:1.19em;line-height:1.5;letter-spacing:.035em}
+.postReply p{margin:.34em 0}
+.postReceipt{user-select:all;letter-spacing:.014em;font:600 .98em ui-monospace,monospace;white-space:nowrap}
+.postReply a,.postBackup a{color:#176459;text-decoration:underline;text-underline-offset:3px}
+[data-phase=fail] .postReply{background:#fff0df;border-color:#b27542;color:#633d26}
+.postActions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:13px 0}
+.postBackup,.sentPaper{margin-top:15px;padding:13px 0 3px;border-top:1px dashed #28635849}
+.postBackup summary,.sentPaper summary{cursor:pointer;color:#19594e;line-height:1.7;font-weight:600}
+.postBackup p,.sentPaper p{line-height:1.7;margin-top:.65em}
+.postBackup textarea{width:100%;resize:vertical}
+#postOffice .postActions button:not(.primary){background:#e3eee6;color:#19594e}
+#postOffice .postActions button:not(.primary):hover{background:#d7ebdd}
+#postOffice .postBackup textarea{border:1px solid #b9cfc4;padding:7px;resize:none;font-size:12px}
+
+/* 校友来信的编者页与信箱共用，正文以纯文本排版。 */
+.campusLetters{scroll-margin-top:18px;min-width:0;margin:0 0 17px;--mailgreen:#13594f;--papertone:#fffef8}
+#deskLetters{scroll-margin-top:67px}
+.pinnedLetter .letterPin{flex:none;color:#994527}
+.pinnedLetter .meta time{margin-left:auto}
+#notes .pinnedLetter{display:grid;gap:10px;color:var(--ink);text-decoration:none;scroll-margin-top:72px}
+#notes .pinnedLetter .meta{display:flex;align-items:center;gap:10px}
+#notes .pinnedLetter>span{font:17px/1.8 var(--serif)}
+#notes .pinnedLetter:hover{border-color:#82a996}
+.campusNote{background:var(--papertone);margin-top:10px;border:1px solid #d5dbcc;border-radius:9px;padding:clamp(15px,3vw,34px);user-select:text;outline:none;color:#1b3632}
+#letterSheet .campusNote{padding:0 2px 10px;border:0;background:transparent}
+.specialHead,.specialEnd{display:flex;gap:8px 16px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;font:500 14px/1.65 "Microsoft YaHei",sans-serif}
+.specialHead{border-bottom:1px solid #d5dbcc;padding:6px 0 10px;letter-spacing:.055em;color:#9a4328}
+.campusNote a{color:var(--mailgreen);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.campusNote a:focus-visible,.pinnedLetter:focus-visible{outline:2px solid #97531c;outline-offset:3px}
+.campusLetters .campusNote h2{margin:1em 0 .85em;font:700 clamp(21px,2.8vw,26px)/1.4 STKaiti,KaiTi,"Songti SC",serif;letter-spacing:.02em;color:var(--mailgreen)}
+#letterSheet .campusNote p,.campusLetters .campusNote p{margin:0 0 .94em;text-indent:2em;overflow-wrap:anywhere;font:400 17px/1.95 STSong,"Songti SC","Noto Serif CJK SC",SimSun,serif;letter-spacing:.02em}
+#letterSheet .campusNote p:first-of-type,.campusLetters .campusNote p:first-of-type{text-indent:0}
+.campusNote .groupNumber{font:600 1em/1.5 Georgia,serif;white-space:nowrap;color:var(--mailgreen);user-select:all;-webkit-user-select:all}
+.campusNote .photoList{margin:0 0 1.5em;padding:0 15px;border:1px solid #c5d8ca;border-radius:8px;background:#eef4ea;color:#23443d;font:15px/1.75 "Microsoft YaHei",sans-serif}
+.photoList summary{cursor:pointer;color:var(--mailgreen);padding:12px 0;font-weight:600}
+.photoList summary:focus-visible{outline:2px solid #97531c}
+.campusNote .photoList h3{font:600 16px/1.65 "Microsoft YaHei",sans-serif;padding-top:12px;margin:0;color:#944626;border-top:1px solid #c5d8ca}
+.photoList dl{margin:0 0 17px}
+.photoList dt{margin:12px 0 2px;font-weight:600}
+.photoList dd{margin:0}
+.specialBy{text-align:right;margin:1.5em 0;font-size:18px;line-height:1.5;color:var(--mailgreen)}
+.specialBy small{display:block;color:#55675f;font-size:13px}
+.specialEnd{border-top:1px solid #d5dbcc;padding-top:14px}
+.specialEnd .postscript{text-wrap:balance}
+.specialEnd .returnToBoard{margin-left:auto}
+#letterSheet:has(.campusNote:not([hidden]))>:is(#letterShelf,#letterRead,#letterWrite,#readState,.deskFoot){display:none}
+@media(max-width:540px){
+ #letterSheet .campusNote p,.campusLetters .campusNote p{font-size:16px}
+}
+/* 人工智能的回信只有阅读、复制与保存操作。 */
+.campusLetters .campusNote.chatLetter,#letterSheet .campusNote.chatLetter{
+ --mailgreen:#262729;--chatRule:#e6e6e6;
+ max-width:868px;margin:13px auto 0;padding:0;border:1px solid #dededb;border-radius:16px;
+ color:#222;background:white;box-shadow:0 8px 26px #38342a08;line-height:1.65;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif
+}
+.chatLetter .specialHead{display:flex;align-items:center;gap:9px;margin:0;padding:12px 21px;border-bottom:1px solid var(--chatRule);font-size:13px;color:#4e5051}
+.chatBrand{display:flex;align-items:center;gap:8px;margin-right:auto;color:#171717}
+.chatBrand b{font:600 19px/1.5 "Segoe UI",Arial,sans-serif;letter-spacing:-.04em}
+.chatBrand>span{font-size:12px;padding:1px 8px;border-radius:33px;background:#f3f3f3;color:#626262}
+.chatLetter .specialHead .returnToBoard,#postOffice .chatLetter .specialHead .returnToBoard{color:#595959;text-decoration:none}
+.chatLetter .chatStream,.chatLetter .specialEnd{margin:auto;max-width:740px;padding:clamp(18px,3vw,31px) clamp(17px,3vw,32px)}
+.chatLetter .chatQuestion{width:fit-content;margin:0 0 29px auto;border-radius:21px;background:#f2f2f2;padding:11px 18px;color:#191919;max-width:91%;font-size:16px}
+.chatLetter .answerBody h2{font:650 clamp(21px,2.4vw,25px)/1.5 "Microsoft YaHei","PingFang SC",sans-serif;color:#111;letter-spacing:0;margin:0 0 .85em}
+.campusLetters .chatLetter .answerBody p,#letterSheet .chatLetter .answerBody p{
+ white-space:pre-wrap;
+ margin:0 0 1em;color:#212121;letter-spacing:.005em;font:400 16px/1.85 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;text-indent:0;overflow-wrap:anywhere
+}
+.chatLetter .specialBy{margin:17px 0 0;text-align:left;font-size:16px;line-height:1.75}
+.chatLetter .specialBy small{font-size:13px;color:#666}
+.chatLetter .getFiles,.chatLetter .chatTools button,#postOffice .chatLetter :is(.getFiles,.chatTools button){
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:35px;line-height:1.5;border-radius:23px;
+ border:1px solid #dbdbdb;padding:5px 13px;font-size:13px;font-weight:500;color:#222;background:transparent;cursor:pointer
+}
+.chatLetter .getFiles:hover,.chatLetter .chatTools button:hover,#postOffice .chatLetter :is(.getFiles,.chatTools button):hover{background:#f2f2f2}
+.chatLetter .chatTools{display:flex;gap:8px 9px;align-items:center;margin:15px 0 22px;flex-wrap:wrap}
+.chatLetter .copyState,.fileMessage{font-size:13px;color:#505050;line-height:1.5}
+.chatLetter .attachments{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,207px),1fr));gap:8px;scroll-margin:70px 0 35px;border-radius:9px}
+.chatLetter .attachments:focus-visible{outline:2px solid #8b8b8b;outline-offset:5px}
+.fileTile{display:flex;gap:3px;align-items:center;border:1px solid #dfdfdf;border-radius:14px;padding:5px 6px 5px 9px;background:white}
+.chatLetter .fileTile a,#postOffice .chatLetter .fileTile a{display:flex;align-items:center;gap:9px;text-decoration:none;color:#222}
+.fileTile a.filePreview,#postOffice .fileTile a.filePreview{flex:auto;padding:8px 0}
+.fileTile:hover{background:#f8f8f8;border-color:#bbb}
+.fileTile b{display:block;font-size:14px;line-height:1.5;font-weight:600}
+.fileTile small{display:block;margin-top:2px;font-size:12px;line-height:1.5;color:#606060}
+.filePreview i{display:flex;align-items:center;justify-content:center;min-width:33px;height:38px;background:#d94941;color:white;border-radius:6px;font:700 11px/1 Arial,sans-serif}
+.fileTile a.fileSave{flex:0 0 34px;width:34px;height:35px;border-radius:50%;justify-content:center}
+.fileTile a.fileSave:hover{background:#e8e8e8}
+.fileMessage{grid-column:1/-1}
+.fileMessage:empty{display:none}
+.chatLetter .specialEnd{padding-block:16px;border-top:1px solid var(--chatRule);font-size:14px}
+.chatLetter .modelLabel{position:sticky;bottom:0;z-index:1;text-align:right;padding:7px 21px;color:#626262;font:500 12px/1.6 "Segoe UI",Arial,sans-serif;border-top:1px solid #f1f1f1;background:#fffffff5;border-radius:0 0 16px 16px;letter-spacing:.01em}
+@media(max-width:560px){
+ .chatLetter .specialHead{gap:6px;padding:9px 12px;font-size:12px}
+ .chatBrand{gap:6px}.chatBrand b{font-size:17px}.chatBrand svg{width:21px}
+ .chatBrand>span{padding-inline:6px}
+ .chatLetter .chatQuestion{font-size:15px;margin-bottom:20px}
+ .chatLetter .getFiles,#postOffice .chatLetter .getFiles{font-size:12px;padding-inline:8px}
+ .chatLetter .specialHead .returnToBoard{display:none}
+ .chatLetter .chatStream{padding-bottom:15px}
+ .chatLetter .fileTile{padding:5px 9px 5px 12px}
+ .chatLetter .fileTile a.fileSave{width:42px;height:42px;flex-basis:42px;border:1px solid #e6e6e6}
+ .chatLetter .specialEnd{padding-inline:13px;font-size:13px}
+}
+
+/* 信纸直接可读。网络稍慢时，信封才从提示旁出现。 */
+#readState[data-loading],#state[data-loading]{display:flex;align-items:center;justify-content:center;gap:8px}
+#readState[data-loading]::before,#state[data-loading]::before,[data-phase=busy] .postReply h3::before{
+ content:"";display:inline-block;width:17px;height:12px;border:1.4px solid currentColor;box-sizing:border-box;border-radius:2px;
+ background:linear-gradient(35deg,transparent 45%,currentColor 46% 54%,transparent 55%) left top/51% 7px no-repeat,linear-gradient(-35deg,transparent 45%,currentColor 46% 54%,transparent 55%) right top/51% 7px no-repeat;
+ vertical-align:1px;color:#236052
+}
+[data-phase=busy] .postReply h3::before{margin-right:9px}
+@media(prefers-reduced-motion:no-preference){
+ #readState[data-loading],#state[data-loading]{animation:letterArrive .15s .2s backwards}
+ #readState[data-loading]::before,#state[data-loading]::before,[data-phase=busy] .postReply h3::before{animation:letterFloat 1.25s ease-in-out infinite}
+ .authorNote>.examPaper,.chatLetter .chatStream{animation:letterArrive .2s ease-out}
+}
+@keyframes letterArrive{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes letterFloat{0%,100%{transform:translateY(1px) rotate(-5deg)}50%{transform:translateY(-2px) rotate(4deg)}}
+
+/* 本机保存提示与稿纸分开，窄屏可直接取回文字。 */
+.letterPocket{margin:0 0 9px;padding:5px 10px;border-radius:8px;color:#19483f;background:#fffdf5ed;border:1px solid #24544626;font:14px/1.6 "Microsoft YaHei",sans-serif;min-width:0;overflow-wrap:anywhere;text-align:left}
+.pocketTop,.originalTools,.pocketControls,.postRoutes{display:flex;align-items:center;flex-wrap:wrap;gap:3px 10px}
+.pocketTop{justify-content:space-between}
+.pocketTop .originalTools{margin-left:auto}
+.originalTools{justify-content:flex-start;max-width:100%;font:14px/1.55 "Microsoft YaHei",sans-serif}
+.originalTools span{flex-basis:100%;color:#245b50}
+.originalTools span:empty,.pocketNotice:empty,.postOptions p:empty{display:none}
+.letterPocket button,.originalTools button,#postOffice :is(.letterPocket,.originalTools) button{background:transparent;color:#1b5a50;font-size:14px;padding:5px 4px;border:0;min-height:38px;line-height:1.45;font-weight:600;white-space:nowrap;cursor:pointer}
+.letterPocket .pocketOpener:after{content:'▾';margin-left:5px}
+.letterPocket .pocketOpener[aria-expanded=true]:after{content:'▴'}
+.letterPocket button:is(.unconfirmed,.pocketRemove),#postOffice .letterPocket button:is(.unconfirmed,.pocketRemove),.letterPocket .pocketNotice{color:#98472c}
+.letterPocket .pocketNotice,.letterPocket .pocketPanel p,.postOptions p{margin:5px 0;line-height:1.65;font-size:14px}
+.pocketPanel{padding:6px 2px 9px;border-top:1px dashed #1e584f47}
+.pocketPanel details{color:#17463e;border-bottom:1px solid #25474026;padding:4px 0;min-width:0}
+.pocketPanel summary{cursor:pointer;padding:7px 0;overflow-wrap:anywhere}
+.pocketPanel summary b{margin-right:10px;color:#8c4a2d}
+.pocketPanel .pocketTime{color:#526a62}
+.letterPocket .pocketPanel .pocketText{white-space:pre-wrap;user-select:text;color:#302a24;font:17px/1.8 var(--serif,serif);background:#fffefa;padding:10px}
+.originalTools textarea,#postOffice .originalTools textarea{background:#fff;color:#27241f;flex-basis:100%;width:100%;font:16px/1.6 serif;user-select:text;padding:5px;border:1px solid #729988;border-radius:4px}
+.postRoutes a{display:inline-flex;align-items:center;min-height:42px;border-radius:7px;padding:6px 13px;background:#15584d;color:#fff;text-decoration:none;line-height:1.5;font-size:15px;font-weight:600}
+.postRoutes a[hidden],.letterPocket [hidden],.originalTools [hidden],.postRoutes button[hidden]{display:none!important}
+.postOptions{padding:9px 0;color:#284f45}
+.postRoutes:has([data-field=relay]:not([hidden])) a{font-size:14px;color:#165447;background:transparent;text-decoration:underline;text-underline-offset:3px;padding:4px 0;min-height:34px;justify-content:flex-start}
+.postRoutes button[data-field=relay],#postOffice .postRoutes button[data-field=relay]{min-height:44px;padding:9px 19px;flex:1 1 9em}
+.postRoutes button[data-field=share],#postOffice .postRoutes button[data-field=share]{padding:9px 10px;border-radius:7px;background:#e4eee7;color:#165447;min-height:44px}
+.postOptions [data-field=relayStatus]{font-weight:600;color:#824424}
+.postOptions p{overflow-wrap:anywhere}
+@media(max-width:480px){
+ .letterPocket{padding:3px 6px}
+ .originalTools,.pocketTop{gap:1px 6px}
+ .letterPocket button,.originalTools button,#postOffice :is(.letterPocket,.originalTools) button{font-size:13px;padding:6px 3px}
+ .postRoutes a{justify-content:center;width:100%}
+}

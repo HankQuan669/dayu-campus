@@ -6,9 +6,18 @@ function nearest(u,w,v,h){
  const k=(Math.max(a,c)+Math.min(b,d))*.5
  return [k,k]
 }
-export function measure(a,b){
+function distance(a,b){
  const X=nearest(a.x,a.width,b.x,b.width),Z=nearest(a.z,a.depth,b.z,b.depth)
- return {from:[X[0],Z[0]],to:[X[1],Z[1]],edge:Math.hypot(X[1]-X[0],Z[1]-Z[0]),centre:Math.hypot(a.x-b.x,a.z-b.z)}
+ return {from:[X[0],Z[0]],to:[X[1],Z[1]],edge:Math.hypot(X[1]-X[0],Z[1]-Z[0])}
+}
+export function measure(a,b){
+ let best=distance(a,b)
+ for(const left of [a,a.porch])for(const right of [b,b.porch]){
+  if(!left||!right||left===a&&right===b)continue
+  const option=distance(left,right)
+  if(option.edge<best.edge)best=option
+ }
+ return {...best,centre:Math.hypot(a.x-b.x,a.z-b.z)}
 }
 // 金球附近的地图对照点，供定位到校园街区。只在点开地图时传给高德。
 export function locationOf(x,z,angle){

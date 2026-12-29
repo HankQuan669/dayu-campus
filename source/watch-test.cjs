@@ -5,7 +5,7 @@ const {chromium}=require('playwright-core')
 const live=process.argv.includes('--live')
 const config=require('./release/channel.json')
 const file=path.resolve(process.argv.find(a=>a.endsWith('watch.html'))||'../docs/watch.html')
-const root=live?'https://'+config.owner.toLowerCase()+'.github.io/'+config.repo+'/watch.html':pathToFileURL(file).href
+const root=live?'https://'+(config.siteOwner||config.owner).toLowerCase()+'.github.io/'+config.repo+'/watch.html':pathToFileURL(file).href
 const dest=path.resolve('test-images')
 fs.mkdirSync(dest,{recursive:true})
 async function check(b,width,height,hash,details=false){
@@ -35,7 +35,7 @@ async function check(b,width,height,hash,details=false){
    return [v.currentTime,v.duration,v.videoWidth,v.videoHeight]
   })
   const time=await p.evaluate(i=>filmShots[i].at,i)
-  assert(Math.abs(d-133.75)<.2&&Math.abs(s-time)<2,'时长与镜头位置')
+  assert(Math.abs(d-240)<.2&&Math.abs(s-time)<2,'时长与镜头位置')
   assert.equal(w,1280);assert.equal(h,720)
   assert.equal(await p.inputValue('#places'),String(i))
   console.log('play',width,s.toFixed(2),'of',d)
@@ -44,16 +44,18 @@ async function check(b,width,height,hash,details=false){
   await p.goto(root+'#'+hash)
   await loaded()
   await p.evaluate(()=>Promise.all([...document.images].map(im=>im.decode())))
-  assert.equal(await p.locator('option').count(),31)
+  const count=await p.locator('option').count()
+  assert.equal(count,64)
+  const index=id=>p.evaluate(id=>filmShots.findIndex(s=>s.id===id),id)
   assert((await p.getAttribute('#enter','href')).endsWith(hash))
   await p.screenshot({path:path.join(dest,'watch-'+width+'.png'),fullPage:true})
   if(details){
-   for(let i=0;i<31;i++){
+   for(let i=0;i<count;i++){
     await p.selectOption('#places',String(i))
     await loaded()
     assert.equal(await p.inputValue('#places'),String(i))
     assert.equal(await p.locator('#prev').isDisabled(),i===0)
-    assert.equal(await p.locator('#next').isDisabled(),i===30)
+    assert.equal(await p.locator('#next').isDisabled(),i===count-1)
     assert.equal(await p.locator('#enter').evaluate(a=>a.hash),await p.evaluate(i=>{
      const s=filmShots[i]
      return s.id==='B202'?'#B202':'#'+s.site+'/view/'+s.id
@@ -65,15 +67,20 @@ async function check(b,width,height,hash,details=false){
    await p.selectOption('#places','9')
    await play(9)
    await p.locator('.scene').nth(1).click()
-   await loaded();await play(16)
+   await loaded();await play(await p.evaluate(()=>filmShots.findIndex(s=>s.site==='new')))
    await p.locator('.scene').nth(2).click()
-   await loaded();await play(25)
+   await loaded();await play(await index('arcade'))
    await p.click('#next');await loaded()
-   assert((await p.getAttribute('#enter','href')).includes('reunion'))
+   assert((await p.getAttribute('#enter','href')).endsWith('#old/view/congratulations'))
+   await play(await index('congratulations'))
+   await p.click('#next');await loaded()
+   assert((await p.getAttribute('#enter','href')).endsWith('#old/view/reunion'))
+   await play(await index('reunion'))
    await p.locator('.scene').first().click()
    await play(0)
-   await p.locator('#film').evaluate(v=>v.currentTime=123.75)
-   await p.waitForFunction(()=>document.querySelector('#places').value==='29')
+   const fountain=await index('fountain')
+   await p.locator('#film').evaluate((v,i)=>v.currentTime=filmShots[i].at+.54,fountain)
+   await p.waitForFunction(i=>document.querySelector('#places').value===String(i),fountain)
    assert((await p.getAttribute('#enter','href')).endsWith('#old/view/fountain'))
   }
   assert.deepEqual(problems,[])

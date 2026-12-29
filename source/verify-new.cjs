@@ -25,8 +25,11 @@ function follow(path,desc){
  console.log(desc,count,Math.round(max*100)+'cm')
 }
 const test=(path,desc)=>{follow(path,desc);follow([...path].reverse(),desc+' 回程')}
-assert.deepEqual(w.flags.map(q=>q[4]),['school','national','school'])
-assert(w.flags[1][0][1]>w.flags[0][0][1])
+const courtFlags=w.flags.filter(q=>Math.abs(q[0][0])<6)
+assert.deepEqual(courtFlags.map(q=>q[4]),['school','national','school'])
+assert.deepEqual(courtFlags.map(q=>q[5]),[true,false,false])
+assert(courtFlags[1][0][1]>courtFlags[0][0][1])
+assert(w.flags.some(q=>q[4]==='national'&&Math.abs(q[0][0]+147.28)<.01))
 assert(w.badges.some(b=>b.p[2]<-65&&b.gilt))
 assert(w.signs.some(o=>o.t==='大余县第二中学'))
 for(const x of [-7.62,0,7.62])test([[x,44],[x,13],[x,0],[x,-12]],'大门 '+x)

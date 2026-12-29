@@ -19,7 +19,7 @@ function lantern(x,y,z,r){
 // 从校外看，东门石墙的右边缘向内收分，绿篱和三条矮花带依次降低。
 export function nameWall(){
  const oldRand=W.rand, r=rng(41039); W.rand=r
- const granite='#604f52'
+ const granite='#544749'
  let a=-15.37,b=-5.47,t=-6.312,h=2.787
  const slope=.229, front=y=>1.74-slope*y
  for(let [lo,hi] of [[front(0),front(h)],[-1.04,-1.04]]){
@@ -28,6 +28,7 @@ export function nameWall(){
  for(let [l,u] of [[b,t],[a,a]])face([[l,0,-1.04],[l,0,front(0)],[u,h,front(h)],[u,h,-1.04]],'#493b3d','stone')
  box((a+t)/2,h,.066,t-a+.081,.068,2.28,'#44383b','stone')
  block(-10.42,.32,9.9,2.85,h)
+ box(-10.42,.189,1.71,9.926,.26,.123,'#823c37','brick')
  for(let i=1;i<=6;i++){
   let x=a+i*1.31
   beam([x,0,front(0)],[x,h,front(h)],.006,'#352e31','flat',4)

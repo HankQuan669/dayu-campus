@@ -1,13 +1,21 @@
 import {client} from './cache.js'
+import {segment} from './hydrate.cjs'
 import {receivePersonal} from '../people/vault.js'
+import {receiveDraft} from '../community/draft.js'
 const $=id=>document.getElementById(id)
 const txt=(id,v)=>$(id).textContent=v
 const hidden=(id,v)=>$(id).hidden=v
 const on=(id,f)=>$(id).onclick=f
 const embedded=$('embedded')
-const shell='<!doctype html>\n'+document.documentElement.outerHTML.replace(embedded.outerHTML,()=>'<script id="embedded" type="application/json"><!--SIGNED_CONTENT--></script>')
+const gate=window.dayuLoading
+// 只导出空白的签收模板。外层控件和本机资料都不进入下载包。
 const pkg=client(JSON.parse(embedded.textContent))
+embedded.textContent='<!--SIGNED_CONTENT-->'
+const shell=/*<web>*/portableTemplate||/*</web>*/'<!doctype html>\n'+document.documentElement.outerHTML
+ .replace(gate?.frame?.outerHTML||'','')
+ .replace(/<div id="firstDesk"(?: hidden(?:="")?)? /,'<div id="firstDesk" hidden ')
 embedded.remove()
+const uncover=()=>$('firstDesk')?.remove()
 const labels={scene:'双校区漫游',atlas:'老校区楼距图',role:'校园角色卡',guide:'影像对照'}
 const decoder=new TextDecoder()
 const controlsKey='dayu.control.v1'
@@ -21,13 +29,14 @@ function at(k){return Object.prototype.hasOwnProperty.call(labels,k)}
 function dataOf(v){
  const scheme=['touch','mouse','auto'].includes(v?.scheme)?v.scheme:'auto'
  const sensitivity=+v?.sensitivity,moveSpeed=+v?.moveSpeed
- return {scheme,moveSpeed:moveSpeed>=1&&moveSpeed<=2?moveSpeed:1.3,viewMode:['still','classic'].includes(v?.viewMode)?v.viewMode:'stable',dragOnly:v?.dragOnly===true,sensitivity:sensitivity>=35&&sensitivity<=180?sensitivity:100}
+ return {scheme,moveSpeed:moveSpeed>=.5&&moveSpeed<=2.5?moveSpeed:1,viewMode:['still','classic'].includes(v?.viewMode)?v.viewMode:'stable',dragOnly:v?.dragOnly===true,sensitivity:sensitivity>=35&&sensitivity<=180?sensitivity:100}
 }
 function attributes(r){
  let controls
  try{controls=JSON.parse(localStorage.getItem(controlsKey))}catch{}
- if(new URLSearchParams(location.search).get('still')==='1'||location.hash==='#still')controls={...controls,viewMode:'still'}
- return '<meta name="dayu-host" content="launcher"><meta name="campus-route" content="'+routeOf(r)+'"><meta name="dayu-controls" content="'+encodeURIComponent(JSON.stringify(dataOf(controls)))+'">'
+ const q=new URLSearchParams(location.search)
+ const visit=q.get('walk')==='1'?'walk':q.get('still')==='1'||location.hash==='#still'?'still':''
+ return '<meta name="dayu-host" content="launcher"><meta name="dayu-can-revise" content="1"><meta name="dayu-letter" content="'+(q.get('mail')==='1'?'1':'0')+'"><meta name="dayu-visit" content="'+visit+'"><meta name="campus-route" content="'+routeOf(r)+'"><meta name="dayu-controls" content="'+encodeURIComponent(JSON.stringify(dataOf(controls)))+'">'
 }
 // 保持漫游页的视角。外部出处由新窗口打开，不会在校牌所在的框内导航。
 function links(){
@@ -54,13 +63,17 @@ function put(k,source,r){
  const f=document.createElement('iframe')
  f.title=labels[k];f.id='frame-'+k
  f.setAttribute('sandbox','allow-scripts allow-forms allow-downloads allow-pointer-lock allow-popups allow-popups-to-escape-sandbox')
- f.setAttribute('allow','fullscreen; clipboard-write')
+ f.setAttribute('allow','fullscreen; clipboard-write'+(k==='scene'?'; focus-without-user-activation':''))
  f.setAttribute('allowfullscreen','')
  f.referrerPolicy='no-referrer'
  const meta=attributes(r)
  const bridge='<script>('+links.toString()+')()</script>'
  let html=decoder.decode(source).replace(/<head\b[^>]*>/i,h=>h+meta)
  if(k!=='scene')html=html.replace(/<\/body>/i,()=>bridge+'</body>')
+ if(k==='scene')f.addEventListener('load',()=>{
+  if(!$('firstDesk')?.takeReceipt)uncover()
+  else setTimeout(uncover,10500)
+ },{once:true})
  f.srcdoc=html
  frames[k]=f
  $('pages').appendChild(f)
@@ -70,12 +83,23 @@ function wait(msg,again=false){
  hidden('standby',false)
  txt('message',msg);hidden('retry',!again);hidden('return',!again)
 }
+let savedBar=null
+function storyMode(active){
+ if(active){
+  if(!savedBar)savedBar=[$('bar').hidden,$('expand').hidden]
+  hidden('bar',true);hidden('expand',true)
+ }else if(savedBar){
+  hidden('bar',savedBar[0]);hidden('expand',savedBar[1]);savedBar=null
+ }
+}
 async function openPage(k,r=''){
  if(!ready||!at(k))return
+ storyMode(false)
+ if(k!=='scene')uncover()
  view=k
  const seq=++pageToken
  for(const btn of document.querySelectorAll('[data-page]'))btn.setAttribute('aria-pressed',String(btn.dataset.page===k))
- document.title='大余中学 · '+labels[k]
+ document.title='江西省大余中学 · '+labels[k]
  for(let f of Object.values(frames))f.hidden=true
  const pack=pkg.current
  let frame=frames[k]
@@ -95,16 +119,44 @@ async function openPage(k,r=''){
   frame.contentWindow.postMessage({type:'dy:visit',route:routeOf(r)},'*')
  }
  hidden('standby',true);frame.hidden=false
- if(k==='scene')frame.focus({preventScroll:true})
+ if(k==='scene'&&$('firstDesk')?.hidden!==false)frame.focus({preventScroll:true})
 }
 function receive(e){
  const k=Object.keys(frames).find(k=>frames[k]?.contentWindow===e.source)
- if(!k||e.origin!=='null')return
+ if(!k)return
+ if(k==='scene'&&gate?.frame===frames.scene&&e.origin===location.origin){
+  if(e.data?.type==='dy:story'&&view==='scene'&&gate.enabled)storyMode(e.data.active===true)
+  return
+ }
+ if(e.origin!=='null')return
  const data=e.data
- if(k==='scene'&&data?.type==='dy:personal'){
-  receivePersonal(e,frames.scene.contentWindow)
+ if(k==='scene'&&view==='scene'&&data?.type==='dy:story'){
+  storyMode(data.active===true);uncover()
+ }else if(k==='scene'&&view==='scene'&&data?.type==='dy:request-light'&&gate&&!gate.chosen){
+  const draft=data.draft
+  frames.scene.remove()
+  delete frames.scene
+  storyMode(false);hidden('bar',true);hidden('expand',true)
+  gate.startLight(draft)
+  frames.scene=gate.frame
+ }else if(k==='scene'&&data?.type==='dy:letter-draft'){
+  receiveDraft(e,frames.scene.contentWindow)
+ }else if(k==='scene'&&data?.type==='dy:personal'){
+  const scene=frames.scene
+  receivePersonal(e,scene.contentWindow,async()=>{
+   const receipt=await $('firstDesk')?.takeReceipt?.()
+   // 在移去签收单之前把键盘交给已验证的场景，手机可继续输入。
+   if(receipt?.focus&&view==='scene'&&!scene.hidden)scene.focus({preventScroll:true})
+   return receipt
+  })
  }else if(k==='scene'&&data?.type==='dy:controls'){
   try{localStorage.setItem(controlsKey,JSON.stringify(dataOf(data.data)))}catch{}
+  if(data.changeView===true)try{
+   const url=new URL(location.href)
+   url.searchParams.delete('still');url.searchParams.delete('walk')
+   if(url.hash==='#still')url.hash=''
+   history.replaceState(history.state,'',url)
+  }catch{}
  }else if(data?.type==='dy:open'&&at(data.page)){
   openPage(data.page,routeOf(data.route))
  }
@@ -117,7 +169,7 @@ function report(s){
  txt('banner',newer?pkg.pin?'已保留旧版':pkg.writable?'新版已下载，下次打开生效':'新版已就绪':pending?'正在检查更新':pkg.pin?'已保留旧版':'')
  $('versions').classList.toggle('ready',newer)
  txt('version',newer?(pkg.pin?'版本':'新版'):'v'+now.version)
- txt('release','大余中学　'+now.version)
+ txt('release','江西省大余中学　'+now.version)
  txt('build',day+' 发布　·　'+now.notes)
  txt('log',s+(!pkg.writable&&pkg.supported?' 此处无法长期保存更新，可另存 HTML。':''))
  hidden('changes',!newer)
@@ -156,8 +208,35 @@ function download(name,body){
  setTimeout(()=>URL.revokeObjectURL(url),45000)
 }
 function hideBar(fold){hidden('bar',fold);hidden('expand',!fold);if(view==='scene')frames.scene?.focus()}
+function enableStandard(){
+ // 只取已校验场景里的视点数据，当前相机、操控和校牌都原地保留。
+ const frame=gate.frame,doc=frame.contentDocument
+ const source=decoder.decode(pkg.current.files.scene)
+ const token='<script type="application/json" id="campus-pictures">'
+ const start=source.indexOf(token),end=source.indexOf('</script>',start)
+ if(doc&&start>=0&&end>start&&!doc.getElementById('campus-pictures')){
+  const gallery=doc.createElement('script')
+  gallery.type='application/json';gallery.id='campus-pictures'
+  gallery.textContent=source.slice(start+token.length,end)
+  doc.body.append(gallery)
+ }
+ frame.title=labels.scene
+ hidden('bar',false)
+ document.title='江西省大余中学 · '+labels.scene
+ performance.mark('standard-enabled')
+}
+async function restoreStandard(){
+ const draft=await gate.resume(gate.frame.contentWindow)
+ gate.frame.remove()
+ delete frames.scene
+ const desk=$('firstDesk')
+ if(desk)desk.takeReceipt=async()=>draft
+ hidden('bar',false)
+ await openPage(...landing())
+}
 async function boot(){
  $('annotate').href=pkg.site+'rooms.html'
+ $('join').href=pkg.site+'join.html'
  $('repo').href=pkg.repo
  $('packages').href=pkg.repo+'/releases'
  $('direct').href=pkg.site+'scene.html'
@@ -183,12 +262,21 @@ async function boot(){
  for(let btn of document.querySelectorAll('[data-page]'))btn.onclick=()=>openPage(btn.dataset.page)
  try{await pkg.init()}
  catch{
+  gate?.failed()
+  uncover()
   wait('此文件未能通过版本核验。请从项目主页重新下载。')
   const a=$('repo').cloneNode(true);a.removeAttribute('id');a.textContent='前往项目主页';$('standby').appendChild(a)
   return
  }
  ready=true
- openPage(...landing())
+ gate?.complete(enableStandard,restoreStandard,i=>segment(decoder.decode(pkg.baked.files.scene),i))
+ if(gate?.chosen){
+  frames.scene=gate.frame
+  hidden('standby',true)
+ }else{
+  hidden('bar',false)
+  openPage(...landing())
+ }
  check()
  window.addEventListener('online',check)
  window.addEventListener('hashchange',()=>openPage(...landing()))

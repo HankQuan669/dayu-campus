@@ -1,3 +1,4 @@
+import {studyDesk,modernFront,boardLabels} from './classFurniture.js'
 import {W,at,box,cyl,beam,ell,face,sign,block,shadow,loc,item} from './world.js'
 import {PI,TAU,rng,mix} from './data.js'
 import {deskRows} from './decks.js'
@@ -31,13 +32,16 @@ export function lampRow(x,y,z,w=1.29){
  for(let k of [-1,1])box(x,y-.304,z+k*.045,w-.04,.038,.043,'#fffcdf','light')
 }
 function desk(x,z,modern,seed,k,withBooks){
- let rng=seed,blue=modern?'#3b6599':'#345ca5'
- let c=modern?'#dfbf8a':['#dcb876','#d3a964','#e0bb70','#eac790'][k%4],lx=x+.365
- let leg=modern?'#8d9ca3':'#717774'
+ let rng=seed
+ if(modern)studyDesk(x,z)
+ else{
+ let blue='#345ca5'
+ let c=['#dcb876','#d3a964','#e0bb70','#eac790'][k%4],lx=x+.365
+ let leg='#717774'
  box(x,.751,z,.485,.058,.652,blue)
  box(x,.784,z,.463,.014,.607,c,'wood')
  box(x-.148,.796,z-.167,.037,.008,.205,blue)
- box(x,.641,z,.401,.151,.582,modern?'#94acb3':'#b9a788')
+ box(x,.641,z,.401,.151,.582,'#b9a788')
  box(x+.207,.649,z,.018,.108,.539,'#595348')
  box(x+.204,.619,z,.073,.036,.361,'#eaefea')
  for(let s of [-1,1]){
@@ -45,12 +49,10 @@ function desk(x,z,modern,seed,k,withBooks){
   box(x,.043,z+s*.27,.435,.039,.053,leg)
   box(lx+.017,.224,z+s*.218,.039,.415,.046,leg)
   box(lx+.015,.022,z+s*.218,.351,.041,.049,leg)
-  box(lx+.173,.568,z+s*.19,modern?.046:.03,.432,.034,leg)
+  box(lx+.173,.568,z+s*.19,.03,.432,.034,leg)
  }
  box(x,.31,z,.045,.035,.532,leg)
- box(lx,.442,z,.334,.06,.46,modern?'#8baab6':'#b7a372')
- if(modern)box(lx+.177,.754,z,.056,.206,.476,blue)
- else{
+ box(lx,.442,z,.334,.06,.46,'#b7a372')
   box(lx+.153,.754,z,.037,.164,.428,'#bf985e','wood')
   box(lx+.184,.721,z,.033,.043,.406,leg,'metal')
  }
@@ -75,17 +77,7 @@ function boardAndLight(b,r,variant,seed){
  let L=-r.w/2,R=r.w/2,d=b.front-b.N,co=b.modern?'#f2ead9':'#edeee8',H=b.H
  // 讲台、推拉板、粉笔槽、挂钟和电子屏。
  if(b.modern){
-  box(L+.69,.075,0,1.284,.148,5.74,'#bbb6ad','stone')
-  box(L+1.271,.551,.118,.632,.825,1.452,'#afb5b7','metal')
-  box(L+1.271,.992,.118,.74,.092,1.58,'#dfdbca')
-  for(const k of [-1,1]){
-   for(let i=0;i<7;i++)box(L+1.596,.624+i*.035,.114+k*.433,.016,.014,.385,'#434f56')
-  }
-  for(let i=0;i<4;i++)box(L+1.24,1.062+i*.052,.591,.323,.048,.218,pages[i],'flat',-.015*i)
-  box(L+.191,1.781,0,.12,1.614,5.88,'#242325','metal')
-  for(let s of [-1,1])box(L+.247,1.785,s*2.14,.055,1.495,1.526,'#32332f','board')
-  box(L+.283,1.79,0,.084,1.602,2.79,'#202020')
-  box(L+.308,1.01,0,.051,.031,2.701,'#5c6366','metal')
+  modernFront(L,variant===2)
  }else{
  box(L+.69,.075,0,1.29,.15,5.71,'#a49079','wood')
  box(L+.72,.16,0,1.292,.035,5.7,'#d7c5aa','wood')
@@ -99,6 +91,7 @@ function boardAndLight(b,r,variant,seed){
    if(i<3)box(L+.30,1.74,(i-1)*1.391,.035,1.61,.025,'#bfad82','metal')
  }
  }
+ if(!b.modern){
  box(L+.301,.883,0,.158,.052,5.75,'#ababa1','metal')
  box(L+.337,.938,-.91,.082,.06,.22,'#d3cdb3')
  for(let i=0;i<5;i++)box(L+.324,.923,-.5+i*.14,.021,.017,.1,i%2?'#e7b273':'#e6eee1')
@@ -109,13 +102,13 @@ function boardAndLight(b,r,variant,seed){
  beam([ax+.08,2.963,0],[ax+.08,2.95,.158],.009,iron)
  for(let k of [-1,1]){
   box(L+.173,3.05,k*3.04,.15,.21,.32,'#454640')
-  if(b.modern)continue
   box(L+.198,3.211,k*1.95,.047,.36,1.63,rust)
   for(let j=0;j<4;j++){
     let z=k*(.533+j*.428)
     lozenge(L+.202,2.773,z)
   }
  }
+ }else item('cyl24_1','flat','#5c2922',loc(L+.211,3.018,0),[.216,.077,.216],0,[1,0,0])
  box(R-.153,1.822,0,.09,1.675,5.55,'#918364','wood')
  box(R-.215,1.822,0,.04,1.57,5.41,variant===1?'#365e55':'#d3b997')
  for(let a=0;a<8;a++){
@@ -123,10 +116,11 @@ function boardAndLight(b,r,variant,seed){
    box(R-.25,1.87,z,.016,.81,.531,pages[(a*3+variant)%pages.length])
    for(let j=0;j<6;j++)box(R-.26,2.038-j*.074,z,.008,.014,j===5?.214:.354,'#727979')
  }
+ if(!b.modern){
  box(L+.152,1.949,-3.38,.056,.96,.668,'#fffbef')
  box(L+.192,2.375,-3.38,.027,.12,.681,rust)
  for(let i=0;i<8;i++)box(L+.201,1.72+i*.067,-3.38,.02,.012,.52,'#a79580')
- if(b.modern)for(let s of [-1,1]){
+ }else for(let s of [-1,1]){
   const x=L+.873
   box(x,H-.635,s*1.665,.129,.087,2.31,ivory)
   box(x,H-.687,s*1.665,.1,.035,2.177,'#fffeeb','light')
@@ -147,16 +141,17 @@ export function classroom(b,r,f){
  let x=r.x,z=r.cz,y=b.y(f),L=r.l,R=r.r,modern=b.modern
  // 留出一间毕业影像中清桌后的教室。其余班级保留书堆、笔和黑板上的练习。
  let variant=(b.id==='guang'&&r.index===2&&f===2||b.id==='ying'&&f===5)?3:(r.index+f*2)%3
- const {n,columns,first,last}=deskRows(b,r)
+ const {n,columns,first,last,taken}=deskRows(b,r)
  const angle=r.axis<0?PI:0
- repeat(b.id+'-课桌-'+r.w.toFixed(3)+'-'+variant+'-'+r.axis,x,y,z,()=>at(0,0,angle,()=>{
+ repeat((modern?'新校区':b.id)+'-课桌-'+r.w.toFixed(3)+'-'+variant+'-'+r.axis+(taken?'-'+r.unit:''),x,y,z,()=>at(0,0,angle,()=>{
    let seed=rng(248+variant*13+b.id.length)
    boardAndLight(b,r,variant,seed)
    for(let row=0;row<n;row++){
     let px=mix(first,last,row/(n-1))
     for(let k=0;k<8;k++){
       let v=seed(),how=v>(variant===1?.46:.76)?2:v>.27?1:0
-      desk(px,columns[k],modern,seed,k+row,variant===3?-1:how)
+      const clear=variant===3||modern&&variant===2||row===taken?.row&&k===taken.col
+      desk(px,columns[k],modern,seed,k+row,clear?-1:how)
     }
    }
  }))
@@ -166,14 +161,11 @@ export function classroom(b,r,f){
   barrier(b,f,x+r.axis*((first+last)*.5+.166),z+r.axis*z0,last-first+.894,1.344)
  }
  barrier(b,f,x+r.axis*(1.264-r.w/2),z+.12*r.axis,.74,1.6)
+ if(modern)barrier(b,f,L+.462,z+3.634,.56,.66)
  at(x,z,angle,()=>{
  const L=-r.w/2,R=r.w/2,z=0
  if(modern){
-  sign('五星红旗',L+.206,y+3.475,0,.859,.573,'','',PI/2,'flag')
-  sign('数学课',L+.331,y+1.799,0,2.671,1.47,'','',PI/2,'lcd')
-  for(let [s,lines] of [[1,['二次函数','顶点式','y = (x−1)²−1','顶点 (1, −1)']],[-1,['课后练习','整理错题','复习导数','预习新课']]]){
-   for(let i=0;i<lines.length;i++)sign(lines[i],L+.284,y+2.261-i*.264,s*2.147,Math.min(1.321,lines[i].length*.147),.171,i?'#d8dfd2':'#eddfa8','',PI/2,'kai')
-  }
+  boardLabels(L,y,variant===2)
  }else{
  for(let k of [-1,1]){
   sign(k<0?'守正出新':'怀朴寻道',L+.227,y+3.212,z+1.95*k,1.44,.285,'#f7e2ae','',PI/2,'kai')
@@ -200,15 +192,22 @@ export function classroom(b,r,f){
  if(b.H>=3.76)sign('五星红旗',L+.224,y+3.408,0,.637,.425,'','',PI/2,'flag')
  }
  sign('学习园地',R-.248,y+2.463,z,1.65,.241,'#fbf5dd','',-PI/2,'sans')
- sign('高考倒计时',L+.198,y+2.374,z-3.38,.62,.102,'#f7ecd5','',PI/2,'sans')
+ if(!modern)sign('高考倒计时',L+.198,y+2.374,z-3.38,.62,.102,'#f7ecd5','',PI/2,'sans')
  })
  // 开向外廊的两扇门，向内敞开后贴墙。
  for(let k of [-1,1]){
    let xx=x+k*(r.w/2-.31),zz=b.front-.74
-   let color=modern?'#8f5842':'#386e61'
-   box(xx,y+1.173,zz,.074,2.337,1.225,color,'wood')
-   box(xx-k*.04,y+.666,zz,.042,.964,1.048,modern?'#a26742':'#43786b','wood')
-   for(let j=0;j<4;j++)box(xx-k*.044,y+1.671,zz+(j-1.5)*.253,.031,.621,.194,'#86a0a5','glass')
+   const walnut=b.id==='guang'&&!f
+   let color=modern?'#454f52':walnut?'#523a32':'#386e61'
+   box(xx,y+1.173,zz,.074,2.337,1.225,color,modern?'metal':'wood')
+   box(xx-k*.04,y+.666,zz,.042,.964,1.048,modern?'#4b5658':walnut?'#684737':'#43786b','wood')
+   if(modern){
+    box(xx-k*.044,y+1.813,zz,.029,.808,1.043,'#70848a','glass')
+    for(let i=-2;i<=2;i++){
+     const p=zz+i*.16
+     for(let v of [-1,1])beam([xx-k*.067,y+1.429,p-v*.147],[xx-k*.067,y+2.192,p+v*.147],.011,color,'metal',5)
+    }
+   }else for(let j=0;j<4;j++)box(xx-k*.044,y+1.671,zz+(j-1.5)*.253,.031,.621,.194,'#86a0a5','glass')
    if(!modern){
     let pt=a=>[xx-k*.056,y+2.037+.221*Math.sin(a),zz+.471*Math.cos(a)]
     for(let j=0;j<14;j++){
@@ -219,8 +218,8 @@ export function classroom(b,r,f){
     }
     box(xx-k*.063,y+2.022,zz,.027,.048,.973,'#73a685')
     for(let j of [-1,1]){
-     box(xx-k*.065,y+.683,zz+j*.244,.02,.821,.428,'#38665c','wood')
-     box(xx-k*.076,y+1.083,zz+j*.244,.019,.041,.422,'#5f8775')
+     box(xx-k*.065,y+.683,zz+j*.244, .02,.821,.428,walnut?'#5d4035':'#38665c','wood')
+     box(xx-k*.076,y+1.083,zz+j*.244, .019,.041,.422,walnut?'#795446':'#5f8775')
     }
     for(let j of [.289,1.069,2.023])box(xx,y+j,zz+.559,.145,.152,.065,'#7a7164','metal')
    }
@@ -229,12 +228,15 @@ export function classroom(b,r,f){
    barrier(b,f,xx,zz,.152,1.23)
  }
 }
+// 保留靠窗和书架两端的通道。模型、椅背和书架的阻挡用相同中心线。
+export const readingLayout={row:2.132,shelf:4.14,shelfLength:5.18}
 export function stacks(b,r,f){
+ const {row,shelf,shelfLength}=readingLayout
  let x=r.x,z=r.cz,y=b.y(f)
  repeat(b.id+'-阅览桌',x,y,z,()=>{
    const random=rng(485)
    for(let j of [-1,1]){
-    const d=j*2.427
+    const d=j*row
     for(let s of [-1,1]){
      box(s*1.637,.761,d,2.96,.076,1.52,'#e1c091','wood')
      for(let k of [-1,1])box(s*1.637+k*1.24,.36,d,.12,.731,1.357,'#dbd8cb')
@@ -248,14 +250,14 @@ export function stacks(b,r,f){
     lampRow(0,b.H-.226,d)
     for(let i=0;i<5;i++)box(-2.3+i*1.145,.83,d+random()*.43,.329,.077,.26,pages[i])
    }
-   let u=4.1
-   box(u,1.15,0,.45,2.299,5.7,'#af794c','wood')
+   const u=shelf
+   box(u,1.15,0,.45,2.299,shelfLength-.132,'#af794c','wood')
    for(let k=0;k<5;k++){
-    box(u,.14+.42*k,0,.8,.073,5.844,'#d4b082','wood')
-    for(let s of [-1,1])for(let i=0;i<38;i++)box(u+s*.29,.33+k*.42,(i-18.5)*.146,.209,.219+random()*.127,.136,pages[Math.floor(random()*pages.length)])
-    for(let z of [-2.847,-1.46,0,1.46,2.847])box(u,.339+.42*k,z,.811,.429,.066,'#c18e61','wood')
+    box(u,.14+.42*k,0,.8,.073,shelfLength,'#d4b082','wood')
+    for(let s of [-1,1])for(let i=0;i<38;i++)box(u+s*.29,.33+k*.42,(i-18.5)*shelfLength/38,.209,.219+random()*.127,.125,pages[Math.floor(random()*pages.length)])
+    for(let z of [-2.54,-1.27,0,1.27,2.54])box(u,.339+.42*k,z,.811,.429,.066,'#c18e61','wood')
    }
  })
- for(let j of [-1,1])barrier(b,f,x,z+j*2.427,6.246,2.666)
- barrier(b,f,x+4.10,z,.828,5.85)
+ for(let j of [-1,1])barrier(b,f,x,z+j*row,6.246,2.598)
+ barrier(b,f,x+shelf,z,.828,shelfLength)
 }

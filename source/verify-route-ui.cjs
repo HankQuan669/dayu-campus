@@ -1,0 +1,70 @@
+const assert=require('node:assert/strict')
+const {run}=require('./dev.cjs')
+async function check(still){
+ const issues=[]
+ await run(async({page,call,click,shot,wait})=>{
+  const $=sel=>page.locator(sel)
+  page.on('pageerror',e=>issues.push(String(e)))
+  const pose=()=>call('pose')
+  const visible=async id=>assert(await $('#'+id).isVisible(),id+' visible')
+  for(const name of ['axis','meal']){
+   if(name==='meal'){
+    await click('openViews');await visible('trailLinks')
+    await $('[data-trail=meal]').click()
+   }
+   await visible('travel')
+   assert.equal(await $('#travelNo').innerText(),'01 / 8')
+   assert.equal(await $('#pause').isHidden(),still)
+   assert(await $('#prev').isDisabled())
+   const start=await pose()
+   assert.equal(start.x,-42)
+   assert.equal(start.z,name==='axis'?96:-79.9)
+   if(still){
+    await wait(260)
+    assert.equal((await pose()).z,start.z)
+    for(let i=2;i<=8;i++){
+     await click('next')
+     assert.equal(await $('#travelNo').innerText(),'0'+i+' / 8')
+     const s=await pose()
+     if(name==='axis')assert.equal(s.x,-42)
+     if(i===4)await shot('route-mobile-'+name)
+     assert(await $('#travel').evaluate(el=>{const r=el.getBoundingClientRect();return r.x>=-1&&r.right<=innerWidth+1&&r.bottom<innerHeight+1}))
+    }
+    assert(await $('#next').isDisabled())
+    await click('prev');assert.equal(await $('#travelNo').innerText(),'07 / 8')
+    await click('next')
+   }else{
+    await click('pause');assert.equal(await $('#pause').getAttribute('aria-label'),'继续')
+    await click('pause')
+    // Drive the actual guide at 60 Hz and check each physical step, including turns.
+    const result=await page.evaluate(()=>{
+     const {tickTrip,foot,stepY,w}=art.session()
+     let maxTurn=0,maxStep=0,blocked=0,stations=[],i=0
+     for(;i<60*300;i++){
+      const g=art.session().guide
+      if(!g)break
+      if(!g.route&&stations.at(-1)!==g.p.id)stations.push(g.p.id)
+      const {x,z,yaw,level}=foot
+      tickTrip(1/60,1e7+i*1000/60)
+      const da=foot.yaw-yaw
+      maxStep=Math.max(maxStep,Math.hypot(foot.x-x,foot.z-z))
+      maxTurn=Math.max(maxTurn,Math.abs(Math.atan2(Math.sin(da),Math.cos(da))))
+      const k=stepY(w,foot.x,foot.z,level,.31)
+      if(!Number.isFinite(k)||Math.abs(k-foot.level)>.05)blocked++
+     }
+     return {stations,blocked,maxTurn,maxStep,elapsed:i/60}
+    })
+    console.log(name,result)
+    assert.deepEqual(result.stations,Array.from({length:8},(_,i)=>'walk-'+name+'-'+(i+1)))
+    assert(result.maxTurn<.019&&result.maxStep<.05&&result.elapsed<300)
+    assert.equal(result.blocked,0)
+   }
+   const end=await pose()
+   assert.equal(end.x,name==='axis'?-42:52)
+   assert.equal(end.z,name==='axis'?-105.75:-77)
+  }
+  assert.deepEqual(issues,[])
+  console.log('PASS 两段八站',still?'移动端定点看景':'自动步行')
+ },{hash:(still?'?still=1':'')+'#old/walk/axis',...(still?{width:375,height:760,settings:{hasTouch:true,isMobile:true}}:{})})
+}
+check(false).then(()=>check(true)).catch(e=>{console.error(e);process.exitCode=1})

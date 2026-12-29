@@ -35,6 +35,8 @@
 .planBox{border:1px solid #d9dfd6;border-radius:15px;padding:15px 17px 17px;background-color:#f7f8f1;background-image:radial-gradient(#405c471b .75px,transparent 1px);background-size:9px 9px}
 .planBox .row{font-size:12px;font-weight:500;color:#526a5a;margin-bottom:12px}
 .floorRow{display:flex;gap:3px}
+.galleryStops{display:flex;gap:5px;margin-top:5px}
+.galleryStops button{flex:1;min-height:34px;border:1px solid #9aada1;border-radius:5px;background:#fffef8;color:#224e42;font-size:13px}
 .unit,#walkway{border:1.4px solid #9aada1;background:#fffef8;color:#224e42;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px}
 .unit{min-width:0;flex-basis:0;padding:0;height:98px;position:relative;border-radius:6px 6px 3px 3px}
 button.unit:not(.kindS):after,button.unit:not(.kindS):before{content:'';display:block;width:15%;height:4px;background:#cad9cb;border-radius:1px;position:absolute;bottom:-2px;left:7%}
@@ -183,6 +185,12 @@ span.unit b,.kindS b{font-size:12px;font-weight:500}
 @media(max-width:470px){#wings:has(button:nth-child(5)) button{font-size:12px}}
 @media(max-height:540px) and (orientation:landscape){#wings:has(button:nth-child(5)){grid-template-columns:repeat(6,1fr)}#wings:has(button:nth-child(5)) button{height:26px;font-size:11px}}
 
+#wings:has(button[data-block=lab1]){grid-template-columns:repeat(4,minmax(0,1fr))}
+#wings [data-block=lab1]{grid-column:span 2}
+@media(max-height:540px) and (orientation:landscape) and (min-width:610px){
+ #wings:has(button[data-block=lab1]){grid-template-columns:repeat(6,minmax(0,1fr)) 1.35fr}
+ #wings [data-block=lab1]{grid-column:auto}
+}
 #localFloor #sit{min-width:54px;color:#f7fff6;background:#276b55;margin-left:2px;letter-spacing:.1em}
 #localFloor #sit[aria-pressed=true]{background:#8c5e36;color:#fff9e6}
 @media(max-width:401px){#localFloor button{padding-inline:8px}#localFloor #sit{min-width:45px}}
@@ -208,3 +216,11 @@ span.unit b,.kindS b{font-size:12px;font-weight:500}
  .walking #ui #mini{display:none}
  #ui:has(#localFloor:not([hidden])) #mini{display:none}
 }
+
+#localFloor.bench button:not(#sit){display:none}
+#localFloor.bench #sit{padding:0 18px;background:var(--green,#10584d);color:#fff}
+#localFloor.bench #sit[aria-pressed="false"]::before{content:"长椅 · "}
+
+#localFloor.ascent button:not(#climb){display:none}
+#localFloor #climb{padding:0 15px;background:#10584d;color:white;white-space:nowrap}
+@media(pointer:fine){#climb::before{content:"E";display:inline-block;font:700 12px/18px system-ui;background:#fff5d7;color:#513816;border-radius:5px;margin-right:8px;width:19px}}

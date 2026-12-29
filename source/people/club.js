@@ -1,9 +1,11 @@
 import {personal} from './vault.js'
-import {examples,friends} from './peers.js'
+import {friends} from './peers.js'
 import {readRole,normalize,address,key} from '../roles/profile.js'
 import {byCode} from '../rooms/catalog.js'
 import {readJSON,unique,locationOf,parse} from '../rooms/replies.js'
+import {homeRooms,placementNote} from '../rooms/homerooms.js'
 import {recollections} from '../rooms/memories.js'
+const newRows=homeRooms.map(r=>({id:r.room,usage:r.label,year:r.inferred?'班级位置推演':'校友指认'}))
 import {arrive,codeOf,groupNames,hangDoorNames} from '../rooms/doors.js'
 import {choices} from './figure.js'
 const el=id=>document.getElementById(id)
@@ -18,39 +20,38 @@ const template='<div class="windowTop"><h2>校园同学录</h2><button class="ic
  '<div id="selfEdit" hidden><h3>把当年的自己留在这里</h3><p id="placeHere"></p><div class="twoInputs"><label>平时<select id="myIdle"></select></label><label>遇到同学<select id="myHi"></select></label></div>'+
  '<input id="myLine" placeholder="一句想说的话，选填" maxlength="65"><input id="myLine2" placeholder="再聊一句，选填" maxlength="65">'+
  '<div class="clubActions"><button class="primary" id="selfReady">放在校园里</button><button id="noSelf">取消</button></div></div>'+
- '<div id="peerList"></div><p>只在这台设备上显示。导入 ZIP 时仅读取模型设置、位置和台词，参考图不会进入游戏。示例是虚构人物。</p></div>'+
+ '<div id="peerList"></div><p>只在这台设备上显示。导入 ZIP 时仅读取模型设置、位置和台词，参考图不会进入游戏。</p></div>'+
  '<div id="memoryPage" hidden><div class="clubActions"><select id="memoSource" aria-label="门牌来源"><option value="class19">2019 级 · 2022 届回忆</option><option value="mine">我的标注</option><option value="none">隐藏回忆门牌</option></select></div><p id="memoIntro"></p>'+
  '<div class="clubActions"><button class="primary" id="chooseMemo">导入标注</button><select id="memoYear" aria-label="标注年份"></select><button id="emptyMemo">清空本机门牌</button></div>'+
  '<input id="memoInput" type="file" accept=".json,.txt" multiple hidden><div id="memoList"></div>'+
  '<p>个人门牌只在本机显示。实际分间未确认的位置先到附近地标。不同年份或不同说法会各自保留。</p></div>'+
  '<p id="clubNote" role="status"></p>'
 export function club({open,close,travel,person,viewHere,mark,notify}){
- let state=null,w=null,v=null,removeSigns=null,showYear='',names=new Map(),wishes=[],privateRows=[],hideExamples=[],mine=null
+ let state=null,w=null,v=null,removeSigns=null,showYear='',names=new Map(),wishes=[],privateRows=[],mine=null
  const dlg=el('club')
  dlg.innerHTML=template
- let demo=examples.slice()
  const source=()=>el('memoSource').value
- const rowsForSource=()=>source()==='class19'?recollections:source()==='mine'?privateRows:[]
+ const rowsForSource=()=>source()==='class19'?(w?.data.id==='new'?newRows:recollections):source()==='mine'?privateRows:[]
  function tableRows(){return rowsForSource().filter(q=>!showYear||q.year===showYear)}
  function signs(){
   if(!w||!v)return
   removeSigns?.();names=groupNames(rowsForSource(),showYear)
+  v.context.namePlates(names)
   removeSigns=hangDoorNames(w,v.scene,names)
   mark()
  }
  function update(){
   if(!v||!w)return
   v.friends?.dispose()
-  demo=examples.filter(q=>!hideExamples.includes(q.id))
-  v.friends=friends(w,v.scene,[...wishes,...demo],mark)
+  v.friends=friends(w,v.scene,wishes,mark)
   mark()
  }
  function setup(state0){
   state=state0
   if(state){
-   wishes=[];hideExamples=[]
+   wishes=[]
    for(let q of state.peers||[]){
-    if(q.id==='mute-examples'){hideExamples=Array.isArray(q.hidden)?q.hidden.slice(0,2):[];continue}
+    if(q?.id==='mute-examples')continue // 兼容旧版同学录的显示设置
     try{wishes.push(normalize(q,true))}catch{}
    }
    privateRows=unique(state.rooms||[])
@@ -58,14 +59,15 @@ export function club({open,close,travel,person,viewHere,mark,notify}){
   }
  }
  function world(world0,viewer){
+  if(w?.data.id!==world0?.data.id)showYear=''
   w=world0;v=viewer
+  el('memoSource').options[0].textContent=w?.data.id==='new'?'新校区 · 班牌推演':'2019 级 · 2022 届回忆'
   if(v){update();signs()}
  }
- async function store(type,next,hidden=hideExamples){
-  const value=type==='rooms'?next:[...next,{id:'mute-examples',hidden}]
-  const output=await personal(type,value)
+ async function store(type,next){
+  const output=await personal(type,next)
   if(type==='rooms'){privateRows=next;signs()}
-  else{wishes=next;hideExamples=hidden;update()}
+  else{wishes=next;update()}
   list()
   return output.mode==='memory'?' 当前只在本次有效。':''
  }
@@ -85,9 +87,8 @@ export function club({open,close,travel,person,viewHere,mark,notify}){
  }
  function list(){
   const host=el('peerList');host.replaceChildren()
-  for(let q of [...wishes,...demo]){
-   const example=examples.some(e=>q.id===e.id)
-   host.append(row(q.name+(example?' · 示例':''),address(q.place)+' · '+choices.action[q.idle],async()=>{
+  for(let q of wishes){
+   host.append(row(q.name,address(q.place)+' · '+choices.action[q.idle],async()=>{
     close()
     await travel(q.place.site,()=>{
      let other=v.friends?.others.find(t=>t.q.id===q.id)
@@ -95,16 +96,11 @@ export function club({open,close,travel,person,viewHere,mark,notify}){
      return other.cam
     })
    },safe(async()=>{
-    if(example)await store('peers',wishes,[...hideExamples,q.id])
-    else await store('peers',wishes.filter(p=>p.id!==q.id))
+    await store('peers',wishes.filter(p=>p.id!==q.id))
     msg('已从本机校园移除。校牌和原文件保持不变。')
    })))
   }
-  if(hideExamples.length){
-   const btn=document.createElement('button');btn.textContent='显示所有示例同学'
-   btn.onclick=safe(async()=>{await store('peers',wishes,[]);msg('示例同学已恢复。')});host.append(btn)
-  }
-  text('memoIntro',source()==='class19'?'这是校友回忆。入学、分班和后来返校的记录分开看，2024 年的考场号单独保留。':'可导入房间标注页导出的 JSON 或文字。选好年份后，点门牌去看。')
+  text('memoIntro',source()==='class19'?w?.data.id==='new'?placementNote:'这是校友回忆。入学、分班和后来返校的记录分开看，2024 年的考场号单独保留。':'可导入房间标注页导出的 JSON 或文字。选好年份后，点门牌去看。')
   const years=Array.from(new Set(rowsForSource().map(q=>q.year).filter(Boolean)))
   if(!years.includes(showYear))showYear=''
   el('memoYear').replaceChildren(new Option('所有年份',''),...years.map(s=>new Option(s,s)))
@@ -161,7 +157,7 @@ export function club({open,close,travel,person,viewHere,mark,notify}){
  on('self',personalRole);on('noSelf',()=>el('selfEdit').hidden=true)
  on('openRole',()=>{
   if(document.querySelector('meta[name="dayu-host"]'))parent.postMessage({type:'dy:open',page:'role'},'*')
-  else window.open('https://jelsonwang.github.io/dayu-campus/role.html','_blank','noopener,noreferrer')
+  else window.open('https://dayucampus.github.io/dayu-campus/role.html','_blank','noopener,noreferrer')
  })
  for(let s of ['myIdle','myHi'])el(s).replaceChildren(...choices.action.map((l,i)=>new Option(l,i)))
  el('myHi').value='3'
@@ -181,7 +177,7 @@ export function club({open,close,travel,person,viewHere,mark,notify}){
   for(let file of files)try{
    if(k==='roleInput'){
     const {profile}=await readRole(file)
-    if(examples.some(q=>q.id===profile.id)||profile.id==='mute-examples')throw Error()
+    if(profile.id==='mute-examples')throw Error()
     prev.set(profile.id,profile);n++
    }else{
     if(file.size>4000000)throw Error()

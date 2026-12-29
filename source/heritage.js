@@ -6,6 +6,8 @@ import {oldHalls,scienceII,schoolAxis} from './dimensions.js'
 import {cooling} from './details.js'
 import {inscription} from './art/inscription.js'
 import {labScript} from './art/oldPlaques.js'
+import {landing} from './school.js'
+import {barrier} from './storey.js'
 const shade='#99998d',emboss='#a2a09c',edge='#696b69',full='#f3f2ed',deep='#5d605a',warm='#d9cbbd'
 function roundOpening(x,y,z,r){
  item('cyl26_1','flat',shade,loc(x,y,z),[r+.081,.061,r+.081],0,[W.s,0,W.c])
@@ -18,7 +20,8 @@ function rail(x,y,z,w,round=false){
  box(x,y+h,z,w,.068,.24,'#c7c6bb')
  if(round){
   for(let j=0;j<3;j++)box(x,y+.543+j*.245,z,w,.05,.092,'#969a94','metal')
-  for(let j=0;j<5;j++)box(x+(j-2)*w*.243,y+.694,z,.058,.731,.06,iron,'metal')
+  const count=Math.ceil(w/1.86)
+  for(let j=0;j<=count;j++)box(x+(j/count-.5)*(w-.13),y+.694,z,.058,.731,.06,iron,'metal')
  }
 }
 export function labII(){
@@ -113,12 +116,14 @@ export function labII(){
 // 第一实验楼的挑檐朝南。西段开敞外廊三层，第四层从楼梯间向东延伸。
 export function labI(){
  const A=oldHalls.lab1w,B=oldHalls.lab1e,F=A.z+A.depth/2,N=A.z-A.depth/2,H=A.H
- const x0=A.x-A.width/2,x1=B.x+B.width/2,landing=82.18
+ const b=W.buildings.find(q=>q.id==='lab1'),s=b.stairs[0]
+ const x0=b.left,x1=B.x+B.width/2
  const tiled='#e9e6e0',metal='#767c77'
  W.part='第一实验楼'
  zone('lab1',(x0+x1)/2,A.z,x1-x0,A.depth,4*H)
- for(let u of [A,B]){
-  const h=u.H*u.floors
+ // 西段屋顶止于梯井西侧，四层东段整块盖住梯井和东侧楼体。
+ for(let [hall,l,r] of [[A,x0,s.l],[B,s.l,x1]]){
+  const u={...hall,width:r-l,x:(l+r)/2},h=u.H*u.floors
   floorplan(u.width,u.depth,u.x,u.z,'#b6a490');footing(u.width,u.depth,u.x,u.z)
   box(u.x,h+.07,u.z,u.width+.37,.446,u.depth+.39,tiled,'cream')
   box(u.x,h+.311,u.z,u.width-.13,.065,u.depth-.15,'#62615d','tar')
@@ -126,7 +131,7 @@ export function labI(){
    box(u.x,h+.436,u.z+k*u.depth*.5,u.width+.22,.54,.205,white,'cream')
    box(u.x+k*u.width*.5,h+.436,u.z,.217,.54,u.depth,tiled,'cream')
   }
-  at(u===A?x0:x1,u.z,u===A?-PI/2:PI/2,()=>{
+  at(hall===A?x0:x1,u.z,hall===A?-PI/2:PI/2,()=>{
    for(let j=0;j<u.floors;j++){
     windowRow(7.24,2,j*H+2.047,.042,1.83,2.434)
     box(3.83,j*H+1.91,.092,.197,H,.195,white)
@@ -135,23 +140,37 @@ export function labI(){
   })
  }
  const plinth=(a,b,from,to,lev)=>wall((a+b)/2,(from+to)/2,b-a,to-from,lev*H,tiled,'cream')
- plinth(x0,80,N,F-2.14,3)
- plinth(85.11,90.52,N,F-2.14,4)
- plinth(90.52,x1,N,F,4)
+ plinth(x0,s.l,N,b.front,A.floors)
+ plinth(s.r,b.right,N,b.front,B.floors)
+ plinth(b.right,x1,N,F,B.floors)
+ mark(s.x,A.z,s.w-.33,A.depth+.1,'#ece7dd',4)
+ const passage=N-11.96
+ pad(s.x,N-passage/2,s.w-.227,passage,.064,'#c6c4b9','paving')
+ mark(s.x,N-passage/2,s.w-.227,passage,'#e6e1d7',2)
+ // 门扇和玻璃都嵌在同一圈门框内，避免从侧面看门扇悬在外面。
+ function door(x,y){
+  const z=b.front
+  box(x,y+1.254,z,1.304,2.574,.139,iron,'metal')
+  box(x,y+1.226,z+.071,1.146,2.46,.038,'#d7d6c6')
+  glass(x,y+1.675,z+.004,.985,1.253,0,false,false)
+  for(const t of [1.017,1.874,2.33])box(x,y+t,z+.138,1.061,.039,.04,iron,'metal')
+  for(const t of [-.512,.512])box(x+t,y+1.67,z+.139,.036,1.355,.04,iron,'metal')
+  box(x+.43,y+.92,z+.13,.063,.168,.044,'#8a8065','metal')
+  box(x+.36,y+.946,z+.165,.169,.027,.058,'#cac6ab','metal')
+ }
  for(let i=0;i<4;i++){
-  const y=i*H,n=i<3?11:5,a=i<3?x0:80
+  const y=i*H,n=i<3?11:5,a=b.levels[i].left
   // 后墙为小开间的连续灰框窗。
   for(let j=0;j<n;j++){
    let w=(x1-a)/n,u=a+w*(j+.5)
-   if(u<84.72&&u>80)continue
+   if(u-1.44<s.r&&u+1.44>s.l)continue
    glass(u,y+1.94,N-.04,2.61,1.84,PI)
    box(u-w*.461,y+H/2,N-.174,.283,H,.343,full,'cream')
    for(let a=-4;a<=4;a++)box(u+a*.273,y+1.934,N-.194,.023,1.94,.026,'#777c7c','metal')
    for(let a of [1.184,2.396])box(u,y+a,N-.211,2.656,.051,.052,'#878986','metal')
    if(i>0&&(i+j)%3===1)cooling(u+.8,y+.69,N-.323,PI)
   }
-  box((a+x1)*.5,y+.29,N-.082,x1-a,.29,.176,'#ccc8c1')
-  if(i===3)box(82.432,y+H,A.z,5.13,.432,A.depth+.346,white,'cream')
+  for(const [l,r] of [[a,s.l],[s.r,x1]])box((l+r)*.5,y+.29,N-.082,r-l,.29,.176,'#ccc8c1')
   // 东头的三大窗列由贯通的白色竖框分开。
   for(let j=0;j<3;j++){
    const u=92.7+j*4.33
@@ -159,50 +178,46 @@ export function labI(){
    box(u-2.09,y+1.906,F+.103,.389,H,.354,full,'cream')
    box(u,y+.303,F+.062,4.24,.326,.181,'#d1d0c9','cream')
   }
-  let start=i===3?80:x0
   if(i<3)for(let j=0;j<6;j++){
    let u=x0+2.154+j*4.28
    if(i===0||j%2===1)glass(u,y+1.96,F-2.116,2.26,1.936)
-   else paneDoor(u,y+.11,F-2.137,1.159,2.653)
+   else door(u,b.y(i))
    if(i===0)wall(x0+.2+j*4.28,F-.28,.367,.354,H,full)
   }
-  paneDoor(86.38,y+.109,F-2.12,1.2,2.572)
+  door(86.38,b.y(i))
   glass(88.826,y+1.95,F-2.13,1.95,1.88)
   if(i===0){
    for(let j=0;j<5;j++)box(56.372+j*4.279,1.685,F-.305,3.904,3.13,.16,'#dfded2','cream')
    block(64.91,F-.256,21.31,.246,3.397)
    for(let j=0;j<5;j++)glass(56.36+j*4.279,2.025,F-.177,3.5,1.967)
   }
-  box((start+90.62)/2,y+.057,F-.97,90.62-start,.292,2.419,white,'cream')
-  if(i>0)rail((start+90.6)/2,y+.124,F+.025,90.6-start,true)
-  if(i<3)box(80.1,y+H/2,A.z,.23,H,A.depth-4.27,white)
-  else box(80.06,y+H/2,A.z-.94,.182,H,A.depth-2,white)
-  box(84.08,y+H/2,A.z,.23,H,A.depth-4.27,white)
-  glass(82.123,y+2.286,N-.046,3.27,2.16,PI)
-  box(82.055,y+H/2,N+.121,4.073,H,.244,full,'cream')
-  if(i<3){
-   for(let side of [-1,1]){
-    const u=landing+side*.89
-    for(let n=0;n<12;n++){
-     let z=A.z-.42+side*(n-5.5)*.329,v=y+.181+(side===1?H/2:0)+(n+.55)*H/24
-     box(u,v-.07,z,1.748,.19,.344,'#aba9a3','stone')
-     box(landing,v+.459,z,.044,.927,.055,metal,'metal')
-    }
-    beam([landing,y+1.118+(side===1?H/2:0),A.z-.425-1.933*side],[landing,y+3.02+(side===1?H/2:0),A.z-.425+1.93*side],.052,'#77564b','wood')
-   }
-   box(landing,y+H/2+.051,A.z-3.41,3.78,.304,2.083,'#bab8b1','stone')
-   box(landing,y+H+.048,A.z+2.485,3.78,.304,1.82,'#bdbcb6','stone')
+  // 各层梯口与两侧地砖同高。穿堂地砖伸到后檐，转台下净空和梯井通行面共用。
+  const y0=b.y(i)
+  landing(b,s,i)
+  for(const [l,r] of [[a,s.l],[s.r,b.right]]){
+   const w=r-l
+   if(w<=0)continue
+   box((l+r)/2,y0-.1,b.hall,w,.2,F-b.front,'#dddcd6','floor')
+   if(i)barrier(b,i,(l+r)/2,(N+b.front)/2,w,b.front-N)
+  }
+  if(i){
+   rail((a+b.right)/2,y0,F+.025,b.right-a,true)
+   barrier(b,i,(a+b.right)/2,F-.04,b.right-a,.183)
+   barrier(b,i,a+.057,b.hall,.136,F-b.front)
+   barrier(b,i,b.right-.02,b.hall,.14,F-b.front)
+   box(a+.071,y0+.525,b.hall,.158,1.05,F-b.front,full,'cream')
+   box(a+.071,y0+1.06,b.hall,.186,.046,F-b.front,'#c7c6bb')
   }
  }
- block(82.147,A.z-.823,4.13,8.8,15.56)
- box(84.562,2.074,N+.065,.96,4.151,.21,tiled)
  // 白色平挑檐，檐顶立字，步行可从两侧进入檐下。
  const mid=82.19
- pad(80.48,F+7.91,44.27,16,.082,'#d8cebd','paving')
+ box(mid,.16,F+2.62,9.74,.302,5.26,'#c9c8c0','stone')
  for(let s of [-1,1]){
   wall(mid+s*5.014,F+4.134,.477,.468,3.81,full)
-  box(mid+s*5.073,4.034,F+1.762,.269,.585,5.8,'#cac9c0')
-  for(let j=0;j<7;j++)box(mid+s*5.03,1.919,F+.805+j*.445,.126,3.62,.119,metal,'metal')
+  box(mid+s*5.014,.46,F+4.134,.493,.714,.502,'#737b7c','stone')
+  box(mid+s*5.073,4.034,F+2.406,.269,.585,4.512,'#cac9c0')
+  for(let j=0;j<13;j++)box(mid+s*5.03,1.971,F+.805+j*.238,.053,3.457,.064,'#506863','metal')
+  for(const h of [.46,1.057,2.873,3.604])box(mid+s*5.03,h,F+2.25,.082,.071,3.346,'#475855','metal')
   block(mid+s*5.014,F+2.25,.237,3.346,3.643)
  }
  box(mid,3.864,F+2.49,11.42,.387,5.31,full,'cream')
@@ -221,6 +236,53 @@ export function labI(){
  }
  for(let j=0;j<3;j++)box(mid,.26-j*.068,F+5+j*.319,9.68,.108,.361,'#bdb7af','stone')
 }
+// 从丽泽东端看到的是综合楼北面。中段五个开间，翼楼收在挑出的白柱之后。
+function generalNorth(H,h){
+ const trim='#828888',stone='#e6e6e0',light='#f9f8f3',edge='#c4c4bd'
+ const pane=(x,y,z,d,t,j)=>{
+  box(x,y,z,d+.13,t+.121,.102,trim,'metal')
+  box(x,y,z+.062,d,t,.072,j%3?'#d4dbdf':'#b2bfca',j%6===0?'lampglass':'glass')
+  const k=Math.max(2,Math.round(d/.65))
+  for(let i=1;i<k;i++)box(x+d*(i/k-.5),y,z+.112,.044,t,.041,trim,'metal')
+  box(x,y+t*.282,z+.12,d,.052,.046,trim,'metal')
+  box(x,y-t*.5-.053,z+.058,d+.238,.109,.312,edge,'stone')
+  if(j%2===0){
+   for(const s of [-1,1])for(let i=0;i<3;i++)box(x+s*(d*.5-.066-.075*i),y-t*.112,z+.094,.071,t*.744,.036,i%2?'#c2bdb3':'#c9c8ce')
+  }
+ }
+ for(let j=0;j<5;j++){
+  const y=H*j
+  for(let k=-2;k<=2;k++)pane(k*3.2,y+2.207,.136,2.843,2.087,k+4*j+7)
+  for(let s of [-1,1]){
+   for(let i=0;i<3;i++)pane((13.924+i*4.355)*s,y+2.138,.07,3.579,2.066,2*j+i+s+1)
+   pane(9.833*s,y+2.131,1.394,1.709,1.586,9)
+  }
+ }
+ for(let j=-2.5;j<3;j++)box(3.2*j,h/2,.325,.278,h+.14,.69,light,'cream')
+ box(0,h-.292,.249,16.371,.978,.586,stone)
+ for(const s of [-1,1]){
+  box(s*9.829,h*.554,.664,3.676,h*1.11,1.339,stone,'cream')
+  for(const u of [8.119,11.608])box(u*s,h*.566,.964,.349,h*1.132,1.594,light,'cream')
+  for(let k=0;k<4;k++)box(s*9.839,h-.373+.849*k,1.547,3.452,.193,.508,light)
+  box(s*9.849,h+2.528,.807,3.989,.19,2.091,light)
+  cyl(11.937*s,h/2,.579,.078,h,'#d4d2cd','metal')
+  for(let i=0;i<=3;i++){
+   const t=11.851+i*4.35
+   box(t*s,h*.494,.284,.273,h*.991,.622,light,'cream')
+  }
+  for(let v of [4.643,8.527,12.45])cooling(s*10.045,v,1.584)
+  for(let j=0;j<3;j++)cooling(s*(13.76+j*4.342),j===1?8.453:4.72,.37)
+ }
+ for(const k of [-2,-1,0,1,2])cooling(k*3.21,8.355,.415)
+ // 天台挑高段的一排白色斜撑，背衬向里退。
+ box(0,h+1.166,.043,15.982,1.758,.137,'#999e9e')
+ for(let j=0;j<8;j++){
+  let a=-7.997+j*2
+  box(a,h+1.192,.534,.126,1.786,.306,light)
+  for(const s of [-1,1])beam([a+1+s*.953,h+1.942,.609],[a+1,h+.466,.609],.131,light,'flat',4)
+ }
+ for(let y of [.185,2.139])box(0,h+y,.492,16.156,.32,.581,light)
+}
 export function comprehensive(){
  const {width:w,depth:d,H,x,z}=oldHalls.general,h=5*H
  at(x,z,0,()=>{
@@ -229,6 +291,7 @@ export function comprehensive(){
   wall(0,0,w,d,h,'#f0f1ee','cream')
   for(let s of [-1,1]){
    at(0,s*d/2,s===1?0:PI,()=>{
+    if(s===-1)return generalNorth(H,h)
     for(let j=0;j<5;j++){
      let y=j*H
      for(let k=-17;k<=17;k++){
@@ -261,6 +324,10 @@ export function comprehensive(){
     if(s===1)sign('综合教学楼',0,6.14,2.043,8.845,1.346,'#363031')
    })
    at(s*w/2,0,s*PI/2,()=>{
+    for(let k of [-1,1]){
+     box(1.837*k,h*.492,.188,.218,h*.984,.437,white,'cream')
+     cyl((d*.5-.266)*k,h*.5,.176,.075,h,edge,'metal')
+    }
     for(let j=0;j<5;j++){
      const y=j*H
      for(let k of [-1,0,1]){

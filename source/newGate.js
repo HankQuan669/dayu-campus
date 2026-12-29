@@ -181,7 +181,7 @@ function pine(x,z){
 export function flagIsland(){
  W.part='旗台与校徽'
  pad(0,-56.267,11.4,2.142,.213,'#c4bfba','stone',.407)
- for(let i=-1;i<=1;i++)flag(i*2.52,-56.267,i===0?14.66:13.02,i===0?'national':'school',.186)
+ for(let i=-1;i<=1;i++)flag(i*2.52,-56.267,i===0?14.66:13.02,i===0?'national':'school',.186,.61,i<0)
  at(0,-66.724,PI,()=>{
   pad(0,0,10.14,2.218,.155,'#cfcebf','stone',.254)
   pad(0,0,9.95,2.055,.173,'#7d9b46','grass',.21)

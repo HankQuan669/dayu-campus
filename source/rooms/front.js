@@ -452,13 +452,16 @@ function painted(b,p,land,interactive){
   start(0,0,1,attrs)
   R(u,y,v,h,'#ffffff00')
   add('<g class="numberPlate">')
-  let big=label&&!simple&&!c.aux&&v>180
-  const ww=big?Math.min(v-6,tw+label.length*24+20):tw
+  const big=label&&!simple&&!c.aux&&v>180
+  const numberWidth=size*(.81+.59*(c.id.length-1)),gap=10
+  const labelSize=big?Math.min(24,Math.floor((v-36-numberWidth)/label.length)):0
+  const wordWidth=big?label.length*labelSize:0
+  const ww=big?Math.min(v-6,numberWidth+gap+wordWidth+24):tw
   R(cx-ww/2+2,cy-th/2+4,ww,th,'#18343448',6)
   R(cx-ww/2,cy-th/2,ww,th,c.aux?'#f8edd6':'#fffdf2',6,'class="plaque" stroke="'+accent+'" stroke-width="2.6"'+(c.loose?' stroke-dasharray="9 5"':''))
-  let a=cx-(big?(label.length*24+10)/2:0)
+  const a=cx-(big?(wordWidth+gap)/2:0)
   T(a,cy+size*.345,c.id,size,accent,800,'font-family="Arial"')
-  if(big)T(a+tw/2+10+label.length*11,cy+8,label,23,accent)
+  if(big)T(cx+(numberWidth+gap)/2,cy+labelSize*.34,label,labelSize,accent)
   if(c.aux)T(cx,cy-22,'卫',17,accent)
   end()
   end()
@@ -511,7 +514,7 @@ export function locationDiagram(b,interactive=false,extra=''){
   O(207,225,9,'#6bb2bf','#477b84',1.7);T(240,231,'水池',16,'#285d67')
   P('M351 224h18l-9 -10Z','#9c3d33');R(356,224,8,9,'#b6422b')
   T(303,232,'↓ 南大门',16,'#845433');T(390,232,'小亭',15,'#98492f')
-  // 从南面向北看，自西往东为校旗、国旗、校旗。
+  // 旗台斜对路口，面对台阶依次为校旗、国旗、校旗。
   for(let k of [-1,0,1]){
    let x=794+k*16,y=k?182:174
    L(x,y,x,204,'#576b64',2)
