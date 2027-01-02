@@ -1,9 +1,20 @@
+import {walkOutline,walkRise} from './academyRoad.js'
+import {roadX} from './fitnessPlan.js'
 import {wrongSide} from './washroomPlan.js'
 import {ceremonyBlocked} from './ceremonyPlan.js'
-import {PI,TAU,clamp,inside,ground,len,rng,oldWalkEdge} from './data.js'
+import {PI,TAU,clamp,inside,ground,pingHeight,len,rng,oldWalkEdge} from './data.js'
 import {oldHalls} from './dimensions.js'
 export let W
-export function use(name){W=new World(name);return W}
+export function use(name,prepared){W=prepared?.data===name?prepared:new World(name);return W}
+// 骑行出发时先布置目的地。同步建模结束就交还原校园，途中返回无需重建当前场景。
+export function prepareWorld(name,build){
+ const previous=W
+ try{
+  const next=use(name)
+  build(next)
+  return next
+ }finally{W=previous}
+}
 export function random(a=0,b=1){return a+W.rand()*(b-a)}
 export const choose=a=>a[Math.floor(W.rand()*a.length)]
 export const pos=(x,z)=>[W.ox+x*W.c+z*W.s,W.oz-x*W.s+z*W.c]
@@ -70,6 +81,18 @@ export function face(pts,col,mat='flat',uv=null) {
   if(j>=2)batch.i.push(i,i+j-1,i+j)
  }
 }
+// 可看穿的门窗用一片双面玻璃。side 表示门扇沿本地 Z 轴展开，框料只占四边。
+export function glassPanel(x,y,z,w,h,{side=false,tint='#a3bfc1',frame,rail=.055,depth=.079}={}){
+ const l=-w/2,r=w/2,lo=y-h/2,hi=y+h/2
+ const point=(u,v)=>side?[x,v,z+u]:[x+u,v,z]
+ face([point(l,lo),point(r,lo),point(r,hi),point(l,hi)],tint,'clearPane')
+ if(!frame)return
+ for(const u of [l,r])box(...point(u,y),side?depth:rail,h,side?rail:depth,frame,'metal')
+ for(const v of [lo,hi])box(x,v,z,side?depth:w+rail,rail,side?w+rail:depth,frame,'metal')
+}
+export function dial(x,y,z,r,a=0){
+ if(W.render&&!W.skipAsset)W.dials.push({p:loc(x,y,z),r,a:W.a+a,asset:W.asset})
+}
 export function sign(t,x,y,z,w,h,col='#e9c982',bg='',a=0,font='kai',vertical=false,horizontal=false) {
  if(!W.render)return
  const entry={t,p:loc(x,y,z),w,h,col,bg,a:a+W.a,font,vertical,horizontal,part:W.part}
@@ -122,6 +145,9 @@ export function envelopes(w){
   areas.push([t.left-.3,t.right+.3,b.F,t.front+.3,b.y(t.last+1)+.1])
  }
  if(w.data.id==='old')for(const b of Object.values(oldHalls))areas.push([b.x-b.width/2-.44,b.x+b.width/2+.44,b.z-b.depth/2-.6,b.z+b.depth/2+.6,b.H*b.floors+1])
+ // 东门长楼顺着院墙旋转，分段给凸窗留净空。
+ if(w.data.id==='old')for(let j=0;j<6;j++)areas.push([146.5+j*6.34,153.05+j*6.34,2.32+j*.585,15.41+j*.585,16.6])
+ if(w.data.id==='old')areas.push([149.82,183.88,33.01,44.96,8.31],[183.37,190.34,29.82,46.15,4.64])
  // 旗杆上方须留出净空。树冠可以遮住花坛，不能穿过旗面和旗绳。
  const flags=w.zones.find(z=>z.id==='flags')
  if(flags&&w.data.id==='old'){
@@ -164,14 +190,19 @@ function trimPlants(w){
 }
 class World {
  constructor(c) {
-  this.data=c; this.rand=rng(c.id==='old'?821053:73928);this.batches={};this.faces={};this.plan=[];this.signs=[];this.zones=[];this.spatial={};this.obs=[];this.steps=[];this.shades=[];this.flags=[];this.badges=[];this.flares=[];this.trees=[];this.benches=[];this.drawings=[];this.render=true
+  this.data=c; this.rand=rng(c.id==='old'?821053:73928);this.batches={};this.faces={};this.plan=[];this.signs=[];this.zones=[];this.spatial={};this.obs=[];this.steps=[];this.shades=[];this.flags=[];this.badges=[];this.flares=[];this.dials=[];this.trees=[];this.benches=[];this.drawings=[];this.render=true
   this.a=this.ox=this.oy=this.oz=this.s=0;this.c=1;this.pool=null
   this.bounds=c.bounds.slice();this.edge=c.edge.map(p=>p.slice())
+  if(c.id==='new'){
+   // 校界不变，步行范围沿两条校外道路接到东侧丁字口。
+   this.edge.splice(-1,0,[168,57],[roadX(57)-10,57],[roadX(-130)-10,-130],[roadX(-130)+10,-130],[roadX(57)+10,57],[394,57],[394,83],[-40,83],[-40,55])
+   this.bounds[2]=395;this.bounds[3]=84
+  }
   if(c.id==='old') {
    this.edge=oldWalkEdge.map(p=>p.slice())
    this.bounds[2]=217;this.bounds[3]=103
   }
-  this.repeats={};this.asset=null;this.skipAsset=false
+  this.writing=[];this.repeats={};this.asset=null;this.skipAsset=false
   this.nav=null;this.part='场地';this.collect=false
  }
  // 检查接近人体高度的可见实体，给伸出主体墙面的门柱、窗框和台基补齐碰撞边界。
@@ -199,6 +230,8 @@ class World {
  }
  height(x,z) {
   let h=ground(x,z,this.data.id)
+  if(this.data.id==='new'&&x>=-129&&x<=38&&z<=-146&&z>=-279&&inside(walkOutline,x,z))h=Math.max(h,walkRise)
+  if(this.data.id==='new'&&x< -229&&z< -107&&z> -152)h=pingHeight(x,z,h)
   for(let s of this.steps){
    let dx=x-s.p[0],dz=z-s.p[1],u=dx*s.c-dz*s.s,v=dx*s.s+dz*s.c
    if(Math.abs(u)<=s.w/2&&Math.abs(v)<=s.d/2)h=Math.max(h,s.low+(s.high-s.low)*(.5-(s.axis?u/s.w:v/s.d)))
@@ -209,11 +242,11 @@ class World {
   if(this.celebration&&this.data.id==='old'&&x>=189){
     if(x>=191.78-r&&x<=192.47+r&&Math.abs(Math.abs(z+9)-4.58)<.83+r)return true
     if(x>=193.11-r&&x<=194.068+r&&Math.abs(z+18)<3.56+r)return true
-    if(x>=191.635-r&&x<=192.57+r&&Math.abs(z+35.377)<11.399+r)return true
   }
   let list=this.spatial[Math.floor(x/8)*4096+Math.floor(z/8)]
   if(!list)return false
   for(let o of list) {
+   if(o===this.gatePair&&this.gateClear)continue
    let dx=x-o.x,dz=z-o.z,u=Math.abs(dx*o.c-dz*o.s)-o.w,v=Math.abs(dx*o.s+dz*o.c)-o.d
    if(u>=r||v>=r)continue
    if(u>0&&v>0&&u*u+v*v>=r*r)continue

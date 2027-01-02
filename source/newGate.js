@@ -1,5 +1,6 @@
 import {W,at,mark,block,box,ell,cyl,beam,face,sign,pad,wall,zone,floorplan,medallion} from './world.js'
 import {PI,TAU} from './data.js'
+import {noticeStand} from './bulletin/stand.js'
 import {inscription} from './art/inscription.js'
 import {lamp,flag} from './landscape.js'
 import {steps,glass,pitched,archWindow} from './architecture.js'
@@ -162,6 +163,7 @@ export function gate(){
   if(i===6)block(s*10.779,0,1.53,.684,1.792)
  }
  entranceSteps()
+ noticeStand('new')
 }
 
 function pine(x,z){

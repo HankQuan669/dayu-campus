@@ -16,6 +16,14 @@ const key=owner?require('./key.cjs').openKey():null
 const sample=i=>publicEntry({...example,body:i===1?'<strong>样例文本</strong>':'第 '+i+' 行'},i.toString(16).padStart(32,'0'),stamp)
 const board={schema:'dayu.board.1',entries:Array.from({length:11},(_,i)=>sample(i+1))}
 board.entries.push({...sample(12),type:'place',room:'',spot:'view-kuixing'})
+const folded={...board.entries.splice(10,1)[0],title:'第一场球',body:'草'.repeat(14)+'篮板\n看台还有掌声。',folds:{title:[[1,3]],body:[[14,16],[17,19]]}}
+const companion={schema:board.schema,entries:[folded]}
+assert.deepEqual(checkBoard(companion),[folded])
+for(const folds of [null,{},[],{body:[]},{alias:[[0,2]]},{title:[[0,5]]},{body:[[16,17]]},{body:[[1,1]]},{body:[[1,4],[3,6]]},{body:[[5,9],[1,4]]},{body:[[0,2,4]]},{body:[['2',6]]}]){
+ assert.throws(()=>checkBoard({...board,entries:[{...folded,folds}]}))
+}
+assert.throws(()=>checkBoard({...board,entries:[{...folded,body:'🏀球',folds:{body:[[0,1]]}}]}))
+assert(!Object.hasOwn(readContent({...example,folds:folded.folds}),'folds'))
 checkBoard(board)
 const sampleNote=readContent({...example,writtenOn,title:'记一场雨',body:'雨'.repeat(1000),contact:'alumni@example.com'})
 assert.equal(sampleNote.contact,'alumni@example.com')
@@ -53,7 +61,7 @@ async function draft(page,source,kind,mail){
  assert.equal(await page.innerText('#error'),'')
  await page.waitForSelector('#sendStatus[data-phase="'+(mail.fail?'fail':'ok')+'"]')
  await page.click('#sentPaper summary')
- assert.equal(kind==='note'?await page.textContent('#preview .gridText'):await page.innerText('#preview'),source)
+ assert.equal(kind==='note'?await page.textContent('#preview :is(.slipWords,.gridText)'):await page.innerText('#preview'),source)
  const token=mail.sent.at(-1)
  if(mail.fail)await page.click('.postBackup summary')
  else await mail.check(token,page.locator('.postReceipt'))
@@ -87,7 +95,7 @@ async function draft(page,source,kind,mail){
 async function paired(browser){
  const tab=await browser.newPage({viewport:{width:320,height:680}})
  try{
-  const code=require('esbuild').buildSync({stdin:{
+  const code=require('esbuild').buildSync({loader:{'.svg':'text'},stdin:{
    contents:`import {specialLetters} from './special.js'
     import issue from './special.json'
     const mail=specialLetters(document.querySelector('section'),{desk:true,letters:{...issue,
@@ -150,9 +158,12 @@ async function run(){
    }
    if(!url.startsWith(host)){failures.push('非预期请求 '+new URL(url).origin);return route.abort()}
    const name=new URL(url).pathname.slice('/dayu-campus/'.length)
+   if(simulated&&name==='community-camera.json')return route.fulfill({json:{schema:board.schema,entries:[]}})
+   if(simulated&&name==='community-folded.json')return route.fulfill({json:companion})
    if(simulated&&name==='community.json')return route.fulfill({json:broken?{schema:'bad'}:board})
    if(live)return route.continue()
-   if(!/^(?:join\.html|community\.json|fonts\/dayu-fang-2d55eb51\.woff2|fonts\/dayu-ink-[0-9a-f]{8}\.woff2?|mobile\/(?:school\.webp|school-name\.png|favicon\.png)|film\/[a-zA-Z0-9]+\.webp)$/.test(name)){
+   if(name.startsWith('print/')&&require('./photos.cjs').shots().some(id=>name==='print/'+id+'.webp'))return route.fulfill({path:path.join(docs,name)})
+   if(!/^(?:join\.html|community(?:-folded|-camera)?\.json|fonts\/dayu-fang-2d55eb51\.woff2|fonts\/dayu-ink-[0-9a-f]{8}\.woff2?|mobile\/(?:school\.webp|school-name\.png|favicon\.png)|film\/[a-zA-Z0-9]+\.webp)$/.test(name)){
     failures.push('非预期资源 '+name);return route.abort()
    }
    return route.fulfill({path:path.join(docs,name)})
@@ -179,7 +190,7 @@ async function run(){
   await scratch(page,'home')
   await page.clock.install({time:new Date(2026,11,28,23,45)})
   await go('?site=old&spot=view-lunchwish#board')
-  await page.waitForFunction(()=>document.querySelector('#state').textContent.includes('条留言'))
+  await page.waitForFunction(()=>document.querySelector('#state').textContent.includes('条留言与摘选 ＋ 作者信'))
   assert(await page.isHidden('#addLocation'))
   assert.equal(await page.locator('#where').count(),0)
   assert.equal(await page.getAttribute('#body','maxlength'),'1125')
@@ -259,7 +270,7 @@ async function run(){
   await scratch(page,'board')
   const issue=require('./special.json')
   const pinnedAuthor=page.locator('#notes .pinnedLetter')
-  assert.equal(await pinnedAuthor.count(),0)
+  assert.equal(await pinnedAuthor.count(),1)
   await page.click('#noteKinds [data-kind=all]')
   assert.equal(await page.locator('#notes > :first-child .letterPin').count(),1)
   await page.fill('#filter',issue.chatgpt.title)
@@ -301,8 +312,11 @@ async function run(){
   await photos.locator('summary').click()
   assert.equal(await page.locator('input:visible,textarea:visible,[contenteditable]:visible').count(),0)
   assert.equal(await paper.locator('.modelLabel').innerText(),'GPT-6.3 Astra Persistent')
-  assert.equal(await paper.locator('.fileSave[download]').count(),3)
-  assert.equal(await paper.locator('.northSheet').getAttribute('href'),host+'print/north-a4.pdf')
+  assert.equal(await paper.locator('.fileSave[download]').count(),4)
+  assert.deepEqual(await paper.locator('.filePreview').evaluateAll(links=>links.map(a=>a.href)),
+   ['home-old.pdf','home-new.pdf','scale-a4.pdf','checklist.xlsx'].map(f=>host+'field/'+f))
+  assert.equal(await paper.locator('.pointGuide').getAttribute('href'),host+'field/')
+  await paper.locator('.bookCover').evaluateAll(all=>Promise.all(all.map(img=>img.decode())))
   assert.deepEqual(await photos.locator('h3').allTextContents(),['老校区 · 建桂街','新校区 · 庾岭大道'])
   assert.equal(await photos.locator('dd').count(),issue.chatgpt.photoGuide.sections.flatMap(s=>s.shots).length)
   for(const width of [320,390,768,1024,1280]){
@@ -326,7 +340,7 @@ async function run(){
   await page.fill('#bodyInk','新内容')
   assert.equal(await page.locator('#allow').count(),0)
   const first=await draft(page,'窗台上的一排书【模拟留言】','note',mail)
-  assert.equal(await page.textContent('#preview .gridTitle'),'以梦为马')
+  assert.equal(await page.textContent('#preview .slipSubject'),'以梦为马')
   assert.equal(await page.getAttribute('#preview .letterDate time','datetime'),writtenOn)
   assert(!(await page.innerText('#delivery')).includes('alumni@example.com'))
   const [download]=await Promise.all([page.waitForEvent('download'),page.click('#download')])
@@ -380,17 +394,84 @@ async function run(){
   await page.click('#noteKinds [data-kind=memoir]')
   assert.equal(await page.locator('#notes .memoirCredit a').count(),8)
   assert.equal(await page.locator('#notes .letterDate').count(),0)
-  await page.click('#more')
-  assert.equal(await page.locator('#notes .memoirCredit a').count(),require('./memoir.json').length)
+  const stories=require('./memoir.json'),press=require('./clippings.json')
+  const chapters=require('./chapters.cjs'),chapter=page.locator('#feed .memoirChapter')
+  assert.deepEqual(chapters.flatMap(c=>c.keys).sort(),stories.map(r=>r.key).sort())
+  assert.equal(new Set(chapters.map(c=>c.id)).size,chapters.length)
+  assert.equal(stories[60].key,'snow-rush')
+  await chapter.selectOption('new')
+  assert.equal(await page.locator('#notes .slipWords').first().textContent(),stories[60].body)
+  for(const c of chapters){
+   await chapter.selectOption(c.id)
+   const ordered=stories.filter(s=>c.keys.includes(s.key))
+   assert.deepEqual(await page.locator('#notes .slipWords').allTextContents(),ordered.slice(0,8).map(s=>s.body))
+   await page.click('#randomNote')
+   assert(ordered.map(r=>r.body).includes(await page.locator('#notes .slipWords').textContent()))
+  }
+  await chapter.selectOption('all')
+  for(const rows of [stories,press]){
+   assert.equal(new Set(rows.map(r=>r.key)).size,rows.length)
+   for(const row of rows)assert(row.topic.trim()&&row.body.trim())
+  }
+  assert.equal(new Set([...stories,...press].map(r=>r.body.trim())).size,stories.length+press.length)
+  assert.equal(new Set(press.map(r=>r.href)).size,press.length)
+  for(const row of press)assert(row.source&&row.article&&new URL(row.href).protocol==='https:')
+  for(let i=8;i<stories.length;i+=8)await page.click('#more')
+  assert.equal(await page.locator('#notes .memoirCredit a').count(),stories.length)
+  assert.deepEqual(await page.locator('#notes .slipWords').allTextContents(),stories.map(r=>r.body))
+  assert(!await page.isVisible('#more'))
   await page.fill('#filter','WZP')
   assert.equal(await page.locator('#notes .entry').count(),1)
-  assert.match(await page.textContent('#notes .gridText'),/怀念分班/)
+  assert.match(await page.textContent('#notes .slipWords'),/怀念分班/)
   assert.equal(await page.getAttribute('#notes .memoirCredit a','href'),'https://m.q.qq.com/a/s/2a77d94ced467f824c57d8446d0adbea')
+  await page.fill('#filter','SEVEN')
+  assert.match(await page.textContent('#notes .slipWords'),/幸福生活/)
+  await page.fill('#filter','')
+  await page.click('#noteKinds [data-kind=press]')
+  assert(await page.isVisible('#feed .memoirForum'))
+  assert(!await chapter.isVisible())
+  for(let i=8;i<press.length;i+=8)await page.click('#more')
+  assert.deepEqual(await page.locator('#notes .gridText').allTextContents(),press.map(r=>r.body))
+  const credits=await page.locator('#notes .pressCredit').evaluateAll(lines=>lines.map(line=>{
+   const a=line.querySelector('a')
+   return [line.firstChild.textContent,a.href,a.textContent,a.rel,a.target]
+  }))
+  assert.deepEqual(credits,press.map(r=>[['原文',r.alias,r.source].filter(Boolean).join(' · '),r.href,'《'+r.article+'》','noopener noreferrer','_blank']))
+  for(const q of ['刘毅','山大日记','赣鄱山韵','举手问个问题']){
+   await page.fill('#filter',q)
+   assert.equal(await page.locator('#notes .entry').count(),1)
+   assert.equal(await page.textContent('#notes .memoirMark'),'校园剪报')
+   assert.match(await page.textContent('#notes .gridText'),/高一（二）班/)
+  }
   await page.fill('#filter','')
   await page.click('#noteKinds [data-kind=letters]')
+  assert(!await page.isVisible('#feed .memoirForum'))
   assert.equal(await page.locator('#notes .memoirCredit').count(),0)
   assert.equal(await page.locator('#notes .entry').count(),8)
   assert.equal(await page.locator('#notes strong').count(),0)
+  const hidden=page.locator('#notes .inkFold')
+  await hidden.first().waitFor()
+  assert.equal(await hidden.count(),4)
+  assert.doesNotMatch(await page.textContent('#notes'),/一场|篮板|看台/)
+  const part=hidden.nth(1)
+  await part.hover()
+  assert.equal(await part.evaluate(b=>getComputedStyle(b,'::after').content),'"点击可查看"')
+  assert.equal(await part.textContent(),'')
+  const before=await part.boundingBox()
+  await part.click()
+  assert.deepEqual(await hidden.allTextContents(),['','篮','板',''])
+  assert.deepEqual(await part.boundingBox(),before)
+  await part.press('Enter')
+  assert.deepEqual(await hidden.allTextContents(),['','','',''])
+  await hidden.first().press('Space')
+  assert.equal(await page.textContent('#notes .gridTitle'),folded.title)
+  await part.click()
+  await hidden.last().click()
+  assert.equal(await page.textContent('#notes .gridText'),folded.body)
+  await page.fill('#filter','篮板')
+  assert.equal(await hidden.first().textContent(),'')
+  await page.fill('#filter','')
+
   assert.equal(await page.locator('#notes .letterDate').first().textContent(),'收录于 2026年12月28日')
   await page.click('#more')
   assert.equal(await page.locator('#notes .entry').count(),11)

@@ -1,0 +1,162 @@
+[
+  {
+    "title": "语文",
+    "volume": "必修 上册",
+    "band": "#c45043",
+    "deep": "#523737",
+    "thickness": 0.012,
+    "publisher": "人民教育出版社",
+    "width": 0.184,
+    "height": 0.26
+  },
+  {
+    "title": "数学",
+    "volume": "A版 必修 第一册",
+    "band": "#408aad",
+    "deep": "#183951",
+    "thickness": 0.014,
+    "publisher": "人民教育出版社",
+    "width": 0.184,
+    "height": 0.26
+  },
+  {
+    "title": "英语",
+    "volume": "必修 第一册",
+    "band": "#ec944a",
+    "deep": "#9b5136",
+    "thickness": 0.01,
+    "publisher": "人民教育出版社",
+    "width": 0.184,
+    "height": 0.26
+  },
+  {
+    "title": "物理",
+    "volume": "必修 第一册",
+    "band": "#7199ae",
+    "deep": "#1c3a59",
+    "thickness": 0.011,
+    "publisher": "教育科学出版社",
+    "width": 0.184,
+    "height": 0.26
+  },
+  {
+    "title": "化学",
+    "volume": "必修 第一册",
+    "band": "#ab87ac",
+    "deep": "#5c477d",
+    "thickness": 0.01,
+    "publisher": "人民教育出版社",
+    "width": 0.184,
+    "height": 0.26
+  },
+  {
+    "title": "生物学",
+    "volume": "必修 1　分子与细胞",
+    "band": "#73a258",
+    "deep": "#204c48",
+    "thickness": 0.011,
+    "publisher": "人民教育出版社",
+    "width": 0.184,
+    "height": 0.26
+  },
+  {
+    "title": "地理",
+    "volume": "必修 第一册",
+    "band": "#4b94ad",
+    "deep": "#305e75",
+    "thickness": 0.01,
+    "publisher": "人民教育出版社",
+    "width": 0.184,
+    "height": 0.26
+  },
+  {
+    "title": "历史",
+    "volume": "必修 中外历史纲要（上）",
+    "band": "#b87841",
+    "deep": "#6e3026",
+    "thickness": 0.013,
+    "publisher": "人民教育出版社",
+    "width": 0.184,
+    "height": 0.26
+  },
+  {
+    "title": "思想政治",
+    "volume": "必修 1　中国特色社会主义",
+    "band": "#bf5348",
+    "deep": "#723431",
+    "thickness": 0.009,
+    "publisher": "人民教育出版社",
+    "width": 0.184,
+    "height": 0.26
+  },
+  {
+    "title": "5年高考 3年模拟",
+    "volume": "语文",
+    "band": "#ce1234",
+    "deep": "#ffce46",
+    "thickness": 0.024,
+    "publisher": "",
+    "width": 0.195,
+    "height": 0.273
+  },
+  {
+    "title": "45套",
+    "volume": "高考数学",
+    "band": "#1c549b",
+    "deep": "#ffcc38",
+    "thickness": 0.017,
+    "publisher": "",
+    "width": 0.195,
+    "height": 0.273
+  },
+  {
+    "title": "解题觉醒",
+    "volume": "高中物理",
+    "band": "#92c92f",
+    "deep": "#35490d",
+    "thickness": 0.021,
+    "publisher": "",
+    "width": 0.195,
+    "height": 0.273
+  },
+  {
+    "title": "考点",
+    "volume": "高中化学",
+    "band": "#18171d",
+    "deep": "#18b5d7",
+    "thickness": 0.018,
+    "publisher": "",
+    "width": 0.195,
+    "height": 0.273
+  },
+  {
+    "title": "金考卷",
+    "volume": "高考真题汇编　英语",
+    "band": "#183474",
+    "deep": "#d74239",
+    "thickness": 0.013,
+    "publisher": "",
+    "width": 0.195,
+    "height": 0.273
+  },
+  {
+    "title": "一遍过",
+    "volume": "高中地理",
+    "band": "#087e58",
+    "deep": "#f5e2b6",
+    "thickness": 0.017,
+    "publisher": "",
+    "width": 0.195,
+    "height": 0.273
+  },
+  {
+    "title": "周练试卷",
+    "volume": "高三年级",
+    "band": "#f6f4ed",
+    "deep": "#437b8b",
+    "thickness": 0.009,
+    "publisher": "",
+    "width": 0.21,
+    "height": 0.297
+  }
+]

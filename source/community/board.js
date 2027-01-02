@@ -1,15 +1,15 @@
 import {origin} from './service.json'
-import {readBoard} from './mail.cjs'
+import {readBoard,boardAccept} from './mail.cjs'
 
-async function get(url,signal){
- const r=await fetch(url,{signal,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',redirect:'error'})
+async function get(url,signal,accept='application/json'){
+ const r=await fetch(url,{signal,headers:{Accept:accept},credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',redirect:'error'})
  if(!r.ok)throw Error('读信失败')
  return r.json()
 }
 async function liveBoard(signal){
  const entries=[]
  for(let offset=0;offset<5000;offset+=100){
-  const data=await get(origin+'/api/board'+(offset?'?offset='+offset:''),signal)
+  const data=await get(origin+'/api/board'+(offset?'?offset='+offset:''),signal,boardAccept)
   const {more,...page}=data
   const rows=readBoard(page)
   if(rows.some(r=>r.type!=='note'||r.site!==undefined)||rows.length>100||typeof more!=='boolean'||more&&rows.length!==100)throw Error('公开寄语格式异常')
@@ -20,7 +20,7 @@ async function liveBoard(signal){
 }
 // 来信按来源独立校验。只在本次打开期间保留上次成功的结果，刷新一个来源不会抹掉另一个。
 export function letterFeed(archive,onUpdate,validate=()=>{}){
- let parts=[null,null],active,stamp=0
+ let parts=[null,null,null,null],active,stamp=0
  const data={entries:[],pending:false,partial:false,failed:false,time:0}
  function cancel(){
   active?.abort()
@@ -34,7 +34,7 @@ export function letterFeed(archive,onUpdate,validate=()=>{}){
   const stop=setTimeout(()=>ac.abort(),5500)
   data.pending=true
   data.failed=data.partial=false
-  let left=2,miss=0
+  let left=parts.length,miss=0
   async function take(index,source){
    let changed=false
    try{
@@ -56,14 +56,28 @@ export function letterFeed(archive,onUpdate,validate=()=>{}){
     clearTimeout(stop)
     active=null
     data.pending=false
-    data.failed=miss===2||miss===1&&!parts[1]&&!data.entries.length
+    data.failed=miss===parts.length||miss>0&&!parts[2]&&!data.entries.length
     data.partial=!!miss&&!data.failed
     stamp=Date.now()-(miss?48000:0)
    }
    if(changed||!left)onUpdate(data,changed)
   }
   ac.signal.addEventListener('abort',()=>clearTimeout(stop),{once:true})
-  take(1,get(archive,ac.signal).then(readBoard))
+  // 中转缓存可能在几分钟内一直返回旧留言册。新开信箱按分钟读，手动刷新立即取新。
+  const revision=force?Date.now():Math.floor(Date.now()/60000)
+  const fetchList=url=>get(url+'?v='+revision,ac.signal)
+  const supplement=archive.replace(/community\.json$/,'community-folded.json')
+  take(2,fetchList(archive).then(readBoard))
+  take(3,fetchList(archive.replace(/community\.json$/,'community-camera.json')).then(value=>{
+   const rows=readBoard(value)
+   if(rows.some(r=>!r.shot))throw Error('随信机位缺失')
+   return rows
+  }))
+  take(1,fetchList(supplement).then(value=>{
+   const rows=readBoard(value)
+   if(rows.some(r=>!r.folds))throw Error('缺少选段标记')
+   return rows
+  }))
   take(0,liveBoard(ac.signal))
  }
  return {load,cancel,data}

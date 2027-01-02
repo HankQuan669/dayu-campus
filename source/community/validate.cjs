@@ -11,4 +11,13 @@ function validatePlace(row){
  return row
 }
 const checkBoard=board=>readBoard(board).map(validatePlace)
-module.exports={...api.exports,validatePlace,checkBoard}
+// 早期客户端严格校验字段。另存带灰框的信，让这些客户端仍能完整读取普通留言。
+function archives(){
+ const read=name=>checkBoard(JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname,'../../docs/',name),'utf8')))
+ const plain=read('community.json'),folded=read('community-folded.json')
+ const camera=read('community-camera.json')
+ const rows=[...camera,...folded,...plain]
+ if(plain.some(r=>r.folds||r.shot)||folded.some(r=>!r.folds||r.shot)||camera.some(r=>!r.shot)||new Set(rows.map(r=>r.id)).size!==rows.length)throw Error('请检查留言分册及重复编号')
+ return {plain,folded,camera,rows}
+}
+module.exports={...api.exports,validatePlace,checkBoard,archives}

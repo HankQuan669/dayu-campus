@@ -1,10 +1,11 @@
 import {W,at,box,beam,face,sign,floorplan,shadow,zone,cyl,ell} from './world.js'
+import {office} from './interior.js'
 import {arch} from './architecture.js'
 import {PI} from './data.js'
 import {barrier} from './storey.js'
 import {circleWindows} from './stairGlass.js'
 
-const white='#eeede7',skirt='#59636a',frame='#555d5b',sill='#a6aaa7',steel='#777d79'
+const white='#eeede7',skirt='#898985',frame='#555d5b',sill='#a6aaa7',steel='#777d79'
 
 // 从街的两端都能望见这组四扇窗。砌体绕开窗洞，内外两面隔着同一层玻璃。
 function sideWindow(b,s,roof){
@@ -56,7 +57,28 @@ function roofWing(b,s,low,high){
  for(const dy of [.278,.628,.995])beam([a,high+dy,rear+.102],[a,high+dy,front-.096],dy>.8?.033:.022,frame,'metal',7)
 }
 
-// 外廊两端为平直长洞口，二楼另有一个小圆窗，四楼外角圆收。
+// 两翼的一至四层共用柱轴。每间教室的横梁落在廊柱上，两间交界只由端间补一根。
+export function galleryPiers(b,r,f){
+ if(f>=4||r.key!=='r'||Math.abs(r.x-b.x)<=b.lobby.porch.half)return
+ const y=b.y(f),z=b.F,top=b.y(f+1)-.207
+ function pier(x){
+  const w=.354,d=.354
+  box(x,(y+top)/2,z,w,top-y,d,white,'cream')
+  barrier(b,f,x,z,w,d)
+  if(!f){
+   box(x,y+.444,z,w+.012,.888,d+.012,skirt)
+   box(x,y+.882,z,w+.022,.057,d+.022,'#858782')
+  }else{
+   box(x,y+.766,z+.239,.16,.184,.151,'#c6c3b9')
+   box(x,y+.79,z+.334,.117,.092,.049,'#f2f0de','light')
+  }
+ }
+ pier(r.x)
+ if(r.index===0) pier(r.r)
+ else if(r.index===b.slots.length-1) pier(r.l)
+}
+
+// 二楼另有一个小圆窗，四楼外角圆收。
 export function porchGalleries(b){
  const {half}=b.lobby.porch,z=b.F
  for(const s of [-1,1]){
@@ -102,11 +124,6 @@ export function porchGalleries(b){
       face([p(i,.162),p(i,-.162),p(i+1,-.162),p(i+1,.162)],'#dad9d3')
      }
     }
-   }
-   for(const d of [4.5,9.15,13.7]){
-    const a=corner-s*d
-    box(a,y+.766,z+.226,.16,.184,.193,'#c6c3b9')
-    box(a,y+.79,z+.34,.117,.092,.049,'#f2f0de','light')
    }
    // 楼端的三层方洞和一层的拱门同宽。
    box(corner,y+h-.119,b.hall,.248,.334,b.F-b.front,white)
@@ -161,16 +178,26 @@ function innerArches(b,ceiling){
  }
 }
 
-export function porch(b){
- const {front,depth,opening,half,wall,shoulder}=b.lobby.porch,y=b.y(0),h=y+b.lobby.merge
+export function porch(b,corridorWall){
+ const {front,depth,opening,half,wall,shoulder}=b.lobby.porch,y=b.y(0),h=b.y(1)
  const mid=b.F+depth/2,u=b.y(1),top=b.y(2),low=5.07
- W.part='丽泽楼 · 南穿堂与圆窗平台'
+ W.part='丽泽楼 · 南穿堂与圆窗办公室'
  zone(b.id,b.x,mid,half*2,depth,top)
  floorplan(half*2,depth,b.x,mid,'#b2a794')
  shadow(b.x,mid,half*2+4.2,depth+4.5,.74,.119)
  box(b.x,y-.107,mid,2*half,.214,depth,'#d0cfc9','floor')
  box(b.x,y-.042,front+.021,2*opening,.091,.19,'#aeada6','stone')
- const span=b.stairs[1].entry.split-b.x
+ // 三圆窗办公室在中央，折返梯占用两翼，最后四步由南往北接走廊。
+ const room=b.roundOffice,inner=room.w/2
+ box(b.x,u-.095,mid,room.w,.19,depth,'#dad8ce','floor')
+ barrier(b,1,b.x,front-.236,room.w,.47)
+ for(const s of [-1,1]){
+  const x=b.x+s*(inner-.085)
+  box(x,(top+u)/2,mid,.17,b.H,depth,white,'cream')
+  barrier(b,1,x,mid,.17,depth)
+ }
+ corridorWall(b,room,1,b.F)
+ office(b,room,1,front-.42)
  for(const s of [-1,1]){
   const x=b.x+s*(opening+half-wall)/2,w=half-opening-wall,z=front-wall/2
   box(x,(u+y)/2,z,w,u-y,wall,white)
@@ -178,28 +205,29 @@ export function porch(b){
   barrier(b,0,x,z,w,wall)
   sideWindow(b,s,low)
   roofWing(b,s,low,top)
-  const a=b.x+s*(span+.077)
-  box(a,u-.531,mid,.161,1.105,depth,white)
-  for(const dy of [.33,.668,.991])beam([a,u+dy,b.F-.075],[a,u+dy,front-.392],.028,frame,'metal')
-  for(let i=0;i<4;i++)box(a,u+.5,b.F+i*(depth-.391)/3,.053,1.027,.057,frame,'metal')
-  const end=b.x+s*(span+b.stairs[1].entry.extent/2)
-  barrier(b,1,end,b.F,b.stairs[1].entry.extent,.219)
-  box(end,u+.529,b.F,b.stairs[1].entry.extent,1.058,.219,white)
   box(b.x+s*2.421,h-.215,mid,.118,.076,1.245,'#fcf5d4','light')
-  // 檐下回接，两翼保留高侧窗采光。
-  box(b.x+s*(shoulder+span)/2,u+.457,b.F,shoulder-span,.955,.241,white)
+  const stair=b.stairs[+(s>0)].entry,cut=Math.abs(stair.cut-b.x)
+  // 二层在走廊南沿收口，两侧窗前均为通高梯井。
+  barrier(b,1,(stair.end+b.x+s*half)/2,b.F,half-inner-b.lobby.width,.093)
+  box(b.x+s*(cut+half)/2,u+.501,b.F,half-cut,1.003,.21,white)
  }
  innerArches(b,h-.178)
  box(b.x,(h+u-.18)/2,front-.232,2*opening,u-h+.18,.464,white)
  circleWindows(b,u)
  box(b.x,top-.087,mid+.028,shoulder*2,.177,depth+.24,'#cdcac1')
  box(b.x,top+.014,mid,shoulder*2+.025,.036,depth+.068,'#b0aea5')
+ // 一字对一窗。按楼下照片的仰角让牌脚及横架露在檐口上方。
+ const foot=top+.433,pz=front-.323
  for(let k=-1;k<=1;k++){
   const x=b.x+k*3.3
-  box(x,top+.734,front-.14,1.394,1.394,.154,'#e9e5dc')
-  sign('丽泽楼'[k+1],x,top+.724,front-.033,1.204,1.245,'#302b33','',0,'plaque')
-  for(const dx of [-.538,.538])beam([x+dx,top+1.157,front-.224],[x+dx,top+.035,front-1.142],.033,frame,'metal')
+  box(x,foot+.692,pz,1.394,1.384,.107,'#f2f0eb')
+  sign('麗澤樓'[k+1],x,foot+.692,pz+.076,1.379,1.37,'#402f3b','',0,'lizeInk')
+  for(const dx of [-.541,.541]){
+   box(x+dx,top+.233,pz-.043,.042,.41,.046,frame,'metal')
+   beam([x+dx,foot+1.14,pz-.055],[x+dx,top+.035,pz-.946],.033,frame,'metal')
+  }
  }
+ box(b.x,foot-.023,pz-.003,8.09,.046,.068,frame,'metal')
  notice(b.x-6.155,front)
  barrier(b,0,b.x-6.155,front+.05,.823,.1)
  barrier(b,0,b.x+6.137,front+.188,1.457,.376)

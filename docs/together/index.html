@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f7f5ed">
+<title>一起逛校园 · 大余中学同游指南</title>
+<style>
+:root{color-scheme:light;--green:#11594c;--ink:#143c33;--muted:#526862;--rule:#cdd9ce;--paper:#f7f5ed;--song:"STZhongsong","Songti SC","SimSun",serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--paper);color:var(--ink);font:16px/1.78 system-ui,"Microsoft Yahei",sans-serif}
+body{margin:0 auto;max-width:1110px;padding:0 clamp(18px,5vw,60px) 20px}
+header,footer,.actions,nav,.phones{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{height:78px;border-bottom:1px solid var(--rule);font-size:14px}
+header a,footer a,.actions a{text-decoration:none}a{color:var(--green);text-underline-offset:.22em}
+a:focus-visible,summary:focus-visible{outline:3px solid #c48144;outline-offset:4px}
+.badge{display:flex;align-items:center;gap:10px;font-weight:bold;letter-spacing:.06em}
+.badge b{display:grid;place-items:center;min-width:35px;height:35px;font:700 19px var(--song);border-radius:100%;background:var(--green);color:white;letter-spacing:0}
+main{margin-bottom:26px}
+.hero,.entry,.portraits{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:clamp(20px,6vw,72px)}
+.hero{padding:56px 0 46px}
+.eyebrow{font-size:13px;color:#996033;letter-spacing:.1em;font-weight:650;margin:0}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font-family:var(--song);font-weight:700;line-height:1.27}
+h1{font-size:clamp(38px,5.5vw,66px);letter-spacing:.025em;margin:12px 0 17px}
+h2{font-size:clamp(24px,3.3vw,35px);margin:6px 0 15px}
+h3{font-size:18px;line-height:1.45;margin:0 0 8px}
+p{margin:12px 0;color:var(--muted)}
+.hero p:not(.eyebrow){font-size:17px;max-width:26em}
+.actions{justify-content:flex-start;flex-wrap:wrap;gap:10px;font-size:15px;font-weight:600;margin:22px 0 0}
+.actions a{background:#e5ede3;border:1px solid #b5c8b8;border-radius:30px;padding:9px 18px}
+.actions a:first-child{background:var(--green);color:white;border-color:var(--green)}
+.phones{justify-content:center;align-items:flex-start;gap:12px}
+.phones img{width:45%;max-width:189px;border:4px solid #fff;border-radius:19px;box-shadow:0 9px 24px #1e3f3520}
+.phones img:nth-child(1){margin-top:18px;transform:rotate(-3deg)}.phones img+img{transform:rotate(2deg)}
+nav{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);gap:0;align-items:stretch}
+nav a{flex:1;text-decoration:none;display:block;padding:13px 12px 14px;text-align:center}
+nav a:hover,nav a:focus-visible{background:#e6ede5}
+nav a+a{border-left:1px solid var(--rule)}
+nav small{display:block;font-size:13px;color:var(--muted)}nav b{display:block;font:700 20px/1.7 var(--song)}
+section{padding:42px 0 36px;scroll-margin:6px;border-bottom:1px solid var(--rule)}
+section:target h2{color:#96562f}
+.entry{grid-template-columns:1.15fr .85fr;gap:40px}
+.entry img,.portraits img{display:block;width:100%;height:auto;border-radius:13px;box-shadow:0 6px 16px #1e3f351a}
+figcaption,.fine,footer{font-size:13px;line-height:1.7;color:var(--muted)}figcaption{margin:11px 1px 0}
+ol{list-style:none;padding:0;margin:18px 0 14px;counter-reset:step}
+li{position:relative;padding-left:34px;counter-increment:step;line-height:1.7;margin:10px 0}
+li:before{content:counter(step);position:absolute;left:0;top:3px;width:22px;height:22px;background:#deeadc;color:#124d40;text-align:center;font:600 13px/22px system-ui;border-radius:50%}
+.note{padding:1px 0 1px 16px;border-left:3px solid #b49667;font-size:14px;color:#625643;margin:16px 0 2px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:42px}.cols>div+div{border-left:1px solid var(--rule);padding-left:36px}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);align-items:start;gap:22px;margin:24px 0 10px}.flow div{position:relative}.flow small{font-size:13px;color:var(--green);font-weight:700}.flow p{margin:6px 0}
+.portraits{grid-template-columns:1fr 1.12fr;gap:42px}
+details{padding:12px 0;border-top:1px solid var(--rule)}
+summary{font-weight:bold;cursor:pointer}
+details p{font-size:15px}
+footer{align-items:flex-start;flex-wrap:wrap}
+@media(max-width:730px){
+ header{height:65px;font-size:13px}.hero,.entry,.portraits,.cols{grid-template-columns:1fr;gap:18px}
+ .hero{grid-template-columns:1fr;gap:25px;padding:35px 0 32px}
+ .phones img{width:auto;max-height:292px;max-width:45%}
+ .hero p:not(.eyebrow){font-size:16px}.actions a{padding:8px 15px}nav{display:grid;grid-template-columns:1fr 1fr}
+ nav a{padding:10px 5px}nav a:nth-child(3){border-left:0}nav a:nth-child(n+3){border-top:1px solid var(--rule)}
+ nav b{font-size:18px}section{padding:27px 0 26px}
+ .flow{grid-template-columns:1fr;gap:10px;margin-top:15px}
+ .cols>div+div{border:0;padding:0}.entry img,.portraits img{max-width:440px;margin:auto}
+}
+@media(max-width:365px){.badge{font-size:12px;gap:6px}.badge b{display:none}body{padding-inline:15px}.actions{font-size:14px;gap:7px}}
+.filmstrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(15px,5vw,54px);margin-block:24px}
+.filmstrip img{display:block;width:100%;max-width:262px;height:auto;border-radius:18px;margin:auto;box-shadow:0 5px 18px #152c201a}
+.filmstrip b{display:block;font-size:17px;color:var(--green);margin:14px 0 5px}
+.filmstrip figcaption{font-size:15px;line-height:1.75}
+@media(max-width:680px){
+ .filmstrip{grid-template-columns:1fr;gap:24px}
+ .filmstrip figure{display:grid;grid-template-columns:minmax(92px,38%) 1fr;align-items:center;gap:16px}
+ .filmstrip figcaption{margin:0;font-size:14px}.filmstrip b{margin-top:0}
+ .filmstrip img{border-radius:10px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@page{size:A4;margin:12mm}
+@media print{
+ html{background:white;color:#122421;font-size:10pt;line-height:1.39}
+ header,nav,figure,.phones,.actions,details,footer,.more,.fine,.hero .eyebrow{display:none}
+ body{max-width:none;padding:0}.more,.phones,.actions{display:none!important}
+ .hero,section,.entry,.portraits{display:block;padding:1.55mm 0;break-inside:avoid}
+ h1{font-size:21pt;margin:0 0 1mm}h2{font-size:14pt;margin:.8mm 0}h3{font-size:10.5pt;margin:0}
+ main{margin-bottom:0}.flow small,.print{font-size:9pt}.flow p{margin:.8mm 0}.hero p:nth-of-type(2){display:none}
+ .hero p:not(.eyebrow),.note,.eyebrow{font-size:10pt;max-width:none}
+ .hero p,p,ol,li,.flow,.note{margin:1mm 0}li{padding-left:22px;line-height:1.45}
+ li:before{background:none;width:14px;font-size:10pt;line-height:1.3}
+ .cols{display:block}.cols>div+div{padding:0;border:0}.flow{display:flex;gap:4mm}.flow div{flex:1}
+ .print{display:flex!important;align-items:center;gap:4mm;margin-top:2mm}.print svg{width:19mm;height:19mm;flex:none}.print span{line-height:1.5}
+}
+</style>
+</head>
+<body>
+<header><a class="badge" href="https://dayucampus.github.io/dayu-campus/"><b>余</b>大余中学数字计划</a><a href="https://dayucampus.github.io/dayu-campus/postcards/">余中画笺 ↗</a></header>
+<main>
+<div class="hero">
+ <div>
+  <p class="eyebrow">双校区漫游　／　2 到 6 人</p>
+  <h1>一起逛校园</h1>
+  <p>“你到哪儿了？”<br>“东门。就在以前等你的那棵树下。”</p>
+  <p>约好一人开房。进校后点「手机 → 联机」，原界面点「同学 → 联机」，电脑上也可以直接按 <b>U</b>。不用注册。</p>
+  <div class="actions"><a href="https://dayucampus.github.io/dayu-campus/#old/meet">打开校园</a><a href="#wifi">同一 Wi-Fi 开房</a></div>
+ </div>
+ <div class="phones"><img width="390" src="roster.jpg" alt="同游名单中，点同学旁的去找"><img width="375" src="photo.jpg" alt="东门前两人的竖屏正面合影，右上可选择昵称，底部有拍照按钮"></div>
+</div>
+<nav aria-label="选一种合适的方式">
+ <a href="#link"><small>大家分散在各地</small><b>发一个链接</b></a>
+ <a href="#wifi"><small>身边有电脑</small><b>同网扫码</b></a>
+ <a href="#pair"><small>手机面对面</small><b>互发配对卡</b></a>
+ <a href="#lens"><small>已经进房间</small><b>合影与纸条</b></a>
+</nav>
+<section class="entry" id="link">
+ <div>
+  <p class="eyebrow">01　／　各自在家，先试这个</p>
+  <h2>把邀请链接发给同学</h2>
+  <ol>
+   <li><b>房主</b>点「联机 → 发邀请链接」，等二维码出现，点「复制链接」，只私发给信任的同学。</li>
+   <li><b>同学</b>打开链接，填昵称，点「加入同学的房间」。进房前后都能点「捏脸与换装」。</li>
+   <li><b>双方</b>更新后再相约。看到彼此昵称，点「去找」碰面。房主保持网页打开。</li>
+  </ol>
+  <p class="note">快捷链接每 15 分钟及移出同学后更换，已进房的人可以继续逛。过期请房主重发，连不上可用跨网卡。</p>
+ </div>
+ <figure><img src="menu.jpg" alt="联机面板，上半部可发链接，下半部可创建局域网邀请卡"><figcaption>常规网页版和离线版入口相同。房主离开，房间就会结束。</figcaption></figure>
+</section>
+<section id="wifi">
+ <p class="eyebrow">02　／　在家或聚会，网络不通也能玩</p>
+ <h2>一台 Windows 电脑，大家扫码</h2>
+ <div class="cols">
+  <div>
+   <h3>房主提前下载一次</h3>
+   <ol>
+    <li>所有人连同一个家庭 Wi-Fi 或手机热点。房主解压整个文件夹，双击 <b>DayuLAN.exe</b>。</li>
+    <li>若提示选择网络，选大家连接的 Wi-Fi 或以太网。保留这个窗口，浏览器里填昵称，点「打开房间」。</li>
+   </ol>
+  </div>
+  <div>
+   <h3>同学不用安装</h3>
+   <ol>
+    <li>用系统相机扫游戏里的二维码，或让房主点「复制链接」。请用浏览器打开，别复制房主电脑的地址栏。</li>
+    <li>选临时形象，点「加入同学的房间」。校园直接从房主电脑加载。结束后房主关掉程序，旧邀请即失效。</li>
+   </ol>
+  </div>
+ </div>
+ <p class="note">局域网版是明文连接，只在可信的专用网络放行，无需关闭防火墙。离开前导出作品。</p>
+ <div class="actions">
+  <a href="https://github.com/DayuCampus/dayu-campus/releases/latest/download/dayu-lan-windows.zip">下载局域网版 · Windows x64</a>
+  <a href="https://dayucampus.github.io/dayu-campus/SHA256SUMS.txt">文件校验值</a>
+ </div>
+ <p class="fine">适用于 Windows 10 或 11 的 x64 电脑。程序未做商业代码签名，下载请认准大余中学数字计划的官方仓库。源码见 <a href="https://github.com/DayuCampus/dayu-campus/tree/main/source/lan">局域网程序</a>。</p>
+</section>
+<section id="pair">
+ <p class="eyebrow">03　／　双方已有校园，也可以这样连</p>
+ <h2>房主发 A 卡，同学回 B 卡</h2>
+ <p>两人都打开漫游里的「联机」。可以拍对方屏幕上的二维码、识别对方发的原图，或者复制整段文字码。每对卡只连一位同学。</p>
+ <div class="flow">
+  <div><small>第一步 · 房主</small><h3>把 A 卡给同学</h3><p>同一 Wi-Fi 下点「创建局域网邀请卡」。让对方拍这张卡，自己留在原处。</p></div>
+  <div><small>第二步 · 同学</small><h3>接 A 卡，回 B 卡</h3><p>点「接收邀请卡」，识别后确认加入。把生成的 B 卡回给房主，别关窗口。</p></div>
+  <div><small>第三步 · 房主</small><h3>在原窗口接收 B 卡</h3><p>在 A 卡下方读入 B 卡。看到名单后，再点「局域网卡」或「跨网配对卡」接下一位。</p></div>
+ </div>
+ <p class="note">不在一起，又连不上快捷邀请？房主改选「跨网配对卡」，其余步骤一样。双方要能访问地址发现服务。某些网络会阻止直连，这时换网络或约在同一热点下。</p>
+</section>
+<section class="portraits" id="lens">
+ <div>
+  <p class="eyebrow">04　／　同游时</p>
+  <h2>再照一张合影</h2>
+  <p>点「联机」找到同学，点他旁边的「去找」。站到一块空地上，点「拍照」或按 <b>P</b>。镜头先对着眼前。</p>
+  <p>用手机时点<b>自拍</b>翻转，和身边的同学一起入镜。点「取景」里的「手机镜头」还能选<b>第三人称</b>或<b>同伴视角</b>。手机和 CCD 可以边走边拍，单反先固定再走位。</p>
+  <p>点「固定」再点「邀请同学」，勾选要合影的人。接受后共用一个机位，用方向键或摇杆走进画面。左下角圆图的箭头代表你，扇形表示镜头拍得到的方向。昵称可全显、只显自己或同伴，也可全藏。各自点快门，照片各存各的。</p>
+ </div>
+ <figure><img src="peer.jpg" loading="lazy" alt="同伴视角，镜头显示面前的另一位同学，下方可切换人选"><figcaption>从同学的视角看自己。只跟随游戏里的镜头，不会打开对方的摄像头。</figcaption></figure>
+</section>
+<section class="more" id="studio">
+ <p class="eyebrow">镜头手记　／　一起入画</p>
+ <h2>不用找人帮忙拍了</h2>
+ <div class="filmstrip">
+  <figure><img src="look.jpg" loading="lazy" alt="手机上修改脸型、眉毛和眼睛，下方有用这个形象按钮"><figcaption><b>换件校服</b>联机面板里点「捏脸与换装」。点「五官」选眉眼，点「微调」改脸宽和眼距，点「穿搭」选校服。「用这个形象」只改这次漫游，原校牌留着。</figcaption></figure>
+  <figure><img src="fixed.jpg" loading="lazy" alt="同学接受合影后，两人已经走进校门前固定好的画面"><figcaption><b>和同桌站在一起</b>任何人都可以邀请。点「固定」前先取好景，左下摇杆用来走位。想让大家都准备好，选 3 秒或 5 秒倒计时。白色快门拍照，红点录制无声短片。</figcaption></figure>
+  <figure><img src="focus.jpg" loading="lazy" alt="单反的专业模式，光圈、焦点和曝光补偿可以独立调整"><figcaption><b>把背景拍虚一点</b>选 CCD、手机或单反，点「专业」把光圈调到 f/2.8 或 f/1.4，收起面板后轻点想拍清楚的人。想换晚霞，点「天气」。退出相机就回到原来的天色。</figcaption></figure>
+ </div>
+ <p class="note">打开「图库」查看作品，点「多选」可以打包下载。照片和录像只保存在当前浏览器里，换设备或清理网站数据前先留一份。选择照片投稿时，信箱只收到机位和光线参数，公开画面由校园重新绘制。</p>
+</section>
+<section class="portraits more" id="collab">
+ <div>
+  <p class="eyebrow">05　／　在同一块板上</p>
+  <h2>你画一笔，我接一笔</h2>
+  <p>一人走进教室，点黑板或按 <b>Shift + E</b>。另一人打开同游名单，点他旁边的「一起写」。想试试毛笔，就到<a href="https://dayucampus.github.io/dayu-campus/#old/inkstone">图书馆旁的石板桌</a>挑一块。水迹会自己干。</p>
+  <p>同游黑板与自己的板书分开。撤销只退自己的一笔，整板擦除会影响每位同学。想带入本机板书，先预览再确认。这一块会给全房看到。</p>
+  <p>离开时可只留副本，也能将没写到一处的笔迹合起来。还没想好，点「稍后再选」。下次到「联机 → 同游板书」找。换网址或设备前先备份。</p>
+ </div>
+ <figure><img src="merge.jpg" loading="lazy" alt="上面一对黑板分别为本机与同游字迹，下方为合并预览"><figcaption>笔迹相碰或擦除记录有冲突时，各留一份。</figcaption></figure>
+</section>
+<section class="portraits more" id="letters">
+ <div>
+  <p class="eyebrow">06　／　传到手心里</p>
+  <h2>纸条给你，接着写吧</h2>
+  <p>同游名单里点「传纸条」。选纸色，写好点「传递」。对方同意后才能读到内容。自己的字红，同学的字蓝。可以继续写，写满 72 格可以另起一张。换一位同学也能原样转交，整叠文字都会传过去。</p>
+  <p>打开「手里的纸条」，点「存纸条」只留这一页字，或点「做纪念图」加上交接时的昵称、时间和两张校园小地图。既可以配校园画笺，又可以选相册里的照片做成拍立得。在预览中点「下载图片」。</p>
+  <p class="note">纸条由房主设备转递，离房或刷新后清空。持有者点「投稿本张」只提交这一张的文字和纸色，审核后可公开。配图、昵称、时间和位置不会一同寄出。请不要写隐私。</p>
+ </div>
+ <figure><img src="letter.jpg" loading="lazy" alt="双人纸条，左侧为两色字迹，右侧是新校区钟楼和两处交接地点"><figcaption>同一张纸，也可以带回两张不同的纪念照。</figcaption></figure>
+</section>
+<div class="print" style="display:none"><span><b>传纸条与共写</b>　名单里点「传纸条」，接收后可续写或转交。离房前下载纪念图。有人点开黑板或石板后，其他人点「一起写」。退出时可留黑板副本，或合并无冲突的字。</span></div>
+<section class="more">
+ <p class="eyebrow">出发之前</p><h2>遇到这些情况</h2>
+ <details><summary>Firefox 可以当房主吗？</summary><p>可以。快捷邀请和 A、B 配对卡都需要 WebRTC。联机面板提示当前窗口没有开放 WebRTC 时，可在桌面版 Firefox 地址栏输入 <code>about:config</code>，查看 <code>media.peerconnection.enabled</code> 是否为 <code>false</code>。浏览器扩展也可能限制直连。</p><p>这项设置会影响同一配置下的所有网站。你可以保留原设置，改用单独的 Firefox 配置。大家在同一网络时，Windows 电脑还可以用<a href="#wifi">局域网版开房</a>，双方都无需 WebRTC。</p></details>
+ <details><summary>点开邀请，怎么回到了普通校门？</summary><p>请把包含 # 后面内容的整条链接复制到浏览器。聊天软件可能省掉了一截，直接用「我有链接或配对卡」也能粘贴加入。</p></details>
+ <details><summary>扫码打不开，或者一直在等同学？</summary><p>两边都切回浏览器前台，确认房主仍在。局域网版需要开房窗口一直开着。访客 Wi-Fi 可能把每台设备隔开，请换一个个人热点。配对卡超过五分钟请重新生成。过期的链接和上一个房间的二维码都不能再用。</p></details>
+ <details><summary>名单里有同学，画面里找不到人？</summary><p>先看同学所在校区。对方在鸟瞰或飞行时，请让他先落在地面，再点「去找」。身边没有空位时，走到开阔处再会合。</p></details>
+ <details><summary>其他人能看到我写的东西吗？</summary><p>同游黑板、石板会同步给全房。自己的本机黑板只在主动分享后传出。纸条由房主设备转给接收的人。班级、证件照、信件、配图和合影不会随联机发出。向信箱投稿有独立的投递和审核流程。邀请请仅发给信任的朋友。</p></details>
+ <details><summary>这几种方式用到了哪些网络服务？</summary><p>快捷邀请用 <a href="https://peerjs.com/">PeerJS</a> 的公共信令交换连接信息，用 <a href="https://developers.cloudflare.com/realtime/turn/faq/">Cloudflare STUN</a> 获取直连地址。跨网卡跳过公共信令。两种方式都需要 <a href="https://webrtc.org/getting-started/peer-connections">WebRTC</a> 能在双方网络之间直接连通，连接端会交换网络地址。局域网卡不需要公共服务。Windows 局域网版由房主电脑临时转发角色动作。无需租用服务器。</p></details>
+</section>
+<div class="print" style="display:none"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41"  preserveAspectRatio="xMinYMin meet"><rect width="100%" height="100%" fill="white" cx="0" cy="0"/><path d="M4,4l1,0 0,1 -1,0 0,-1z M5,4l1,0 0,1 -1,0 0,-1z M6,4l1,0 0,1 -1,0 0,-1z M7,4l1,0 0,1 -1,0 0,-1z M8,4l1,0 0,1 -1,0 0,-1z M9,4l1,0 0,1 -1,0 0,-1z M10,4l1,0 0,1 -1,0 0,-1z M12,4l1,0 0,1 -1,0 0,-1z M13,4l1,0 0,1 -1,0 0,-1z M15,4l1,0 0,1 -1,0 0,-1z M18,4l1,0 0,1 -1,0 0,-1z M25,4l1,0 0,1 -1,0 0,-1z M26,4l1,0 0,1 -1,0 0,-1z M30,4l1,0 0,1 -1,0 0,-1z M31,4l1,0 0,1 -1,0 0,-1z M32,4l1,0 0,1 -1,0 0,-1z M33,4l1,0 0,1 -1,0 0,-1z M34,4l1,0 0,1 -1,0 0,-1z M35,4l1,0 0,1 -1,0 0,-1z M36,4l1,0 0,1 -1,0 0,-1z M4,5l1,0 0,1 -1,0 0,-1z M10,5l1,0 0,1 -1,0 0,-1z M12,5l1,0 0,1 -1,0 0,-1z M15,5l1,0 0,1 -1,0 0,-1z M16,5l1,0 0,1 -1,0 0,-1z M20,5l1,0 0,1 -1,0 0,-1z M21,5l1,0 0,1 -1,0 0,-1z M23,5l1,0 0,1 -1,0 0,-1z M26,5l1,0 0,1 -1,0 0,-1z M30,5l1,0 0,1 -1,0 0,-1z M36,5l1,0 0,1 -1,0 0,-1z M4,6l1,0 0,1 -1,0 0,-1z M6,6l1,0 0,1 -1,0 0,-1z M7,6l1,0 0,1 -1,0 0,-1z M8,6l1,0 0,1 -1,0 0,-1z M10,6l1,0 0,1 -1,0 0,-1z M12,6l1,0 0,1 -1,0 0,-1z M15,6l1,0 0,1 -1,0 0,-1z M21,6l1,0 0,1 -1,0 0,-1z M22,6l1,0 0,1 -1,0 0,-1z M23,6l1,0 0,1 -1,0 0,-1z M25,6l1,0 0,1 -1,0 0,-1z M27,6l1,0 0,1 -1,0 0,-1z M28,6l1,0 0,1 -1,0 0,-1z M30,6l1,0 0,1 -1,0 0,-1z M32,6l1,0 0,1 -1,0 0,-1z M33,6l1,0 0,1 -1,0 0,-1z M34,6l1,0 0,1 -1,0 0,-1z M36,6l1,0 0,1 -1,0 0,-1z M4,7l1,0 0,1 -1,0 0,-1z M6,7l1,0 0,1 -1,0 0,-1z M7,7l1,0 0,1 -1,0 0,-1z M8,7l1,0 0,1 -1,0 0,-1z M10,7l1,0 0,1 -1,0 0,-1z M13,7l1,0 0,1 -1,0 0,-1z M14,7l1,0 0,1 -1,0 0,-1z M15,7l1,0 0,1 -1,0 0,-1z M19,7l1,0 0,1 -1,0 0,-1z M23,7l1,0 0,1 -1,0 0,-1z M25,7l1,0 0,1 -1,0 0,-1z M28,7l1,0 0,1 -1,0 0,-1z M30,7l1,0 0,1 -1,0 0,-1z M32,7l1,0 0,1 -1,0 0,-1z M33,7l1,0 0,1 -1,0 0,-1z M34,7l1,0 0,1 -1,0 0,-1z M36,7l1,0 0,1 -1,0 0,-1z M4,8l1,0 0,1 -1,0 0,-1z M6,8l1,0 0,1 -1,0 0,-1z M7,8l1,0 0,1 -1,0 0,-1z M8,8l1,0 0,1 -1,0 0,-1z M10,8l1,0 0,1 -1,0 0,-1z M12,8l1,0 0,1 -1,0 0,-1z M13,8l1,0 0,1 -1,0 0,-1z M18,8l1,0 0,1 -1,0 0,-1z M19,8l1,0 0,1 -1,0 0,-1z M21,8l1,0 0,1 -1,0 0,-1z M22,8l1,0 0,1 -1,0 0,-1z M24,8l1,0 0,1 -1,0 0,-1z M25,8l1,0 0,1 -1,0 0,-1z M26,8l1,0 0,1 -1,0 0,-1z M30,8l1,0 0,1 -1,0 0,-1z M32,8l1,0 0,1 -1,0 0,-1z M33,8l1,0 0,1 -1,0 0,-1z M34,8l1,0 0,1 -1,0 0,-1z M36,8l1,0 0,1 -1,0 0,-1z M4,9l1,0 0,1 -1,0 0,-1z M10,9l1,0 0,1 -1,0 0,-1z M14,9l1,0 0,1 -1,0 0,-1z M18,9l1,0 0,1 -1,0 0,-1z M21,9l1,0 0,1 -1,0 0,-1z M24,9l1,0 0,1 -1,0 0,-1z M26,9l1,0 0,1 -1,0 0,-1z M27,9l1,0 0,1 -1,0 0,-1z M30,9l1,0 0,1 -1,0 0,-1z M36,9l1,0 0,1 -1,0 0,-1z M4,10l1,0 0,1 -1,0 0,-1z M5,10l1,0 0,1 -1,0 0,-1z M6,10l1,0 0,1 -1,0 0,-1z M7,10l1,0 0,1 -1,0 0,-1z M8,10l1,0 0,1 -1,0 0,-1z M9,10l1,0 0,1 -1,0 0,-1z M10,10l1,0 0,1 -1,0 0,-1z M12,10l1,0 0,1 -1,0 0,-1z M14,10l1,0 0,1 -1,0 0,-1z M16,10l1,0 0,1 -1,0 0,-1z M18,10l1,0 0,1 -1,0 0,-1z M20,10l1,0 0,1 -1,0 0,-1z M22,10l1,0 0,1 -1,0 0,-1z M24,10l1,0 0,1 -1,0 0,-1z M26,10l1,0 0,1 -1,0 0,-1z M28,10l1,0 0,1 -1,0 0,-1z M30,10l1,0 0,1 -1,0 0,-1z M31,10l1,0 0,1 -1,0 0,-1z M32,10l1,0 0,1 -1,0 0,-1z M33,10l1,0 0,1 -1,0 0,-1z M34,10l1,0 0,1 -1,0 0,-1z M35,10l1,0 0,1 -1,0 0,-1z M36,10l1,0 0,1 -1,0 0,-1z M13,11l1,0 0,1 -1,0 0,-1z M15,11l1,0 0,1 -1,0 0,-1z M17,11l1,0 0,1 -1,0 0,-1z M18,11l1,0 0,1 -1,0 0,-1z M22,11l1,0 0,1 -1,0 0,-1z M23,11l1,0 0,1 -1,0 0,-1z M24,11l1,0 0,1 -1,0 0,-1z M26,11l1,0 0,1 -1,0 0,-1z M27,11l1,0 0,1 -1,0 0,-1z M4,12l1,0 0,1 -1,0 0,-1z M7,12l1,0 0,1 -1,0 0,-1z M8,12l1,0 0,1 -1,0 0,-1z M9,12l1,0 0,1 -1,0 0,-1z M10,12l1,0 0,1 -1,0 0,-1z M11,12l1,0 0,1 -1,0 0,-1z M12,12l1,0 0,1 -1,0 0,-1z M13,12l1,0 0,1 -1,0 0,-1z M16,12l1,0 0,1 -1,0 0,-1z M18,12l1,0 0,1 -1,0 0,-1z M19,12l1,0 0,1 -1,0 0,-1z M20,12l1,0 0,1 -1,0 0,-1z M21,12l1,0 0,1 -1,0 0,-1z M23,12l1,0 0,1 -1,0 0,-1z M28,12l1,0 0,1 -1,0 0,-1z M29,12l1,0 0,1 -1,0 0,-1z M32,12l1,0 0,1 -1,0 0,-1z M34,12l1,0 0,1 -1,0 0,-1z M35,12l1,0 0,1 -1,0 0,-1z M36,12l1,0 0,1 -1,0 0,-1z M4,13l1,0 0,1 -1,0 0,-1z M6,13l1,0 0,1 -1,0 0,-1z M9,13l1,0 0,1 -1,0 0,-1z M13,13l1,0 0,1 -1,0 0,-1z M15,13l1,0 0,1 -1,0 0,-1z M18,13l1,0 0,1 -1,0 0,-1z M19,13l1,0 0,1 -1,0 0,-1z M20,13l1,0 0,1 -1,0 0,-1z M22,13l1,0 0,1 -1,0 0,-1z M23,13l1,0 0,1 -1,0 0,-1z M26,13l1,0 0,1 -1,0 0,-1z M27,13l1,0 0,1 -1,0 0,-1z M32,13l1,0 0,1 -1,0 0,-1z M33,13l1,0 0,1 -1,0 0,-1z M34,13l1,0 0,1 -1,0 0,-1z M5,14l1,0 0,1 -1,0 0,-1z M7,14l1,0 0,1 -1,0 0,-1z M10,14l1,0 0,1 -1,0 0,-1z M12,14l1,0 0,1 -1,0 0,-1z M13,14l1,0 0,1 -1,0 0,-1z M15,14l1,0 0,1 -1,0 0,-1z M16,14l1,0 0,1 -1,0 0,-1z M18,14l1,0 0,1 -1,0 0,-1z M19,14l1,0 0,1 -1,0 0,-1z M20,14l1,0 0,1 -1,0 0,-1z M21,14l1,0 0,1 -1,0 0,-1z M22,14l1,0 0,1 -1,0 0,-1z M25,14l1,0 0,1 -1,0 0,-1z M26,14l1,0 0,1 -1,0 0,-1z M27,14l1,0 0,1 -1,0 0,-1z M29,14l1,0 0,1 -1,0 0,-1z M30,14l1,0 0,1 -1,0 0,-1z M32,14l1,0 0,1 -1,0 0,-1z M33,14l1,0 0,1 -1,0 0,-1z M34,14l1,0 0,1 -1,0 0,-1z M36,14l1,0 0,1 -1,0 0,-1z M4,15l1,0 0,1 -1,0 0,-1z M12,15l1,0 0,1 -1,0 0,-1z M14,15l1,0 0,1 -1,0 0,-1z M18,15l1,0 0,1 -1,0 0,-1z M19,15l1,0 0,1 -1,0 0,-1z M21,15l1,0 0,1 -1,0 0,-1z M23,15l1,0 0,1 -1,0 0,-1z M24,15l1,0 0,1 -1,0 0,-1z M26,15l1,0 0,1 -1,0 0,-1z M27,15l1,0 0,1 -1,0 0,-1z M29,15l1,0 0,1 -1,0 0,-1z M31,15l1,0 0,1 -1,0 0,-1z M34,15l1,0 0,1 -1,0 0,-1z M35,15l1,0 0,1 -1,0 0,-1z M5,16l1,0 0,1 -1,0 0,-1z M7,16l1,0 0,1 -1,0 0,-1z M8,16l1,0 0,1 -1,0 0,-1z M10,16l1,0 0,1 -1,0 0,-1z M13,16l1,0 0,1 -1,0 0,-1z M15,16l1,0 0,1 -1,0 0,-1z M16,16l1,0 0,1 -1,0 0,-1z M17,16l1,0 0,1 -1,0 0,-1z M18,16l1,0 0,1 -1,0 0,-1z M20,16l1,0 0,1 -1,0 0,-1z M21,16l1,0 0,1 -1,0 0,-1z M22,16l1,0 0,1 -1,0 0,-1z M23,16l1,0 0,1 -1,0 0,-1z M24,16l1,0 0,1 -1,0 0,-1z M27,16l1,0 0,1 -1,0 0,-1z M28,16l1,0 0,1 -1,0 0,-1z M30,16l1,0 0,1 -1,0 0,-1z M36,16l1,0 0,1 -1,0 0,-1z M4,17l1,0 0,1 -1,0 0,-1z M7,17l1,0 0,1 -1,0 0,-1z M9,17l1,0 0,1 -1,0 0,-1z M13,17l1,0 0,1 -1,0 0,-1z M17,17l1,0 0,1 -1,0 0,-1z M20,17l1,0 0,1 -1,0 0,-1z M21,17l1,0 0,1 -1,0 0,-1z M23,17l1,0 0,1 -1,0 0,-1z M25,17l1,0 0,1 -1,0 0,-1z M27,17l1,0 0,1 -1,0 0,-1z M31,17l1,0 0,1 -1,0 0,-1z M33,17l1,0 0,1 -1,0 0,-1z M5,18l1,0 0,1 -1,0 0,-1z M10,18l1,0 0,1 -1,0 0,-1z M11,18l1,0 0,1 -1,0 0,-1z M14,18l1,0 0,1 -1,0 0,-1z M15,18l1,0 0,1 -1,0 0,-1z M16,18l1,0 0,1 -1,0 0,-1z M17,18l1,0 0,1 -1,0 0,-1z M18,18l1,0 0,1 -1,0 0,-1z M20,18l1,0 0,1 -1,0 0,-1z M22,18l1,0 0,1 -1,0 0,-1z M25,18l1,0 0,1 -1,0 0,-1z M30,18l1,0 0,1 -1,0 0,-1z M31,18l1,0 0,1 -1,0 0,-1z M32,18l1,0 0,1 -1,0 0,-1z M33,18l1,0 0,1 -1,0 0,-1z M34,18l1,0 0,1 -1,0 0,-1z M5,19l1,0 0,1 -1,0 0,-1z M8,19l1,0 0,1 -1,0 0,-1z M12,19l1,0 0,1 -1,0 0,-1z M13,19l1,0 0,1 -1,0 0,-1z M17,19l1,0 0,1 -1,0 0,-1z M19,19l1,0 0,1 -1,0 0,-1z M22,19l1,0 0,1 -1,0 0,-1z M23,19l1,0 0,1 -1,0 0,-1z M27,19l1,0 0,1 -1,0 0,-1z M29,19l1,0 0,1 -1,0 0,-1z M32,19l1,0 0,1 -1,0 0,-1z M33,19l1,0 0,1 -1,0 0,-1z M34,19l1,0 0,1 -1,0 0,-1z M36,19l1,0 0,1 -1,0 0,-1z M4,20l1,0 0,1 -1,0 0,-1z M5,20l1,0 0,1 -1,0 0,-1z M7,20l1,0 0,1 -1,0 0,-1z M8,20l1,0 0,1 -1,0 0,-1z M10,20l1,0 0,1 -1,0 0,-1z M11,20l1,0 0,1 -1,0 0,-1z M12,20l1,0 0,1 -1,0 0,-1z M13,20l1,0 0,1 -1,0 0,-1z M14,20l1,0 0,1 -1,0 0,-1z M16,20l1,0 0,1 -1,0 0,-1z M18,20l1,0 0,1 -1,0 0,-1z M23,20l1,0 0,1 -1,0 0,-1z M24,20l1,0 0,1 -1,0 0,-1z M26,20l1,0 0,1 -1,0 0,-1z M29,20l1,0 0,1 -1,0 0,-1z M30,20l1,0 0,1 -1,0 0,-1z M31,20l1,0 0,1 -1,0 0,-1z M32,20l1,0 0,1 -1,0 0,-1z M33,20l1,0 0,1 -1,0 0,-1z M6,21l1,0 0,1 -1,0 0,-1z M14,21l1,0 0,1 -1,0 0,-1z M16,21l1,0 0,1 -1,0 0,-1z M17,21l1,0 0,1 -1,0 0,-1z M19,21l1,0 0,1 -1,0 0,-1z M23,21l1,0 0,1 -1,0 0,-1z M24,21l1,0 0,1 -1,0 0,-1z M25,21l1,0 0,1 -1,0 0,-1z M30,21l1,0 0,1 -1,0 0,-1z M32,21l1,0 0,1 -1,0 0,-1z M34,21l1,0 0,1 -1,0 0,-1z M35,21l1,0 0,1 -1,0 0,-1z M36,21l1,0 0,1 -1,0 0,-1z M5,22l1,0 0,1 -1,0 0,-1z M6,22l1,0 0,1 -1,0 0,-1z M7,22l1,0 0,1 -1,0 0,-1z M10,22l1,0 0,1 -1,0 0,-1z M12,22l1,0 0,1 -1,0 0,-1z M13,22l1,0 0,1 -1,0 0,-1z M15,22l1,0 0,1 -1,0 0,-1z M18,22l1,0 0,1 -1,0 0,-1z M19,22l1,0 0,1 -1,0 0,-1z M23,22l1,0 0,1 -1,0 0,-1z M24,22l1,0 0,1 -1,0 0,-1z M25,22l1,0 0,1 -1,0 0,-1z M26,22l1,0 0,1 -1,0 0,-1z M27,22l1,0 0,1 -1,0 0,-1z M29,22l1,0 0,1 -1,0 0,-1z M30,22l1,0 0,1 -1,0 0,-1z M31,22l1,0 0,1 -1,0 0,-1z M33,22l1,0 0,1 -1,0 0,-1z M34,22l1,0 0,1 -1,0 0,-1z M36,22l1,0 0,1 -1,0 0,-1z M4,23l1,0 0,1 -1,0 0,-1z M5,23l1,0 0,1 -1,0 0,-1z M7,23l1,0 0,1 -1,0 0,-1z M8,23l1,0 0,1 -1,0 0,-1z M9,23l1,0 0,1 -1,0 0,-1z M14,23l1,0 0,1 -1,0 0,-1z M15,23l1,0 0,1 -1,0 0,-1z M17,23l1,0 0,1 -1,0 0,-1z M18,23l1,0 0,1 -1,0 0,-1z M21,23l1,0 0,1 -1,0 0,-1z M22,23l1,0 0,1 -1,0 0,-1z M28,23l1,0 0,1 -1,0 0,-1z M32,23l1,0 0,1 -1,0 0,-1z M33,23l1,0 0,1 -1,0 0,-1z M34,23l1,0 0,1 -1,0 0,-1z M36,23l1,0 0,1 -1,0 0,-1z M5,24l1,0 0,1 -1,0 0,-1z M6,24l1,0 0,1 -1,0 0,-1z M7,24l1,0 0,1 -1,0 0,-1z M9,24l1,0 0,1 -1,0 0,-1z M10,24l1,0 0,1 -1,0 0,-1z M11,24l1,0 0,1 -1,0 0,-1z M15,24l1,0 0,1 -1,0 0,-1z M16,24l1,0 0,1 -1,0 0,-1z M27,24l1,0 0,1 -1,0 0,-1z M28,24l1,0 0,1 -1,0 0,-1z M29,24l1,0 0,1 -1,0 0,-1z M33,24l1,0 0,1 -1,0 0,-1z M35,24l1,0 0,1 -1,0 0,-1z M36,24l1,0 0,1 -1,0 0,-1z M4,25l1,0 0,1 -1,0 0,-1z M9,25l1,0 0,1 -1,0 0,-1z M12,25l1,0 0,1 -1,0 0,-1z M13,25l1,0 0,1 -1,0 0,-1z M15,25l1,0 0,1 -1,0 0,-1z M18,25l1,0 0,1 -1,0 0,-1z M20,25l1,0 0,1 -1,0 0,-1z M22,25l1,0 0,1 -1,0 0,-1z M24,25l1,0 0,1 -1,0 0,-1z M26,25l1,0 0,1 -1,0 0,-1z M27,25l1,0 0,1 -1,0 0,-1z M31,25l1,0 0,1 -1,0 0,-1z M32,25l1,0 0,1 -1,0 0,-1z M34,25l1,0 0,1 -1,0 0,-1z M4,26l1,0 0,1 -1,0 0,-1z M10,26l1,0 0,1 -1,0 0,-1z M12,26l1,0 0,1 -1,0 0,-1z M13,26l1,0 0,1 -1,0 0,-1z M14,26l1,0 0,1 -1,0 0,-1z M15,26l1,0 0,1 -1,0 0,-1z M18,26l1,0 0,1 -1,0 0,-1z M19,26l1,0 0,1 -1,0 0,-1z M20,26l1,0 0,1 -1,0 0,-1z M21,26l1,0 0,1 -1,0 0,-1z M25,26l1,0 0,1 -1,0 0,-1z M27,26l1,0 0,1 -1,0 0,-1z M28,26l1,0 0,1 -1,0 0,-1z M29,26l1,0 0,1 -1,0 0,-1z M30,26l1,0 0,1 -1,0 0,-1z M35,26l1,0 0,1 -1,0 0,-1z M36,26l1,0 0,1 -1,0 0,-1z M4,27l1,0 0,1 -1,0 0,-1z M6,27l1,0 0,1 -1,0 0,-1z M7,27l1,0 0,1 -1,0 0,-1z M11,27l1,0 0,1 -1,0 0,-1z M12,27l1,0 0,1 -1,0 0,-1z M16,27l1,0 0,1 -1,0 0,-1z M18,27l1,0 0,1 -1,0 0,-1z M20,27l1,0 0,1 -1,0 0,-1z M21,27l1,0 0,1 -1,0 0,-1z M23,27l1,0 0,1 -1,0 0,-1z M24,27l1,0 0,1 -1,0 0,-1z M26,27l1,0 0,1 -1,0 0,-1z M27,27l1,0 0,1 -1,0 0,-1z M31,27l1,0 0,1 -1,0 0,-1z M34,27l1,0 0,1 -1,0 0,-1z M36,27l1,0 0,1 -1,0 0,-1z M4,28l1,0 0,1 -1,0 0,-1z M5,28l1,0 0,1 -1,0 0,-1z M7,28l1,0 0,1 -1,0 0,-1z M9,28l1,0 0,1 -1,0 0,-1z M10,28l1,0 0,1 -1,0 0,-1z M15,28l1,0 0,1 -1,0 0,-1z M19,28l1,0 0,1 -1,0 0,-1z M20,28l1,0 0,1 -1,0 0,-1z M24,28l1,0 0,1 -1,0 0,-1z M27,28l1,0 0,1 -1,0 0,-1z M28,28l1,0 0,1 -1,0 0,-1z M29,28l1,0 0,1 -1,0 0,-1z M30,28l1,0 0,1 -1,0 0,-1z M31,28l1,0 0,1 -1,0 0,-1z M32,28l1,0 0,1 -1,0 0,-1z M33,28l1,0 0,1 -1,0 0,-1z M35,28l1,0 0,1 -1,0 0,-1z M36,28l1,0 0,1 -1,0 0,-1z M12,29l1,0 0,1 -1,0 0,-1z M13,29l1,0 0,1 -1,0 0,-1z M14,29l1,0 0,1 -1,0 0,-1z M16,29l1,0 0,1 -1,0 0,-1z M17,29l1,0 0,1 -1,0 0,-1z M19,29l1,0 0,1 -1,0 0,-1z M20,29l1,0 0,1 -1,0 0,-1z M22,29l1,0 0,1 -1,0 0,-1z M24,29l1,0 0,1 -1,0 0,-1z M26,29l1,0 0,1 -1,0 0,-1z M27,29l1,0 0,1 -1,0 0,-1z M28,29l1,0 0,1 -1,0 0,-1z M32,29l1,0 0,1 -1,0 0,-1z M34,29l1,0 0,1 -1,0 0,-1z M4,30l1,0 0,1 -1,0 0,-1z M5,30l1,0 0,1 -1,0 0,-1z M6,30l1,0 0,1 -1,0 0,-1z M7,30l1,0 0,1 -1,0 0,-1z M8,30l1,0 0,1 -1,0 0,-1z M9,30l1,0 0,1 -1,0 0,-1z M10,30l1,0 0,1 -1,0 0,-1z M12,30l1,0 0,1 -1,0 0,-1z M13,30l1,0 0,1 -1,0 0,-1z M16,30l1,0 0,1 -1,0 0,-1z M17,30l1,0 0,1 -1,0 0,-1z M18,30l1,0 0,1 -1,0 0,-1z M19,30l1,0 0,1 -1,0 0,-1z M20,30l1,0 0,1 -1,0 0,-1z M22,30l1,0 0,1 -1,0 0,-1z M23,30l1,0 0,1 -1,0 0,-1z M24,30l1,0 0,1 -1,0 0,-1z M25,30l1,0 0,1 -1,0 0,-1z M27,30l1,0 0,1 -1,0 0,-1z M28,30l1,0 0,1 -1,0 0,-1z M30,30l1,0 0,1 -1,0 0,-1z M32,30l1,0 0,1 -1,0 0,-1z M34,30l1,0 0,1 -1,0 0,-1z M4,31l1,0 0,1 -1,0 0,-1z M10,31l1,0 0,1 -1,0 0,-1z M12,31l1,0 0,1 -1,0 0,-1z M13,31l1,0 0,1 -1,0 0,-1z M15,31l1,0 0,1 -1,0 0,-1z M16,31l1,0 0,1 -1,0 0,-1z M17,31l1,0 0,1 -1,0 0,-1z M19,31l1,0 0,1 -1,0 0,-1z M23,31l1,0 0,1 -1,0 0,-1z M24,31l1,0 0,1 -1,0 0,-1z M27,31l1,0 0,1 -1,0 0,-1z M28,31l1,0 0,1 -1,0 0,-1z M32,31l1,0 0,1 -1,0 0,-1z M33,31l1,0 0,1 -1,0 0,-1z M34,31l1,0 0,1 -1,0 0,-1z M35,31l1,0 0,1 -1,0 0,-1z M36,31l1,0 0,1 -1,0 0,-1z M4,32l1,0 0,1 -1,0 0,-1z M6,32l1,0 0,1 -1,0 0,-1z M7,32l1,0 0,1 -1,0 0,-1z M8,32l1,0 0,1 -1,0 0,-1z M10,32l1,0 0,1 -1,0 0,-1z M12,32l1,0 0,1 -1,0 0,-1z M13,32l1,0 0,1 -1,0 0,-1z M14,32l1,0 0,1 -1,0 0,-1z M15,32l1,0 0,1 -1,0 0,-1z M18,32l1,0 0,1 -1,0 0,-1z M21,32l1,0 0,1 -1,0 0,-1z M22,32l1,0 0,1 -1,0 0,-1z M24,32l1,0 0,1 -1,0 0,-1z M26,32l1,0 0,1 -1,0 0,-1z M27,32l1,0 0,1 -1,0 0,-1z M28,32l1,0 0,1 -1,0 0,-1z M29,32l1,0 0,1 -1,0 0,-1z M30,32l1,0 0,1 -1,0 0,-1z M31,32l1,0 0,1 -1,0 0,-1z M32,32l1,0 0,1 -1,0 0,-1z M36,32l1,0 0,1 -1,0 0,-1z M4,33l1,0 0,1 -1,0 0,-1z M6,33l1,0 0,1 -1,0 0,-1z M7,33l1,0 0,1 -1,0 0,-1z M8,33l1,0 0,1 -1,0 0,-1z M10,33l1,0 0,1 -1,0 0,-1z M12,33l1,0 0,1 -1,0 0,-1z M15,33l1,0 0,1 -1,0 0,-1z M16,33l1,0 0,1 -1,0 0,-1z M17,33l1,0 0,1 -1,0 0,-1z M21,33l1,0 0,1 -1,0 0,-1z M23,33l1,0 0,1 -1,0 0,-1z M28,33l1,0 0,1 -1,0 0,-1z M29,33l1,0 0,1 -1,0 0,-1z M31,33l1,0 0,1 -1,0 0,-1z M33,33l1,0 0,1 -1,0 0,-1z M34,33l1,0 0,1 -1,0 0,-1z M35,33l1,0 0,1 -1,0 0,-1z M36,33l1,0 0,1 -1,0 0,-1z M4,34l1,0 0,1 -1,0 0,-1z M6,34l1,0 0,1 -1,0 0,-1z M7,34l1,0 0,1 -1,0 0,-1z M8,34l1,0 0,1 -1,0 0,-1z M10,34l1,0 0,1 -1,0 0,-1z M14,34l1,0 0,1 -1,0 0,-1z M15,34l1,0 0,1 -1,0 0,-1z M18,34l1,0 0,1 -1,0 0,-1z M20,34l1,0 0,1 -1,0 0,-1z M22,34l1,0 0,1 -1,0 0,-1z M23,34l1,0 0,1 -1,0 0,-1z M24,34l1,0 0,1 -1,0 0,-1z M25,34l1,0 0,1 -1,0 0,-1z M27,34l1,0 0,1 -1,0 0,-1z M28,34l1,0 0,1 -1,0 0,-1z M29,34l1,0 0,1 -1,0 0,-1z M31,34l1,0 0,1 -1,0 0,-1z M32,34l1,0 0,1 -1,0 0,-1z M34,34l1,0 0,1 -1,0 0,-1z M35,34l1,0 0,1 -1,0 0,-1z M36,34l1,0 0,1 -1,0 0,-1z M4,35l1,0 0,1 -1,0 0,-1z M10,35l1,0 0,1 -1,0 0,-1z M14,35l1,0 0,1 -1,0 0,-1z M16,35l1,0 0,1 -1,0 0,-1z M17,35l1,0 0,1 -1,0 0,-1z M19,35l1,0 0,1 -1,0 0,-1z M20,35l1,0 0,1 -1,0 0,-1z M22,35l1,0 0,1 -1,0 0,-1z M24,35l1,0 0,1 -1,0 0,-1z M26,35l1,0 0,1 -1,0 0,-1z M27,35l1,0 0,1 -1,0 0,-1z M31,35l1,0 0,1 -1,0 0,-1z M32,35l1,0 0,1 -1,0 0,-1z M33,35l1,0 0,1 -1,0 0,-1z M34,35l1,0 0,1 -1,0 0,-1z M35,35l1,0 0,1 -1,0 0,-1z M36,35l1,0 0,1 -1,0 0,-1z M4,36l1,0 0,1 -1,0 0,-1z M5,36l1,0 0,1 -1,0 0,-1z M6,36l1,0 0,1 -1,0 0,-1z M7,36l1,0 0,1 -1,0 0,-1z M8,36l1,0 0,1 -1,0 0,-1z M9,36l1,0 0,1 -1,0 0,-1z M10,36l1,0 0,1 -1,0 0,-1z M12,36l1,0 0,1 -1,0 0,-1z M14,36l1,0 0,1 -1,0 0,-1z M17,36l1,0 0,1 -1,0 0,-1z M20,36l1,0 0,1 -1,0 0,-1z M21,36l1,0 0,1 -1,0 0,-1z M22,36l1,0 0,1 -1,0 0,-1z M23,36l1,0 0,1 -1,0 0,-1z M24,36l1,0 0,1 -1,0 0,-1z M27,36l1,0 0,1 -1,0 0,-1z M28,36l1,0 0,1 -1,0 0,-1z M30,36l1,0 0,1 -1,0 0,-1z M31,36l1,0 0,1 -1,0 0,-1z M32,36l1,0 0,1 -1,0 0,-1z " stroke="transparent" fill="black"/></svg><span><b>扫码看图解、下载 Windows 版</b>　dayucampus.github.io/dayu-campus/together/<br>只把邀请发给信任的朋友。房主退出后，请重新开房。　／　大余中学数字计划</span></div>
+</main>
+<footer><span>大余中学数字计划　·　另一张合影</span><a href="https://dayucampus.github.io/dayu-campus/">回到校园 ↗</a></footer>
+</body></html>

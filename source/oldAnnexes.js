@@ -1,5 +1,7 @@
-import {W,at,box,wall,pad,mark,seg,shadow,beam,strip,block} from './world.js'
+import {W,at,box,face,wall,pad,mark,seg,shadow,beam,strip,block} from './world.js'
 import {PI,rng,oldCourt,oldWalls} from './data.js'
+import {eastFrontage,eastBlock,southBlock} from './eastFrontage.js'
+import {labRemnant} from './wallRelics.js'
 import {riverCourt} from './riversideCourt.js'
 import {car} from './landscape.js'
 import {pitched,glass} from './architecture.js'
@@ -60,30 +62,85 @@ function carRow(x,z,spaces,occupied,angle=0){
   for(const i of occupied)car((i+.5)*2.51,0,i%2?0:PI)
  })
 }
+// 第二实验楼转向南面可见两片车棚，汽车沿棚脊排开。立柱落在隔位线上。
+// 借用西侧原长脊，碑东一排贴附房前沿。车位按常见车宽和全景估计。
+function coveredParking(x,z,angle,n,occupied){
+ at(x,z,angle,()=>{
+  const w=2.51*n,iron='#596368',sheet='#92a7b4',r=2.68
+  mark(0,0,w,2*r,'#819cb2',3.26)
+  pad(0,0,w,2*r,.103,'#b3aca3','stone')
+  shadow(0,0,w+.49,2*r+.47,.63,.136)
+  carRow(-w/2,0,n,[])
+  const finishes=['#d2d5d7','#46535e','#e6e5e0','#babcc0','#52565b']
+  for(const i of occupied)at((i+.5)*2.51-w/2,0,i%4===0?PI:0,()=>{
+   const paint=finishes[i%5],dark='#353b40',glass='#394852'
+   const rear=i%3 ? .96 : 1.45
+   block(0,0,1.84,4.36,1.574)
+   box(0,.68,0,1.839,.638,4.37,paint,'metal')
+   box(0,1.543,(rear-.927)/2,1.516,.085,.927+rear,paint,'metal')
+   for(const s of [-1,1]){
+    const v=s*.903,t=s*.758
+    face([[v,.995,-1.64],[v,.995,1.794],[t,1.529,rear],[t,1.529,-.927]],glass,'metal')
+    for(const j of [-1,1]){
+     const p=j*1.39
+     beam([s*.737,.427,p],[s*.966,.427,p],.331,'#303136','flat',12)
+     beam([s*.967,.427,p],[s*.979,.427,p],.195,'#9ca2a5','metal',10)
+     box(v,.589,j*2.103,.075,.34,.151,paint,'metal')
+    }
+    beam([t,1.538,.146],[v,.99,.146],.039,dark,'metal')
+    box(v*1.058,1.093,-.857,.193,.11,.196,paint,'metal')
+    const a=s===1?1.794:-1.64,b=s===1?rear:-.927
+    face([[-.904,.995,a],[.904,.995,a],[.762,1.535,b],[-.762,1.535,b]],glass,'metal')
+    for(const k of [-1,1]){
+     beam([k*.904,.995,a],[k*.762,1.54,b],.043,paint,'metal')
+     box(k*.657,.837,2.192*s,.44,.152,.049,s===1?'#b5453b':'#e9ecdf','metal')
+    }
+    box(0,.46,s*2.188,1.745,.11,.085,dark,'metal')
+    box(0,.679,s*2.21,.419,.128,.029,'#4a7099','metal')
+   }
+   shadow(0,0,2.3,5.24,.88,.129)
+  })
+  for(const s of [-1,1]){
+   face([[-w/2,3.185,0],[w/2,3.185,0],[w/2,2.831,s*r],[-w/2,2.831,s*r]],sheet,'metal')
+   box(0,2.818,s*r,w,.103,.086,'#6b94a8','metal')
+   for(let i=0;i<9;i++)box(0,3.175-.041*i,s*(i+.5)*r/9,w,.047,.046,'#a8b4b8','metal')
+   for(let i=0;i<=n;i+=2){
+    const u=2.51*i-w/2,v=s*(r-.136)
+    wall(u,v,.084,.079,2.82,iron,'metal')
+    beam([u,2.77,v],[u,3.156,0],.042,iron,'metal')
+    beam([u,2.095,v],[u,2.935,v*.61],.037,iron,'metal')
+    beam([u,2.772,v],[u,2.772,0],.031,iron,'metal')
+   }
+  }
+  for(const s of [-1,1])box(s*w/2,2.695,0,.076,.375,r*1.25,'#326b9c','metal')
+ })
+}
 export function annexes(){
  const saved=W.rand
  W.rand=rng(3566)
  W.part='东门南侧 · 附房与院墙'
  pad(167,25.2,44,37,.088,'#cebfaa','paving')
- wing(171.6,17.57,-.15,19.8,9.21,3.95,'#8d625a')
- wing(157.6,15.39,-.15,7.95,9.21,3.45,'#dedccc')
- wing(163.05,39.96,.016,24.62,8.69,3.79,'#747479',-1)
- wing(184.44,39.58,.016,9.96,8.47,3.44,'#999e9c',-1)
- boundary([[154,14.9],[145.91,12.2],[145.91,22.1]])
- boundary([[146,29.8],[177.7,29.8],[177.7,35.69]])
- boundary([[181.6,19.4],[188.16,20.65],[188.16,29.8],[183,29.8]])
+ eastBlock()
+ southBlock()
 
  riverCourt()
  W.part='东门 · 临河院墙'
- // 河岸旧墙沿车棚延伸至东门前，余下一段南北院墙接门房。
- boundary(oldWalls.bank.slice(-2))
+ const [a,b]=oldWalls.bank.slice(-2)
+ seg(a,b,w=>{
+  wall(0,0,w+.04,.34,2.84,'#b57052','brick')
+  box(0,.214,0,w+.07,.32,.391,'#855142','stone')
+  box(0,2.736,0,w+.085,.073,.416,'#874a3c')
+  box(0,2.887,0,w+.102,.146,.513,'#9a5843','brick')
+  mark(0,0,w,.42,'#ae6f54',4)
+ })
+ eastFrontage()
  // 食堂东门到南侧横路是连续开敞的院子。
  pad(56.66,-74.6,17.63,16.2,.072,'#dbd0b8','paving')
  W.part='南门西侧 · 附房与院墙'
  wing(-70.32,74.55,0,21.36,9.53,3.8,'#8d625a',-1)
  wing(-71.96,84.1,0,16.88,4.5,3.09,'#73797e',-1)
- boundary([[-85.36,63.25],[-84.86,84.95],[-80.4,84.95]])
- boundary([[-81,66.53],[-63.8,66.53]])
+ boundary([[-84.86,84.95],[-80.4,84.95]])
+ boundary([[-81,69.46],[-63.8,69.46]])
  boundary([[-58.4,66.53],[-55.73,66.53],[-55.73,85.9]])
 
  W.part='综合楼南面 · 停车场'
@@ -99,11 +156,17 @@ export function annexes(){
   mark(0,-2.34,57,12.73,'#d6d1c2',1.3,1)
   carRow(-26.25,0,21,[0,3,6,9,11,14,16,19])
  })
- // 两排车棚南端保留后门步道。西南车场接到第二实验楼外的支路。
+ W.part='第二实验楼 · 棚下停车位'
+ // 弯道从碑前经过，棚口铺灰色硬地，白边线外留出转身的余地。
+ pad(-85.66,60.71,5.93,8.38,.097,'#b3afa6','stone')
  pad(-107.9,63.5,43.51,20.58,.086,'#b1aca2','block')
  strip([[-89,61],[-89,68],[-87.53,71]],3.34,.091,'#b1aca2','block')
+ pad(-73.1,66.71,21.52,5.39,.092,'#bbb7ad','stone')
+ coveredParking(-107.83,60.7,.04,14,[0,1,3,4,6,8,9,10,11,12])
+ coveredParking(-72.74,66.785,0,8,[0,1,2,3,5,6])
+ labRemnant()
  W.part='田径场西侧 · 舞台'
- // 卫星图拍摄时尚未完工。按校友指认仅保留面向跑道的舞台，檐口、顶棚与台高按用途估计。
+ // 体育场全景：挑檐下有完整白色背墙、两侧音箱和深色台口。沿用校友指认的位置。
  at(-118.24,-191.24,PI/2+.452,()=>{
   const w=18.5,d=7.64,h=1.39,c='#e9e6da'
   mark(0,0,19.3,11.44,'#949c9b',4,.22)
@@ -113,7 +176,15 @@ export function annexes(){
   block(0,-1.69,w,d,h)
   box(0,h-.07,2.13,w,.14,.09,'#e4dbca','stone')
   for(const s of [-1,1])wall(s*w/2,-1.69,.17,d,2.21,'#dddcd7')
-  wall(0,-5.42,w,.24,3.23,c)
+  wall(0,-5.42,w,.24,5.95,c)
+  box(0,.76,2.152,w,1.168,.099,'#524944','stone')
+  box(0,1.256,2.19,w,.086,.097,'#a16a52','stone')
+  box(0,4.625,-4.85,11.76,.494,.098,'#902f28')
+  for(const s of [-1,1]){
+   wall(s*8.67,-1.93,1.14,6.81,5.79,c)
+   box(s*7.87,2.68,.88,.499,.872,.377,'#343434','metal')
+   box(s*8.69,3.31,1.504,1.164,.126,.188,'#b1a79d','stone')
+  }
   for(let i=-2;i<=2;i++){
    const x=i*4.48
    for(const z of [-5.14,1.52]){
@@ -125,7 +196,8 @@ export function annexes(){
   }
   for(let z of [-5.26,-2.24,1.56,4.93])box(0,5.807,z,w+.7,.252,.193,c,'metal')
   box(0,6.025,-.13,w+1.04,.18,11.58,'#b4c1c5','metal')
-  box(0,5.91,5.638,w+1.1,.41,.126,'#647e91','metal')
+  box(0,5.85,5.638,w+1.1,.807,.126,'#d7d1c6','stone')
+  box(0,5.471,5.656,w+1.19,.104,.252,'#a49b90','stone')
   for(let i=-23;i<=23;i++)box(i*.416,6.122,-.13,.043,.039,11.5,c,'metal')
   shadow(0,0,22,14,.724,.128)
  },-oldCourt.drop)

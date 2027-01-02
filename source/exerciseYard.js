@@ -8,6 +8,15 @@ export const frames=[
  {id:'pair',name:'高低单杠',x:-126.58,z:-135.2},
  {id:'parallel',name:'双杠',x:-117.88,z:-131.86}
 ]
+// 南校墙内侧，卫星图标线限定范围。各架间距按树干和路缘留空。
+export const southFrames=[
+ {id:'single',name:'单杠',x:76.9,z:62.74},
+ {id:'pair',name:'高低单杠',x:82.1,z:61.56},
+ {id:'parallel',name:'双杠',x:90.47,z:59.76},
+ {id:'parallel',name:'双杠',x:94.39,z:58.94},
+ {id:'monkey',name:'天梯',x:104.69,z:56.91},
+ {id:'single',name:'单杠',x:111.51,z:55.62}
+]
 const navy='#204ba8',cap='#ffce31',steel='#b0b3ad',sky='#4794b4'
 function post(x,z,h,r=.058,col=navy){
  cyl(x,h*.5,z,r,h,col,'metal',r,12)
@@ -81,11 +90,12 @@ function parallel(){
   block(0,z,2.54,.061,1.53)
  }
 }
-export function exerciseYard(){
+export function exerciseYard(south=false){
  const make={ladder,monkey,single:()=>barPosts([.87,-.87],[2.24,2.24]),pair:()=>barPosts([1.78,0,-1.78],[2.415,2.415,1.914]),parallel}
- for(const {x,z,id,name} of frames)at(x,z,0,()=>{
-  W.part='篮球场北 · '+name
+ const [group,place,angle,base]=south?[southFrames,'南墙榕树下',.204,.026]:[frames,'篮球场北',0,.126]
+ for(const {x,z,id,name} of group)at(x,z,angle,()=>{
+  W.part=place+' · '+name
   make[id]()
   mark(0,0,id==='monkey'?4.16:id==='parallel'?2.52:id==='single'?1.79:3.22,id==='monkey'?1.15:.54,'#466c90',3.7,.15)
- },.126)
+ },base)
 }

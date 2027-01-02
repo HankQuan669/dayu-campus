@@ -4,7 +4,7 @@ const root=path.resolve(process.argv[3]||'./models')
 fs.mkdirSync(root,{recursive:true})
 const html=path.resolve(root,'model-task.html')
 const code=esbuild.buildSync({entryPoints:['glb.js'],write:false,bundle:true,format:'iife',minify:true,charset:'utf8'}).outputFiles[0].text
-fs.writeFileSync(html,require('./art/brand.cjs')('<!DOCTYPE html><meta charset="utf-8"><style>body{margin:0;overflow:hidden}</style><svg width="0" height="0"><image id="emblem" href="__SCHOOL_EMBLEM__"/></svg><input type="file"><script>'+code.replace(/<\/script/gi,'<\\/script')+'</script>'))
+fs.writeFileSync(html,require('./art/brand.cjs')('<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data: blob:; connect-src blob:; font-src data:; base-uri \'none\'; form-action \'none\'"><style>body{margin:0;overflow:hidden}</style><svg width="0" height="0"><image id="emblem" href="__SCHOOL_EMBLEM__"/></svg><input type="file"><script>'+code.replace(/<\/script/gi,'<\\/script')+'</script>'))
 ;(async()=>{
  let browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome',headless:true})
  try{

@@ -37,6 +37,40 @@ button:active{filter:brightness(.92)}
 #time{padding:0 12px;height:38px;font-size:13px;letter-spacing:.04em;gap:6px;border-radius:26px}
 #time i{color:#b27329}
 #time svg{width:21px;height:21px}
+#time small{padding-left:5px;font-size:12px;font-variant-numeric:tabular-nums;color:#48685d}
+#time[aria-expanded=true]{background:var(--mint)}
+#clockPanel{right:var(--right);top:calc(var(--top) + 59px);width:min(328px,calc(100vw - var(--left) - var(--right)));max-height:calc(100% - var(--top) - var(--bottom) - 60px);z-index:21;background:#fffefa;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:10px 14px 5px;box-shadow:0 9px 34px #10282440}
+#clockPanel header,#clockLive,.clockTicks{display:flex;align-items:center;justify-content:space-between}
+#clockPanel header{font-size:15px;margin:0 0 7px 2px}
+#clockClose{width:34px;height:34px;background:#edf2ed;border-radius:50%}
+#clockClose svg{width:17px;height:17px}
+#clockVista{height:95px;position:relative;border-radius:12px;overflow:hidden;isolation:isolate;background:linear-gradient(162deg,var(--zenith),var(--horizon))}
+#clockVista>svg,#clockVista:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+#clockVista:after{content:"";background:linear-gradient(90deg,#112e47a6,transparent 68%);z-index:-1}
+#clockVista>div{display:grid;align-content:center;height:100%;gap:3px;margin-left:13px;color:white;letter-spacing:.07em}
+#clockValue{background:transparent;color:white;color-scheme:dark;border:none;width:166px;min-height:38px;padding:0;letter-spacing:.01em;font:600 26px/1.1 var(--ui);font-variant-numeric:tabular-nums;text-align:left}
+#clockValue::-webkit-date-and-time-value{text-align:left}
+#clockValue::-webkit-calendar-picker-indicator{cursor:pointer;margin:0;padding:3px;width:15px;height:15px}
+#clockCaption{font-size:12px;text-shadow:0 1px 3px #1a3135}
+#clockRange{appearance:none;-webkit-appearance:none;width:100%;height:34px;background:transparent;cursor:ew-resize;touch-action:none;margin:7px 0 0;padding:0;--hours:linear-gradient(90deg,#26365b,#677db1 19%,#ffc49a 26%,#a8cfe9 40%,#84bada 60%,#f4ad75 74%,#7e7097 82%,#253257);--knob:0 1px 6px #0b252b60}
+#clockRange::-webkit-slider-runnable-track{height:7px;border-radius:8px;background:var(--hours)}
+#clockRange::-moz-range-track{height:7px;border-radius:8px;background:var(--hours)}
+#clockRange::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:19px;height:19px;border-radius:50%;border:3px solid white;background:var(--green);margin-top:-6px;box-shadow:var(--knob)}
+#clockRange::-moz-range-thumb{width:13px;height:13px;border-radius:50%;border:3px solid white;background:var(--green);box-shadow:var(--knob)}
+.clockTicks{font:11px/1.25 var(--ui);padding:0 1px 0 7px;color:#61776f;margin:-5px 0 12px}
+#clockPresets{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#clockPresets button{font-size:13px;gap:4px;height:37px;background:#eff3ee}
+#clockPresets svg{width:17px;height:17px}
+#clockPresets button[aria-pressed=true],#clockPresets button:hover{background:var(--green);color:#fff}
+#clockLive{margin-top:10px;border-top:1px solid #dfe7de;width:100%;text-align:left;border-radius:0;padding:12px 2px 8px;white-space:normal}
+#clockZone{display:block;font-size:11px;font-weight:400;color:var(--dim);line-height:1.4;margin-top:4px;overflow-wrap:anywhere}
+#clockLive b{padding:3px;background:#adbbb6;border-radius:15px;flex:none;width:40px}
+#clockLive b:before{content:"";width:17px;height:17px;display:block;border-radius:50%;background:white;box-shadow:0 1px 3px #10233533}
+#clockLive[aria-checked=true] b{background:var(--green)}
+#clockLive[aria-checked=true] b:before{margin-left:auto}
+@media(max-width:980px){#time small{display:none}}
+@media(max-width:715px){#clockPanel{top:calc(var(--top) + 51px)}}
+@media(max-height:480px){#clockVista{height:72px}#clockPanel{top:var(--top);max-height:calc(100% - var(--top) - var(--bottom))}}
 .divider{display:block;height:21px;width:1px;background:#193e351f;margin:0 4px}
 #utilities .icon{border-radius:50%;width:39px;height:39px}
 #utilities .icon svg{width:19px;height:19px}
@@ -73,7 +107,7 @@ button:active{filter:brightness(.92)}
 #toast{position:absolute;top:calc(var(--top) + 69px);left:50%;transform:translate(-50%,6px);font-weight:500;opacity:0;padding:10px 18px;border-radius:26px;background:#163831ec;color:#fff;max-width:90%;text-align:center;transition:opacity .22s,transform .22s;box-shadow:var(--lift);pointer-events:none;font-size:13px;white-space:nowrap}
 #toast.active{opacity:1;transform:translate(-50%,0)}
 .pin{position:fixed;left:0;top:0;height:29px;transform-origin:center bottom;will-change:transform;padding:0 12px;border:1px solid #ffffff88;border-radius:21px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;background:#fffffcf2;letter-spacing:.025em;color:#21463d;box-shadow:0 2px 7px #10241c38;pointer-events:auto;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}
-.pin:before,.pin:after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);background:white;height:13px;width:1.5px;box-shadow:0 1px 3px #1d2c2a73}
+.pin:before,.pin:after{content:"";position:absolute;left:calc(50% + var(--tail,0px));top:100%;transform:translateX(-50%);background:white;height:13px;width:1.5px;box-shadow:0 1px 3px #1d2c2a73}
 .pin:after{width:6px;height:6px;border-radius:50%;border:1.5px solid white;background:var(--green);margin-top:11px}
 .pin.key{color:white;background:#135849ef;border-color:#ffffff66;box-shadow:0 2px 8px #0a271c4a}
 .pin.selected{color:white;background:#b85936}
@@ -121,12 +155,24 @@ dialog::backdrop{background:#142d2a6e;backdrop-filter:blur(5px)}
 #mapTitle{margin-bottom:1px}
 .split{display:grid;grid-template-columns:1.55fr 1fr;flex:1;min-height:0;border-top:1px solid #18382e13}
 #planArea{display:flex;flex-direction:column;min-height:0;min-width:0;background:#eef0e8;position:relative;overflow:hidden}
-#bigMap{width:100%;min-height:0;flex:1;cursor:pointer;touch-action:manipulation}
+#bigMap{width:100%;min-height:0;flex:1;cursor:grab;touch-action:none}
+#mapTools{display:flex;flex-direction:column;position:absolute;top:14px;left:14px;border-radius:18px;background:#fffffff2;padding:4px;gap:2px;box-shadow:0 2px 10px #16392722}
+#mapTools button{width:39px;height:39px;border-radius:14px;display:grid;place-items:center;background:none;font-size:12px;color:var(--green);min-width:0;padding:0}
+#mapTools button:is(:hover,[aria-pressed=true]){background:#e1f0e9}
+#mapTools button:disabled{opacity:.4}
+#mapTools button:active{transform:scale(.97)}
+#mapTools svg{width:20px;height:20px}
+@media(max-height:620px),(max-width:650px){
+ #mapTools{left:8px;top:8px;flex-direction:row;padding:2px}
+ #mapTools button{width:35px;height:35px}
+ #planArea .legend{gap:10px;font-size:10px}
+}
 .legend{display:flex;align-items:center;justify-content:center;gap:22px;font-size:11px;color:#425f54;padding:11px 4px 14px}
 .legend span{display:flex;align-items:center;gap:6px;white-space:nowrap}
 .legend span:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
 .legend span:nth-child(2):before{background:#775483}
 .legend span:nth-child(3):before{background:#db6d3a}
+.legend span:nth-child(4):before{background:#087dea;clip-path:polygon(50% 0,98% 100%,50% 78%,0 100%);border-radius:0;transform:rotate(30deg);width:10px;height:11px}
 #directory{display:flex;flex-direction:column;padding:15px 15px 19px;min-width:0;min-height:0}
 #find{background:#f1f3ee;border-radius:11px;display:flex;align-items:center;gap:9px;padding:0 13px;height:39px;color:#5b716b;margin-bottom:9px;flex:none}
 #find svg{width:17px;height:17px}
@@ -161,6 +207,7 @@ dialog::backdrop{background:#142d2a6e;backdrop-filter:blur(5px)}
 kbd{background:#f2f5ef;color:#25463b;border:1px solid #d2ded4;box-shadow:0 1px 0 #baccc2;border-radius:5px;padding:1px 6px;font:600 12px "Segoe UI",monospace}
 .shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px;margin-top:19px}
 #loading{background:#f6f6ed;z-index:12;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:opacity .36s}
+#retryCampus{margin:18px auto;padding:10px 24px;border:none;border-radius:24px;background:#146652;color:white;font:600 14px system-ui;cursor:pointer}
 #loading .badge{width:108px;height:108px;margin-bottom:20px;filter:drop-shadow(0 7px 14px #186b7222)}
 #about .manualBadge{height:1.56em;width:1.56em;vertical-align:middle;margin:-3px .52em 0 0}
 #loading{background:radial-gradient(ellipse at 50% 40%,#fcfdf7,#e6f1eb)}
@@ -176,7 +223,8 @@ kbd{background:#f2f5ef;color:#25463b;border:1px solid #d2ded4;box-shadow:0 1px 0
 @media(max-width:370px){.logotype .schoolInk{width:clamp(95px,48vw - 50px,124px)}}
 #loadText{color:#567368;letter-spacing:.1em;font-size:13px}
 .progress{background:#dbe6da;margin-top:20px;width:140px;height:3px;border-radius:2px;overflow:hidden}
-.progress b{display:block;width:57px;height:3px;background:#337d69;border-radius:2px;animation:slide 1.06s ease-in-out alternate infinite}
+.progress b{display:block;width:var(--load,0%);height:3px;background:#337d69;border-radius:2px;transition:width .29s ease-out}
+#loading.steady,#loading.steady .progress b{transition:none}
 @keyframes slide{from{transform:translateX(-50px)}to{transform:translateX(130px)}}
 #loading.ready{opacity:0;pointer-events:none}
 #loading.quick{background:#f6f6edf2}
@@ -346,6 +394,61 @@ noscript{position:fixed;bottom:7vh;left:5%;width:90%;z-index:99;text-align:cente
  .walking #mini{top:calc(var(--top) + 76px);bottom:auto}
  .walking #stick{bottom:var(--bottom)}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){
+ *{transition:none!important}
+ *:not(:where(body[data-pk-motion=on] :is(#pkScreen,.pxArrival) *)){animation:none!important}
+}
 
 #thumbnails .photoCredit{color:#64746c;text-decoration:none;cursor:default}
+
+.seasonDate,.weatherOptions,#seasons{display:flex;align-items:center;gap:6px;margin-top:8px}
+.seasonDate{justify-content:space-between;font-size:13px;border-top:1px solid #dfe7de;padding-top:8px;margin-top:1px}
+#campusDate{border:1px solid #d8e4db;border-radius:7px;padding:3px 4px;color:inherit;min-width:0;width:142px;font:inherit;background:white;height:32px}
+#clockPanel .seasonDate button,#seasons button,.weatherOptions button,#watchSky{font-size:13px;height:32px;border-radius:9px;background:#edf3ee}
+#clockPanel .seasonDate button{padding:0 9px}
+#seasons button,.weatherOptions button{flex:1}
+#clockPanel #seasons button[aria-pressed=true],#clockPanel .weatherOptions button[aria-pressed=true]{color:white;background:var(--green)}
+#clockPanel #watchSky{width:100%;background:#213954;color:#fff;margin-top:9px;letter-spacing:.05em;height:36px}
+.skyHint{display:block;margin:7px 1px 8px;font-size:11px;line-height:1.5;color:#596b68}
+@media(max-height:730px){#clockPanel{padding-top:6px}#clockVista{height:69px}#clockPanel header{margin-bottom:4px}#clockLive{margin-top:5px;padding:6px 2px}}
+
+/* 时间面板与漫游工具共用纸白、墨绿和选中状态。小屏只滚动面板内部。 */
+#clockPanel{width:min(355px,calc(100vw - var(--left) - var(--right)));padding:0 14px 6px;scroll-padding-block:48px 12px;scrollbar-width:thin;scrollbar-color:#cbd9cf transparent}
+#clockPanel header{position:sticky;top:0;background:#fffefa;z-index:3;padding:6px 0 5px;margin:0;gap:5px}
+#clockPanel header strong{margin-right:auto;letter-spacing:.065em}
+#clockPanel button{transition:background-color .16s,color .16s,box-shadow .16s}
+#clockPanel button:focus-visible{outline:2px solid #298c7f;outline-offset:1px}
+#clockPanel #skyReset,.skyRow button{font-size:12px;line-height:1.3;height:30px;background:transparent;color:#156654;padding:0 6px;border-radius:8px}
+#clockPanel #skyReset:hover,.skyRow button:hover,.skyRow button[aria-pressed=true]{background:#e3efe6}
+#clockVista{height:83px;box-shadow:inset 0 0 0 1px #132f331a}
+#clockVista:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+#clockVista[data-weather=rain]:before{background:repeating-linear-gradient(110deg,transparent 0 11px,#f2faff3d 11.5px,transparent 12px);mask-image:linear-gradient(80deg,transparent 20%,black)}
+#clockVista[data-weather=snow]:before{background:radial-gradient(1.6px 1.6px at 9px 17px,white 55%,transparent) 0 0 / 32px 27px,radial-gradient(1.8px 1.8px at 28px 6px,white 55%,transparent) 0 2px / 31px 23px;mask-image:linear-gradient(90deg,transparent,black 62%)}
+#clockPresets,#weatherChoices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+#clockPresets button,#weatherChoices button{padding:0 1px;border-radius:9px;font-size:13px;gap:2px;height:39px;line-height:1.3;flex-flow:column;background:#edf3ee;font-weight:600}
+#clockPresets small{font-size:10px;font-weight:500;font-variant-numeric:tabular-nums;opacity:.9}
+#weatherChoices button{height:34px;flex-direction:row;gap:4px}
+#weatherChoices svg{width:16px;height:16px}
+#clockPanel #clockPresets button[aria-pressed=true],#weatherChoices button[aria-pressed=true]{color:white;background:var(--green)}
+#clockLive{margin-top:5px;padding:7px 2px 6px}
+.seasonDate{padding-top:6px}
+#clockPanel .seasonDate button[aria-pressed=true]{color:var(--green);background:#dceee2}
+.skyRow{display:flex;align-items:center;gap:3px;padding:5px 0 4px;margin-top:8px;border-top:1px solid #dfe7de;min-height:34px}
+.skyRow strong{font-size:13px;font-weight:650;margin-right:auto}
+.skyRow small{font-size:11px;line-height:1.35;color:#516962}
+#skyPalette{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#skyPalette button{font-weight:600;font-size:11px;background:#f6f6ef;border-radius:8px;padding:2px 2px 3px;display:flex;flex-direction:column;gap:1px;color:#314945;line-height:16px}
+#skyPalette button[aria-pressed=true]{background:var(--green);color:white}
+#skyPalette span{display:block;position:relative;overflow:hidden;width:100%;height:25px;background:radial-gradient(circle at 68% 66%,#fffde7 0 2px,#fff8c766 3px,transparent 12px),linear-gradient(169deg,var(--top) 6%,var(--rim) 74%);border-radius:6px 6px 2px 2px}
+#skyPalette span:before,#skyPalette span:after{content:"";position:absolute;inset:0}
+#skyPalette span:before{background:var(--lit);opacity:.83;clip-path:polygon(0 21%,19% 35%,34% 34%,73% 49%,40% 41%,15% 45%,0 38%,0 49%,20% 56%,35% 52%,61% 62%,0 55%)}
+#skyPalette span:after{background:linear-gradient(165deg,var(--top),#203840);clip-path:polygon(0 65%,15% 78%,24% 74%,29% 80%,42% 79%,55% 90%,74% 82%,84% 68%,90% 69%,100% 50%,100% 100%,0 100%)}
+#clockPanel .weatherOptions{margin:0}
+#clockPanel .skyHint{font-size:11px;line-height:1.55;margin:5px 0;color:#59706b}
+#clockPanel #watchSky{margin-top:6px}
+@media(max-width:365px){#clockPanel{padding-inline:10px}#weatherChoices button{gap:2px}#campusDate{width:135px}#clockPanel .seasonDate{gap:3px}}
+@media(max-height:760px){#clockVista{height:67px}.skyRow{padding:3px 0;margin-top:5px}#clockPanel header{padding-block:3px}}
+@media(prefers-reduced-motion:no-preference){
+ #clockPanel:not([hidden]){animation:revealClock .19s ease-out;transform-origin:90% top}
+ @keyframes revealClock{from{opacity:.4;transform:translateY(-6px) scale(.99)}to{opacity:1;transform:none}}
+}

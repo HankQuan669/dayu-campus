@@ -22,6 +22,9 @@ function createPackage({config,privateKey,version,revision,notes,files,date}){
   if(!data?.length)throw Error('缺少网页 '+name)
   manifest.files[name]={bytes:data.length,sha256:sha256(data)}
  }
+ // 不含视点相册的校园也必须独立通过本版签名和内容校验。
+ const preview=require('./online.cjs').previewOf(files.scene)
+ if(preview)manifest.preview={bytes:preview.length,sha256:sha256(preview)}
  const payload=Buffer.from(JSON.stringify(manifest))
  const signature=crypto.sign('sha256',payload,{key:privateKey,dsaEncoding:'ieee-p1363'})
  const ticket={payload:payload.toString('base64'),signature:signature.toString('base64')}
@@ -39,28 +42,63 @@ function launcher(pack,web){
   define:{__GATE_STYLE__:JSON.stringify(css)},legalComments:'none',charset:'utf8',write:false,target:'es2020'}).outputFiles[0].text
  // 优先发送可交互的签收桌和慢网选项。内嵌的校名图及离线图标不阻塞它们。
  let html=require('../art/brand.cjs')(require('../people/preface.cjs')(read('launcher.html'),true))
+ const owner=config.siteOwner||config.owner
+ html=html.replaceAll('__CAMPUS_SITE__','https://'+owner.toLowerCase()+'.github.io/'+config.repo+'/')
+  .replaceAll('__CAMPUS_RAW__','https://raw.githubusercontent.com/'+[owner,config.repo,config.branch].join('/')+'/docs/')
  const art=html.slice(html.indexOf('</title>')+8,html.indexOf('<style>\n:root'))
  if(!art.includes('rel="icon"')||!art.includes('em.schoolInk'))throw Error('请核对校名样式')
- const slides='<script id="album-slides" type="application/json">'+JSON.stringify(web?.slides||require('./previews.cjs').slides())+'</script>'
- html=html.replace(art,'').replace('<div id="standby"',()=>slides+art+'<div id="standby"')
+ // 先让签收单和等待入口可用，再放置离线画笺。在线版这里只带小画地址。
+ const slides=web?.slides||require('./previews.cjs').slides()
+ html=html.replace(art,'').replace('<div id="standby"',()=>art+'<div id="standby"')
+ html=require('../people/keepsakes.cjs').insertDeck(html.replace('</main>','</main><!--DAYU_WAIT-->'),slides,web?'web':'portable')
  if(web)html=require('./online.cjs').screen(html,logic,web)
  return html.replace('/*GATE*/',()=>early.replace(/<\/script/gi,'<\\/script')).replace('/*LAUNCH*/',()=>logic.replace(/<\/script/gi,'<\\/script')).replace('<!--EMBED-->',()=>serialize(embedded))
 }
-function stage(pack,dir,local){
+// 旧启动页继续读取原来的 payload 和 signature。单独签入口，避免把入口自身的散列嵌回同一个文件。
+function entryProof(config,ticket,index,privateKey,prior){
+ const bytes=Buffer.byteLength(index),hash=sha256(index)
+ const data=Buffer.from(['dycampus.entry.1',ticket.payload,bytes,hash].join('\n'))
+ const key=crypto.createPublicKey({key:Buffer.from(config.key,'base64'),format:'der',type:'spki'})
+ const valid=e=>e?.bytes===bytes&&e.sha256===hash&&typeof e.signature==='string'&&
+  crypto.verify('sha256',data,{key,dsaEncoding:'ieee-p1363'},Buffer.from(e.signature,'base64'))
+ if(valid(prior))return prior
+ if(!privateKey)throw Error('入口文件与签名不匹配')
+ const proof={bytes,sha256:hash,signature:crypto.sign('sha256',data,{key:privateKey,dsaEncoding:'ieee-p1363'}).toString('base64')}
+ if(!valid(proof))throw Error('请核对入口发布公钥')
+ return proof
+}
+function stage(pack,dir,local,privateKey,prior){
  const {config,ticket,files,manifest}=pack
  fs.mkdirSync(dir,{recursive:true})
  for(const name of Object.keys(outputNames))fs.writeFileSync(path.join(dir,name+'.html'),files[name])
  const decorate=html=>html.replace('<meta charset="utf-8">',s=>s+(destination(config)?redirect(config,'index.html'):''))
  const portable=decorate(launcher(pack)),id='dy-campus-'+keyName(config.key)+'-'+sha256(portable)
  // 测试用发行包和下载版保留自包含 HTML。网站先送签收单，随后分段收取同一个完整文件。
- const web=local&&require('./online.cjs').split(portable,dir,id)
+ const web=local&&require('./online.cjs').split(portable,dir,id,pack)
  const index=web?decorate(launcher(pack,web)):portable
+ const entry=entryProof(config,ticket,index,privateKey,prior)
  const sw=read('worker.js').replace('/*CACHE_ID*/',()=>JSON.stringify(id)).replace('/*REVISION*/',String(manifest.revision))
- for(const [name,data]of [['.nojekyll',''],['index.html',index],['sw.js',sw],['channel.json',JSON.stringify(ticket)+'\n']])fs.writeFileSync(path.join(dir,name),data)
+  .replace('/*TRUST*/null',()=>JSON.stringify({origin:channel(config),key:config.key,hash:entry.sha256}))
+  .replace('/*PARTS*/',()=>JSON.stringify(web?web.parts.map(p=>[p.name,p.hash]):[]))
+ for(const [name,data]of [['.nojekyll',''],['index.html',index],['sw.js',sw],['channel.json',JSON.stringify({...ticket,entry})+'\n']])fs.writeFileSync(path.join(dir,name),data)
  if(local){
+  const site='https://'+(config.siteOwner||config.owner).toLowerCase()+'.github.io/'+config.repo+'/'
+  const pages=['','updates.html','contributors.html','rooms.html','atlas.html','join.html','guide.html','role.html','field/','resources/','postcards/','together/']
+  const entries=pages.filter(p=>!p||fs.existsSync(path.join(dir,p.endsWith('/')?p+'index.html':p)))
+   .map(p=>'  <url><loc>'+site+p+'</loc></url>')
+  fs.writeFileSync(path.join(dir,'sitemap.xml'),['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',...entries,'</urlset>',''].join('\n'))
+  fs.writeFileSync(path.join(dir,'robots.txt'),'User-agent: *\nAllow: /\nSitemap: '+site+'sitemap.xml\n')
+  require('../photo-transfer/build.cjs').write(dir)
   fs.writeFileSync(path.join(local,autoName),portable)
   fs.writeFileSync(path.join(dir,'dayu-campus.html'),portable)
-  require('./mobile.cjs').mobile(fs.readFileSync(path.join(local,outputNames.scene)),dir,manifest.version)
+  const light=require('./mobile.cjs').mobile(fs.readFileSync(path.join(local,outputNames.scene)),dir,manifest.version)
+  // 重新压缩后可能少用几个分段。两份入口都写好后只移除本次未用的生成文件。
+  const keep=new Set([...web.parts.map(part=>part.name),...light]),folder=path.join(dir,'mobile')
+  for(const item of fs.readdirSync(folder,{withFileTypes:true})){
+   if(item.isFile()&&/^(standard|studio|campus)-\d{2,}\.bin$/.test(item.name)&&!keep.has(item.name)){
+    fs.unlinkSync(path.join(folder,item.name))
+   }
+  }
  }
  return manifest
 }
@@ -87,10 +125,16 @@ function release(opts={}){
  const revision=prevSame?prev.revision:Math.max(Date.now(),(prev?.revision||0)+1)
  const signed={config,privateKey:load(config),version,revision,notes,files,date:prevSame?prev.date:null}
  if(prevSame){
-  const ticket=JSON.parse(fs.readFileSync(path.join(dir,'channel.json'),'utf8'))
-  return stage({config,manifest:prev,files,ticket},dir,local)
+  const {payload,signature,entry}=JSON.parse(fs.readFileSync(path.join(dir,'channel.json'),'utf8'))
+  return stage({config,manifest:prev,files,ticket:{payload,signature}},dir,local,signed.privateKey,entry)
  }
- return stage(createPackage(signed),dir,local)
+ return stage(createPackage(signed),dir,local,signed.privateKey)
 }
-if(require.main===module){console.log(JSON.stringify(release(),null,2))}
-module.exports={sha256,createPackage,readManifest,release,launcher,stage,outputNames,autoName}
+if(require.main===module){
+ require('./updates.cjs').write()
+ require('./credits.cjs').write(require('../../docs/contributions.json'))
+ const manifest=release()
+ fs.writeFileSync(path.resolve(__dirname,'../../docs/building-distances.csv'),read('../../outputs/建桂街·楼距表.csv').replace(/\r\n/g,'\n'))
+ console.log(JSON.stringify(manifest,null,2))
+}
+module.exports={sha256,entryProof,createPackage,readManifest,release,launcher,stage,outputNames,autoName}

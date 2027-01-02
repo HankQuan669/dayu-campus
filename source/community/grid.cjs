@@ -23,4 +23,23 @@ function measure(text,title=''){
  // 最后一行已经写满，回车即便不带空格也需要下一行。
  return {head,words,red,left,fits:left>=0&&(left>0||row>0)}
 }
-module.exports={columns,perLine,baseRows,warning,noteLimit,measure,letters}
+// 写入和导出共用占格规则。换行保留空段，题目均衡分行，组合字符只占一格。
+function answerLayout(body,title=''){
+ const {fits,head}=measure(body,title)
+ if(!fits)throw Error('文字超出答题卡，请先调整。')
+ const lines=[],heading=letters(title.trim())
+ let count=0
+ for(let i=0;i<head;i++){
+  const n=Math.ceil(heading.length/(head-i))
+  lines.push(heading.splice(0,n).map(text=>({text})))
+ }
+ for(const paragraph of body.split('\n')){
+  const glyphs=letters(paragraph)
+  for(let i=0;i<Math.max(1,glyphs.length);i+=perLine){
+   lines.push(glyphs.slice(i,i+perLine).map(text=>({text,red:/\S/u.test(text)&&++count>warning})))
+  }
+ }
+ const panels=Math.ceil(lines.length/baseRows)
+ return {head,lines,panels,rows:panels===1?lines.length:baseRows}
+}
+module.exports={answerLayout,columns,perLine,baseRows,warning,noteLimit,measure,letters}

@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {paper} from './materials.js'
-import {PI,TAU,flagCourt,flagTrees} from './data.js'
+import {welcomeInk} from './art/homeInk.js'
+import {PI,TAU,flagCourt,flagTrees,eastTablet} from './data.js'
 
 const v=p=>new T.Vector3(...p),up=new T.Vector3(0,1,0),axis=new T.Vector3(0,0,1)
 const kai='"STXingkai","KaiTi","STKaiti","Kaiti SC","Noto Serif SC",serif'
@@ -34,7 +35,7 @@ function vermilion(c,w,h){
  for(const [u,v] of [[0,'#f8552c'],[.45,'#cf2a17'],[.8,'#af190e'],[1,'#8a1007']])fill.addColorStop(u,v)
  c.fillStyle=fill;c.fillRect(0,0,w,h)
 }
-export function fair(g,seed){
+function ornaments(g,seed){
  // 合批悬灯、瓦片、灌木和灯带。坐标使用各景物自己的正面。
  const groups=new Map(),box=new T.BoxGeometry(),cyl=new T.CylinderGeometry(1,1,1,9),bulb=new T.SphereGeometry(1,14,9)
  const clay=new T.MeshLambertMaterial({color:0xffffff,emissive:0x8c6539}),red=new T.MeshLambertMaterial({color:0xffffff,emissive:0xaf1e09})
@@ -120,6 +121,80 @@ export function fair(g,seed){
    g.add(node);emitted.push([m,1,factor])
    return map
  }
+ const tick={value:0},intensity={value:0}
+ function points(pos,array,spec,fragmentShader,additive=true){
+   const geo=new T.BufferGeometry()
+   geo.setAttribute('position',new T.Float32BufferAttribute(pos,3))
+   for(let [k,[value,size]] of Object.entries(array))geo.setAttribute(k,new T.Float32BufferAttribute(value,size))
+   const mat=new T.ShaderMaterial({
+    uniforms:{tick,intensity},vertexShader:spec,fragmentShader,transparent:true,
+    blending:additive?T.AdditiveBlending:T.NormalBlending,depthWrite:false
+   })
+   const o=new T.Points(geo,mat)
+   o.frustumCulled=false;g.add(o)
+ }
+ function finish(){
+   points(glowP,{size:[glowS,1],tint:[glowC,3]},
+    'attribute float size;attribute vec3 tint;varying vec3 hue;void main(){vec4 eye=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*eye;gl_PointSize=clamp(559.*size/max(-eye.z,.2),1.,158.);hue=tint;}',
+    'varying vec3 hue;uniform float intensity;void main(){float t=max(0.,1.-2.*length(gl_PointCoord-.5));gl_FragColor=vec4(hue*intensity,.41*t*t*t);}')
+   for(let {geo,material,list} of groups.values()){
+     const obj=new T.InstancedMesh(geo,material,list.length)
+     list.forEach(([matrix,col],idx)=>{obj.setMatrixAt(idx,matrix);obj.setColorAt(idx,col)})
+     obj.castShadow=material!==light;obj.receiveShadow=material===clay;g.add(obj)
+   }
+   g.userData.tick=t=>{tick.value=t%13044}
+   g.userData.lighting=dark=>{
+     intensity.value=dark
+     for(let [mat,a,b] of emitted){
+       if(mat.emissive)mat.emissiveIntensity=a+dark*(b-a)
+       else mat.color.setScalar(a+dark*(b-a))
+     }
+   }
+ }
+ return {at,point,put,block,ball,column,line,halo,tube,lantern,grove,garden,cut,sign,brass,red,light,points,finish}
+}
+
+export function historyWall(){
+ const g=new T.Group()
+ g.name="东大门 · 百年校史墙"
+ const {at,block,line,red,sign,tube,finish}=ornaments(g)
+ at(190,-9,PI/2,()=>{
+  // 门旁一段青瓦校史墙，横匾沿用照片从右向左的读法。
+  at(eastTablet.x,eastTablet.z,0,()=>{
+   const w=eastTablet.width
+   block([0,1.383,0],[w,2.605,.491],0x807461)
+   block([0,.353,.078],[w+.36,.476,.564],0xab9880)
+   for(let i=0;i<86;i++){
+    let x=-w*.5+(i+.5)*w/86
+    line([x,2.88,-.469],[x,2.695,.518],.131,0x51534c)
+    if(i%2)block([x,2.364,.261],[.21,.164,.04],0x272421)
+   }
+   for(let i of [-1,1])for(let h of [.71,2.2,2.551]){
+    block([i*w*.249,h,.331],[w/2,.083,.172],0x938370)
+   }
+   block([0,1.45,.374],[15.48,1.423,.16],0x6c1d18,red)
+   sign(0,1.45,.461,15.48,1.405,2048,192,(c,w,h)=>{
+    const gold='#ffdc94'
+    for(let [n,x] of [['华 芳 年 百',438],['香 书 雅 樟',1610]])word(c,n,x,108,142,803,gold)
+    silhouette(c,1024,17,.811);word(c,'1923',918,91,26,68,gold,'serif')
+    word(c,'2023',1130,91,26,68,gold,'serif')
+    word(c,'江西省大余中学 建校100周年',1024,162,22,322,gold)
+   })
+   for(let i of [-1,1]){
+    block([i*9.526,1.454,.311],[3.118,1.312,.103],0x43362b)
+    sign(i*9.526,1.454,.38,3,1.28,416,192,(c,w,h)=>{
+      word(c,i===1?'怀朴寻道':'守正出新',w/2,h/2,66,350,'#e6cf9b')
+    },.59)
+   }
+   for(let y of [.202,2.726])tube([-w*.5,y,.615],[w*.5,y,.615],.021,0xffe8b6)
+  })
+ })
+ finish()
+ return g
+}
+
+export function fair(g,seed){
+ const {at,point,put,block,ball,column,line,halo,tube,lantern,grove,garden,cut,sign,brass,red,light,points,finish}=ornaments(g,seed)
  // 从城上路面向东大门，临时门架包住门内通道，右侧是“欢迎校友回家”。
  at(190,-9,PI/2,()=>{
   for(let s of [-1,1]){
@@ -162,43 +237,15 @@ export function fair(g,seed){
    word(c,'The 100th Anniversary of Jiangxi Dayu High School',174,115,23,731,'#f9dfb9','serif','left')
    word(c,'WELCOME HOME',510,299,45,546,'#fff9dd','sans-serif')
    word(c,'欢迎校友',510,400,109,563,'#fff2ca',song)
-   for(let i=0;i<2;i++)word(c,'回家'[i],1030,225+i*253,267,320,'#ffdc8e')
+   welcomeInk(c,1106,362,514)
    word(c,'1923',165,704,92,213,'#f3c26e','serif')
    word(c,'2023',1362,704,92,213,'#f3c26e','serif')
   },.715)
   garden(home,3.708,6.84)
   grove(-13.616,5.032,2.43,6.311,3.4,47)
   grove(9.778,5.301,3.685,7.452,2.536,70)
-  // 门旁一段青瓦校史墙，横匾沿用照片从右向左的读法。
-  at(26.377,1.972,0,()=>{
-   const w=22.71
-   block([0,1.383,0],[w,2.605,.491],0x807461)
-   block([0,.353,.078],[w+.36,.476,.564],0xab9880)
-   for(let i=0;i<86;i++){
-    let x=-w*.5+(i+.5)*w/86
-    line([x,2.88,-.469],[x,2.695,.518],.131,0x51534c)
-    if(i%2)block([x,2.364,.261],[.21,.164,.04],0x272421)
-   }
-   for(let i of [-1,1])for(let h of [.71,2.2,2.551]){
-    block([i*w*.249,h,.331],[w/2,.083,.172],0x938370)
-   }
-   block([0,1.45,.374],[15.48,1.423,.16],0x6c1d18,red)
-   sign(0,1.45,.461,15.48,1.405,2048,192,(c,w,h)=>{
-    const gold='#ffdc94'
-    for(let [n,x] of [['华 芳 年 百',438],['香 书 雅 樟',1610]])word(c,n,x,108,142,803,gold)
-    silhouette(c,1024,17,.811);word(c,'1923',918,91,26,68,gold,'serif')
-    word(c,'2023',1130,91,26,68,gold,'serif')
-    word(c,'江西省大余中学 建校100周年',1024,162,22,322,gold)
-   })
-   for(let i of [-1,1]){
-    block([i*9.526,1.454,.311],[3.118,1.312,.103],0x43362b)
-    sign(i*9.526,1.454,.38,3,1.28,416,192,(c,w,h)=>{
-      word(c,i===1?'怀朴寻道':'守正出新',w/2,h/2,66,350,'#e6cf9b')
-    },.59)
-   }
-   for(let y of [.202,2.726])tube([-w*.5,y,.615],[w*.5,y,.615],.021,0xffe8b6)
-   grove(0,4.306,.05,21.84,3.677,128)
-  })
+  // 校史墙常设，只有树上的灯串随校庆布置。
+  at(eastTablet.x,eastTablet.z,0,()=>grove(0,4.306,.05,21.84,3.677,128))
  })
  // 面对旗台，左侧金色五瓣花，中央展开的书页，右侧镂空年号。
  const size=flagCourt.width/11.84
@@ -271,38 +318,8 @@ export function fair(g,seed){
     for(let i=0;i<8;i++)tube(p(i*PI/4),p((i+1)*PI/4),.022,0xffdd89)
   }
  })
- const tick={value:0},intensity={value:0}
- function points(pos,array,spec,fragmentShader,additive=true){
-   const geo=new T.BufferGeometry()
-   geo.setAttribute('position',new T.Float32BufferAttribute(pos,3))
-   for(let [k,[value,size]] of Object.entries(array))geo.setAttribute(k,new T.Float32BufferAttribute(value,size))
-   const mat=new T.ShaderMaterial({
-    uniforms:{tick,intensity},vertexShader:spec,fragmentShader,transparent:true,
-    blending:additive?T.AdditiveBlending:T.NormalBlending,depthWrite:false
-   })
-   const o=new T.Points(geo,mat)
-   o.frustumCulled=false;g.add(o)
- }
  points(drops,{speed:[flows,3],params:[lengths,3]},
   'attribute vec3 speed,params;uniform float tick;varying float bright;void main(){float t=fract(tick/params.x+params.y);vec3 p=position+speed*t;p.y-=4.905*pow(t*params.x,2.0);p.x+=params.z*t;p.y+=params.z*t;vec4 eye=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*eye;gl_PointSize=clamp(20./(-eye.z),1.,6.);bright=.54+params.z*6.;}',
   'varying float bright;uniform float intensity;void main(){float mask=1.-smoothstep(.19,.5,length(gl_PointCoord-.5));gl_FragColor=vec4(mix(vec3(.83,.94,1.),vec3(1.,.848,.48),intensity),mask*bright);}',false)
- points(glowP,{size:[glowS,1],tint:[glowC,3]},
-  'attribute float size;attribute vec3 tint;varying vec3 hue;void main(){vec4 eye=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*eye;gl_PointSize=clamp(559.*size/max(-eye.z,.2),1.,158.);hue=tint;}',
-  'varying vec3 hue;uniform float intensity;void main(){float t=max(0.,1.-2.*length(gl_PointCoord-.5));gl_FragColor=vec4(hue*intensity,.41*t*t*t);}')
- function finish(){
-   for(let {geo,material,list} of groups.values()){
-     const obj=new T.InstancedMesh(geo,material,list.length)
-     list.forEach(([matrix,col],idx)=>{obj.setMatrixAt(idx,matrix);obj.setColorAt(idx,col)})
-     obj.castShadow=material!==light;obj.receiveShadow=material===clay;g.add(obj)
-   }
-   g.userData.tick=t=>{tick.value=t%13044}
-   g.userData.lighting=dark=>{
-     intensity.value=dark
-     for(let [mat,a,b] of emitted){
-       if(mat.emissive)mat.emissiveIntensity=a+dark*(b-a)
-       else mat.color.setScalar(a+dark*(b-a))
-     }
-   }
- }
  return {line,lantern,finish}
 }

@@ -47,7 +47,7 @@
 .manuscript .gridView{display:block;min-width:0;width:100%;font-size:0;line-height:0;position:relative}
 .manuscript .gridArea{-webkit-text-size-adjust:none;text-size-adjust:none;display:block;margin:auto;width:var(--areaWidth);position:relative}
 .manuscript .gridMarks{display:block;pointer-events:none;user-select:none;position:relative}
-.manuscript .parallel .gridMarks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--columnGap)}
+.manuscript .parallel .gridMarks{display:grid;grid-template-columns:repeat(var(--paperCount,3),minmax(0,1fr));column-gap:var(--columnGap)}
 .manuscript .squarePanel{position:relative;display:block;height:var(--panelHeight)}
 .manuscript .panelTrim{pointer-events:none;user-select:none;display:block;position:absolute;inset:calc(-1 * var(--gutter)) calc(-1 * var(--pad));border:1px solid #bd615ba6;border-radius:9px}
 .manuscript .panelTrim .blackRule{position:absolute;inset:12px 6px;display:block;border:1px solid #46403be3}
@@ -69,7 +69,7 @@
  position:absolute;inset:0 0 auto 0;display:block;width:100%;margin:0;padding:0;user-select:text;-webkit-user-select:text;
  border:0;outline:none;background:none;min-height:100%;max-height:none;orphans:1;widows:1;overflow-wrap:normal
 }
-.manuscript .parallel :is(.gridText,.gridWriting){column-count:3;column-gap:var(--columnGap);column-fill:auto}
+.manuscript .parallel :is(.gridText,.gridWriting){column-count:var(--paperCount,3);column-gap:var(--columnGap);column-fill:auto}
 .manuscript .gridWriting{
  font:400 var(--inkSize)/var(--gridLine) var(--examFang);
  font-kerning:none;font-variant-ligatures:none;letter-spacing:calc(var(--square) - var(--inkSize));text-indent:0;
@@ -88,6 +88,30 @@
 .manuscript .inkCell,.manuscript .titleCell{display:flex;align-items:center;justify-content:center;flex:0 0 var(--square);width:var(--square);height:var(--square);text-indent:0;letter-spacing:0;white-space:pre}
 .manuscript .inkCell{font:400 var(--inkSize)/1 var(--examFang)}
 .manuscript .gridWarning:not(:empty){display:block;color:#9b2417;font:600 13px/1.65 sans-serif;padding-top:8px}
+#letterSheet .nameMask,#letterIndex .namedLeaf .nameMask,#notes .nameMask{
+ display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;min-width:1.45em;min-height:1.65em;margin:-.21em .04em;padding:0 .1em;
+ width:auto;gap:.12em;white-space:nowrap;background:none;border:0;border-radius:4px;box-shadow:none;color:inherit;font:inherit;line-height:1.25;letter-spacing:inherit;cursor:pointer
+}
+.nameMask i{box-sizing:border-box;display:block;width:.88em;height:1.03em;background:#989b98;border:1px solid #828682;border-radius:.15em}
+#letterSheet .nameMask[aria-expanded=true],#notes .nameMask[aria-expanded=true]{text-decoration:underline dotted #82968c;text-underline-offset:.2em}
+@media(pointer:coarse){
+ .nameMask{position:relative}
+ .nameMask::after{content:"";position:absolute;inset:-6px -5px}
+}
+.nameMask:hover i{background:#69746d}
+.nameMask:focus-visible{outline:2px solid #16705e;outline-offset:1px}
+#letterSheet .signatureHint,#writing .signatureHint{display:flex;align-items:center;gap:.6em;color:#505c55;font:500 13px/1.55 system-ui,"Microsoft YaHei",sans-serif;letter-spacing:0;text-align:left}
+.signatureHint b{font-weight:700;color:#7d4129;flex:none}
+#letterSheet .signatureHint{margin:2px 0 16px}
+#writing #composer .signatureHint{margin:0 0 12px}
+#writing .feedHead+.signatureHint{margin:-6px 0}
+#writing:not(.isBoard) .signatureHint,#writing.letterOpen .signatureHint{display:none}
+@media(max-width:420px){
+ #letterSheet .signatureHint,#writing .signatureHint{font-size:12px;gap:.45em}
+ #letterSheet .signatureHint{margin:0 0 12px}
+ #writing .feedHead+.signatureHint{margin:0}
+}
+@media(forced-colors:active){.nameMask i{background:CanvasText;color:CanvasText;forced-color-adjust:none}}
 #writing.isBoard .split{display:flex;flex-direction:column;align-items:stretch;gap:18px}
 #writing.isBoard #feed{display:contents}
 #writing.isBoard #boardLetters{margin:0}
@@ -321,11 +345,26 @@
 
 /* 摘录和校友来信共用阅读器，出处放在方格下方，不占正文。 */
 .letterKinds{display:flex;align-items:center;gap:3px;flex-wrap:wrap;padding:3px;width:fit-content;max-width:100%;border-radius:10px;background:#e9eee5}
-#noteKinds{margin:12px 0 7px;scroll-margin-top:94px}
-@media(max-width:540px){
- #noteKinds:has([data-kind=mine]:not([hidden])){display:grid;grid-template-columns:repeat(2,1fr);width:100%}
+.memoirNav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px}
+.memoirNav select.memoirChapter,#postOffice .memoirNav select.memoirChapter{
+ width:auto;max-width:100%;height:auto;min-height:37px;appearance:auto;color-scheme:light;color:#154e41;background:#fffdf6;
+ font:600 14px/1.45 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;padding:6px 10px;border:1px solid #aac3b6;border-radius:10px
 }
-#shelfKinds{margin:0 0 14px}
+.memoirNav select.memoirChapter[hidden]{display:none!important}
+.memoirChapter option{background:#fffdf6;color:#153b32}
+@media(forced-colors:active){.memoirNav select.memoirChapter,.memoirChapter option{background:Canvas;color:CanvasText}}
+@media(max-width:540px){.memoirNav:has(.memoirChapter:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr)}.memoirNav select.memoirChapter{justify-self:stretch}}
+#writing.isBoard .feedHead{scroll-margin-top:12px}
+#writing.isBoard #state{margin-block:-6px 0}
+#writing.isBoard #notes{margin-top:0}
+#noteKinds{scroll-margin-top:94px}
+@media(max-width:540px){
+ .letterKinds{display:grid;grid-template-columns:repeat(4,auto);width:100%}
+ #noteKinds [data-kind=mine]{grid-column:1/-1}
+ #noteKinds button,#postOffice #shelfKinds button{padding-inline:3px;font-size:13px}
+ #filter::placeholder{font-size:13px}
+}
+#letterShelf .memoirNav{margin:0 0 14px}
 .letterKinds button,#postOffice .letterKinds button{
  min-height:34px;padding:5px clamp(8px,2vw,15px);font-size:14px;line-height:1.5;font-weight:600;
  border:0;border-radius:7px;background:transparent;color:#386156;letter-spacing:0;white-space:nowrap
@@ -338,6 +377,10 @@
 .manuscript .memoirCredit{display:flex;align-items:center;justify-content:flex-end;margin:4px 0 -4px;color:#6e5849;font:400 14px/1.6 var(--examSong)}
 .manuscript .memoirCredit a,#postOffice .memoirCredit a{display:inline-flex;align-items:center;min-height:36px;font-weight:600;color:#10594e;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#549487}
 .memoirCredit a:after{content:"↗";font:16px/1 sans-serif}
+#letterIndex button strong,#notes .meta b,#letterSheet .letterSalute{overflow-wrap:anywhere;min-width:0}
+.manuscript .pressCredit{flex-direction:column;align-items:flex-end;text-align:right;margin-top:10px;gap:2px;font-size:13px;line-height:1.55}
+.manuscript .pressCredit a,#postOffice .pressCredit a{display:block;max-width:100%;min-height:32px;text-wrap:balance;overflow-wrap:anywhere;line-height:1.7;text-decoration:underline;text-underline-offset:3px}
+.memoirForum:not([hidden]){display:block;width:fit-content;margin:0 0 0 auto;font-size:13px;line-height:2.4;color:#15574e;text-decoration:underline;text-underline-offset:3px}
 #postOffice:has(#letterRead.excerpt:not([hidden])):not(:has(.campusNote:not([hidden]))){width:min(646px,96vw)}
 #letterRead.excerpt{max-width:536px;margin:0 auto}
 #letterRead.excerpt #readerSalute{padding:8px 8px 4px}
@@ -347,6 +390,28 @@
  #writing.isBoard #notes .entry:has(.memoirCredit){padding-block:15px 5px}
  #notes .entry:has(.memoirCredit) .meta{padding-inline:12px}
 }
-@media(max-width:360px){
- .letterKinds button,#postOffice .letterKinds button{font-size:13px;padding-inline:7px}
+@media(max-width:350px){
+ .letterKinds{grid-template-columns:repeat(2,1fr)}
 }
+
+/* 来信选段占用原有的格宽，标题和正文共用。 */
+.manuscript .foldHint{display:block;text-align:right;color:#665f57;font:500 12px/1.6 var(--examSong);margin:0 0 9px}
+#letterIndex .foldPreview{display:inline-block;vertical-align:middle;border-radius:3px;padding:0 .52em;background:#a5a7a6;color:#fff;font:600 .88em/1.28 sans-serif}
+.manuscript .gridReader button.inkFold,#postOffice .manuscript .gridReader button.inkFold{
+ all:unset;position:relative;display:flex;align-items:center;justify-content:flex-start;flex:0 0 auto;height:var(--gridLine);
+ color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;border-radius:4px
+}
+.manuscript .inkFold:before{
+ content:"";position:absolute;inset:calc((var(--gridLine) - var(--square)) / 2 + 1px) 1px;
+ border-radius:3px;box-shadow:inset 0 0 0 1px #65686740;background:#a7a9a9
+}
+.manuscript .inkFold[aria-expanded=true]:before{background:#7d82821c;box-shadow:inset 0 -1px #82898877}
+.manuscript .gridReader button.inkFold:focus-visible:before{outline:2px solid #196454;outline-offset:1px}
+:is(#postOffice,#notes) .manuscript .gridReader button.inkFold:is(:hover,:focus-visible){z-index:3}
+.manuscript .inkFold[aria-expanded=false]:is(:hover,:focus-visible):before{background:#878c8c}
+.manuscript .inkFold[aria-expanded=false]:is(:hover,:focus-visible):after{
+ content:"点击可查看";position:absolute;pointer-events:none;z-index:2;left:var(--hintX,50%);transform:translateX(-50%);bottom:calc(100% + 3px);padding:5px 9px;
+ white-space:nowrap;border-radius:5px;color:white;background:#373c3d;box-shadow:0 2px 7px #282c2b26;font:500 12px/1.4 sans-serif;letter-spacing:0
+}
+.manuscript .inkFold.hintBelow[aria-expanded=false]:is(:hover,:focus-visible):after{bottom:auto;top:calc(100% + 3px)}
+@media(hover:none){.manuscript .inkFold[aria-expanded=false]:hover:not(:focus-visible):after{display:none}}

@@ -109,6 +109,14 @@ export function rostrum(){
     }
     block(x,3.128,.121,4.94,4)
   }
+  // 看台外端的白色梯墙和分段扶手。两片座阶之间是窄的步行踏面。
+  for(let j=0;j<24;j++){
+   const u=3.19-j*.416,y=deck+.169*(j+1)
+   for(let i of [28.92,42.39,50.34])box(s*i,y-.089,u,1.238,.187,.432,'#c2c2bb','stone')
+   box(51.14*s,y-.027,u,.283,1.271,.421,bright)
+  }
+  beam([51.14*s,deck+.81,3.433],[51.14*s,deck+4.847,-6.584],.044,iron,'metal')
+  for(let j=0;j<8;j++)cyl(51.14*s,deck+.709+j*.568,3.3-j*1.408,.038,.445,iron,'metal')
   const line=s<0?'文明其精神　野蛮其体魄':'发展体育运动　增强人民体质'
   for(let i=0;i<line.length;i++){
    if(line[i]==='　')continue

@@ -13,7 +13,7 @@ const on=(k,fn)=>el(k).onclick=fn
 const text=(k,v)=>el(k).textContent=v
 const msg=s=>text('clubNote',s)
 const template='<div class="windowTop"><h2>校园同学录</h2><button class="icon" id="clubClose" aria-label="关闭同学录">×</button></div>'+
- '<nav id="clubNav"><button id="peerTab">同学</button><button id="memoryTab">回忆门牌</button></nav>'+
+ '<nav id="clubNav"><button id="peerTab">同学</button><button id="meetTab">联机</button><button id="memoryTab">回忆门牌</button></nav>'+
  '<div id="peersPage"><p>把自己或朋友做好的角色卡带进校园。走近同学，可以打个招呼。</p>'+
  '<div class="clubActions"><button class="primary" id="chooseRole">导入角色包</button><button id="self">用我的形象</button><button id="openRole">制作角色卡 ↗</button></div>'+
  '<input id="roleInput" type="file" accept=".zip,.json" multiple hidden>'+
@@ -43,7 +43,7 @@ export function club({open,close,travel,person,viewHere,mark,notify}){
  function update(){
   if(!v||!w)return
   v.friends?.dispose()
-  v.friends=friends(w,v.scene,wishes,mark)
+  v.friends=friends(w,v.scene,wishes,mark,v.context.field.actor)
   mark()
  }
  function setup(state0){
@@ -93,6 +93,7 @@ export function club({open,close,travel,person,viewHere,mark,notify}){
     await travel(q.place.site,()=>{
      let other=v.friends?.others.find(t=>t.q.id===q.id)
      if(!other){notify('这里找不到合适的站位');return}
+     if(v.hideNPCs)notify('已隐藏 NPC，点「显示 NPC」就能见到这位同学。')
      return other.cam
     })
    },safe(async()=>{
@@ -137,7 +138,7 @@ export function club({open,close,travel,person,viewHere,mark,notify}){
   let info=viewHere()
   mine={site:w.data.id,point:info.nearest.id,room:'',spot:0,face:0}
   let a=info.level
-  if(a&&!a.s){
+  if(a&&!a.s&&!a.roof){
    let {b,f,r}=a
    if(!r||r.kind==='S')r=b.levels[f].cells.filter(c=>c.key==='r'&&c.kind!=='-').sort((a,b2)=>Math.abs(a.x-info.x)-Math.abs(b2.x-info.x))[0]
    if(r){

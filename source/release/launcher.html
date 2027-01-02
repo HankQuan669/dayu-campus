@@ -2,7 +2,18 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://dayucampus.github.io/dayu-campus/mobile/; media-src blob:; worker-src 'self' blob:; frame-src 'self' https://dayucampus.github.io/dayu-campus/print/scenery.html; connect-src 'self' __CAMPUS_SITE__ __CAMPUS_RAW__ https://dayucampus.github.io/dayu-campus/ https://raw.githubusercontent.com/DayuCampus/dayu-campus/main/docs/mobile/ https://dayu-campus-mail.jelsonwang.chatgpt.site/api/ https://formspree.io/f/ wss://0.peerjs.com">
+<meta name="description" content="从建桂街的东大门出发，去庾岭大道看看新校园。在大余中学双校区 3D 漫游里找教室、拍合影，给校友留一封信。">
+<link rel="canonical" href="__CAMPUS_SITE__">
+<meta property="og:type" content="website">
+<meta property="og:title" content="江西省大余中学 · 双校区漫游">
+<meta property="og:description" content="在老校区的教室坐一会儿，再骑小电驴去新校区。拍一张合影，留一封信。">
+<meta property="og:url" content="__CAMPUS_SITE__">
+<meta property="og:image" content="__CAMPUS_SITE__resources/old-guide.png">
+<meta property="og:image:alt" content="大余中学老校区彩色导览图">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#154d43">
 <meta name="referrer" content="no-referrer">
 <title>江西省大余中学 · 双校区漫游</title>
@@ -26,38 +37,67 @@ nav{display:flex;align-items:center;gap:3px}
 #bar a:hover,#bar button:not([aria-pressed=true]):hover{background:#eaf0e7}
 #bar .actions{display:flex;align-items:center;gap:1px}
 #bar #versions{border:1px solid var(--line);border-radius:20px;padding-inline:12px;font:600 12px system-ui}
-#bar #versions.ready{background:#fae6bf;color:#78420e;border-color:#eed29a}
+#bar #versions.ready{border-color:#edc5b5;color:#963521;background:#fff4ed}
+.hudHidden #bar,.hudHidden #expand,.phoneCampus #bar,.phoneCampus #expand{display:none}
 #bar #shrink{width:30px;padding:4px;margin-left:3px}
 svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
 #light{width:7px;height:7px;background:#228a70;border-radius:50%;display:inline-block}
-#versions.ready #light{background:#c87523}
+#versions.ready #light,#expand.ready:after{background:#de4639;box-shadow:0 0 0 3px #dc3d261a}
+#expand.ready:after{content:"";position:absolute;width:7px;height:7px;top:5px;right:6px;border-radius:50%}
 #bar #banner{color:var(--fade);font-size:12px;padding:0 12px;white-space:nowrap}
 #expand{position:fixed;left:50%;top:max(0px,env(safe-area-inset-top));z-index:4;transform:translateX(-50%);height:19px;width:46px;display:flex;align-items:center;justify-content:center;padding:0;background:#fffef0c9;border-radius:0 0 12px 12px;box-shadow:0 1px 4px #19453718}
 main{position:relative;display:flex;flex-direction:column;flex:1;min-height:0}
 iframe{position:absolute;inset:0;border:none;width:100%;height:100%;display:block;flex:1;background:#f1f4ed}
+#updating{position:fixed;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:8px 13px;border-radius:20px;white-space:nowrap;font:600 12px system-ui;color:#f9fffc;background:#123e39ed;box-shadow:0 3px 12px #112a2124;pointer-events:none;z-index:31}
+#updating::before{content:"";display:block;width:10px;height:10px;border:2px solid #a9d4c873;border-top-color:#fff;border-radius:50%;animation:receive .9s linear infinite}
+#updating.complete::before{width:5px;height:9px;border:solid #c0f4cd;border-width:0 2px 2px 0;border-radius:0;animation:none;transform:rotate(45deg) translateY(-1px)}
+@keyframes receive{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#updating::before{animation:none}}
 #standby{position:absolute;inset:0;display:grid;place-content:center;gap:17px;padding:22px;background:#f0f4ed;color:var(--pine);text-align:center}
 #standby img{width:70px;height:70px;border-radius:50%;margin:0 auto;box-shadow:0 8px 23px #1652481a}
 #standby .schoolInk{width:min(382px,80vw,89vh);margin:auto}
 #standby p{margin-inline:auto}
 #standby p{color:#52685f;line-height:1.75;font-size:14px;max-width:335px}
 #standby>div{display:flex;justify-content:center;gap:8px}
-dialog{padding:21px 24px 22px;width:min(474px,94vw);max-height:90vh;max-height:90dvh;border:0;border-radius:20px;margin:auto;background:var(--paper);color:inherit;box-shadow:0 16px 46px #0e312854}
+dialog{padding:0 22px 16px;width:min(492px,94vw);max-height:90vh;max-height:90dvh;border:0;border-radius:19px;margin:auto;background:var(--paper);color:inherit;box-shadow:0 16px 46px #0a2b2c44;overscroll-behavior:contain;scrollbar-width:thin}
+dialog[open]{animation:rise .2s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(9px)}}
 dialog::backdrop{background:#0e2f2975;backdrop-filter:blur(5px)}
-dialog header{display:flex;justify-content:space-between;align-items:center}
-dialog h2{font:700 23px SimSun,serif}
+dialog header{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:13px 0 9px;background:var(--paper);border-bottom:1px solid var(--line)}
+dialog h2{font:700 21px SimSun,serif}
 dialog h3{font-size:15px;line-height:1.5}
-#back{padding:0 10px;font-size:23px;background:transparent}
-dialog p{font-size:13px;line-height:1.75;color:var(--fade);margin:7px 0}
-dialog section{padding:14px 0 4px;border-top:1px solid var(--line);margin-top:13px}
-dialog .line{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:9px 0}
+#back{padding:0 9px;font-size:22px;background:transparent}
+dialog p{font-size:13px;line-height:1.65;color:var(--fade);margin:5px 0}
+dialog section{padding:13px 0 10px}
+dialog section+section{border-top:1px solid var(--line)}
+dialog .line{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:8px 0 3px}
+dialog button{font-size:13px;padding:8px 12px}
+dialog .quiet{font-size:12px;font-weight:500;background:none;color:#556e62;text-decoration:underline;text-underline-offset:3px;padding:5px 2px}
+#assetModes{display:flex;background:#e9f0e8;border-radius:13px;padding:3px;gap:3px;flex:1}
+#assetModes button{background:none;flex:1;padding:6px 4px;min-height:34px}
+#assetModes button[aria-pressed=true]{background:var(--paper);color:var(--pine);box-shadow:0 1px 4px #1746371e}
+#assetAll{border-radius:12px;min-height:40px}
+#assetAll:disabled{cursor:default}
+#assetProgress{display:block;width:100%;height:6px;accent-color:var(--pine);margin:10px 0 6px}
+#assetState{color:var(--pine);font-variant-numeric:tabular-nums}
+#assetInfo{font-size:12px}
+#assetTools{display:flex;gap:8px;align-items:center}
+@media(max-width:490px){dialog{padding:0 15px 10px}dialog button{padding:9px 10px}dialog h2{font-size:19px}dialog .line{gap:5px}dialog section{padding:10px 0}}
+@media(max-width:341px){dialog{padding-inline:11px}dialog button{font-size:12px;padding-inline:7px}}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
 #log{font-weight:600;color:var(--pine);min-height:1.75em}
-#changes{padding:10px 12px;border-radius:11px;background:#fff2d9;color:#733912}
+#changes{padding:12px 14px;border-radius:12px;background:#fbede7;color:#983829;margin-bottom:10px}
+#changes h3:before{content:'';display:inline-block;width:7px;height:7px;margin:0 7px 2px 0;border-radius:50%;background:#de4639}
+#nextNotes{color:#563e32}
+#nextAction{font-size:12px;color:#8d4736;margin-bottom:0}
+.releaseRow{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
+#historyLink{display:inline-block;padding:7px 0;color:var(--pine);font-size:14px;font-weight:600;text-underline-offset:4px}
 #release{color:var(--pine);font-variant-numeric:tabular-nums}
 #build{color:var(--fade);font-size:12px}
 #versions svg{width:14px}
 #links{font-size:13px;display:flex;gap:15px;flex-wrap:wrap;margin-top:14px}
 @media(max-width:752px){#bar #banner{display:none}#bar button,nav a{padding-inline:9px}#bar{padding-left:max(7px,env(safe-area-inset-left));padding-right:max(7px,env(safe-area-inset-right))}}
-@media(max-width:515px){#bar{gap:3px;padding-block:calc(4px + env(safe-area-inset-top)) 4px}#bar button,nav a{padding-inline:7px;font-size:12px;gap:2px}#bar nav{gap:0}#bar #versions{padding-inline:7px}#bar #shrink{width:24px;padding:0;margin:0}#bar nav svg,.extra{display:none}dialog{padding:15px 17px}}
+@media(max-width:515px){#bar{gap:3px;padding-block:calc(4px + env(safe-area-inset-top)) 4px}#bar button,nav a{padding-inline:7px;font-size:12px;gap:2px}#bar nav{gap:0}#bar #versions{padding-inline:7px}#bar #shrink{width:24px;padding:0;margin:0}#bar nav svg,.extra{display:none}dialog{padding-block:0 12px}}
 @media(max-width:375px){#bar button,nav a{font-size:11.5px;padding-inline:4.8px}#bar #versions{font-size:11px;padding-inline:6px}#bar{padding-inline:4px}#light{width:5px;height:5px}}
 #bar #join{color:#84432d}
 @media(max-width:880px){#bar #banner{display:none}}
@@ -83,6 +123,7 @@ dialog .line{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:9px 0
 </div>
 </div>
 <button id="expand" aria-label="显示导航栏" title="显示导航栏" hidden><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button>
+<div id="updating" role="status" hidden></div>
 <main id="pages">
 <div id="streamGate"></div>
 <script>/*GATE*/</script>
@@ -92,18 +133,29 @@ dialog .line{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:9px 0
 <dialog id="settings" aria-labelledby="versionTitle">
 <header><h2 id="versionTitle">版本与下载</h2><button id="back" aria-label="关闭">×</button></header>
 <section>
-<h3 id="release"></h3><p id="build"></p>
+<div id="changes" hidden><h3 id="nextTitle"></h3><p id="nextNotes"></p><p id="nextAction"></p></div>
+<div class="releaseRow"><h3 id="release"></h3><a id="historyLink" target="_blank" rel="noopener noreferrer">历次更新 ↗</a></div><p id="build"></p>
+<p>联网时自动更新。写信、拍照和联机时，等你回到漫游再启用。</p>
 <p id="log" role="status"></p>
-<p id="changes" hidden></p>
-<div class="line"><button id="switch" class="strong" hidden>切换新版</button><button id="check">检查更新</button><button id="previous" hidden>使用上一版</button><button id="follow" hidden>恢复自动切换</button></div>
-<p id="instructions">每次打开都会查找新版本，联网后自动下载。下次打开时生效，也可在这里立即切换。切换会重新加载校园。校牌、同学和标注保存在本机浏览器。</p>
+<div class="line"><button id="switch" class="strong" hidden>现在重新进校</button><button id="check">检查更新</button><button id="previous" hidden>使用上一版</button><button id="follow" hidden>恢复自动更新</button></div>
 </section>
 <section>
-<h3>带着校园离线走</h3>
-<p>下载单个 HTML，内含漫游、楼距图和角色卡。校牌和照片不会装进文件。影像对照首次打开需联网，也可单独下载。</p>
-<div class="line"><button class="strong" id="save">保存自动更新版</button><button id="images">下载影像对照</button></div>
+<div class="releaseRow"><h3>校园素材</h3><div id="assetTools"><button class="quiet" id="assetStop" hidden>停止下载</button><button class="quiet" id="assetRetry" hidden>重试</button><button class="quiet" id="clearGuide" hidden></button></div></div>
+<div class="line">
+<div id="assetModes" role="group" aria-label="加载偏好"><button id="assetNear" aria-pressed="false">附近优先</button><button id="assetAuto" aria-pressed="false">后台补齐</button></div>
+<button id="assetAll" class="strong">一次下载</button>
+</div>
+<progress id="assetProgress" aria-label="素材下载进度" hidden></progress>
+<p id="assetState" role="status"></p><p id="assetInfo"></p>
+<p id="spaceHint" role="status" hidden></p>
+<button id="keepLocal" class="quiet" hidden>申请保留本机数据</button>
+</section>
+<section>
+<h3>另存到设备</h3>
+<p>自动更新版包含漫游、楼距和角色卡。影像对照可单独保存。文件不含个人照片、校牌和来信草稿。</p>
+<div class="line"><button id="save">保存自动更新版</button><button id="images">下载影像对照</button></div>
 <p id="saved" role="status"></p>
-<div id="links"><a id="repo" target="_blank" rel="noopener noreferrer">开源项目</a><a id="packages" target="_blank" rel="noopener noreferrer">三维模型和源码</a><a id="direct" target="_blank" rel="noopener noreferrer">独立漫游</a></div>
+<div id="links"><a id="creditsLink" target="_blank" rel="noopener noreferrer">贡献记录</a><a id="repo" target="_blank" rel="noopener noreferrer">开源项目</a><a id="packages" target="_blank" rel="noopener noreferrer">三维模型和源码</a><a id="direct" target="_blank" rel="noopener noreferrer">独立漫游</a></div>
 </section>
 </dialog>
 <script id="embedded" type="application/json"><!--EMBED--></script>

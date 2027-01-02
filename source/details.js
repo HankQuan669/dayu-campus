@@ -1,4 +1,4 @@
-import {W,at,box,cyl,beam,ell,item,loc,sign,face,block,shadow,wall} from './world.js'
+import {W,at,box,glassPanel,cyl,beam,ell,item,loc,sign,face,block,shadow,wall} from './world.js'
 import {PI,TAU} from './data.js'
 import {arch} from './architecture.js'
 const white='#f1f0e9',edge='#c1bdb6',mid='#847f77',iron='#576561'
@@ -70,7 +70,7 @@ export function guangRear(b){
   for(const k of [-1,1]){
    const hinge=s.x+k*1.678
    box(s.x+k*1.66,1.24,z-.514,.082,2.39,.077,iron)
-   box(hinge,1.25,z+.17,.071,2.19,1.27,'#97adae','glass')
+   glassPanel(hinge,1.2525,z+.17,1.28,2.165,{side:true})
    for(const v of [-.47,.81])box(hinge,1.25,z+v,.084,2.21,.063,iron)
    for(const v of [.17,1.11,2.335])box(hinge,v,z+.17,.091,.067,1.31,iron)
   }
@@ -133,7 +133,7 @@ export function liDetails(b){
 function westWall(b){
  const x=b.left,z=b.F,N=b.N,F=b.front
  let alabaster='#f0efea',dark='#5e666a',glaze='#97b0b7',metal='#828c90'
- const h=b.H*b.n
+ const h=b.y(b.n)-b.y(0)
  box(x-.13,b.y(0)+h/2,(N+F)/2,.049,h,F-N,alabaster,'cream')
  box(x-.165,.721,(N+F)/2,.061,1.097,F-N,'#696968')
  cyl(x-.266,h*.5,N+.135,.073,h+.297,'#bdbdb2','metal',.074,9)
@@ -166,17 +166,30 @@ function westWall(b){
 export function yingDetail(b){
  westWall(b)
  const x=b.x,z=b.F
+ // 从萤竹楼东梯朝阅览室仰看，西段格栅连同底梁向外突出，东段贴原柱线。
+ const slots=b.levels[5].cells.filter(q=>q.key==='r')
+ const l=slots[0].l,r=slots[3].r,c=(l+r)/2,w=r-l,y=b.y(5),d=1.78
+ box(c,y-.028,z+d/2,w+.34,.24,d+.18,white,'cream')
+ box(c,y+b.H-.09,z+d/2,w+.34,.25,d+.19,white,'cream')
+ for(const end of [l,r])box(end,y+b.H/2,z+d/2,.28,b.H,d+.16,white,'cream')
+ for(let j=1,n=Math.ceil(w/.52);j<n;j++)
+  box(l+j*w/n,y+b.H/2,z+d-.112,.123,b.H-.164,.4,'#f5f3e9','cream')
+ for(let j=0;j<=12;j++)box(l+j*w/12,y-.209,z+d/2,.187,.21,d,'#d5d1c8','cream')
+ box(c,y-.171,z+d+.027,w+.38,.083,.094,'#95938a','stone')
  for(let k of [-1,0,1]){
   let u=x+k*5.26
   box(u,b.y(2)+.632,z+.367,1.448,1.488,.155,white)
   sign('萤竹楼'[k+1],u,b.y(2)+.645,z+.469,1.226,1.237,'#923e3f')
  }
  for(let j of [-1,1])for(let k of [-1,1]){
-   let u=x+j*2.149+k*1.196
+   let u=x+j*2.149+k*.82
    box(u,1.52,z+.03,.098,2.819,.152,iron)
-   box(u,1.535,z-.422,.067,2.653,.898,iron)
-   box(u,1.54,z-.41,.089,2.458,.789,'#c8e0dd','glass')
-   box(u-.097*k,1.313,z-.706,.063,.626,.083,white,'metal')
+   // 敞开的玻璃门只有四周是实框，门把手固定在玻璃两侧。
+   glassPanel(u,b.y(0)+1.423,z-.425,.838,2.682,{side:true,frame:iron,rail:.061,depth:.067})
+   for(const side of [-1,1]){
+    cyl(u+side*.085,1.313,z-.706,.021,.626,'#d4d8d4','metal')
+    for(const v of [1.067,1.559])box(u+side*.043,v,z-.706,.087,.032,.032,'#bac2be','metal')
+   }
    block(u,z-.422,.113,.918,2.8)
  }
  box(x+4.469,2.038,z+.235,.872,2.185,.06,'#868a84','metal')
@@ -185,6 +198,7 @@ export function yingDetail(b){
   for(let f=1;f<5;f++){
     const v=b.y(f)
     for(let i=0;i<5;i++){
+     if(k>0&&i>=3)continue
      const a=x+k*(3.841+i*6.674)
      let t=(i+f)%3===1?.48:0
      box(a,v+1.132,z+.496,3.69-t,.176,1.129,white,'cream')

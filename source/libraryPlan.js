@@ -3,7 +3,7 @@ import {southCourt} from './dimensions.js'
 // 站在南门面向丽泽，左手为西。沿用校友原编号，按 05、04、03、02、01 排列。
 // 西侧两间的门朝内廊，梯井在北侧。未确认用途的楼层仅开放内廊。
 const roomOffset=slot=>[15,9,0,-9,-15][slot-1]
-export const roomFront=1.806
+export const roomFront=1.806,officeDoor=1.94
 const uses={F103:'穿堂旁',F104:'打印室',F105:'档案室、仓库',F204:'团委学生会',F205:'团委办公室'}
 export function librarySign(ref){
  const {x,z,H}=southCourt

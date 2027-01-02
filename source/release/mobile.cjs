@@ -21,7 +21,8 @@ function mobile(scene,dir,version){
  cut('<script id="dayu-studio">');cut('<script id="dayu-campus">')
  cut('<script id="album-slides" type="application/json">')
  const shots=JSON.parse(cut('<script type="application/json" id="campus-pictures">'))
- for(const [id,url] of Object.entries(shots)){
+ const news=JSON.parse(cut('<script type="application/json" id="bulletin-pictures">'))
+ for(const [id,url] of [...Object.entries(shots),...Object.entries(news).map(([id,url])=>['nb-'+id,url])]){
   if(!/^[\w-]+$/.test(id)||!url.startsWith('data:image/webp;base64,'))throw Error('检查视点 '+id)
   const file='views/'+id+'.webp'
   write(file,Buffer.from(url.split(',')[1],'base64'))
@@ -44,10 +45,11 @@ function mobile(scene,dir,version){
  // 先传签收桌和校牌所需的样式。地图、信箱、教学楼菜单跟校园一起抵达。
  const css=name=>fs.readFileSync(path.resolve(__dirname,'..',name+'.css'),'utf8')
  const critical=[css('style').split('\n').filter(x=>/^(:root|\*|html,body|body|canvas|\[hidden\]|svg|i|i svg|button[^{]*|h1,h2,h3,p|dialog[^{]*)\{/.test(x)).join('\n'),css('people/issue'),css('people/mail')].join('\n')
+ const compact=esbuild.transformSync(critical,{loader:'css',minify:true,charset:'utf8',legalComments:'none',target:['chrome90','safari14','firefox90']}).code.trim()
  const start=html.indexOf('<main id="scene"'),stop=html.indexOf('<noscript>',start)
  const style=html.match(/<style>(:root\{[\s\S]*?)<\/style>/)
  if(!style||start<1||stop<start)throw Error('检查直达页结构')
- html=(html.slice(0,start)+html.slice(stop)).replace(style[0],()=>'<style id="admitStyle">'+critical+'</style>')
+ html=(html.slice(0,start)+html.slice(stop)).replace(style[0],()=>'<style id="admitStyle">'+compact+'</style>')
  const groups=[pieces(studio,'studio','人物'),pieces(campus,'campus','校园')]
  const boot=esbuild.buildSync({absWorkingDir:__dirname,entryPoints:['mobile-loader.js'],bundle:true,minify:true,
   define:{__DAYU_PARTS__:JSON.stringify(groups)},charset:'utf8',write:false,format:'iife',target:['es2020'],legalComments:'none'}).outputFiles[0].text
@@ -60,5 +62,6 @@ function mobile(scene,dir,version){
  if(bytes>59500||html.includes('__CAMPUS_PHOTO_')||!html.includes('data-light-campus='))throw Error('检查首屏 '+bytes)
  fs.writeFileSync(path.join(dir,'play.html'),html)
  console.log('直达页 gzip',bytes,'人物和校园',groups.map(g=>g.items.reduce((n,v)=>n+v.bytes,0)),'视点',Object.keys(shots).length)
+ return groups.flatMap(g=>g.items.map(item=>item.file))
 }
 module.exports={mobile}

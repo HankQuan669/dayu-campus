@@ -42,6 +42,7 @@ function manuals(config,sha,organization=false){
     })
   const links='**[校园主仓库]('+web+') · [在线漫游]('+site+') · [校园共创]('+site+'cooperate.html) · [最新协议]('+web+'#workflow) · [代码审阅]('+web+'/pulls)**'
   const readme=[title,intro,links,
+    '[历次更新]('+site+'updates.html) · [贡献记录]('+site+'contributors.html) · [校园开放素材]('+site+'resources/) · [余中画笺]('+site+'postcards/) · [联机与合影]('+site+'together/) · [采影纪念册]('+site+'field/) · [换浏览器取图]('+site+'save/)\n\n下载双校区地图、取景插画、独立模型和场景数据。',
     '本页同步自[项目提交 '+sha.slice(0,8)+']('+web+'/commit/'+sha+')。动手前查阅[固定仓库记录](https://api.github.com/repositories/'+repoId+')并核对最新主线。若本页与主仓库规则不同，使用主仓库最新版本。',
     '[开工和素材](#agent-sop) · [跨设备](#agent-connect) · [旧版资料](#workflow-legacy) · [合并](#workflow-merge) · [撤回](#workflow-recovery) · [地址变更](#workflow-move)',
     guide].join('\n\n')
@@ -96,7 +97,12 @@ function makeFiles({config,mode,out,source=publicRoot,sha}){
   const rel=path.relative(fs.realpathSync(root),dest)
   ensure((rel.startsWith('..'+path.sep)||path.isAbsolute(rel))&&!fs.existsSync(dest),'在主仓库外指定一个尚不存在的目录')
   const stamp=checkSource(source,config,mode)
-  const tracked=git('ls-tree','-r','--name-only','-z',sha,'docs/').split('\0').filter(Boolean).map(f=>f.slice(5))
+  // 迁移后新增的独立入口只在主站提供。相纸和取图页使用主站绝对地址，旧站不另存。
+  const currentOnly=new Set(['sitemap.xml','updates.html','contributors.html','contributions.json','save/index.html','save/get/index.html','print/scenery.html'])
+  const tracked=git('ls-tree','-r','--name-only','-z',sha,'docs/').split('\0').filter(Boolean)
+    .map(f=>f.slice(5)).filter(name=>!currentOnly.has(name)&&
+      !/^(?:resources|postcards|together|field)\//.test(name)&&
+      !/^print\/c1(?:\.-?[a-z0-9]{1,6}){20}\.webp$/.test(name))
   // 轻量入口、单文件下载、分段文件和信纸补充字库只发布在主站。
   const html=tracked.filter(f=>f.endsWith('.html')&&!['play.html','dayu-campus.html'].includes(f)).sort()
   ensure(JSON.stringify(html)===JSON.stringify([...pages].sort()),'网页入口有变，请逐页更新兼容范围')
@@ -142,7 +148,7 @@ async function main(){
   ensure(repo.owner.type===(mode==='--redirect'?'Organization':'User'),'请先核对实际的仓库所有者')
   ensure(gh('/commits/main').sha===sha && build.commit===sha && build.status==='built','主线或 Pages 未同步到本地版本')
   ensure(pagesInfo.html_url===site&&pagesInfo.source?.path==='/docs'&&pagesInfo.source?.branch==='main','Pages 地址或来源不符')
-  for (const name of ['channel.json','cooperate.html','community.json','index.html']){
+  for (const name of ['channel.json','cooperate.html','community.json','community-folded.json','community-camera.json','index.html']){
     const res=await fetch(site+name+'?verify='+sha,{redirect:'error',credentials:'omit',signal:AbortSignal.timeout(45000)})
     ensure(res.ok&&sha256(Buffer.from(await res.arrayBuffer()))===sha256(fs.readFileSync(path.join(publicRoot,name))),'新版网页尚未验证 '+name)
   }

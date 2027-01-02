@@ -6,9 +6,9 @@ import {roomKey,byCode} from './catalog.js'
 import {locationOf} from './replies.js'
 import {roomPose,hallPose} from '../decks.js'
 export function codeOf(b,f,r){
- if(!r||r.kind==='-'||r.kind==='S')return ''
+ if(!r||r.round||r.kind==='-'||r.kind==='S')return ''
  if(b.interior)return r.ref||''
- if(r.kind==='W')return 'C'+(f+1)+(r.x<b.x?'00':'07')
+ if(!b.modern&&r.kind==='W')return 'C'+(f+1)+(r.x<b.x?'00':'07')
  return roomKey(b.id,f,r.index)
 }
 export function cellInfo(w,c){
@@ -17,11 +17,15 @@ export function cellInfo(w,c){
  if(!b)return null
  const f=c.f-1,l=b.levels[f]
  if(!l)return null
- const room=l.cells.find(v=>v.key==='r'&&v.index===c.slot-1)||l.cells.find(v=>v.key==='w'&&(v.x<b.x?0:7)===c.n)
+ const room=l.cells.find(v=>(v.key==='r'||b.modern&&v.kind==='W')&&v.index===c.slot-1)||l.cells.find(v=>v.key==='w'&&(v.x<b.x?0:7)===c.n)
  if(!room||room.kind==='-')return null
  return {b,f,l,r:room}
 }
 export function byDoor(b,f,r){
+ if(r.kind==='R'){
+  const x=b.x+(r.x<b.x?-2.149:2.149)
+  return {...hallPose(b,f,x),vx:x,vz:b.F+1.55,tx:x,tz:b.hall,pitch:.07,name:b.name+' · 阅览室入口'}
+ }
  const x=r.kind==='W'||r.kind==='P'?r.x:r.open?r.x-(r.w*.5-1.061):r.x-r.w*.344
  const pos=hallPose(b,f,x,x>b.x?-1:1)
  const z=b.lobby&&f===1&&r.index===2?b.lobby.exit:b.F-.54
@@ -82,6 +86,10 @@ export function hangDoorNames(w,scene,names){
   }
   const {b,f,r}=a
   if(b.modern)continue // 新校区在原三棱牌上直接换字
+  if(r.kind==='R'){
+    positions.push({label,key,xx:r.x,yy:b.y(f)+3.51,zz:b.F-.18,flip:true})
+    continue
+  }
   if(r.kind==='P'){
     positions.push({label,key,xx:r.x,yy:b.y(f)+b.H-.228,zz:(b.lobby?b.F:b.front)+.355})
     continue

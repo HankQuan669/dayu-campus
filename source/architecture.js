@@ -162,7 +162,21 @@ export function utilWing(x,z,w,d,n,theta=0,id='',name='',type='old',dy=0){
   if(modern){
    box(0,H-1.55,0,w+.56,3.11,d+.48,white)
    for(let j=0;j<2;j++)at(0,0,j*PI,()=>windowRow(w-.41,Math.round(nw*1.66),H-1.21,d/2+.3,1.75,1.5,false,false))
-   pitched(w,d,H+.24,1.86)
+   if(type==='dining'){
+    // 浅色平屋面四周设灰瓦坡檐，端部留出设备间。
+    box(0,H+.13,0,w+.9,.32,d+.9,white)
+    box(0,H+.54,0,w-9,.78,d-9,'#efe3c5','stone')
+    for(let i=0;i<4;i++)at(0,0,i*PI/2,()=>{
+     const a=(i%2?d:w)/2+.8,b=(i%2?w:d)/2+.8
+     face([[-a,.22,b],[a,.22,b],[a-6,1.2,b-6],[-a+6,1.2,b-6]],'#777c88','slate')
+     box(0,1.13,b-6,2*a-12,.36,.36,white)
+     beam([-a,.24,b],[-a+6,1.24,b-6],.105,'#a4a7ac','stone',6)
+    },H)
+    for(const z of [-7,5]){
+     box(21,H+1.75,z,8,1.7,9,ivory,'cream')
+     box(21,H+2.66,z,8.6,.21,9.6,'#bbb7aa','stone')
+    }
+   }else pitched(w,d,H+.24,1.86)
   }else{
    box(0,H+.18,0,w+.98,.42,d+.89,tile)
    box(0,H+.421,0,w-.89,.13,d-.49,'#a3a59a','stone')

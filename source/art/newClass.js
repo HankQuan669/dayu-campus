@@ -31,9 +31,6 @@ export function clockFace(g,w,h){
   g.save();g.rotate(i*PI/30);g.fillRect(-.8,-101,1.6,i%5===0?7:3.5);g.restore()
   if(i%5===0)g.fillText(i/5||12,81*Math.sin(i*PI/30),-81*Math.cos(i*PI/30)+1)
  }
- for(const [a,length,size] of [[4+43/60,57,6],[8.6,87,4],[2.6,94,1.4]]){
-  g.save();g.rotate(a*PI/6);g.fillRect(-size/2,-length,size,length+14);g.restore()
- }
  circle(5,'#752c1c');g.restore()
 }
 // 两栋北楼共用同一张示意榜，只列序号和模拟分数。

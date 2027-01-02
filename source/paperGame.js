@@ -25,7 +25,7 @@ function nearest(foot,rayIndex=null){
  })
  return index
 }
-export function paperControls({scene,player,reset,dirty,toast,instant,rotate}){
+export function paperControls({scene,player,reset,dirty,toast,instant,rotate,startCarry}){
  const action=by('binAction'),hud=by('paperHUD'),hold=by('paperHold'),end=by('paperEnd')
  const tries=by('paperTries'),note=by('paperNote'),count=by('paperCount'),guide=by('paperGuide')
  const icons=Array.from({length:attempts},()=>tries.appendChild(document.createElement('i')))
@@ -71,6 +71,7 @@ export function paperControls({scene,player,reset,dirty,toast,instant,rotate}){
   if(i<0)return false
   const state=s.lids[i]
   state.raised=!state.raised
+  if(!bins[i].small&&state.raised)startCarry(i)
   if(bins[i].small&&state.raised){
    reset()
    f.bob=0

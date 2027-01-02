@@ -1,10 +1,11 @@
 import {W,at,box,cyl,beam,ell,sign} from './world.js'
 import {barrier} from './storey.js'
+import {desk} from './interior.js'
 import {PI} from './data.js'
-import {stallCenters,stallRow,washNames} from './washroomPlan.js'
+import {stallCenters,stallRow,washNames,washLayout,washStyleAt} from './washroomPlan.js'
 
 const tile='#f3f3ec',top='#fdfdf9',slip='#c1c7c6',joint='#a9afae',metal='#939d9b',pipe='#c9d1cf'
-const hinge=.973,span=2.096
+const hinge=.973
 // 靠中墙的两个面池和敞口瓷砖拖把池。局部 +x 从中墙朝隔间，z<0 朝后窗。
 function basins(s){
  const x=u=>u*s
@@ -66,18 +67,22 @@ function squat(s,z){
 }
 
 function stall(b,f,r,s,z,i,obstacle){
- const y=b.y(f),x=r.x+s*(span-hinge),v=b.front+z
- at(s*span,0,0,()=>squat(-s,z))
+ const {stallDepth:span}=washLayout(r.w),y=b.y(f),x=r.x+s*(span-hinge),v=b.front+z
+ const study=r.x>b.x&&f===1&&i===stallRow.count-1
+ if(study){
+  at(s*.505,z,s>0?0:PI,()=>desk(0,0,false,null,1,-1),.02)
+  obstacle(s*.505,z,.485,.652)
+ }else at(s*span,0,0,()=>squat(-s,z))
  const plate=i%2?'#e2e4e2':'#f2f2ee'
  box(s*(span-hinge),1.891,z,.063,.075,stallRow.step,metal,'metal')
  for(let k of [-1,1]){
   box(s*(span-hinge),1,z+.489*k,.045,1.708,.158,plate)
   obstacle(s*(span-hinge),z+.489*k,.062,.159)
  }
- const door={x,y,z:v+.406,s:-s}
+ const door={x,y,z:v+.406,s:-s,study}
  if(W.collect){
   // 导出的静态模型保留开门姿态。
-  for(const [u,t,d,w,h,l,c] of doorParts(-s))box(s*(span-hinge-d),t,z+.406-s*u,w,h,l,c,'flat',s*PI/2)
+  for(const [u,t,d,w,h,l,c] of doorParts(-s))box(s*(span-hinge+(study?d:-d)),t,z+.406+(study?s:-s)*u,w,h,l,c,'flat',s*PI/2)
  }else if(W.render)(W.cubicles??=[]).push(door)
 }
 export function doorParts(s){
@@ -91,26 +96,35 @@ export function doorParts(s){
 }
 
 export function washroom(b,r,f){
- const y=b.y(f),F=b.front,d=F-b.N,H=b.H
+ const y=b.y(f),F=b.front,d=F-b.N,H=b.y(f+1)-y
+ const {stallDepth:span,outer,door,opening}=washLayout(r.w)
  const blocks=[],obstacle=(x,v,w,l)=>blocks.push([r.x+x,F+v,w,l])
  at(r.x,F,0,()=>{
   W.part=b.name+' · '+(f+1)+'楼'+(r.x<b.x?'西':'东')+'端卫生间'
   box(0,.009,-d/2,r.w,.021,d,slip,'floor')
   box(0,H/2,-d/2,.156,H,d,tile,'cream')
   obstacle(0,-d/2,.156,d)
-  // 两侧入口与走廊同一标高，不做门、门框和门槛。
+  // 外廊通到洗手台的开口铺砖收边，只有隔间装门。
   for(const s of [-1,1]){
-   const u=s*r.w/4,sex=s<0?0:1
-   box(u,H-.495,0,r.w/2,.99,.188,tile,'cream')
-   sign(washNames[sex],u,2.999,.119,.713,.324,'#fffef5',sex?'#934954':'#2c5b78',0,'sans')
+   const u=s*r.w/4,sex=washStyleAt(b,r,f,s)
+   const U=s*door,edge=door+opening/2
+   for(const [lo,hi] of [[0,door-opening/2],[edge,r.w/2]]){
+    const center=s*(lo+hi)/2
+    box(center,H/2,0,hi-lo,H,.184,tile,'cream')
+    box(center,.58,.101,hi-lo,1.16,.055,'#d2cabc','cream')
+    obstacle(center,0,hi-lo,.23)
+   }
+   box(U,(H+2.405)/2,0,opening,H-2.405,.184,tile,'cream')
+   for(const k of [-1,1])box(U+k*(opening/2+.011),.58,0,.026,1.16,.22,'#d2cabc','cream')
+   sign(washNames[sex],U,2.849,.119,.782,.347,'#fffef5',sex?'#934954':'#2c5b78',0,'sans')
    const plaque=sex?'#934954':'#2c5b78'
-   box(s*1.995,1.751,.044,.261,.369,.105,plaque)
-   sign(sex?'女':'男',s*1.995,1.746,.103,.196,.234,top,'',0,'sans')
+   box(s*(door-1.148),1.751,.104,.261,.369,.105,plaque)
+   sign(sex?'女':'男',s*(door-1.148),1.746,.169,.196,.234,top,'',0,'sans')
    box(s*.089,1.233,-5.81,.038,2.319,5.87,'#f7f7f0','cream')
-   box(s*2.011,1.577,-d/2,.048,3.116,d-.19,'#e7ece9','cream')
+   box(s*(outer-.085),1.577,-d/2,.048,3.116,d-.19,'#e7ece9','cream')
    box(s*.098,.106,-5.82,.061,.19,5.87,joint)
    obstacle(s*.159,-5.856,.132,5.778)
-   obstacle(s*2.021,-d/2,.076,d-.19)
+   obstacle(s*(outer-.075),-d/2,.076,d-.19)
    basins(s)
    obstacle(s*.373,-1.468,.589,2.808)
    for(let j=0;j<=stallRow.count;j++){
@@ -127,10 +141,10 @@ export function washroom(b,r,f){
    }
    // 后墙是高位磨砂气窗，镜面和外廊不直接照见蹲位。
    for(const [h,z,dh] of [[1.132,-d,2.264],[H-.305,-d,.61]])box(u,h,z,r.w/2,dh,.197,tile,'cream')
-   box(u,2.694,-d,2.13,.889,.123,'#a7b5b5','metal')
-   for(const k of [-1,0,1])box(u+k*.666,2.695,-d,.051,.918,.182,'#657474','metal')
-   box(u,2.709,-d,2.123,.051,.18,'#758788','metal')
-   cyl(s*1.941,1.226,-.353,.043,2.447,pipe,'metal')
+   box(u,2.694,-d,r.w/2,.889,.123,'#a7b5b5','metal')
+   for(let k=-3;k<=3;k++)box(u+k*r.w/12,2.695,-d,.051,.918,.182,'#657474','metal')
+   box(u,2.709,-d,r.w/2,.051,.18,'#758788','metal')
+   cyl(s*(outer-.155),1.226,-.353,.043,2.447,pipe,'metal')
   }
   obstacle(0,-d,r.w,.218)
  },y)

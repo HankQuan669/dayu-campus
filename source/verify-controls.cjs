@@ -28,6 +28,14 @@ async function check(){
    await $('#holding').waitFor();await tick(1150);await pic(touch?'gate-phone':'gate-desk')
    await hit('#putAway')
   }
+  if(!base.startsWith('file:')||process.argv.includes('real')){
+   await $('#idBtn:not([hidden])').waitFor({state:'attached'})
+   if(await $('body[data-pk=quick]').count()){
+    await hit('#pkPhone');await hit('#pkApps [data-run=help]')
+    await $('#pkScreen [data-link=pocketScheme]').selectOption('classic')
+    await hit('#pkScreen .pxClose:visible')
+   }
+  }
   await $('#idBtn').waitFor()
   await $('#loading[hidden]').waitFor({state:'attached'})
   await tick(380)

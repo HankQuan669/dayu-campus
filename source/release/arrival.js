@@ -6,23 +6,32 @@ if(online&&window===top&&host?.attachShadow&&!/^#(guide|atlas|role)$/.test(locat
  const root=host.attachShadow({mode:'open'})
  const find=id=>root.getElementById(id)
  root.innerHTML='<style>'+__GATE_STYLE__+'</style>'+
-  '<div class="start" id="start"><span>江西省大余中学</span><i></i><small role="status">正在准备签收单</small></div>'+
+  '<div class="start" id="start"><span>江西省大余中学</span><i></i><small role="status">正在准备签收单</small><span class="count" aria-hidden="true"></span></div>'+
   '<aside id="prompt" hidden aria-label="选择校园版本">'+
   '<div id="message" role="status" aria-live="polite"><strong id="title"></strong><small id="copy"></small></div>'+
   '<div class="buttons"><button id="later"></button><button id="choose"></button></div></aside>'
  const prompt=find('prompt'),later=find('later'),choose=find('choose'),start=find('start')
- let alarm,watch,fold,light,receipt,settled=false,inCampus=false,available=false,enable,openFull
+ function fitPrompt(){
+  const desk=document.getElementById('firstDesk')
+  if(!desk)return
+  const room=!prompt.hidden&&!chosen?Math.ceil(innerHeight-prompt.getBoundingClientRect().top+14):0
+  desk.toggleAttribute('data-offer',!!room)
+  desk.style.setProperty('--offer-height',room+'px')
+ }
+ if(typeof ResizeObserver!=='undefined')new ResizeObserver(fitPrompt).observe(prompt)
+ window.addEventListener('resize',fitPrompt)
+ let alarm,watch,light,receipt,settled=false,inCampus=false,available=false,enable,openFull
  let chosen=false,active=false,supply
  const verified=new Promise(resolve=>{supply=resolve})
  function dismiss(){
-  clearTimeout(alarm);clearTimeout(fold);prompt.hidden=true
+  clearTimeout(alarm);prompt.hidden=true;fitPrompt()
  }
  function offer(title,copy,cancel,ok,fn){
   find('title').textContent=title;find('copy').textContent=copy
   later.textContent=cancel;choose.textContent=ok
-  prompt.className='';prompt.hidden=false
+  prompt.className='';prompt.hidden=false;fitPrompt()
   choose.onclick=fn
-  later.onclick=()=>{prompt.classList.add('fold');choose.textContent=ok}
+  later.onclick=()=>{prompt.classList.add('fold');choose.textContent=ok;fitPrompt()}
  }
  function slow(){
   if(chosen||settled)return
@@ -34,19 +43,13 @@ if(online&&window===top&&host?.attachShadow&&!/^#(guide|atlas|role)$/.test(locat
  }
  function ready(){
   if(!available||!inCampus||active)return
-  offer('标准版已就绪','可以打开楼距图、影像和角色卡，保留当前视角。','稍后','启用标准版',()=>{
-   active=true;dismiss();enable()
-   light.focus({preventScroll:true})
-  })
-  prompt.classList.add('done')
-  fold=setTimeout(()=>prompt.classList.add('fold'),9000)
+  active=true;dismiss();enable()
  }
  function recover(){
   if(inCampus||active)return
   if(openFull){
-   offer('标准版已就绪','轻量版仍在连接，可以直接使用标准版。','继续等待','启用标准版',()=>{
-    dismiss();start.hidden=true;openFull()
-   })
+   // 轻量版超过等待时间仍未显示签收单，直接把原来的输入交给已就绪的标准版。
+   dismiss();start.hidden=true;openFull()
   }else{
    offer('轻量版仍在连接','可以继续等待，或者重新连接轻量版。','继续等待','重新连接',()=>{
     dismiss();light.src=light.src;watch=setTimeout(recover,22000)
@@ -61,6 +64,8 @@ if(online&&window===top&&host?.attachShadow&&!/^#(guide|atlas|role)$/.test(locat
   // 仅在此页的两个同源窗口间交接签收单。姓名、年份和照片均不写入地址。
   receipt=Promise.resolve(draft??desk?.takeReceipt?.()).catch(()=>null)
   if(desk)desk.hidden=true
+  start.classList.remove('counted')
+  start.querySelector('.count').textContent=''
   start.hidden=false
   start.querySelector('small').textContent='正在打开轻量版'
   const url=new URL('./play.html',location.href)
@@ -68,7 +73,9 @@ if(online&&window===top&&host?.attachShadow&&!/^#(guide|atlas|role)$/.test(locat
   url.searchParams.delete('lite');url.searchParams.delete('full')
   light=document.createElement('iframe')
   light.id='frame-scene';light.title='双校区漫游 · 轻量版'
-  light.allow='fullscreen; clipboard-write; focus-without-user-activation'
+  light.dataset.dayuMedia='3'
+  light.allow='clipboard-write; focus-without-user-activation'
+  light.allowFullscreen=true
   light.referrerPolicy='no-referrer';light.src=url.href
   light.style.zIndex='1'
   host.after(light)
@@ -83,6 +90,10 @@ if(online&&window===top&&host?.attachShadow&&!/^#(guide|atlas|role)$/.test(locat
   },
   slow,
   startLight:useLight,
+  retire(){
+   clearTimeout(watch);dismiss();start.hidden=true
+   light=receipt=null;chosen=inCampus=active=false
+  },
   resume(win){
    if(light?.contentWindow!==win)return
    return receipt
@@ -116,6 +127,16 @@ if(online&&window===top&&host?.attachShadow&&!/^#(guide|atlas|role)$/.test(locat
  }
 /*<web>*/ {
   Object.defineProperty(window.dayuLoading,'playing',{get:()=>inCampus})
+  window.dayuLoading.progress=(name,n,total)=>{
+   if(chosen||start.hidden||!total)return
+   start.classList.add('counted')
+   const pc=Math.min(100,n/total*100)
+   start.style.setProperty('--received',pc.toFixed(1)+'%')
+   const label=n===total?'正在核对校园文件':'正在接收'+name
+   const title=start.querySelector('small')
+   if(title.textContent!==label)title.textContent=label
+   start.querySelector('.count').textContent=Math.floor(pc)+'%'
+  }
   window.dayuLoading.retry=fn=>{
    if(settled)return
    dismiss()

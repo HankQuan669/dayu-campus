@@ -213,6 +213,8 @@ function draw(s){
  W.part=s.name+' · 三层环廊'
  deck(s,a,b,c,d)
  tileStrip(s.main,c,d,width+1.1)
+ // 横穿柱廊的路口按沥青面落脚，接上 15 厘米高的廊下地砖。
+ for(const z of office?[k<0?-48.5:-55,-92]:[-194])stair(s.main,z,width+3,5.6,.111,.111)
  panel(s,a,c,a,d)
  panel(s,b,office?c:north.F,b,south.N)
  panel(s,b,south.N,b,south.front,'wall')

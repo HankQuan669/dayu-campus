@@ -1,18 +1,34 @@
+import {clocks} from './dials.js'
+import {streetGlow} from './streetGlow.js'
+import {nightSky} from './nightSky.js'
+import {skyF,skyUniforms,setClouds} from './clouds.js'
+import {skyGlow} from './nightZones.js'
+import {surfaceWeather,winter} from './weather.js'
 import {stallDoors} from './stallDoors.js'
+import {phoneGrip} from './pocket/grip.js'
 import {petals} from './art/petals.js'
 import {classCard,clockFace,examBoard,gradeBoard,offScreen} from './art/newClass.js'
 import {nationalFlag,display} from './art/teaching.js'
 import {regions} from './regions.js'
 import {ceremony,sportsMeet} from './ceremony.js'
+import {historyWall} from './centenary.js'
 import {birthday} from './festival.js'
 import {football} from './football.js'
+import {Quality,profiles,resolution} from './display.js'
 import {paperScene} from './paperScene.js'
+import {drainCovers} from './coverScene.js'
+import {bookGeometry,bookMaterial} from './art/textbooks.js'
+import {cats} from './people/cats.js'
 import {neighbors} from './people/neighbors.js'
+import {localStation} from './art/observatory.js'
+import {nearPress} from './postcards/rack.js'
 import {figure} from './people/figure.js'
 import {shoeFloor} from './people/footing.js'
 import * as T from 'three'
 import {makeMat,paper,tile} from './materials.js'
 import {lightfield} from './light.js'
+import {campusLight,presetMinute} from './sunlight.js'
+import {lizePlaque} from './art/lizeInk.js'
 import {PI,TAU,clamp,mix,rng} from './data.js'
 const V=T.Vector3, Q=T.Quaternion, M=T.Matrix4, C=T.Color, Y=new V(0,1,0), color=c=>new C(c)
 const neutral=new C(0xffffff)
@@ -36,8 +52,39 @@ function gateBoom(origin,group,material,geometry){
   arm.rotation.x=view.ground?(1-T.MathUtils.smoothstep(distance,2.8,6.8))*1.547:0
  }
 }
+// 门扇转向下方的两级台阶，避免扫过门后的上行踏步。
+function fortDoors(gate,group,material,geometry){
+ if(!gate)return
+ const frame=new T.Group()
+ frame.name='水城古城墙 · 灰铁门'
+ frame.position.fromArray(gate.origin)
+ frame.rotation.y=gate.angle
+ group.add(frame)
+ const panels=[-1,1].map(s=>{
+  const leaf=new T.InstancedMesh(geometry,material,7)
+  frame.add(leaf)
+  leaf.position.x=s*1.052
+  let n=0
+  function plate(u,v,z,w,h,d,col){
+   const m=new M().makeScale(w,h,d)
+   m.setPosition(-s*u,v,z)
+   leaf.setMatrixAt(n,m);leaf.setColorAt(n++,color(col))
+  }
+  plate(.526,1.141,0,1.047,2.254,.048,'#757979')
+  for(const v of [.061,1.017,2.23])plate(.526,v,.024,1.049,.067,.032,'#5e6667')
+  for(const u of [.041,1.004])plate(u,1.14,.028,.062,2.265,.032,'#565e60')
+  plate(.91,1.119,.063,.045,.222,.066,'#393e3f')
+  return leaf
+ })
+ return view=>{
+  const d=Math.hypot(view.x-frame.position.x,view.z-frame.position.z)
+  const angle=view.ground?(1-T.MathUtils.smoothstep(d,1.83,3.96))*PI/2:0
+  panels[0].rotation.y=-angle
+  panels[1].rotation.y=angle
+ }
+}
 function geom(tag) {
- if(['glossLeaf','camellia','magnolia','osmanthus'].includes(tag))return petals(tag)
+ if(['glossLeaf','roseLeaves','gardenRose','camellia','magnolia','osmanthus'].includes(tag))return petals(tag)
  let b
  if(tag==='box')b=new T.BoxGeometry()
  if(tag==='softDesk'){
@@ -98,21 +145,21 @@ function geom(tag) {
  b.setAttribute('color',new T.Float32BufferAttribute(cv,3))
  return b
 }
-const staticMat=['veil','ground','line','paving','asphalt','sport','paint','floor','terrazzo','grass','water','trim','canopy']
+const staticMat=['veil','ground','line','paving','marbleTile','asphalt','sport','paint','floor','terrazzo','grass','water','trim','canopy']
 export function surface(w,group) {
  // 离线模型一次性展开全部物件。
  const build=layers(w,group)
  for(;;){let step=build.next();if(step.done)return step.value}
 }
 function* layers(w,group) {
- let materials={},geos={},store={},field=lightfield(w),zones=regions(group)
+ let materials={},geos={},store={},field=lightfield(w),weather=surfaceWeather(),zones=regions(group)
  let split=performance.now()
- const pause=()=>{if(performance.now()-split<21)return false;split=performance.now();return true}
+ const pause=()=>{if(performance.now()-split<15)return false;split=performance.now();return true}
  yield 0
  performance.mark('shadowfield')
  function mat(key,f=false){
    let k=key+(f?'#':'')
-   if(!materials[k]){let m=makeMat(key,f);field.shade(m);materials[k]=m}
+   if(!materials[k]){let m=makeMat(key,f);field.shade(m);weather.shade(m);materials[k]=m}
    return materials[k]
  }
  function add(mesh,cast=true,receive=true){
@@ -133,10 +180,14 @@ function* layers(w,group) {
    mesh.computeBoundingSphere()
    return mesh
  }
- for(let [key,all] of Object.entries(w.batches)){
+ // 进度按已处理的实例、书本和标牌页推进。导出模型的同步调用会直接消费这些批次。
+ const batches=Object.entries(w.batches),rooms=Object.entries(w.repeats)
+ const objects=batches.reduce((n,[,all])=>n+all.length,0)||1
+ let built=0,bookmarks=0
+ for(let [key,all] of batches){
   let [tag,type]=key.split(':'),g=geos[tag]??=geom(tag)
   let chunks={},near={},dim=all.length>2500?150:all.length>650?250:1e4
-  const small=!w.collect&&all.length>325&&!['leaves','canopy','bark','glass','lampglass','veil','paving','ground','grass','line','paint'].includes(type)
+  const small=!w.collect&&all.length>325&&!['leaves','canopy','bark','glass','lampglass','veil','paving','marbleTile','ground','grass','line','paint'].includes(type)
   for(let o of all){
    let [p,size]=o
    if(small&&!o[5]&&Math.max(size[0],size[1],size[2])<(tag==='box'?1.07:.54)){
@@ -159,7 +210,21 @@ function* layers(w,group) {
    if(!w.collect&&mesh.name.startsWith('@'))zones.interior(mesh.name,w.repeats[mesh.name],mesh)
    else add(mesh,!staticMat.includes(type)&&type!=='leaves'&&type!=='light',type!=='leaves')
   }
-  if(pause())yield .3
+  built+=all.length
+  if(pause())yield .54*built/objects
+ }
+ for(const [key,room] of rooms){
+  bookmarks++
+  if(!room.books?.length)continue
+  if(!materials.books){
+   materials.books=bookMaterial()
+   field.shade(materials.books)
+  }
+  const g=geos[key]=bookGeometry(room.books)
+  const stack=pack(g,'books',[[[0,0,0],[1,1,1],0xffffff,0,null,key]])
+  if(w.collect)add(stack,false)
+  else zones.interior(key,room,stack)
+  if(pause())yield .54+.10*bookmarks/rooms.length
  }
  performance.mark('objects')
  for(let [raw,parts] of Object.entries(w.faces)){
@@ -186,6 +251,7 @@ function* layers(w,group) {
  }
  // 校名和楼牌统一排进图集，远处用多级纹理过滤。
  performance.mark('surfaces')
+ const writing=new Map((w.writing||[]).flatMap(board=>(board.prints||[]).map(q=>[q.s,q])))
  let labels=[],startX=3,startY=3,line=0,pages=[]
  const grouped=new Map()
  for(let l of w.signs){
@@ -202,10 +268,11 @@ function* layers(w,group) {
   if(font==='gradeBoard')scale=268
   if(font==='avenue')scale=655
   if(font==='plaque')scale=152
+  if(font==='lizeInk')scale=264
   let pw=Math.max(28,Math.round(w*scale)),ph=Math.max(28,Math.round(h*scale))
   if(startX+pw+4>2048){startY+=line+6;startX=3;line=0}
   if(startY+ph+4>2048){pages.push(labels);labels=[];startX=3;startY=3;line=0}
-  copies.forEach((e,i)=>labels.push({...e,skip:i>0,sx:startX,sy:startY,pw,ph}))
+  copies.forEach((e,i)=>labels.push({...e,panel:writing.get(e),skip:i>0,sx:startX,sy:startY,pw,ph}))
   line=Math.max(line,ph);startX+=pw+7
  }
  if(labels.length)pages.push(labels)
@@ -223,8 +290,8 @@ function* layers(w,group) {
    g.restore();atlas.needsUpdate=true;card.title=title
   }
  }
- for(let entries of pages){
-  if(pause())yield .7
+ for(let [index,entries] of pages.entries()){
+  if(pause())yield .68+.22*index/pages.length
   let data=[],uv=[],ix=[]
   let stamps=[]
   let atlas=paper(2048,2048,(g,N)=>{
@@ -232,7 +299,8 @@ function* layers(w,group) {
    for(let l of entries){
     let {t,p,w,h,col,bg,a,font,vertical,sx,sy,pw,ph}=l
     if(!l.skip){g.save();g.translate(sx,sy)
-    if(font==='flag')nationalFlag(g,pw,ph)
+    if(font==='lizeInk')lizePlaque(g,pw,ph,t)
+    else if(font==='flag')nationalFlag(g,pw,ph)
     else if(font==='lcd')display(g,pw,ph)
     else if(font==='darkLcd')offScreen(g,pw,ph)
     else if(font==='dial')clockFace(g,pw,ph)
@@ -268,7 +336,16 @@ function* layers(w,group) {
   if(stamps.length)crests.push({atlas,stamps})
   let geo=new T.BufferGeometry()
   geo.setAttribute('position',new T.Float32BufferAttribute(data,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setIndex(ix);geo.computeVertexNormals()
+  // 只记录图集的裁切位置。用户落笔后才替换对应教室的字形，其他教室共用的像素不变。
+  entries.forEach(({panel,sx,sy,pw,ph},i)=>{
+   if(panel)panel.source={atlas,pixels:[sx,sy,pw,ph],index:geo.index,offset:i*6,vertex:i*4}
+  })
   let mt=new T.MeshBasicMaterial({map:atlas,transparent:true,alphaTest:.06,depthWrite:false,polygonOffset:true,polygonOffsetUnits:-1,polygonOffsetFactor:-1})
+  // 小字号门牌的透明笔画在走动时容易跳动。只在缩小时柔化一部分高频，不影响近看的字形。
+  mt.onBeforeCompile=shader=>{
+   shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',
+    T.ShaderChunk.map_fragment.replace('texture2D( map, vMapUv )','textureGrad( map, vMapUv, 1.55*dFdx(vMapUv), 1.55*dFdy(vMapUv) )'))
+  }
   mt.userData.free=true
   let mesh=add(new T.Mesh(geo,mt),false,false);mesh.renderOrder=3
   if(w.collect)mesh.userData.sections=entries.map(l=>l.part)
@@ -352,46 +429,26 @@ function* layers(w,group) {
    flags.push({f,w,h,b:geo.attributes.position.array.slice()})
   }
  }
- let glowMat=new T.SpriteMaterial({map:tile('halo'),transparent:true,opacity:0,color:0xffdb91,depthWrite:false,blending:T.AdditiveBlending})
- for(let [p,sz] of w.flares){
-  let sp=new T.Sprite(glowMat);sp.scale.setScalar(sz);sp.position.fromArray(p);group.add(sp)
- }
+ const setHands=clocks(w,group)
+ const glowMat=w.collect?null:streetGlow(group,w.flares)
  const doors=stallDoors(w.cubicles,group,mat('flat'),geos.box)
  const boom=gateBoom(w.eastBoom,group,mat('flat'),geos.box)
- return {materials,flags,glowMat,field,zones,geos,assetsReady,namePlates,doors,boom}
+ const fortDoor=fortDoors(w.fortGate,group,mat('flat'),geos.box)
+ return {materials,flags,glowMat,setHands,field,weather,zones,geos,assetsReady,namePlates,doors,boom,fortDoor}
 }
 const skyV='varying vec3 vSky;void main(){vSky=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position.z=gl_Position.w*.99999;}'
-const skyF=`
-varying vec3 vSky;
-uniform vec3 topC;uniform vec3 horiz;uniform vec3 sunny;uniform vec3 sunDir;uniform float cloud;
-float hs(vec2 p){p=fract(p*vec2(345.11,543.33));p+=dot(p,p+34.5);return fract(p.x*p.y);}
-float ns(vec2 p){vec2 a=floor(p);vec2 f=fract(p); f=f*f*(3.-2.*f);
-return mix(mix(hs(a),hs(a+vec2(1.,0.)),f.x),mix(hs(a+vec2(0.,1.)),hs(a+vec2(1.)),f.x),f.y);}
-void main(){
- vec3 d=normalize(vSky);
- float v=max(d.y,0.0);
- vec3 col=mix(horiz,topC,pow(min(1.,v*1.24),.55));
- vec2 p=d.xz/max(.04,v+.08)*2.4;
- float n=.5*ns(p)+.26*ns(p*2.23)+.14*ns(p*4.61)+.07*ns(p*9.79)+.03*ns(p*19.4);
- col=mix(col,mix(horiz,vec3(1.),.87)*cloud,smoothstep(.53,.74,n)*smoothstep(.015,.16,v)*.68);
- float f=max(0.,dot(sunDir,d));
- col+=sunny*(.5*pow(f,8.)+.4*pow(f,75.)+1.9*pow(f,2400.));
- gl_FragColor=vec4(col,1.);
- #include <colorspace_fragment>
-}`
-export const times=[
- {name:'晴日',sky:0x519ace,fog:0xd5e6ed,far:1250,hemi:0xe1edfc,base:0xf1e9dc,amb:1.795,light:0xfff5e1,key:2.27,sun:[.64,1.1,.47],halo:0xffe2ac,cloud:1,day:1},
- {name:'黄昏',sky:0x5885b8,fog:0xffcc98,far:1000,hemi:0xa4bded,base:0xefbb99,amb:1.76,light:0xffbb6a,key:2.82,sun:[-.9,.41,.53],halo:0xffca83,cloud:.89,day:.62},
- {name:'入夜',sky:0x0b1c43,fog:0x425477,far:1030,hemi:0x8ab4f1,base:0x727b94,amb:.69,light:0xc2d7ff,key:.41,sun:[-.3,.85,.5],halo:0x283851,cloud:.057,day:.06}
-]
 export class Viewer{
- constructor(canvas){
-  this.canvas=canvas;this.lite=innerWidth<800||navigator.hardwareConcurrency<6
+ constructor(canvas,quality='auto'){
+  this.hideNPCs=false
+  this.reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches
+  this.canvas=canvas
   const renderer=this.r=new T.WebGLRenderer({canvas,alpha:false,antialias:true,powerPreference:'high-performance',stencil:false})
   const gl=renderer.getContext()
   const gpu=gl.getExtension('WEBGL_debug_renderer_info')
   this.software=gpu&&/swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(gpu.UNMASKED_RENDERER_WEBGL))
-  if(this.software)this.lite=true
+  this.quality=new Quality({software:this.software,cores:navigator.hardwareConcurrency,
+   memory:navigator.deviceMemory,touch:matchMedia('(pointer: coarse)').matches},quality)
+  this.lite=this.quality.level<2
   renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false
   renderer.shadowMap.type=T.PCFSoftShadowMap
   renderer.outputColorSpace=T.SRGBColorSpace
@@ -400,10 +457,12 @@ export class Viewer{
   this.cam.rotation.order='YXZ'
   this.sky=new T.Mesh(new T.SphereGeometry(1600,36,25),new T.ShaderMaterial({
    vertexShader:skyV,fragmentShader:skyF,depthWrite:false,side:T.BackSide,uniforms:{
-    topC:{value:new C()},horiz:{value:new C()},sunny:{value:new C()},sunDir:{value:new V()},cloud:{value:1}
+    ...skyUniforms(),topC:{value:new C()},horiz:{value:new C()},sunny:{value:new C()},sunDir:{value:new V()},cloud:{value:1},stars:{value:0}
    }}))
   this.sky.frustumCulled=false;this.sky.renderOrder=150
+  this.night=nightSky(this.sky)
   this.scene.add(this.sky)
+  this.winter=winter(this)
   this.fill=new T.HemisphereLight(0xffffff,0xffffff,1)
   this.sun=new T.DirectionalLight(0xffffff,2)
   this.sun.castShadow=true
@@ -411,20 +470,34 @@ export class Viewer{
   this.scene.add(this.fill,this.sun,this.sun.target)
   this.scene.fog=new T.Fog(0xd0e1e6,40,1150)
   this.ray=new T.Raycaster()
+  this.applyQuality()
+ }
+ applyQuality(){
+  const level=this.quality.level,shadow=this.sun.shadow
+  this.lite=level<2
+  const size=Math.min(this.r.capabilities.maxTextureSize,profiles[level].shadow)
+  if(shadow.mapSize.x!==size){
+   shadow.map?.dispose();shadow.map=null
+   shadow.mapSize.setScalar(size)
+   this.r.shadowMap.needsUpdate=true
+  }
   this.resize()
  }
  resize(){
-  this.r.setPixelRatio(this.ratio||Math.min(devicePixelRatio||1,this.software?1:this.lite?1.45:1.8,Math.sqrt(3550000/(innerWidth*innerHeight))))
+  this.r.setPixelRatio(this.ratio||resolution(this.quality.level,devicePixelRatio||1,innerWidth,innerHeight))
   this.r.setSize(innerWidth,innerHeight,false)
   this.cam.aspect=innerWidth/innerHeight;this.cam.updateProjectionMatrix()
  }
- async load(w,t,background=false){
+ async load(w,t,background=false,progress){
+  this.cats?.dispose();this.cats=null
+  this.grip?.dispose();this.grip=null;this.doorsMoving=false
   this.neighbors?.dispose()
   this.neighbors=null
   this.w=w
   this.shoeFloor=shoeFloor(w)
   if(this.model){
    this.context.zones.release()
+   this.context.weather.litter?.dispose()
    this.scene.remove(this.model)
    this.context.field.map.dispose();this.context.field.rooms.texture.dispose()
    let seen=new Set()
@@ -443,21 +516,30 @@ export class Viewer{
   for(;;){
    const step=build.next()
    if(step.done){this.context=step.value;break}
+   progress?.(step.value)
    if(background)await new Promise(res=>requestAnimationFrame(res))
    else if(globalThis.scheduler?.yield)await scheduler.yield()
-   else if(step.value!==.3)await new Promise(res=>setTimeout(res,0))
+   else await new Promise(res=>setTimeout(res,0))
   }
+  progress?.(.91)
   await this.context.assetsReady
+  progress?.(.96)
   this.scene.add(this.model)
-  this.neighbors=neighbors(w,this.model)
-  this.football=w.data.id==='old'?football(this.model):null
+  this.neighbors=neighbors(w,this.model,this.context.field.actor)
+  this.shoeFloor.prepare()
+  this.cats=cats(w,this.model,this.shoeFloor)
+  this.station=localStation(this.model,w.data.id)
+  this.cardCases=nearPress(this.model,w.data.id)
+  this.football=football(this.model,w.data.id==='new')
   this.paper=w.data.id==='old'?paperScene(this.model,w):null
+  this.covers=drainCovers(this.model,w.data.id)
+  this.historyWall=w.data.id==='old'?historyWall():null
+  if(this.historyWall)this.model.add(this.historyWall)
   this.festival=null
-  this.meet=w.data.id==='new'?sportsMeet():null
-  if(this.meet)this.model.add(this.meet)
+  this.sportsDay=w.data.id==='new'?sportsMeet():null
+  if(this.sportsDay)this.model.add(this.sportsDay)
   this.zones=w.zones.map(o=>{let ob=new T.Box3(new V(-o.w/2,-o.h/2,-o.d/2),new V(o.w/2,o.h/2,o.d/2))
    let inv=new M().makeRotationY(o.a).setPosition(...o.p).invert();return {ob,inv,id:o.id}})
-  this.sun.shadow.mapSize.setScalar(Math.min(this.r.capabilities.maxTextureSize,this.lite?2048:4096))
   this.setTime(t)
  }
  async warm(p){
@@ -468,13 +550,15 @@ export class Viewer{
   }
  }
  celebrate(yes,title){
-  if(this.meet)this.meet.visible=!yes
+  // 校区决定校庆或成人礼。联机人物只管同游和合照，不能参与场景选择。
+  const modern=this.w.data.id==='new'
+  if(this.sportsDay)this.sportsDay.visible=!yes
   if(!this.festival&&yes){
-    this.festival=this.meet?ceremony(title):birthday()
+    this.festival=modern?ceremony(title):birthday()
     this.model.add(this.festival)
   }
   if(this.festival){
-    if(yes&&this.meet)this.festival.userData.retitle(title)
+    if(yes&&modern)this.festival.userData.retitle(title)
     this.festival.visible=!!yes
     if(this.w.celebration!==!!yes)this.w.nav=null
     this.w.celebration=!!yes
@@ -483,54 +567,110 @@ export class Viewer{
   }
  }
  partyLight(){
-  const amount=this.festival?.visible?1-times[this.time].day:0
+  const amount=this.festival?.visible?1-this.illumination.day:0
   this.context.field.party.value=amount
   this.festival?.userData.lighting?.(amount)
  }
- setTime(t){
-  let a=times[t],{sun,sky,fill,w}=this
-  this.time=t
+ // 只混合现有颜色和均匀量。墙面阴影、遮雨图和天体方位只在目标改变时计算。
+ lightFade(){
+  const U=this.sky.material.uniforms,{fill,sun,context,scene}=this
+  const wet=context.weather.uniforms
+  const vectors=[scene.fog.color,U.topC.value,U.horiz.value,U.sunny.value,U.cloudLit.value,
+   U.cloudShape.value,fill.color,fill.groundColor,sun.color,wet.leafTint.value]
+  const numbers=[[fill,'intensity'],[sun,'intensity'],[context.glowMat,'opacity'],
+   ...[U.cloud,U.stars,U.overcast,U.rainfall,wet.wet,wet.autumn,wet.winter,context.field.dark].map(o=>[o,'value'])]
+  const start=vectors.map(v=>v.clone()),before=numbers.map(([obj,k])=>obj[k])
+  const from=this.lightFar??this.illumination.far
+  return ()=>{
+   const end=vectors.map(v=>v.clone()),after=numbers.map(([obj,k])=>obj[k])
+   // 采样位置以一圈为周期，跨过岁末时也走较短的方向。
+   const seed=vectors.indexOf(U.cloudShape.value)
+   start[seed].z+=Math.round(end[seed].z-start[seed].z)
+   const since=performance.now(),to=this.illumination.far
+   this.lightTransition=(immediate=false)=>{
+    const t=immediate?1:Math.min(1,(performance.now()-since)/460),f=t*t*(3-2*t)
+    for(let i=0;i<vectors.length;i++)vectors[i].copy(start[i]).lerp(end[i],f)
+    for(let i=0;i<numbers.length;i++){
+     const [obj,k]=numbers[i];obj[k]=before[i]+(after[i]-before[i])*f
+    }
+    this.lightFar=from+(to-from)*f
+    context.glowMat.visible=context.glowMat.opacity>.002
+    if(t===1)this.lightTransition=null
+   }
+   this.lightTransition()
+  }
+ }
+ setTime(t,preview=false,smooth=false){
+  const {sun,sky,fill,w}=this
+  const fade=smooth&&!preview&&!this.reducedMotion&&this.illumination?this.lightFade():null
+  this.lightTransition=null
+  // 旧的 0/1/2 快捷镜头固定用春分附近的光线，便于重拍相册和短片。
+  const a=typeof t==='number'?campusLight(presetMinute(t,80),80,w.data.angle):t
+  this.time=a.phase
+  this.illumination=a
+  this.context.setHands(a.minute)
+  this.lightFar=a.far
   this.scene.fog.color.set(a.fog);this.scene.fog.near=42;this.scene.fog.far=a.far
   let U=sky.material.uniforms;U.topC.value.set(a.sky);U.horiz.value.set(a.fog);U.sunny.value.set(a.halo);U.sunDir.value.fromArray(a.sun).normalize();U.cloud.value=a.cloud
+  U.stars.value=a.stars
+  setClouds(U,a)
+  this.night.set(a,w.data.angle)
+  this.winter.set(a)
   fill.color.set(a.hemi);fill.groundColor.set(a.base);fill.intensity=a.amb
   sun.color.set(a.light);sun.intensity=a.key
   let old=w.data.id==='old',center=new V(old?0:-37,0,old?-90:-240)
-  sun.position.copy(U.sunDir.value).multiplyScalar(700).add(center)
+  sun.position.fromArray(a.direction).normalize().multiplyScalar(700).add(center)
   sun.target.position.copy(center)
   let cam=sun.shadow.camera,d=old?268:397
+  // 低角度掠照时扩大一点深度偏移，压住大平面上的条纹。
+  sun.shadow.bias=-.000105-(1-Math.min(1,Math.abs(a.sun[1])*2))*.00018
   Object.assign(cam,{left:-d,right:d,top:d,bottom:-d,near:130,far:1320})
   cam.updateProjectionMatrix()
-  this.r.shadowMap.needsUpdate=true
+  const now=performance.now()
+  if(!preview||!this.shadowAt||now-this.shadowAt>(this.lite?245:100)){
+   this.r.shadowMap.needsUpdate=true
+   this.shadowAt=now
+  }
   for(let mat of Object.values(this.context.materials)){
    let k=mat.userData.key
    if(mat.emissive){
-    mat.emissive.set(k==='towerStone'?0xc6e8ff:k==='towerGold'?0xffa036:k==='towerWall'?0xffba63:0xffcc7f)
-    mat.emissiveIntensity=(k==='towerGold'?2.14:k==='towerWall'?1.06:k==='towerStone'?1.8:k==='light'?1.25:k==='lampglass'?.52:k==='glass'?.027:k==='brass'?.17:k==='line'?.036:0)*(1-a.day)
+    mat.emissive.set(k==='tube'?0xfff6f0:k==='coolLight'?0x88faff:k==='towerStone'?0xc6e8ff:k==='towerGold'?0xffa036:k==='towerWall'?0xffba63:0xffcc7f)
+    mat.emissiveIntensity=k==='tube'?.14+1.026*Math.min(1,(1-a.day)*2.7):(k==='coolLight'?1.27:k==='towerGold'?2.14:k==='towerWall'?1.06:k==='towerStone'?1.8:k==='light'?1.25:k==='lampglass'?.52:k==='glass'?.027:k==='brass'?.17:k==='line'?.036:0)*(1-a.day)
    }
   }
   this.context.field.dark.value=(1-a.day)**1.7
   this.context.glowMat.opacity=1-a.day
-  this.context.glowMat.visible=t!==0
+  this.context.glowMat.visible=a.day<.998
+  this.historyWall?.userData.lighting(1-a.day)
   this.partyLight()
+  fade?.()
  }
  frame(view,t,steady=false){
+  this.lightTransition?.(steady)
   let {cam}=this
   let spin=this.context.materials.blade?.userData.spin
   if(spin)spin.value=this.stillFans?0:(t*1.587)%TAU
   this.scene.fog.near=42+Math.max(view.y-20,0)*1.28
-  this.scene.fog.far=times[this.time].far+Math.max(view.y-20,0)*.48
-  const follow=view.follow,position=follow||view
+  this.scene.fog.far=this.lightFar+Math.max(view.y-20,0)*.48
+  const follow=view.follow,position=follow||view,seat=view.seat
   const contact=this.context.field.walker.value
   contact.w=0
-  if(this.avatar)this.avatar.root.visible=!!follow?.show
-  if(follow?.show){
-   if(!this.avatar||this.avatarLook!==follow.look){
+  const show=!!(seat||follow?.show)
+  if(this.avatar)this.avatar.root.visible=show
+  if(show){
+   const look=seat?view.look:follow.look
+   if(!this.avatar||this.avatarLook!==look){
     this.avatar?.root.removeFromParent()
     this.avatar?.dispose()
-    this.avatarLook=follow.look
-    this.avatar=figure(follow.look,true)
+    this.avatarLook=look
+    this.avatar=figure(look,true)
     this.scene.add(this.avatar.root)
    }
+  }
+  if(seat){
+   // 视线可以转向黑板或同桌，腿始终跟座椅同向。
+   this.avatar.sit(seat.x,seat.floor,seat.z,seat.direction,seat.bench)
+  }else if(follow?.show){
    const {root,locomotion}=this.avatar
    const base=view.jump?.base||0
    const floor=base?view.level+base:this.shoeFloor(view.x,view.z,view.level)
@@ -540,11 +680,29 @@ export class Viewer{
    root.rotation.y=view.yaw+Math.PI+follow.turn
    locomotion(t,follow)
   }
+  if(show){
+   const arm=this.avatar.arms[0]
+   for(const part of [arm.upper,arm.fore,arm.hand])part.visible=!view.hand
+   this.context.field.actor(this.avatar.root)
+  }
   cam.position.set(position.x,position.y,position.z)
   cam.rotation.set(position.pitch,position.yaw,0,'YXZ')
-  let near=view.ground?.076:clamp(view.y*.011,.32,2.9)
-  if(cam.fov!==view.fov||cam.near!==near){cam.fov=view.fov;cam.near=near;cam.updateProjectionMatrix()}
+  // 步行时给远处薄层和砖缝留出深度精度。坐姿、跟拍和自由飞行仍要允许靠近物件。
+  const near=view.ground||view.airborne ? (view.airborne||show ? .10 : .15) : clamp(view.y*.011,.32,2.9)
+  const aspect=this.finder?.aspect||innerWidth/innerHeight
+  if(cam.fov!==view.fov||cam.near!==near||cam.aspect!==aspect){
+   cam.aspect=aspect;cam.fov=view.fov;cam.near=near;cam.updateProjectionMatrix()
+  }
   this.sky.position.copy(cam.position)
+  const skyU=this.sky.material.uniforms
+  skyU.breeze.value=steady||this.reducedMotion||this.lightEffects?0:(t*.012)%4096
+  if(this.zoneSite!==this.w||Math.abs(position.x-this.zoneX)+Math.abs(position.z-this.zoneZ)>.45){
+   this.zoneSite=this.w;this.zoneX=position.x;this.zoneZ=position.z
+   this.localLight=skyGlow(this.w.data.id,position.x,position.z)
+   skyU.localLight.value=this.localLight
+  }
+  this.night.frame(cam,this.r)
+  this.winter.frame(position,t,steady||this.reducedMotion)
   for(let {f,w,h,b} of this.context.flags) {
    let pos=f.geometry.attributes.position
    for(let i=0;i<pos.count;i++){
@@ -554,14 +712,29 @@ export class Viewer{
    pos.needsUpdate=true;f.geometry.computeVertexNormals()
   }
   this.context.zones.update(view)
-  this.context.doors?.(view,t,steady)
+  this.doorsMoving=this.context.doors?.(view,t,steady||this.reducedMotion)
   this.context.boom?.(view)
+  this.context.fortDoor?.(view)
   if(this.festival?.visible)this.festival.userData.tick?.(steady?0:t)
-  this.friends?.frame(view,t,!this.pass?.visible&&!this.inStory)
-  this.neighbors?.frame(view,t,!this.pass?.visible&&!this.inStory,steady||this.stillFans)
+  this.roomActors?.frame(this,view,t,steady)
+  // 隐藏只影响本机的校园角色，自己和联机玩家仍由各自的取景设置控制。
+  const showNPCs=!this.hideNPCs&&!view.printOnly
+  const allow=showNPCs&&!this.pass?.visible&&!this.inStory
+  this.friends?.frame(view,t,allow,showNPCs)
+  this.neighbors?.frame(view,t,allow,steady||this.stillFans,showNPCs)
+  this.cats?.frame(view,t,allow,this.reducedMotion||this.stillFans,this.illumination)
+  this.station?.frame(position,t,this.illumination,steady||this.reducedMotion)
+  this.cardCases?.(position,this.illumination.day)
   this.paper?.frame(cam)
-  this.r.render(this.scene,cam)
-  this.pass?.draw(this.r,t,this.time,steady)
+  if(this.finder)this.finder.draw(this.scene)
+  else this.r.render(this.scene,cam)
+  if(!view.printOnly)this.pass?.draw(this.r,t,this.time,steady)
+  if(view.hand&&!view.printOnly&&!this.finder){
+   if(!this.grip||this.grip.tone!==(view.look?.skin??1)){
+    this.grip?.dispose();this.grip=phoneGrip(view.look)
+   }
+   this.grip.draw(this.r,view.hand)
+  }
  }
  project(p){
   let v=new V(...p).project(this.cam)

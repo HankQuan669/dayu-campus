@@ -6,7 +6,9 @@ const {openKey}=require('./key.cjs')
 const {reader,validRef,openEditor}=require('./reader.cjs')
 const {openLetter}=require('./review.cjs')
 const {classify,extract,flat}=require('./guard.cjs')
-const {readBoard}=require('./mail.cjs')
+const {decode}=require('../camera/negative.cjs')
+const {readBoard,validatedFolds,photoTitle}=require('./mail.cjs')
+const {archives}=require('./validate.cjs')
 const {origin}=require('./service.json')
 const versionOf=s=>crypto.createHash('sha256').update(s).digest('hex')
 const why={
@@ -18,14 +20,17 @@ const why={
 }
 function signedCommand(key,p,time=Date.now()){
  const body=JSON.stringify(p)
- const signature=crypto.sign('sha256',Buffer.from('dayu.edit.1\n'+time+'\n'+body),{key,dsaEncoding:'ieee-p1363'}).toString('base64url')
- return {method:'POST',headers:{'Content-Type':'application/json',Authorization:'DayuEdit '+time+'.'+signature},body,redirect:'error',cache:'no-store'}
+ const nonce=crypto.randomUUID()
+ const data=['dayu.edit.2',require('./server/public-keys.json').kid,time,nonce,'/api/moderate',body].join('\n')
+ const signature=crypto.sign('sha256',Buffer.from(data),{key,dsaEncoding:'ieee-p1363'}).toString('base64url')
+ return {method:'POST',headers:{'Content-Type':'application/json',Authorization:'DayuEdit '+time+'.'+nonce+'.'+signature},body,redirect:'error',cache:'no-store'}
 }
 const allowed={sealed:['manual','blocked'],held:['manual','blocked'],auto:['withdrawn'],manual:['withdrawn'],blocked:['sealed'],withdrawn:['manual']}
-function mailbox({box=reader(),key=openKey(),editKey=openEditor(),url=origin,archive=readBoard(require('../../docs/community.json'))}={}){
+function mailbox({box=reader(),key=openKey(),editKey=openEditor(),url=origin,archive=archives().rows}={}){
  const addr=new URL(url)
  if(addr.origin!==url||url!==origin&&addr.hostname!=='127.0.0.1')throw Error('请核对收件地址')
- const known=new Set(archive.map(r=>r.id)),knownBodies=new Set(archive.filter(r=>r.type==='note').map(r=>flat(r.body)))
+ const dedup=r=>r.shot&&r.body===photoTitle?'camera:'+r.shot:flat(r.body)
+ const known=new Set(archive.map(r=>r.id)),knownBodies=new Set(archive.filter(r=>r.type==='note').map(dedup))
  let current=new Map()
  async function load(){
   const next=new Map(),items=[],seen=new Set(known)
@@ -39,12 +44,13 @@ function mailbox({box=reader(),key=openKey(),editKey=openEditor(),url=origin,arc
     id=opened.id;m=opened.content
    }catch{problem=true}
    if(!published&&id&&known.has(id))continue
-   const duplicate=m?.type==='note'&&knownBodies.has(flat(m.body))
+   const duplicate=m?.type==='note'&&knownBodies.has(dedup(m))
    let view=m?extract(m):{}
    if(published){
     const r=readBoard({schema:'dayu.board.1',entries:[JSON.parse(row.publication)]})[0]
     view=extract(r)
     if(!m||JSON.stringify(view)!==JSON.stringify(extract(m)))problem=true
+    if(r.folds)view.folds=r.folds
    }
    const reason=problem?'信封无法核对，请查看原始密封件':duplicate?'与以往收录的寄语重复':seen.has(id)?'重复的信件编号':
     decision==='auto'?'按规则公开':decision==='manual'?'维护者已确认':decision==='withdrawn'?'已从网页撤下':
@@ -57,19 +63,27 @@ function mailbox({box=reader(),key=openKey(),editKey=openEditor(),url=origin,arc
    const ok=m&&m.type==='note'&&!problem&&!duplicate&&!seen.has(id)&&!Object.hasOwn(m,'site')
    if(id)seen.add(id)
    const actions=allowed[decision].filter(a=>a!=='manual'||ok)
+   const shot=decode(view.shot)
+   const spot=shot?[shot.site==='new'?'新校区':'老校区',shot.sky.date,Math.floor(shot.sky.minute/60)+'时'+shot.sky.minute%60+'分',shot.model].join(' · '):''
    const item={receipt,revision,received,group,reason,...view,actions,warning:grade==='blocked'||grade==='privacy',
-    dot:!!ok&&group==='pending'&&grade!=='privacy'&&grade!=='blocked',location:m?.type==='place'?[m.site==='new'?'新校区':'老校区',m.room||m.spot].join(' · '):''}
+    dot:!!ok&&group==='pending'&&grade!=='privacy'&&grade!=='blocked',location:spot?'附校园风景 · '+spot:m?.type==='place'?[m.site==='new'?'新校区':'老校区',m.room||m.spot].join(' · '):''}
    items.unshift(item)
    next.set(receipt,{version,item})
   }
   current=next
   return items
  }
- async function edit({receipt,revision,action}){
+ async function edit({receipt,revision,action,folds}){
   const letter=current.get(receipt)
   if(!validRef(receipt)||!letter||letter.item.revision!==revision||!letter.item.actions.includes(action))throw Error('请刷新后确认当前版本')
   const command={receipt,revision,action,version:letter.version}
   if(action==='manual')command.note=extract(letter.item)
+  if(folds!==undefined){
+   if(!command.note)throw Error('仅公开时能标注选段')
+   command.folds=validatedFolds({...command.note,type:'note'},folds)
+   // 旧收件端不认识该指令时会拒绝，避免忽略标记后直接展示。
+   command.action='manual-folded'
+  }
   const result=await fetch(url+'/api/moderate',{...signedCommand(editKey,command),signal:AbortSignal.timeout(20000)})
   if(!result.ok)throw Error(result.status===409?'内容重复或状态已变化，请刷新。':'操作尚未确认，请刷新。')
   const ack=await result.json()
@@ -104,9 +118,9 @@ async function panel(api){
    timer.refresh()
    if(req.url==='/list')return send(200,{items:await api.load()})
    let body=''
-   for await(const chunk of req){body+=chunk;if(body.length>500)return send(413,{})}
+   for await(const chunk of req){body+=chunk;if(body.length>2400)return send(413,{})}
    const data=JSON.parse(body)
-   if(Object.keys(data).sort().join(',')!=='action,receipt,revision')return send(400,{})
+   if(!['action,receipt,revision','action,folds,receipt,revision'].includes(Object.keys(data).sort().join(',')))return send(400,{})
    return send(200,await api.edit(data))
   }catch(e){
    send(409,{error:req.url==='/list'?'读取未完成，请检查网络、系统时间和本机收件凭据。':'未确认成功。可能是重复稿件、版本已变化或网络中断，请刷新后核对。'})

@@ -1,6 +1,6 @@
 import * as T from 'three'
-import {trackSite,oldCourt,oldGoal,clamp,mix,smooth} from './data.js'
-import {advanceBall,atSpot,canKick,kick,kickoff,localPlayer,powerFor,radius,turf,kickAngle,kickGuide,guideCount,maxLoft,spotPitch,fieldPoint} from './penalty.js'
+import {fieldBank,oldCourt,clamp,mix,smooth} from './data.js'
+import {advanceBall,atSpot,canKick,kick,kickoff,localPlayer,powerFor,radius,turf,kickAngle,kickGuide,guideCount,maxLoft,spotPitch,fieldPoint,schoolField,stadiumField} from './penalty.js'
 
 // 截角二十面体。把每条边三等分，每个顶点成为一个黑五边形，原来的三角面成为白六边形。
 function makeBall(){
@@ -62,27 +62,33 @@ function makeBall(){
 
 // 礼花在门内爆开。只有进球时才建立实例，随后复用。
 function confetti(group){
- const n=56,gravity=9.81,particle=new T.Object3D()
+ const n=104,gravity=9.81,particle=new T.Object3D()
  const mesh=new T.InstancedMesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({
   side:T.DoubleSide,transparent:true,depthWrite:false,toneMapped:false
  }),n)
+ mesh.name='足球 · 进球礼花'
  const colors=['#ffcc36','#fffcef','#fe4943','#2bf9d1','#518aff','#ff7eb8']
  const bursts=Array.from({length:n},(_,i)=>{
   mesh.setColorAt(i,new T.Color(colors[i%colors.length]))
-  const theta=i*2.4,r=1.5+Math.random()*2.2
-  return {x:r*Math.cos(theta),z:.68*r*Math.sin(theta),y:1.7+Math.random()*4.1,s:Math.random()+.75}
+  const theta=i*2.4,r=1.9+Math.random()*2.7
+  return {x:r*Math.cos(theta),z:.68*r*Math.sin(theta),y:2.9+Math.random()*4.25,s:Math.random()+.75}
  })
  mesh.frustumCulled=false
  mesh.visible=false
  group.add(mesh)
- return function draw(t,x){
-  mesh.visible=t>=0&&t<1.45
+ return function draw(t,x,z,quiet){
+  mesh.visible=t>=0&&t<1.65
   if(!mesh.visible)return
-  mesh.material.opacity=Math.min(1,(1.45-t)*3)
+  mesh.count=quiet?48:n
+  mesh.material.opacity=Math.min(1,(1.65-t)*2.3)
+  // 减少动态时让一簇彩纸停在展开的瞬间再淡出，仍能看出球进了哪一扇门。
+  const age=quiet?.47:t
   bursts.forEach((b,i)=>{
-   particle.position.set(x+b.x*t,1.11+t*b.y-gravity*t*t/2,oldGoal.z+b.z*t)
-   particle.scale.set(.086*b.s,particle.position.y<.145?0:.17*b.s,1)
-   particle.rotation.set(i+t*5,b.s*t*9,2*i+t*6)
+   if(i>=mesh.count)return
+   const drift=(1-Math.exp(-age*1.2))/.97
+   particle.position.set(x+b.x*drift,1.1+age*b.y-gravity*age*age/2,z+b.z*drift)
+   particle.scale.set(.105*b.s,particle.position.y<.145?0:.19*b.s,1)
+   particle.rotation.set(i+age*5,b.s*age*9,2*i+age*6)
    particle.updateMatrix()
    mesh.setMatrixAt(i,particle.matrix)
   })
@@ -113,23 +119,17 @@ function makeGuide(root){
  }
 }
 
-export function football(parent){
- const root=new T.Group(),shell=makeBall(),axis=new T.Vector3()
+function createBall(root,field,end){
+ const shell=makeBall(),axis=new T.Vector3()
  const shadow=new T.Mesh(new T.CircleGeometry(1,28),new T.MeshBasicMaterial({
   color:0x102b15,transparent:true,depthWrite:false,opacity:.33
  }))
- root.name='老校区 · 点球点'
- root.position.set(trackSite.x,-oldCourt.drop,trackSite.z)
- root.rotation.y=trackSite.angle
+ shell.name=end===1?'南端足球':'北端足球'
  shadow.rotation.x=-Math.PI/2
  root.add(shell,shadow)
- parent.add(root)
- const ball=kickoff(),guide=makeGuide(root)
- let previous=null,charge=null,flash=-1,hit=0,burst=null
- let focus=0,anchor=null
- function cancel(){charge=null;guide(null)}
+ const ball=kickoff(field,end)
  function paint(dx=0,dz=0){
-  const {x,y,z}=ball,ground=turf(x,z),lift=Math.max(0,y-ground-radius)
+  const {x,y,z}=ball,ground=turf(x,z,field),lift=Math.max(0,y-ground-radius)
   if(dx||dz)shell.rotateOnWorldAxis(axis.set(dz,0,-dx).normalize(),Math.hypot(dx,dz)/radius)
   shell.position.set(x,y,z)
   shadow.position.set(x,ground+.012,z)
@@ -137,19 +137,38 @@ export function football(parent){
   shadow.material.opacity=.38/(1+lift*3)
  }
  function reset(){
-  Object.assign(ball,kickoff())
-  cancel();focus=0;anchor=null;flash=-1;previous=null
+  Object.assign(ball,kickoff(field,end))
   shell.rotation.set(.26,.43,.09)
-  burst?.(-1)
   paint()
  }
  reset()
+ return {end,ball,paint,reset}
+}
+export function football(parent,modern=false){
+ const field=modern?stadiumField:schoolField,{track,goal}=field
+ const root=new T.Group()
+ root.name=(modern?'新':'老')+'校区 · 点球点'
+ root.position.set(track.x,modern?-fieldBank.drop:-oldCourt.drop,track.z)
+ root.rotation.y=track.angle
+ parent.add(root)
+ const balls=field.ends.map(end=>createBall(root,field,end)),guide=makeGuide(root)
+ let active=balls[0],previous=null,charge=null,flash=-1,hit=0,line=0,burst=null
+ let focus=0,anchor=null
+ const spot=p=>balls.find(b=>atSpot(p,field,b.end))
+ const distance=(b,p)=>Math.hypot(b.ball.x-p.x,b.ball.z-p.z)
+ const nearest=p=>balls.length===1||distance(balls[0],p)<=distance(balls[1],p)?balls[0]:balls[1]
+ function cancel(){charge=null;guide(null)}
  return {
-  ball,
+  get ball(){return active.ball},
+  atSpot:p=>!!spot(p),
+  player(foot){
+   const p=localPlayer(foot,field)
+   return Math.abs(p.x)<track.r+11&&Math.abs(p.z)<track.L/2+track.r+11?p:null
+  },
   get charging(){return charge!=null},
   get celebrating(){return flash>=0},
   framing(foot){
-   const p=localPlayer(foot),d=Math.min(Math.hypot(ball.x-p.x,ball.z-p.z),Math.hypot(p.x,p.z-oldGoal.spot))
+   const p=localPlayer(foot,field),d=Math.min(distance(nearest(p),p),Math.hypot(p.x,(modern?Math.abs(p.z):p.z)-goal.spot))
    return T.MathUtils.smoothstep(5.8-d,0,4)
   },
   // 脚下的球也要看得见。第一人称取景短暂退到球后，第三人称保留原来的越肩镜头。
@@ -171,29 +190,41 @@ export function football(parent){
    if(charge)charge.angle=clamp(charge.angle+delta,0,maxLoft)
   },
   begin(p){
-   if(!canKick(ball,p))return false
+   if(!p||!canKick(nearest(p).ball,p))return false
+   if(!charge)active=nearest(p)
    charge??={start:performance.now(),angle:kickAngle(p.pitch),heading:p.yaw}
    return true
   },
   cancel,
   release(p){
    if(!charge)return
-   if(canKick(ball,p))kick(ball,p.yaw,this.power(),charge.angle)
+   if(canKick(active.ball,p))kick(active.ball,p.yaw,this.power(),charge.angle)
    cancel()
   },
-  reset(p){if(!atSpot(p))return false;reset();return true},
+  reset(p){
+   const home=spot(p)
+   if(!home)return false
+   active=home;home.reset()
+   cancel();focus=0;anchor=null;flash=-1;previous=null
+   burst?.(-1)
+   return true
+  },
   step(dt,p,reduced){
-   const x=ball.x,y=ball.y,z=ball.z
    if(!p){focus=0;anchor=null}
-   if(!p&&!ball.vx&&!ball.vy&&!ball.vz&&flash<0&&!charge){previous=null;return false}
-   if(advanceBall(ball,dt,p,previous)){
-    flash=0;hit=ball.x
-    if(!reduced)burst??=confetti(root)
+   let moved=false
+   for(const item of balls){
+    const b=item.ball,{x,y,z}=b
+    if(advanceBall(b,dt,p,previous,field)){
+     flash=0;hit=b.x;line=goal.z*Math.sign(b.z)
+     burst??=confetti(root)
+    }
+    if(x!==b.x||z!==b.z||y!==b.y){item.paint(b.x-x,b.z-z);moved=true}
    }
    previous=p
+   if(p&&!charge)active=nearest(p)
+   const {ball}=active
    if(charge&&!canKick(ball,p))cancel()
    const last=focus
-   const moved=x!==ball.x||z!==ball.z||y!==ball.y
    let changed=false
    if(charge){
     focus=reduced?1:Math.min(1,focus+dt/.17)
@@ -202,18 +233,17 @@ export function football(parent){
     if(moved||!lastAim||power!==lastAim.power||p.yaw!==lastAim.yaw||charge.angle!==lastAim.angle){
      const offset=clamp(p.yaw-charge.heading,-.32,.32)
      charge.heading=p.yaw-offset
-     anchor=fieldPoint(ball.x+1.94*Math.sin(charge.heading),ball.z+1.94*Math.cos(charge.heading))
+     anchor=fieldPoint(ball.x+1.94*Math.sin(charge.heading),ball.z+1.94*Math.cos(charge.heading),field)
      anchor.offset=offset
-     guide(kickGuide(ball,p.yaw,power,charge.angle))
+     guide(kickGuide(ball,p.yaw,power,charge.angle,field))
      charge.last={power,yaw:p.yaw,angle:charge.angle}
      changed=true
     }
    }else if(focus)focus=reduced?0:Math.max(0,focus-dt/.2)
-   if(moved)paint(ball.x-x,ball.z-z)
    if(flash>=0){
     flash+=dt
-    if(flash>1.45)flash=-1
-    burst?.(reduced?-1:flash,hit)
+    if(flash>1.65)flash=-1
+    burst(flash,hit,line,reduced)
     return true
    }
    return moved||changed||focus!==last
@@ -278,7 +308,7 @@ export function footballControls(getGame,player,redraw,rotate){
     if(!tray.hidden)tray.hidden=true
     return
    }
-   const near=canKick(game.ball,p),spot=atSpot(p),celebrating=game.celebrating
+   const near=canKick(game.ball,p),spot=game.atSpot(p),celebrating=game.celebrating
    if(!near&&(key||pointer!=null))cancel()
    if(!near&&!spot&&!celebrating){if(!tray.hidden)tray.hidden=true;return}
    if(tray.hidden)tray.hidden=false

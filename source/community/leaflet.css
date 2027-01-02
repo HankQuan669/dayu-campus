@@ -1,0 +1,144 @@
+/* 从答题卡切到一叠便签。纸张字级只取决于纸宽。 */
+.useSlip :is(.writingGrid,.sendChoices,.writeBottom,#postTip,#writingBody,.examFields),.slipArea[hidden],.paperChoice[hidden]{display:none!important}
+.paperChoice{display:flex;width:max-content;max-width:100%;box-sizing:border-box;border:1px solid #bcb095;border-radius:40px;gap:3px;padding:3px;margin:6px auto 16px;background:#fffdf5}
+:is(#compose,#postOffice) .paperChoice button{margin:0;white-space:nowrap;min-height:35px;min-width:0;padding:5px clamp(11px,3.6vw,23px);border-radius:35px;border:0;background:none;color:#31443f;font:600 14px/1.3 system-ui,sans-serif}
+:is(#compose,#postOffice) .paperChoice button[aria-pressed=true]{background:#15594f;color:white}
+:is(#compose,#postOffice) :is(.paperChoice,.slipArea) button:focus-visible{outline:3px solid #19695c;outline-offset:3px}
+.slipArea{min-width:0;margin-inline:auto;width:min(100%,670px);color:#352813}
+.slipWork{display:grid;grid-template-columns:minmax(0,1fr) minmax(228px,.89fr);align-items:center;gap:clamp(20px,3vw,36px);padding:8px 4px 18px;isolation:isolate}
+.slipPad,.slipFace{
+ box-sizing:border-box;container-type:inline-size;position:relative;isolation:isolate;aspect-ratio:1;min-width:0;width:100%;margin:0 auto;--slip:#fff8d7;
+ --stock:linear-gradient(180deg,#00000009,transparent 9%,#ffffff11 36%,#ffffff31 95%,#00000005),linear-gradient(136deg,#ffffff39,#fff0 50%,#59401e08)
+}
+.slipPad{background:var(--stock),var(--slip);box-shadow:0 1px #9874456e,0 2px var(--slip),0 3px #bda986,0 4px var(--slip),0 5px #bfa883,0 6px var(--slip),0 7px #ac9475,0 8px var(--slip),0 9px #ae936a,0 10px var(--slip),0 12px 2px #77513455,1px 17px 20px -5px #492d1545;max-width:350px}
+.slipPad:before{content:"";position:absolute;inset:2px 0 0;background:linear-gradient(#54340921,transparent 13%,#6b46171a)}
+.slipPad .slipFront,.slipPad .slipBack,.slipPad .slipShade{position:absolute;inset:0;pointer-events:none}
+.slipPad .slipFront{background:var(--stock),var(--slip);pointer-events:auto}
+.slipPad.peeling .slipFront{user-select:none;pointer-events:none}
+.slipPad.peeling .slipInput{caret-color:transparent}
+.slipPad .slipShade{height:32%;transform-origin:right top;background:linear-gradient(#7153353d,#6d442b4a 45%,#553b1b00)}
+.slipPad .slipBack{background:linear-gradient(174.29deg,#6039135e,#fff8 5%,#fff4 8%,#68470a14 23%,#6b550824 28%,#ffffff1c 31%) 0 0/100% 100% no-repeat,var(--slip)}
+:is(#compose,#postOffice) .slipPad textarea.slipInput{
+ background:none;display:block;border-radius:0;border:0;outline:none;box-shadow:none;resize:none;position:absolute;margin:0;left:8.8%;top:15%;height:60%;min-height:0;width:82.4%;max-height:none;padding:0;
+ color:#283439;font:400 6.32cqi/9.4cqi DayuGrid,DayuFang,STFangsong,FangSong,"仿宋",serif;letter-spacing:0;text-indent:0;
+ overflow:hidden;white-space:pre-wrap;word-break:break-all;line-break:anywhere;user-select:text;touch-action:auto
+}
+/* 最后一行暂借下边距显示候选拼音。确认后按原来六行校验。 */
+:is(#compose,#postOffice) .slipPad textarea.slipInput[data-preedit]{height:71%}
+:is(#compose,#postOffice) .slipPad textarea.slipInput::placeholder{color:#494630b8;opacity:1}
+:is(#compose,#postOffice) .slipPad .slipCorner{
+ appearance:none;position:absolute;bottom:0;right:0;margin:0;width:24%;aspect-ratio:1;min-width:42px;min-height:42px;border-radius:0;border:0;padding:0;
+ background:none;touch-action:none;cursor:grab;user-select:none;-webkit-touch-callout:none
+}
+.slipCorner:before,.slipCorner:after{content:"";inset:0;position:absolute;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.slipCorner:before{background:linear-gradient(143deg,transparent 44%,#41270959 50%,#744d1c0f 72%)}
+.slipCorner:after{inset:12% 0 0 12%;background:linear-gradient(135deg,#fff1,#fff9 40%,#97683538 49%,#fffb 50%,#70501a40 57%,#7b5c311f),var(--slip);box-shadow:inset -2px -2px 1px #79511933;transition:inset .18s}
+.slipCorner:is(:hover,:focus-visible):after{inset:0}
+.slipPad.peeling .slipCorner{cursor:grabbing}
+.slipTools{display:grid;gap:9px;color:#423623;font-size:14px;line-height:1.5}
+.slipTools .slipTones{display:flex;gap:3px;align-items:center;justify-content:space-between;margin-inline:-3px}
+:is(#compose,#postOffice) .slipTones button{display:flex;align-items:center;justify-content:center;width:13%;flex:0 0 13%;height:40px;min-width:0;min-height:0;margin:0;border:0;outline-offset:0;border-radius:50%;padding:0;background:none}
+.slipTones button:before{content:"";display:block;flex:0 0 auto;width:clamp(21px,6.5vw,29px);height:clamp(21px,6.5vw,29px);border-radius:50%;background:var(--tint);box-shadow:inset 0 0 0 1px #502f1338,0 1px 2px #67451217}
+.slipTones button[aria-pressed=true]:before{outline:2px solid #214840;outline-offset:2px}
+:is(#compose,#postOffice) .slipTools label{display:flex;gap:10px;align-items:center;white-space:nowrap;color:inherit;margin:0;font-size:14px;font-weight:500}
+:is(#compose,#postOffice) .slipTools input{padding:5px 8px;min-width:0;margin:0;width:100%;background:#fffff5ce;border:1px solid #816a4947;border-radius:5px;box-sizing:border-box;font:400 16px/1.45 system-ui}
+:is(#compose,#postOffice) .slipTools input:focus{outline:2px solid #277367}
+.slipCount,.slipState{font-size:13px}
+.slipHint{font-weight:550}
+.slipMessage{color:#8f2115;font-size:14px;line-height:1.55}
+.slipProgress{height:4px;border-radius:20px;background:#68451c21;overflow:hidden}
+.slipProgress i{display:block;height:100%;background:#165848;transform-origin:left}
+.slipPage{margin:16px auto 20px;max-width:365px;text-align:center}
+.slipFace{display:grid;align-items:center;background:var(--stock),var(--slip);box-shadow:0 1px 1px #60422642,0 2px 5px #70563222,1px 11px 19px -8px #68451e3d}
+.slipFace:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 1px #fff9,inset 0 -1px #7c572b0d;background:linear-gradient(#76512508,transparent 11%)}
+.slipWords{box-sizing:border-box;white-space:pre-wrap;text-align:left;color:#202521;overflow-wrap:anywhere;word-break:break-all;line-break:anywhere;user-select:text;-webkit-user-select:text;margin:0 8%;font:400 6cqi/1.55 DayuGrid,DayuFang,STFangsong,FangSong,"仿宋",serif}
+.slipFace[data-density=loose] .slipWords{font-size:7cqi;line-height:1.62}
+.slipFace[data-density=close] .slipWords{font-size:4.85cqi;line-height:1.49}
+.slipSubject{display:block;margin-bottom:10px;font:600 18px/1.4 STSong,SimSun,serif;overflow-wrap:anywhere}
+.slipPage~.letterDate{display:flex;justify-content:center;gap:5px;margin:8px 0;color:#59635d;font-size:14px;position:static}
+.slipPage~.memoirCredit{margin-top:8px;text-align:center}
+@media(max-width:660px){
+ .slipWork{display:flex;flex-direction:column;align-items:center;gap:24px;padding:0 4px 12px}
+ .slipPad{width:min(100%,303px)}
+ .slipTools{width:min(100%,340px);gap:8px;grid-template-columns:1fr 1fr}
+ .slipTools>div,.slipCount{grid-column:1/-1}
+ :is(#compose,#postOffice) .slipTools label{font-size:13px;gap:5px;min-width:0}
+ .slipHint{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.slipCorner:after{transition:none}}
+.answerTint[hidden],.slipTransfer [hidden]{display:none!important}
+.answerTint{margin:12px 0;padding:10px 16px;background:#fffcf3d9;color:#364138;line-height:1.6;font-size:14px;border-radius:9px;display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.answerTint .slipTones{display:flex;align-items:center;justify-content:space-between;width:min(310px,100%);flex:none}
+:is(#compose,#postOffice) .answerTint .slipTones button{width:12%;flex:0 0 12%}
+.tintCaption{flex:1 1 268px;min-width:0}
+.tintCaption .slipPreview{padding:0;margin:0;border:0;background:none;color:#11554a}
+.tintCaption .slipPreview summary{color:inherit;cursor:pointer;font-weight:600}
+.slipTransfer,.slipOptions{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:6px}
+.slipOptions{width:100%}
+.slipOptions span{font-size:14px;text-align:center;width:100%}
+:is(#compose,#postOffice) .slipTransfer button{border:1px solid #7968507d;background:#fffdf4;color:#173f38;font-size:14px;padding:6px 15px;min-height:36px;border-radius:22px;font-weight:600}
+:is(#compose,#postOffice) .slipTransfer button.slipDeliver{color:white;background:#135c51;border-color:#135c51;font-size:16px;font-weight:650;min-width:112px;min-height:44px;border-radius:22px}
+:is(#compose,#postOffice) .slipTransfer button.slipDeliver:disabled{background:#43675f;color:#fff}
+:is(#compose,#postOffice) .slipTransfer button.slipDeliver:hover:not(:disabled){background:#0b493f}
+@media(max-width:660px){.answerTint{gap:4px;padding:9px 8px}.answerTint .slipTones{margin:auto}.slipTools input{height:32px}}
+
+:is(#compose,#postOffice) .letterArt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0;font:14px/1.5 "Microsoft YaHei UI",sans-serif}
+:is(#compose,#postOffice) .letterArt button,:is(#compose,#postOffice) .letterPhoto button{
+ display:inline-flex;align-items:center;justify-content:center;min-height:37px;width:auto;flex:none;
+ border-radius:20px;border:1px solid #8ca799;color:#114e41;background:#fffef4;cursor:pointer;
+ padding:7px 15px;font:600 14px/1.4 "Microsoft YaHei",sans-serif;margin:0
+}
+.letterArt small:not(:empty){color:#604428;font:13px/1.6 system-ui,sans-serif}
+.letterPhoto{display:flex;align-items:center;gap:12px;flex-basis:100%;margin:6px auto;line-height:1.6}
+.letterPhoto[hidden],.letterArt[hidden]{display:none!important}
+.letterPhoto span{flex:1;font:13px/1.6 system-ui,sans-serif;color:#364e42}
+.letterPhoto img{width:82px;height:72px;object-fit:contain;background:white;border-radius:3px;box-shadow:0 1px 6px #1c2e241f}
+:is(#compose,#postOffice) .letterPhoto button.dropPaper{border:0;border-radius:6px;padding:6px;color:#8d372a}
+.readShot{margin:12px 0 10px;width:100%;text-align:center;line-height:1.6}
+.readShot a,.readShot button{display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;max-width:100%;white-space:normal;border-radius:20px;background:#11584d;color:#fff;text-decoration:none;font:600 14px/1.5 "Microsoft YaHei",sans-serif}
+@media(max-width:420px){
+ :is(#compose,#postOffice) .letterArt button{font-size:13px;padding:6px 11px}
+ .letterPhoto{flex-wrap:wrap;gap:6px}
+ .letterPhoto img{width:58px}
+ .letterPhoto span{min-width:130px;font-size:12px}
+}
+
+.readArt{
+ display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 12px;
+ color:#316457;font:14px/1.45 "Microsoft YaHei UI",system-ui,sans-serif;max-width:100%;margin:12px auto
+}
+:is(body,#postOffice) .readArt :is(.savePublic,.openScenery){
+ display:inline-flex;justify-content:center;align-items:center;min-height:40px;max-width:100%;box-sizing:border-box;
+ border:1px solid #abbfb4;border-radius:22px;background:#fffef8;color:#155445;padding:7px 16px;
+ cursor:pointer;font:600 14px/1.45 "Microsoft YaHei UI",system-ui,sans-serif;text-decoration:none;overflow-wrap:anywhere
+}
+:is(body,#postOffice) .readArt :is(.savePublic,.openScenery):is(:hover,:focus-visible){background:#e8f5ec;border-color:#367561}
+.readArt small:empty{display:none}
+.readArt small:not(:empty){color:#5f5640;font-size:12px;flex-basis:100%;text-align:center}
+.readArt .savePublic:before{content:"↓";font-size:17px;line-height:1;margin-right:.42em}
+
+/* 相纸藏在便签的纸边下。答题卡只借用最后一栏的空行，单栏或满卷的照片另贴在末尾。 */
+.printSlot{display:flex;align-items:center;justify-content:center;margin:24px auto 20px;isolation:isolate;line-height:1;max-width:506px}
+.printSlot.underSlip{margin:-23px auto 13px;position:relative;z-index:0}
+.slipPage:has(.underSlip) .slipFace{position:relative;z-index:1;transform:rotate(.65deg)}
+.printSlot.onGrid{position:absolute;z-index:3;inset:auto auto auto 0;top:calc(var(--printPanel)*var(--panelHeight) + var(--usedRows)*var(--gridLine));width:var(--lineWidth);height:calc(var(--freeRows)*var(--gridLine));max-width:none;margin:0}
+.parallel .printSlot.onGrid{left:calc((var(--columnGap) + var(--lineWidth))*var(--printPanel));top:calc(var(--usedRows)*var(--gridLine))}
+:is(#postOffice,#writing,body) .printSlot button.schoolPrint{
+ position:relative;box-sizing:border-box;display:block;min-height:0;max-width:100%;width:89%;margin:0;padding:2.3% 2.3% 0;
+ border:1px solid #33221017;border-radius:2px;background:#fffefa;color:#435045;box-shadow:0 1px 1px #3f332134,0 4px 7px #392d1a1c,0 15px 23px -11px #301f153b;
+ cursor:zoom-in;transform:rotate(-3.1deg);container-type:inline-size;overflow:visible;transition:transform .2s ease
+}
+:is(#postOffice,#writing,body) .underSlip button.schoolPrint{padding-top:35px;transform:rotate(-4deg)}
+:is(#postOffice,#writing,body) .onGrid button.schoolPrint{transform:rotate(2.8deg)}
+.schoolPrint img{display:block;width:100%;height:auto;max-height:none;max-width:none;object-fit:contain;margin:0;border:0;border-radius:0}
+.schoolPrint span{display:block;white-space:nowrap;text-align:center;padding:.62em 0 .77em;font:500 12px/1.12 system-ui,sans-serif;font-size:clamp(8px,4.25cqi,16px);font-variant-numeric:tabular-nums;letter-spacing:.04em;color:#4a534a}
+.printSlot:not(.underSlip) .schoolPrint:before{content:"";position:absolute;left:33%;width:34%;top:0;height:10px;height:6.5cqi;background:#ebdcaddb;box-shadow:0 1px 2px #2e241324;transform:translateY(-47%) rotate(-5deg);pointer-events:none}
+.printSlot:not(.printed) .schoolPrint img{background:linear-gradient(125deg,#e8e5d8,#f6f1df,#e8e5d8);background-size:280% 100%;animation:printWash 2s ease-in-out infinite alternate;color:transparent}
+.printSlot.printError .schoolPrint img{animation:none}
+@keyframes printWash{to{background-position:98% 0}}
+@media(prefers-reduced-motion:reduce){.printSlot:not(.printed) .schoolPrint img{animation:none}}
+@media(hover:hover){:is(#postOffice,#writing,body) .printSlot button.schoolPrint:hover{transform:rotate(-.7deg)}}
+dialog.viewPrint{padding:8px;border:0;border-radius:3px;width:fit-content;height:fit-content;max-width:96vw;max-height:96vh;margin:auto;text-align:center;box-sizing:border-box;background:white}
+dialog.viewPrint::backdrop{background:#04120fec}
+dialog.viewPrint img{display:block;width:auto;height:auto;max-width:calc(96vw - 16px);max-height:calc(94vh - 68px);margin:auto;object-fit:contain;user-select:text;-webkit-touch-callout:default}
+dialog.viewPrint button{margin:7px auto 0;min-height:36px;border:0;border-radius:22px;padding:6px 17px;font:600 14px/1.5 system-ui;color:#134f43;background:#f0f4ef}

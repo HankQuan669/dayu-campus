@@ -1,13 +1,19 @@
 import * as T from 'three'
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js'
+import {checkModel} from './model-check.js'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {campuses,ground,inside,PI,mix,terraceBanks,terraceKnots} from './data.js'
 import {use,face,box,W} from './world.js'
 import {groundBase} from './landscape.js'
-import {yardBanks,yardKnots,outsideParking} from './fitnessPlan.js'
+import {yardBanks,yardKnots,splitRoadBanks} from './fitnessPlan.js'
 import {oldSite} from './old.js'
 import {newSite} from './new.js'
+import {drainCovers} from './coverScene.js'
 import {surface} from './render.js'
+import {observatory} from './art/observatory.js'
+import {printCases} from './postcards/rack.js'
+import {stations} from './stationSites.js'
+import {atmosphere} from './atmosphere.js'
 const boundaries={
  old:[[-182,-264],[-141,-300],[-102,-309],[-62,-302],[-5,-222],[37,-155],[64,-118],[117,-91],[174,-77],[217,-56],[220,57],[124,66],[37,94],[-29,107],[-119,103],[-160,76],[-174,32],[-174,-115],[-149,-174],[-176,-222]],
  new:[[-283,61],[-283,-150],[-263,-192],[-254,-268],[-235,-331],[-202,-392],[-192,-536],[-178,-578],[-74,-587],[-32,-577],[179,-203],[189,-121],[186,61]]
@@ -43,7 +49,7 @@ function plinth(id){
   for(let j=1;j<zs.length;j++){
    let p=clip(clip(row,1,zs[j-1],true),1,zs[j],false)
    if(p.length<3)continue
-   for(const poly of id==='new'?outsideParking(p):[p])face(poly.map(point),col,'grass')
+   for(const poly of id==='new'?splitRoadBanks(p):[p])face(poly.map(point),col,'grass')
    for(let k=0;k<p.length;k++){
     let a=p[k],b=p[(k+1)%p.length],h=Math.hypot(a[0]-b[0],a[1]-b[1])
     if(h<.0001)continue
@@ -92,6 +98,7 @@ function site(id){
  return w
 }
 const matNames={labStone:'实验楼灰白条砖',ringTile:'红白压花地砖',strips:'走廊木格吊顶',marble:'校训石纹',tar:'防水面层',worn:'旧篮球场涂层',backboard:'透明玻璃板',blade:'扇叶',veil:'透光外窗',clearPane:'楼梯间透明玻璃',pebble:'卵石地',board:'黑板',grass:'草地',brick:'砖墙',glass:'玻璃',lampglass:'窗玻璃',asphalt:'沥青',flat:'基础饰面',ground:'背景构件',wood:'木作',cream:'浅色瓷砖',trim:'边框',line:'场地线',stone:'石材',paint:'涂层',slate:'屋瓦',metal:'金属',brass:'黄铜',leaves:'枝叶',canopy:'树冠',hedge:'灌木',bark:'树干',block:'砌石',sport:'运动面层',paving:'铺砖',floor:'室内地砖',light:'照明',water:'水面',silk:'灯笼',flag:'旗帜',crest:'校徽',sign:'校名和楼牌'}
+matNames.books='教材、练习册与周练试卷'
 function getStandard(material,key,cache){
  let map=material.map,name=key+(['sign','flag','crest'].includes(key)?map.uuid:'')
  if(cache.has(name))return cache.get(name)
@@ -208,6 +215,13 @@ async function pack(id){
    }
  }
  scene.userData={title:scene.name,description:'按校园总图和公开照片重建的近似模型。尺寸与室内为示意。坐标单位约为米。'}
+ drainCovers(scene,id)
+ await printCases(scene,id)
+ const station=observatory(id),{x,y,z,yaw}=stations[id]
+ station.root.position.set(x,y,z)
+ station.root.rotation.y=yaw
+ station.update({...atmosphere(744,80,w.data.angle,80,'sunny'),season:0},0,true)
+ scene.add(station.root)
  let buf=await new GLTFExporter().parseAsync(scene,{binary:true,onlyVisible:true,trs:true,maxTextureSize:2048})
  let url=URL.createObjectURL(new Blob([buf],{type:'model/gltf-binary'}))
  let a=document.createElement('a');a.href=url;a.download=id+'.glb';a.click()
@@ -215,7 +229,16 @@ async function pack(id){
 }
 window.pack=pack
 window.imported=async function(id){
- let glb=await document.querySelector('input').files[0].arrayBuffer(),asset=await new GLTFLoader().parseAsync(glb,'')
+ const file=document.querySelector('input').files[0]
+ if(!file?.size||file.size>256*1024**2)throw Error('请使用 256 MB 内的校园模型。')
+ const glb=await file.arrayBuffer()
+ checkModel(glb)
+ const manager=new T.LoadingManager()
+ manager.setURLModifier(url=>{
+  if(!url.startsWith('blob:'))throw Error('只读取模型内的材质。')
+  return url
+ })
+ const asset=await new GLTFLoader(manager).parseAsync(glb,'')
  let scene=new T.Scene(),renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true})
  scene.add(asset.scene)
  renderer.setSize(innerWidth,innerHeight)

@@ -42,7 +42,16 @@ async function check(browser,route,width,height){
    window.saved=async()=>{const d=await db;return new Promise(ok=>{const q=d.transaction('saved').objectStore('saved').get('student');q.onsuccess=()=>ok(q.result)})}
   },route)
   const tap=async sel=>phone?p.tap(sel):p.click(sel)
-  const ready=async()=>{await p.locator('#loading[hidden]').waitFor({state:'attached'});await p.locator('#idBtn').waitFor()}
+  const ready=async()=>{
+   await p.locator('#loading[hidden]').waitFor({state:'attached'})
+   await p.locator('#idBtn:not([hidden])').waitFor({state:'attached'})
+   if(await p.locator('body[data-pk=quick]').count()){
+    await tap('#pkPhone');await tap('#pkApps [data-run=help]')
+    await p.selectOption('#pkScreen [data-link=pocketScheme]','classic')
+    await tap('#pkScreen .pxClose:visible')
+   }
+   await p.locator('#idBtn').waitFor()
+  }
   const q=()=>p.evaluate(()=>saved())
   const open=async(held=false)=>{
    await tap(held?'#holdingHelp':'#help')

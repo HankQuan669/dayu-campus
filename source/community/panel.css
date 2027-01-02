@@ -32,3 +32,7 @@ dialog{border:1px solid var(--line);border-radius:12px;max-width:min(94%,36rem);
 dialog::backdrop{background:#10272170}dialog p{margin:.75rem 0 1rem}dialog .actions{justify-content:flex-end}
 [hidden]{display:none!important}
 @media(max-width:740px){header{padding:1rem 0}.mast p,.seal{display:none}nav{gap:.2rem}nav button{padding:.35rem .7rem}#desk{display:block}aside{max-height:235px;padding:1rem}article{min-height:305px;border-left:0;border-top:1px solid var(--line)}#ops button{flex:auto}.receipt{font-size:.86rem}}
+
+#foldTools{padding:13px 0;margin-top:20px;border-top:1px dashed #baa98c}
+#foldTools p,#markCount{font-size:13px;color:#605b51;line-height:1.6;margin:8px 0 0}
+#paper mark{background:#ced1d1;color:inherit;border-radius:3px;box-decoration-break:clone}

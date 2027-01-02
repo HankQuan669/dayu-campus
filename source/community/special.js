@@ -1,5 +1,9 @@
+import {readTools} from './reader-art.js'
+import {layLeaf} from '../people/leaf.js'
+import mark from '../people/chatgpt.svg'
 import {readGrid,dateline} from './manuscript.js'
 import edition from './special.json'
+import covers from './home-covers.json'
 import {memoirLink} from './memoir.js'
 
 // 特别来信随网页排版。只有编入本期的正文会出现在这里，不根据普通来信的署名认领作者。
@@ -24,12 +28,13 @@ function photoList(guide){
  return list
 }
 
+const field='https://dayucampus.github.io/dayu-campus/field/'
 const files=[
- ['north-a4','A4 正北标尺','1 页 · 原大打印','northSheet'],
- ['photo-guide','双校区补拍清单','1 页 · 10 组地点','shotSheet'],
- ['priority-16','补拍站位图','2 页 · 每校先拍 8 站','mapSheet']
+ ['home-old.pdf','《回家》老校区','48 页 · 132 个点位','oldBook'],
+ ['home-new.pdf','《回家》新校区','44 页 · 124 个点位','newBook'],
+ ['scale-a4.pdf','A4 实物标尺','单面 · 100% 原大打印','scaleSheet'],
+ ['checklist.xlsx','双校区采集登记表','256 个点位 · 可导入在线文档','fieldSheet']
 ]
-const chatIcon='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 17a9 9 0 1 1 4 3L3 21z"/><path d="M12 6.5q.55 4.8 5.5 5.5-4.9.65-5.5 5.5Q11.35 12.6 6.5 12 11.4 11.4 12 6.5Z"/></svg>'
 const arrow='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>'
 function saveFile(blob,filename){
  const a=el('a')
@@ -46,19 +51,27 @@ function attachments(){
  section.tabIndex=-1
  const message=el('div','fileMessage')
  message.setAttribute('role','status')
+ const points=el('a','pointGuide','手机查点 · 选校区、找位置、看取景图 ↗')
+ points.href=field;points.target='_blank';points.rel='noopener noreferrer'
+ section.append(points)
  for(const [file,title,tip,cl] of files){
   const row=el('div','fileTile')
-  const href='https://dayucampus.github.io/dayu-campus/print/'+file+'.pdf'
+  const href=field+file,excel=file.endsWith('.xlsx')
   const link=el('a',cl+' filePreview'),save=el('a','fileSave')
   link.href=save.href=href
-  link.dataset.pdf=save.dataset.pdf=file
+  link.dataset.file=save.dataset.file=file
   link.target=save.target='_blank'
   link.rel=save.rel='noopener noreferrer'
   link.title='打开'+title
   const info=el('span')
   info.append(el('b','',title),el('small','',tip))
-  link.append(el('i','','PDF'),info)
-  save.download=title+'.pdf'
+  if(covers[file]){
+   const thumb=el('img','bookCover')
+   thumb.src=covers[file];thumb.alt=''
+   link.append(thumb)
+  }else link.append(el('i','',excel?'XLSX':'PDF'))
+  link.append(info)
+  save.download=title+(excel?'.xlsx':'.pdf')
   save.title='下载'+title
   save.setAttribute('aria-label',save.title)
   save.innerHTML=arrow
@@ -66,13 +79,18 @@ function attachments(){
    if(save.protocol==='blob:'||window.origin===save.origin||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
    // 漫游可在离线文件或隔离的游戏页面中运行，此时跨域链接不会自动下载。
    e.preventDefault()
-   message.textContent='正在取附件…'
+   if(save.hasAttribute('aria-busy'))return
+   save.setAttribute('aria-busy','true')
+   message.textContent='正在取回「'+title+'」…'
    try{
     const r=await fetch(href,{credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'})
-    if(!r.ok||!r.headers.get('Content-Type')?.includes('application/pdf'))throw Error()
-    saveFile(await r.blob(),save.download)
+    if(!r.ok)throw Error()
+    const data=await r.blob()
+    if((await data.slice(0,4).text())!==(excel?'PK\u0003\u0004':'%PDF'))throw Error()
+    saveFile(data,save.download)
     message.textContent=''
-   }catch{message.textContent='未能下载。联网后点文件名打开 PDF，再从预览中保存。'}
+   }catch{message.textContent='未能下载。联网后点文件名打开，再从预览中保存。'}
+   finally{save.removeAttribute('aria-busy')}
   }
   row.append(link,save)
   section.append(row)
@@ -115,19 +133,23 @@ function layoutLetter(paper,id,note,back,header,postscript){
   leaf.append(top,body)
   paper.append(header,leaf)
   readGrid(body,paragraphs,true,title,note,postscript)
+  paper.append(readTools(note,body,'',true))
   return
  }
  paper.className='campusNote chatLetter'
  const chat=el('div','chatStream'),intro=el('div','chatBrand'),files=attachments()
- intro.innerHTML=chatIcon
- intro.append(el('b','','ChatGPT'),el('span','','只读'))
+ const brand=el('img')
+ brand.alt='ChatGPT'
+ brand.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(mark)
+ intro.append(brand,el('span','','只读'))
  const jump=el('button','getFiles','附件 ↓')
  jump.type='button'
  jump.onclick=()=>{
   files.focus({preventScroll:true})
   files.scrollIntoView({block:'center'})
  }
- header.append(intro,jump,back)
+ header.append(intro,jump)
+ if(back)header.append(back)
  const body=el('div','answerBody')
  body.append(el('h2','',title))
  for(const text of paragraphs){
@@ -144,9 +166,18 @@ function layoutLetter(paper,id,note,back,header,postscript){
  }
  body.append(author)
  const plain=[title,...paragraphs,name+'\n'+role].join('\n\n')
- chat.append(el('div','chatQuestion','你是谁？'),body,chatTools(plain,title),files)
+ const question=el('div','chatQuestion','你是谁？')
+ chat.append(question,body,chatTools(plain,title),readTools(note,body,'',{brand,files,question}),files)
  paper.append(header,chat)
  dateline(paper,note)
+}
+
+// 随机池里只有短笺。两封特别来信仅由下面的信箱阅读器打开。
+export function showOriginal(row){
+ const frame=el('div','drawnOriginal'),leaf=el('article','dayuLeaf')
+ layLeaf(leaf,row,mark)
+ frame.append(leaf,readTools(row,leaf))
+ return frame
 }
 
 export function specialLetters(host,{desk=false,letters=edition,onClose}={}){
@@ -157,10 +188,16 @@ export function specialLetters(host,{desk=false,letters=edition,onClose}={}){
  host.hidden=paper.hidden=true
  paper.tabIndex=-1
  host.replaceChildren(paper)
- const match=hash=>ids.find(k=>hash==='#'+nameOf(k))
+ let fromPostscript=false
+ const match=hash=>{
+  const id=ids.find(k=>hash==='#'+nameOf(k))
+  const direct=id==='chatgpt'&&!fromPostscript
+  fromPostscript=false
+  return direct?(ids.includes('author')?'author':undefined):id
+ }
  let current,preview
  const normalize=value=>value.normalize('NFKC').toLowerCase().trim()
- // 只有作者信置顶，附信只从卷末进入。两封都不属于随机抽取的来信集合。
+ // 列表只置顶作者信。旧版附信书签也先打开作者信，读者可从信末那一行进入附信。
  function pinned(query=''){
   const r=letters.author
   if(!ids.includes('author')||!normalize([r.title,r.name,r.role,...r.paragraphs].join(' ')).includes(normalize(query)))return null
@@ -182,7 +219,10 @@ export function specialLetters(host,{desk=false,letters=edition,onClose}={}){
   a.href=base+'#'+nameOf(id)
   a.onclick=e=>{
    if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
-   if(!desk&&location.hash!==a.hash)return
+   if(!desk&&location.hash!==a.hash){
+    fromPostscript=id==='chatgpt'&&current==='author'
+    return
+   }
    e.preventDefault()
    if(current===id){if(desk)close();else location.hash='board'}
    else show(id,true)

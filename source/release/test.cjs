@@ -8,7 +8,7 @@ const config={owner:'TestSchool',repo:'walk-test',branch:'main',key:publicKey.ex
 const page=(msg,js='')=>Buffer.from('<!doctype html><html><head><meta charset="utf-8"></head><body><p id="v">'+msg+'</p><a id="go" href="scene.html#old/east">校园</a><script>'+js+'</script></body></html>')
 function testpack(n,real=false){
  const f=k=>fs.readFileSync(path.join(__dirname,'../../outputs',outputNames[k]))
- let files={scene:real?f('scene'):page('scene'+n),atlas:page('atlas'+n),role:real?f('role'):page('role'+n),guide:page('guide'+n)}
+ let files={scene:real?f('scene'):page('scene'+n,"addEventListener('message',e=>{if(e.data?.type==='dy:prepare-update')e.ports[0].postMessage({entry:true})})"),atlas:page('atlas'+n),role:real?f('role'):page('role'+n),guide:page('guide'+n)}
  return createPackage({config,privateKey,version:'3.0.'+n,revision:n,notes:'更新 '+n,files})
 }
 const site='https://testschool.github.io/walk-test/'
@@ -48,7 +48,7 @@ function watch(p){
 async function main(){
  fs.mkdirSync(folder,{recursive:true})
  const name=path.join(folder,'index.html'),uri=pathToFileURL(name).href
- stage(v1,folder)
+ stage(v1,folder,null,privateKey)
  const b=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome',headless:true})
  try{
   let state={pack:v2,failRaw:true}
@@ -57,23 +57,24 @@ async function main(){
   const check=async msg=>{await p.click('#check');await until(p,'#log',msg)}
   const version=async n=>{
    const item=p.frameLocator('#frame-scene').locator('#v')
-   await item.waitFor();assert.equal(await item.textContent(),'scene'+n)
+   await item.filter({hasText:'scene'+n}).waitFor();assert.equal(await item.textContent(),'scene'+n)
   }
   const reopen=async()=>{await p.reload({waitUntil:'domcontentloaded'});await p.waitForSelector('#frame-scene')}
+  await p.addInitScript(()=>{if(window===top)localStorage.setItem('dayu.materials.v1','near')})
   await p.goto(uri,{waitUntil:'domcontentloaded'})
-  await until(p,'#log','已下载');await version(1)
+  await until(p,'#log','已自动更新');await version(2)
   assert(!hits.includes('guide'))
-  assert(await p.locator('#versions.ready').isVisible())
-  await p.click('#versions')
-  await p.screenshot({path:path.join(folder,'update.png')})
-  await p.click('#back')
+  assert.equal(await p.locator('#versions.ready').count(),0)
+  assert(await p.locator('#switch').isHidden())
+  console.log('OK automatic signed upgrade, no refresh or click even in near mode')
   state={offline:true}
   await reopen();await version(2)
   await until(p,'#log','暂时无法')
   await p.click('#versions')
   assert(await p.locator('#previous').isVisible())
   await p.click('#previous');await version(1)
-  await reopen();await version(1)
+  state={pack:v2};await reopen();await version(1)
+  await until(p,'#log','已保留')
   await p.click('#versions');await p.click('#follow');await version(2)
   console.log('OK file start, signed download, offline start, pinned rollback and resume')
   state={pack:v3,tamper:true}
@@ -86,7 +87,18 @@ async function main(){
   await reopen();await version(2)
   console.log('OK invalid signature, mismatched content, missing page, old manifest never applied')
   await p.click('#versions')
-  state={pack:v4};await check('已下载')
+  state={pack:v4};await check('已核验')
+  assert(await p.locator('#changes').isVisible())
+  assert.match(await p.innerText('#nextTitle'),/3\.0\.4/)
+  assert.equal(await p.innerText('#nextNotes'),'更新 4')
+  assert.match(await p.innerText('#nextAction'),/自动启用/)
+  assert(await p.locator('#switch').isVisible())
+  await p.screenshot({path:path.join(folder,'update.png')})
+  await p.click('#back');await p.click('#shrink')
+  const compact=p.locator('#expand.ready')
+  assert(await compact.isVisible())
+  assert.equal(await compact.evaluate(e=>getComputedStyle(e,'::after').backgroundColor),'rgb(222, 70, 57)')
+  await compact.click()
   await p.click('#switch');await version(4)
   await p.click('[data-page=guide]');await p.frameLocator('#frame-guide').locator('#go').click();await version(4)
   state={offline:true};await reopen();await version(4)
@@ -113,6 +125,55 @@ async function main(){
   await a('[name=nickname]').fill('小林试用')
   await a('[name=entry]').fill('2022');await a('[name=group]').fill('6')
   await a('#idNext').tap();await a('#idNext').tap();await a('#putAway').tap()
+  // 新旧壳兼容。漫游里由手机接手，切到资料页仍可通过页签回原教室。
+  await a('#pkPhone').waitFor()
+  await m.locator('body.phoneCampus').waitFor()
+  assert(!await m.locator('#bar').isVisible())
+  const books=async id=>{
+   if(!await a('#pkScreen[open]').count())await a('#pkPhone').tap()
+   if(!await a('#pkScreen[data-app=shelf]').count())await a('#pkShelf').tap()
+   await a('#pkScreen [data-run=page-'+id+']').tap()
+  }
+  await a('#pkPhone').tap()
+  await a('#pkApps [data-run=help]').tap()
+  await a('#pkScreen .pxPersonal [data-run=page-version]').tap()
+  for(const [id,page] of [['historyLink','updates'],['creditsLink','credits']]){
+   await m.locator('#settings[open]').waitFor()
+   await m.tap('#'+id)
+   await a('#campusBulletin[open] nav [data-nb='+page+'][aria-current=page]').waitFor()
+   await a('#campusBulletin [data-nb=back]').tap()
+   await m.locator('#settings[open]').waitFor()
+   assert.equal(mobile.pages().length,1)
+  }
+  await m.tap('#back')
+  await a('#pkScreen[open][data-app=help] .pxNav [data-run=back]').tap()
+  await books('version')
+  await m.locator('#settings[open]').waitFor();await m.tap('#back')
+  await a('#pkScreen[open][data-app=shelf]').waitFor()
+  await books('guide')
+  await m.locator('#standby #return').waitFor()
+  assert.match(await m.locator('#message').innerText(),/联网重试/)
+  await m.tap('#return');await a('#pkScreen[open][data-app=shelf]').waitFor()
+  // 只让影像册从模拟站点取得测试资源，其他请求不出浏览器。
+  let offered=real
+  await fake(mobile,()=>({pack:offered}))
+  await mobile.setOffline(false)
+  for(const k of ['atlas','guide','role']){
+   await books(k)
+   await m.locator('#frame-'+k).waitFor()
+   assert(await m.locator('#bar').isVisible())
+   await m.tap('[data-page=scene]');await a('#pkScreen[open][data-app=shelf]').waitFor()
+   assert(!await m.locator('#bar').isVisible())
+  }
+  await mobile.setOffline(true)
+  await a('#pkScreen .pxNav [data-run=back]').tap();await a('#pkApps [data-run=help]').tap()
+  assert.equal(await a('#pocketMotion').inputValue(),'on')
+  await a('#pkScreen [data-link=graphicsQuality]').selectOption('medium')
+  await a('#pkScreen [data-link=sceneMotion]').selectOption('light')
+  await a('#pkScreen [data-link=pocketMotion]').selectOption('auto')
+  await a('#pkScreen [data-link=pocketScheme]').selectOption('classic')
+  await a('#pkScreen .pxClose:visible').tap()
+  await m.locator('#bar').waitFor()
   await a('#friendsBtn').tap();await a('#openRole').tap()
   await m.frameLocator('#frame-role').locator('#readBtn').waitFor()
   await m.tap('[data-page=scene]');await a('#clubClose').tap()
@@ -131,10 +192,61 @@ async function main(){
   assert(!fs.readFileSync(dest,'utf8').includes('小林试用'))
   await m.reload({waitUntil:'domcontentloaded'});await a('#continueMail').tap();await a('#idBtn').waitFor()
   assert(await a('#issue').isHidden())
-  await a('#help').tap();assert.equal(await a('#speedRead').textContent(),'130%');assert.equal(await a('#moveRead').textContent(),'1.7×')
+  await a('#help').tap()
+  assert.equal(await a('#graphicsQuality').inputValue(),'medium','启动器保留手选画质')
+  assert.equal(await a('#sceneMotion').inputValue(),'light','启动器保留场景动效')
+  assert.equal(await a('#pocketMotion').inputValue(),'auto','启动器保留主动选择的跟随系统')
+  assert.equal(await a('#speedRead').textContent(),'130%');assert.equal(await a('#moveRead').textContent(),'1.7×')
   await a('#closeHelp').tap()
   assert.deepEqual(err,[])
   console.log('OK mobile WebGL, nested origin, first profile, controls, role switch, reload and private export')
+  // 新版本在已进校、正在操作时才到。换版保留同一校牌、机位和手动光线，不再要求签收。
+  const point=()=>m.evaluate(()=>JSON.parse(localStorage.getItem('dayu.return.v1')))
+  await m.waitForFunction(()=>localStorage.getItem('dayu.return.v1'))
+  const before=await point()
+  await a('#time').tap()
+  await a('#clockRange').evaluate(range=>{
+   range.value='1061';range.dispatchEvent(new Event('input'));range.dispatchEvent(new Event('change'))
+  })
+  offered=createPackage({config,privateKey,version:'3.0.6',revision:6,notes:'继续漫游',files:{...real.files,
+   scene:Buffer.from(real.files.scene.toString().replace('<head>','<head><meta name="update-demo" content="6">'))}})
+  await mobile.setOffline(false)
+  await until(m,'#log','新版已核验')
+  await m.waitForTimeout(4100)
+  assert(await a('#clockPanel').isVisible())
+  assert.match(await m.innerText('#release'),/3\.0\.5/)
+  await a('#clockClose').tap()
+  // 若取图途中自动换掉场景，接收窗口可能拿不到照片。关闭保存窗口后应自行完成更新。
+  await a('body').evaluate(()=>{
+   const {port1,port2}=new MessageChannel()
+   port1.onmessage=({data})=>{
+    if(data==='ready')document.createElement('canvas').toBlob(blob=>port1.postMessage({blob,name:'校园留影.png'}))
+    else port1.close()
+   }
+   parent.postMessage({type:'dy:save-media'},'*',[port2])
+  })
+  await m.locator('#dayuSave img[src]').waitFor()
+  await m.waitForTimeout(5400)
+  assert.match(await m.innerText('#release'),/3\.0\.5/)
+  await m.locator('#dayuSave #saveClose').tap()
+  await until(m,'#log','已自动更新至 v3.0.6')
+  await a('meta[name=dayu-handoff]').waitFor({state:'attached'})
+  assert.equal(await a('meta[name=update-demo]').getAttribute('content'),'6')
+  await a('#idBtn').waitFor()
+  assert(await a('#issue').isHidden())
+  await a('#loading').waitFor({state:'hidden'})
+  assert.match(await a('#time').getAttribute('data-clock'),/17:41/)
+  await a('#time').tap()
+  assert.equal(await a('#clockRange').inputValue(),'1061')
+  await a('#clockClose').tap()
+  const resumed=await a('meta[name=dayu-return]').evaluate(n=>JSON.parse(decodeURIComponent(n.content)))
+  assert.equal(resumed.card,before.card)
+  assert.equal(resumed.site,before.site)
+  assert.equal(resumed.mode,before.mode)
+  for(const k of ['x','z','yaw','pitch'])assert(Math.abs(resumed[k]-before[k])<.01,k)
+  assert(!m.url().includes('小林试用'))
+  assert.deepEqual(err,[])
+  console.log('OK delayed upgrade on mobile, no interruption during photo save, restored pose and time without signing in again')
   await mobile.close()
   const desk=await b.newContext({offline:true,viewport:{width:1330,height:812}})
   await require('../people/fixture.cjs')(desk)

@@ -1,9 +1,12 @@
 :host{color:#164b42;font:14px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
 [hidden],.fold #message,.fold #later{display:none!important}
 .start{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;color:#194c42;text-align:center;z-index:3;background:radial-gradient(ellipse at 85% 10%,#b3b49773,transparent 44%),radial-gradient(ellipse at 5% 85%,#a7ae916e,transparent 44%),#f1ebdc}
-.start span{font:600 clamp(23px,4vw,34px) STSong,SimSun,serif;letter-spacing:.18em}
+.start span:first-child{font:600 clamp(23px,4vw,34px) STSong,SimSun,serif;letter-spacing:.18em}
 .start i{width:128px;height:2px;margin:26px auto 12px;overflow:hidden;background:#1d685128}
 .start i:after{display:block;width:45%;height:100%;content:"";background:#237968;animation:wait 1.25s ease-in-out infinite alternate}
+.start .count{height:18px;color:#467164;font-variant-numeric:tabular-nums;font-size:12px}
+.start.counted i:after{animation:none;width:var(--received);transition:width .15s ease-out}
+@media(prefers-reduced-motion:reduce){.start i:after,.start.counted i:after{animation:none;transition:none}}
 @keyframes wait{to{transform:translateX(125%)}}
 aside{box-sizing:border-box;position:fixed;z-index:2147483647;bottom:max(22px,calc(14px + env(safe-area-inset-bottom)));left:50%;transform:translateX(-50%);width:min(380px,calc(100vw - 32px));padding:17px 19px;border:1px solid #15574d25;border-radius:17px;background:#fffef8;box-shadow:0 9px 40px #233c3433,0 2px 6px #233c341a;animation:reveal .22s ease-out}
 aside.done{top:calc(132px + env(safe-area-inset-top));bottom:auto;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 16px);padding:5px 5px 5px 15px;border-radius:28px}
@@ -27,4 +30,16 @@ button:focus-visible{outline:3px solid #efa943;outline-offset:2px}
 .fold #choose{border-radius:30px;min-height:36px;font-size:12px;background:#174f44ed;box-shadow:0 3px 10px #193b3729}
 @keyframes reveal{from{opacity:0;transform:translate(-50%,6px)}}
 @media(max-height:490px) and (orientation:landscape){aside{bottom:10px;padding:10px 14px;width:min(520px,80vw)}aside.done{top:calc(60px + env(safe-area-inset-top));bottom:auto}.buttons{margin-top:7px}button{min-height:36px}small{margin-top:1px}}
+@media(max-height:705px){
+ aside:not(.done):not(.fold){padding:8px 10px;bottom:max(8px,env(safe-area-inset-bottom))}
+ aside:not(.done) strong{font-size:15px}
+ aside:not(.done) small{font-size:12px;margin:1px 0 0}
+ aside:not(.done) .buttons{margin-top:4px}
+ aside:not(.done) .buttons button{min-height:37px;padding:6px 11px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ aside:not(.done):not(.fold){display:flex;justify-content:space-between;align-items:center;width:min(675px,96vw);gap:6px}
+ aside:not(.done) .buttons{margin:0;flex-shrink:0}
+ aside:not(.done) #copy{font-size:11px}
+}
 @media(prefers-reduced-motion:reduce){aside,.start i:after{animation:none}}

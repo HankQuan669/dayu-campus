@@ -1,0 +1,81 @@
+/* 玻璃面为 z=0，背盖在 -depth。铰链的轴心稍高于玻璃，合拢后给两片屏幕留缝。 */
+#pkScreen{--depth:calc(22*var(--u));--joint:calc(11*var(--u));--lip:max(3px,calc(7*var(--u)))}
+#pkScreen[data-shape=phone]{--depth:calc(34*var(--u))}
+#pkScreen .pkLeaf{transform-origin:right center calc(2*var(--u))}
+#pkScreen .pkLeaf .pkBack{transform:translateZ(calc(-1*var(--depth))) rotateY(180deg);border-radius:var(--joint) var(--rad) var(--rad) var(--joint);pointer-events:none}
+#pkScreen[data-phase] .pkLeaf .pkBack{overflow:visible}
+#pkScreen .pkLens{position:relative;border:1px solid #061412;box-shadow:0 1px 0 #5e736d,0 3px 0 #354a47,0 5px 0 #1b2827,0 8px 9px #11272277,inset 0 0 0 3px #1b2426}
+#pkScreen .pkLens i{box-shadow:0 0 0 1px #10191b,0 0 0 2px #829392,0 1px 3px 4px #000}
+#pkScreen .pcCase,#pkScreen .pcCase *{margin:0;padding:0;box-sizing:border-box;display:block;position:absolute;pointer-events:none;border:0}
+#pkScreen .pcCase{inset:0;--l:var(--rad);--rgt:var(--rad);--tone:#96a6a4;transform-style:preserve-3d}
+#pkScreen .pcleft{--rgt:var(--joint)}
+#pkScreen .pcright{--l:var(--joint)}
+#pkScreen .pcCorner{transform-style:preserve-3d}
+#pkScreen .pcRear{
+ inset:0;border-radius:var(--rgt) var(--l) var(--l) var(--rgt);
+ transform:translateZ(calc(-1*var(--depth))) rotateY(180deg);
+ background:linear-gradient(125deg,#5e746c,#b1c4bf,#7e908f);box-shadow:inset 0 0 0 2px #364243
+}
+#pkScreen .pcRail{
+ width:var(--depth);height:100%;transform-origin:0 0;
+ --edge:linear-gradient(to right,#101a21 0 5%,#47565a 7%,#e4efec 12%,#bbc7c6 16%,var(--tone) 25% 66%,#6c807e 82%,#d5e2e0 88%,#5d6c6a 95%,#233335 100%);
+ background:var(--edge)
+}
+#pkScreen .pcTop,#pkScreen .pcBottom{
+ left:calc(var(--l) - .35px);right:calc(var(--rgt) - .35px);width:auto;height:var(--depth);
+ background:linear-gradient(#182320 0 6%,#afc5c4 7%,#d3e5e2 12%,var(--tone) 19%,#667677 65%,#8fa0a0 80%,#bdceca 88%,#455354 91%,#263032 100%)
+}
+#pkScreen .pcTop{top:0;transform:translateZ(calc(-1*var(--depth))) rotateX(90deg);--tone:#bdc6c5}
+#pkScreen .pcBottom{top:100%;transform:rotateX(-90deg);--tone:#7a888a}
+#pkScreen .pcLeft,#pkScreen .pcRight{height:auto}
+#pkScreen .pcLeft{left:0;top:calc(var(--l) - .35px);bottom:calc(var(--l) - .35px);transform:translateZ(calc(-1*var(--depth))) rotateY(-90deg);--tone:#778582}
+#pkScreen .pcRight{left:100%;top:calc(var(--rgt) - .35px);bottom:calc(var(--rgt) - .35px);transform:rotateY(90deg);--tone:#b8c5c4}
+#pkScreen .pcArc{
+ height:calc(var(--r)*var(--arc) + .68px);transform-origin:0 50%;
+ transform:translateY(-50%) rotateZ(var(--ang)) translateX(var(--r)) rotateY(90deg)
+}
+#pkScreen .pcLeft:before,#pkScreen .pcRight:before{
+ content:"";position:absolute;inset:0;background:linear-gradient(#fff4,transparent 37%,#101b221f 78%,#fff2),linear-gradient(transparent 7%,#253032b5 7% 7.7%,transparent 7.7% 92%,#24292aa8 92% 92.7%,transparent 92.7%)
+}
+#pkScreen .pcRail :is(.pcLock,.pcRocker){
+ width:52%;left:24%;border-radius:35px;box-shadow:0 0 0 1px #233638,2px 1px 0 1px #374a4d;
+ background:linear-gradient(90deg,#819695,#e2efea 26%,#718789);height:15%;top:17%
+}
+#pkScreen .pcRail .pcLock{height:9%;top:36%;background:linear-gradient(90deg,#2c383c,#48595f,#172125)}
+#pkScreen .pcRail .pcPort{
+ left:43%;top:25%;height:50%;width:14%;border-radius:100px;background:#162524;border:2px solid #354545;
+ box-shadow:0 1px 1px #e4eded,inset 0 1px 2px #000
+}
+#pkScreen .pcPort:after{content:"";position:absolute;left:11%;right:11%;height:26%;top:37%;background:#889798;border-radius:12px}
+#pkScreen .pcRail .pcSound{
+ left:70%;width:20%;top:35%;height:30%;background:radial-gradient(circle,#07171c 0 39%,transparent 45%) left center / 16.6666% 100% repeat-x
+}
+#pkScreen .pcRail .pcMic{background:#273937;width:calc(4*var(--u));height:calc(4*var(--u));top:39%;left:65%;border-radius:50%}
+#pkScreen .pcRail .pcCoupling{inset:3% 0;border-radius:3px;background:linear-gradient(90deg,#414e4f,#d8e5e1,#6a7a7b 75%,#1c282b);box-shadow:inset 0 3px 0 #243334,inset 0 -3px 0 #213336}
+#pkScreen .pcJoint{
+ top:1.5%;bottom:1.5%;width:calc(var(--joint)*1.28);border-radius:calc(var(--joint)*.65);
+ background:linear-gradient(90deg,#374447,#a3b7b4,#f4faf6 55%,#849997 67%,#263137);transform:translateZ(calc(-.5*var(--depth)));
+ box-shadow:inset 0 4px #262e32,inset 0 -4px #262e32
+}
+#pkScreen .pcleft .pcJoint{right:calc(-.66*var(--joint))}
+#pkScreen .pcright .pcJoint{left:calc(-.66*var(--joint))}
+#pkScreen .pcCase,#pkScreen[data-phase] .pkRight:before,#pkScreen[data-phase] .pkRight:after{display:none}
+#pkScreen[data-phase][data-shape=phone] .pcphone,
+#pkScreen[data-phase]:not([data-shape=phone]) :is(.pcleft,.pcright){display:block}
+#pkScreen[data-shape=phone] :is(.pkLift,.pkHinge){transform-style:preserve-3d}
+#pkScreen .pkHinge:before{
+ display:block;inset:0;transform:translate3d(0,var(--lip),-.5px);
+ background:linear-gradient(96deg,#526362,#cbd9d9 5%,#6b7d7f 9% 14%,#333e41 14% 14.5%,#a4b3b4 14.5% 40%,#566b6e 48%,#223538 49.5% 50.5%,#6c7e80 52%,#b5c6c5 66%,#879897 85.5%,#343c40 85.5% 86%,#8b9a9b 86%,#536466 93%,#c4d6d0 96%,#3d4d52);
+ box-shadow:0 1px 0 #1a2324,0 25px 58px #00100f69,0 6px 16px #061a194d,inset 0 -1.3px #283534b8
+}
+#pkScreen[data-shape=phone] .pkHinge:before{background:linear-gradient(96deg,#536566,#bcc5c6,#687b7e 15%,#818f92 30%,#b1bfc1 65%,#607574 92%,#c5d4d4 97%,#344546)}
+/* 最后一点转角由静态底沿接手，避免停下时突然长出一截边框。 */
+@keyframes pcRestIn{0%,87%{opacity:0}100%{opacity:1}}
+@keyframes pcRestOut{0%{opacity:1}18%,100%{opacity:0}}
+#pkScreen[data-phase=in] .pkHinge:before{animation:pcRestIn 345ms ease both}
+#pkScreen[data-phase=out] .pkHinge:before{animation:pcRestOut 178ms ease both}
+#pkScreen[data-shape=fold][data-phase=in] .pkHinge:before{animation-duration:605ms}
+#pkScreen[data-shape=fold][data-phase=out] .pkHinge:before{animation-duration:302ms}
+#pkScreen[data-shape=phone]:not([data-phase]) .pkRight:before,#pkScreen[data-shape=phone]:not([data-phase]) .pkRight:after{display:block;top:-47%;height:17%}
+#pkScreen[data-shape=phone]:not([data-phase]) .pkRight:after{top:-24%;height:10%}
+#pkScreen .pkRight:before,#pkScreen .pkRight:after{border-radius:4px;box-shadow:1px 0 2px #0005}

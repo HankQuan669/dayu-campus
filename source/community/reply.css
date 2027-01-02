@@ -45,7 +45,7 @@
 .specialEnd{border-top:1px solid #d5dbcc;padding-top:14px}
 .specialEnd .postscript{text-wrap:balance}
 .specialEnd .returnToBoard{margin-left:auto}
-#letterSheet:has(.campusNote:not([hidden]))>:is(#letterShelf,#letterRead,#letterWrite,#readState,.deskFoot){display:none}
+#letterSheet:has(>#deskLetters:not([hidden]))>:is(#letterShelf,#letterRead,#letterWrite,#readState,.deskFoot){display:none}
 @media(max-width:540px){
  #letterSheet .campusNote p,.campusLetters .campusNote p{font-size:16px}
 }
@@ -58,7 +58,7 @@
 }
 .chatLetter .specialHead{display:flex;align-items:center;gap:9px;margin:0;padding:12px 21px;border-bottom:1px solid var(--chatRule);font-size:13px;color:#4e5051}
 .chatBrand{display:flex;align-items:center;gap:8px;margin-right:auto;color:#171717}
-.chatBrand b{font:600 19px/1.5 "Segoe UI",Arial,sans-serif;letter-spacing:-.04em}
+.chatBrand img{display:block;width:139px;height:auto;margin:-6px -9px -6px -12px}
 .chatBrand>span{font-size:12px;padding:1px 8px;border-radius:33px;background:#f3f3f3;color:#626262}
 .chatLetter .specialHead .returnToBoard,#postOffice .chatLetter .specialHead .returnToBoard{color:#595959;text-decoration:none}
 .chatLetter .chatStream,.chatLetter .specialEnd{margin:auto;max-width:740px;padding:clamp(18px,3vw,31px) clamp(17px,3vw,32px)}
@@ -79,9 +79,17 @@
 .chatLetter .copyState,.fileMessage{font-size:13px;color:#505050;line-height:1.5}
 .chatLetter .attachments{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,207px),1fr));gap:8px;scroll-margin:70px 0 35px;border-radius:9px}
 .chatLetter .attachments:focus-visible{outline:2px solid #8b8b8b;outline-offset:5px}
+.chatLetter .attachments .pointGuide,#postOffice .chatLetter .pointGuide{grid-column:1/-1;justify-self:start;color:#165b55;text-decoration:underline;text-underline-offset:4px;line-height:1.7;padding:5px 0}
+.filePreview .bookCover{width:40px;height:auto;flex:none;box-shadow:1px 2px 5px #31271321;border-radius:1px 4px 4px 1px}
+.filePreview.fieldSheet i{background:#1f7953;font-size:10px}
 .fileTile{display:flex;gap:3px;align-items:center;border:1px solid #dfdfdf;border-radius:14px;padding:5px 6px 5px 9px;background:white}
 .chatLetter .fileTile a,#postOffice .chatLetter .fileTile a{display:flex;align-items:center;gap:9px;text-decoration:none;color:#222}
 .fileTile a.filePreview,#postOffice .fileTile a.filePreview{flex:auto;padding:8px 0}
+.drawnOriginal{grid-column:1/-1;min-width:0}
+.drawnOriginal .dayuLeaf{width:min(100%,510px);margin:18px auto 12px;padding:3.2em 1.6em 2.5em;min-height:13em;line-height:1.6}
+:is(#notes,#letterSheet) .drawnOriginal .leafWords{color:#222;font-family:"STZhongsong","华文中宋","Songti SC","Noto Serif CJK SC",SimSun,serif;text-indent:0;text-align:center;margin:0;text-wrap:balance;line-height:1.75}
+.drawnOriginal>.readArt{justify-content:center}
+.drawnOriginal>.outline{display:block;margin:15px auto}
 .fileTile:hover{background:#f8f8f8;border-color:#bbb}
 .fileTile b{display:block;font-size:14px;line-height:1.5;font-weight:600}
 .fileTile small{display:block;margin-top:2px;font-size:12px;line-height:1.5;color:#606060}
@@ -94,7 +102,7 @@
 .chatLetter .modelLabel{position:sticky;bottom:0;z-index:1;text-align:right;padding:7px 21px;color:#626262;font:500 12px/1.6 "Segoe UI",Arial,sans-serif;border-top:1px solid #f1f1f1;background:#fffffff5;border-radius:0 0 16px 16px;letter-spacing:.01em}
 @media(max-width:560px){
  .chatLetter .specialHead{gap:6px;padding:9px 12px;font-size:12px}
- .chatBrand{gap:6px}.chatBrand b{font-size:17px}.chatBrand svg{width:21px}
+ .chatBrand{gap:6px}.chatBrand img{width:120px}
  .chatBrand>span{padding-inline:6px}
  .chatLetter .chatQuestion{font-size:15px;margin-bottom:20px}
  .chatLetter .getFiles,#postOffice .chatLetter .getFiles{font-size:12px;padding-inline:8px}

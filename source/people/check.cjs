@@ -26,7 +26,11 @@ async function check(){
   await click('#styleSet button:nth-child(2)')
   await $('#idGlasses').selectOption('2')
   await $('#slim').fill('70')
-  await click('#kitSet button:nth-child('+(mobile?1:2)+')')
+  const kit=w===753?1:w===390?0:2
+  const styles=await $('#kitSet button').evaluateAll(bs=>bs.map(b=>[b.getAttribute('aria-label'),b.scrollWidth<=b.clientWidth+1]))
+  assert.deepEqual(styles,[['老款 · 藏青领',true],['中间款 · 藏青袖',true],['最新款 · 薄荷青',true]])
+  await click('#kitSet button:nth-child('+([1,2,0].indexOf(kit)+1)+')')
+  assert.equal(await $('#kitSet button[aria-pressed=true]').getAttribute('aria-label'),['最新款 · 薄荷青','老款 · 藏青领','中间款 · 藏青袖'][kit])
   await shot('figure')
   await click('#idNext');await fit();await $('[name=nickname]').fill('');await click('#idNext')
   assert((await $('#idError').innerText()).includes('昵称'))
@@ -50,23 +54,41 @@ async function check(){
   await $('#holding').waitFor()
   await p.waitForTimeout(1040)
   await shot('gate')
-  const snap=p.waitForEvent('download');await click('#captureID');const q=await snap
+  const snap=p.waitForEvent('download');await click('#captureID')
+  if(mobile)await require('../check-media.cjs')(p)
+  const q=await snap
   assert(q.suggestedFilename().includes('校牌合影'));await q.saveAs(root+'card-photo-'+w+'.png')
   const data=fs.readFileSync(root+'card-photo-'+w+'.png')
   const aspect=await p.evaluate(()=>innerWidth/innerHeight)
-  assert(Math.abs(data.readUInt32BE(16)/data.readUInt32BE(20)-aspect)<.003,'合影宽高比应与转屏后的画面一致')
+  const width=data.readUInt32BE(16),height=data.readUInt32BE(20)
+  const photo=await p.evaluate(()=>new Promise((ok,no)=>{
+   const db=indexedDB.open('dayu.photographs')
+   db.onerror=no
+   db.onsuccess=()=>{
+    const r=db.result.transaction('cards').objectStore('cards').getAll()
+    r.onsuccess=()=>{ok(r.result[0]);db.result.close()}
+    r.onerror=no
+   }
+  }))
+  assert.deepEqual([photo.w,photo.h,photo.code],[width,height,''])
+  // 照片的取景比例保持不变，底部另有校徽、校名和网址。
+  const even=n=>Math.ceil(n*.5)*2
+  assert(Array.from({length:64},(_,i)=>8+i*2).some(pad=>{
+   const x=width-pad*2,y=height-pad-even(x*.084)
+   return pad===even(Math.max(8,Math.min(x,y)*.026))&&Math.abs(x/y-aspect)<.004
+  }),'相框内的合影比例应与转屏后的画面一致')
   await click('#changeHand');await click('#enlargeID');await shot('close')
   if(mobile)await click('#putAway')
   else await press('i')
   assert(await $('#holding').isHidden());await shot('walk')
   if(w===1280||w===390){
    await p.reload();await click('#continueMail')
-   await $('#idBtn').waitFor();assert(!await $('#issue').isVisible())
+   await $('#pkPhone').waitFor();assert(!await $('#issue').isVisible())
    assert(!await $('#holding').isVisible())
    const q0=await p.evaluate(()=>new Promise(ok=>{const db=indexedDB.open('dayu-personal');db.onsuccess=()=>{let r=db.result.transaction('saved').objectStore('saved').get('student');r.onsuccess=()=>ok(r.result)}}))
-   assert.equal(q0.year,'2020');assert.equal(q0.look.kit,mobile?0:1);assert.equal(q0.name,'小满')
+   assert.equal(q0.year,'2020');assert.equal(q0.look.kit,kit);assert.equal(q0.name,'小满')
    assert.equal(!!q0.photo,mobile);assert.equal(q0.kind,mobile?1:0)
-   await click('#idBtn');await $('#holding').waitFor()
+   await click('#pkPhone');await click('#pkApps [data-run=idBtn]');await $('#holding').waitFor()
    await p.waitForTimeout(850);await shot('reloaded')
    await click('#putAway')
    if(!mobile){

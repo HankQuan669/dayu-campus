@@ -50,16 +50,21 @@ async function load(){
   for(;current<parts.length;current++){
    const {items,label}=parts[current]
    const total=items.reduce((n,it)=>n+it.bytes,0)
-   const report=(failed=false)=>album.progress({
+   let frame
+   const report=(failed=false)=>{
+    if(frame){cancelAnimationFrame(frame);frame=null}
+    album.progress({
     label,total,loaded:items.reduce((n,it)=>n+(loaded.has(it.file)?it.bytes:pending.get(it.file)||0),0),
-    retry:load,failed
-   })
+     retry:load,failed
+    })
+   }
+   const pulse=()=>{if(!frame)frame=requestAnimationFrame(()=>report())}
    report()
    let next=0,error
    async function worker(){
     while(!error&&!sources[current]&&next<items.length){
      const item=items[next++]
-     try{await read(item,report);report()}catch(e){error=e}
+     try{await read(item,pulse);report()}catch(e){error=e}
     }
    }
    await Promise.all(Array.from({length:4},worker))

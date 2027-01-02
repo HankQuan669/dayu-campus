@@ -1,10 +1,11 @@
+import {readPoint} from '../returnPoint.js'
 import {access} from './vault.js'
 import {mailFlow} from './mailFlow.js'
 import {prepareAlbum} from './album.js'
 
 // 大文件尚未到齐时，签收单已经可以填写。临时信息只存在于这次打开的封闭影子树中。
 const host=document.getElementById('firstDesk')
-if(host&&host.attachShadow&&!window.dayuLoading?.chosen&&!/^#(guide|atlas|role)$/.test(location.hash)){
+if(host&&host.attachShadow&&!window.dayuLoading?.chosen&&!/^#(guide|atlas|role|(?:old|new)\/meet(?:\/[a-f0-9]{48})?)$/.test(location.hash)){
  const tree=host.attachShadow({mode:'closed'})
  tree.append(host.querySelector('template').content.cloneNode(true))
  const $=id=>tree.getElementById(id)
@@ -36,6 +37,11 @@ if(host&&host.attachShadow&&!window.dayuLoading?.chosen&&!/^#(guide|atlas|role)$
    $('returnName').textContent=card.name+'同学'
    $('returnGroup').textContent=card.year+' 级　·　'+card.grade+' 班'
    $('mailFaceYear').textContent=card.year+'年新生录取通知书'
+   const resume=readPoint(card,location.hash.slice(1))
+   if(resume){
+    album.select(resume.site)
+    $('continueMail').firstChild.textContent='回到上次位置 '
+   }
    $('continueMail').onclick=()=>{
     if(action)return
     $('continueMail').disabled=$('modifyMail').disabled=true

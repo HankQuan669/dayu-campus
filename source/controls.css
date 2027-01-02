@@ -6,6 +6,7 @@
 #aim{position:fixed;pointer-events:none;left:50%;top:50%;height:6px;width:6px;border-radius:50%;background:#fffc;border:1px solid #0006;transform:translate(-50%,-50%);box-shadow:0 0 3px #14433888;z-index:3}
 #device{display:grid;gap:12px;background:#eff4ed;border-radius:14px;padding:16px 17px}
 #device>div:first-child,#device label,#device #speedWrap{display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:13px}
+#device .naturePick input{margin:0;accent-color:var(--green);width:19px;height:19px}
 #device #inputName{font-weight:700}
 #device select{border-radius:8px;font:500 13px var(--ui);background:#fffef9;padding:8px;border:1px solid #c0cec4;color:var(--ink);max-width:55%}
 #device #turnStyle{max-width:68%}
@@ -34,6 +35,32 @@
 #jumpBtn::before{content:"";position:absolute;inset:9px;border-radius:50%;background:#103f37b8;border:1.5px solid #fffc;box-shadow:0 3px 10px #10292238,inset 0 0 0 3px #fff2}
 #jumpBtn svg{position:relative}
 #jumpBtn[aria-pressed=true]::before{background:#116557;transform:scale(.94);box-shadow:inset 0 0 0 3px #fff4}
+/* 右下角留给取景。触屏将开关移到跳跃键上方，避开拇指的移动区域。 */
+#ui #npcToggle{
+ right:var(--right);bottom:calc(var(--bottom) + 13px);min-height:40px;gap:6px;padding:0 10px;
+ font:550 13px/1.4 var(--ui);color:#fbfcfc;border-radius:21px;white-space:nowrap;
+ background:#11222533;box-shadow:inset 0 0 0 1px #ffffff80,0 1px 4px #12222726;
+ text-shadow:0 1px 3px #0b181f,0 0 5px #0e191d80;touch-action:manipulation
+}
+#npcToggle kbd{padding:0 4px;font:550 11px/17px var(--ui);border:1px solid #ffffffbf;border-radius:4px;background:none;box-shadow:none;color:inherit}
+#npcToggle i{position:relative;filter:drop-shadow(0 1px 2px #12222777)}
+#npcToggle svg{width:17px;height:17px}
+#npcToggle[aria-pressed=true] i:after{content:"";position:absolute;transform:rotate(45deg);width:19px;border-top:1.7px solid;border-bottom:1px solid #102026b3}
+#ui #npcToggle:is([aria-pressed=true],:hover,:focus-visible){background:#15272999;box-shadow:inset 0 0 0 1px #fff9}
+body:is(.no3d,.holding,.travelling,.detail,.meetFraming,.photoOnly,.skyOpen,.pkInHand) #ui #npcToggle,
+#ui:has(:is(#paperHUD,#penalty):not([hidden])) #npcToggle{display:none}
+body.onTouch #npcToggle kbd{display:none}
+body.onTouch #ui #npcToggle{bottom:calc(var(--bottom) + 70px);min-height:44px;background-color:#11222566}
+body.onTouch.walking #ui #npcToggle{bottom:calc(var(--stick-bottom) + var(--stick-size) + 6px)}
+@media(max-width:1000px){
+ #npcToggle kbd{display:none}
+}
+@media(max-width:640px){
+ body:not(.onTouch) #ui #npcToggle{bottom:calc(var(--bottom) + 73px)}
+}
+@media(orientation:landscape) and (max-height:540px){
+ body.onTouch #ui #npcToggle{right:calc(var(--right) + 33px);bottom:calc(var(--bottom) + 65px)}
+}
 .mouseLocked #jumpBtn,.detail #jumpBtn{display:none}
 @media(orientation:landscape),(min-width:716px){
  #jumpBtn{right:calc(var(--right) + 14px)}
@@ -100,7 +127,7 @@
  #holding{left:auto;right:var(--right);transform:none}
 }
 @media(max-height:540px) and (orientation:landscape) and (max-width:670px){
- #brand .badge,#full{display:none}
+ #brand .badge{display:none}
  #switcher button{min-width:62px}
  #utilities #help{padding:0 8px}
  .onTouch #ui{--stick-size:84px}
@@ -175,7 +202,7 @@ body.still #atlas::backdrop{background:#e7eee7}
 @media(pointer:coarse){#nightPrompt kbd{display:none}#nightPrompt{padding-right:15px}}
 @media(max-width:715px){#nightPrompt{top:calc(var(--top) + 159px)}#ui:has(#nightPrompt:not([hidden])) #toast{top:calc(var(--top) + 211px)}}
 @media(max-height:540px) and (orientation:landscape){#nightPrompt{top:calc(var(--top) + 96px);font-size:13px;padding:4px 12px}#ui:has(#nightPrompt:not([hidden])) #toast{top:calc(var(--top) + 138px)}}
-body.inStory>:not(#scene,#nightScreen),body.inStory #scene>:not(#view){display:none!important}
+body.inStory>:not(#scene,#nightScreen,#afterClass),body.inStory #scene>:not(#view){display:none!important}
 #nightScreen{position:fixed;inset:0;outline:none;z-index:100;touch-action:manipulation;cursor:none;background:linear-gradient(#060911 0 3.2%,#02071224 3.2%,transparent 18%,transparent 64%,#040a16b8 96.8%,#060911 96.8%);user-select:none}
 #nightScreen:after{content:"";position:absolute;inset:0;pointer-events:none;background:#050810;opacity:var(--night-fade,1)}
 #nightLine{position:absolute;bottom:max(9%,env(safe-area-inset-bottom));left:0;right:0;text-align:center;font:600 clamp(17px,min(2.4vw,4vh),36px)/1.55 "Songti SC","STSong","SimSun","Noto Serif CJK SC",serif;color:#fffdf5;letter-spacing:.072em;text-shadow:0 1px 4px #081328,0 1px 14px #010408,0 0 21px #071126}
@@ -223,8 +250,7 @@ body.holding #wallLayer,body.photoOnly #wallLayer{display:none}
 }
 @media(max-width:365px),(min-width:716px) and (max-width:960px){
  .walking #utilities #perspective{font-size:0;width:34px;padding:0}
- .walking #perspective::after{content:"3P";font-size:13px;font-weight:700}
- .walking #perspective[aria-pressed=true]::after{content:"1P"}
+ .walking #perspective::after{content:"视角";font-size:12px;font-weight:700}
 }
 @media(max-width:425px){
  .walking #brand .badge{display:none}
@@ -342,4 +368,172 @@ body.throwing #ui>:not(#paperHUD),body.throwing #pins,body.throwing #wallLayer,b
  #paperNote{font-size:13px;min-height:var(--h);padding:5px 13px}
  @media(min-width:560px){#paperNote{top:var(--top)}}
  #paperGuide{font-size:13px;bottom:var(--bottom)}
+}
+
+/* 路面的井盖。搜索期间保留开盖后的校园画面，只有目标格显色。 */
+#coverAction{pointer-events:auto;color:white;background:#0b574cf7;border:1px solid #ffffff7a;border-radius:24px;box-shadow:0 3px 14px #13221926;min-height:44px;padding:0 19px;font-size:15px}
+#coverAction kbd{border:1px solid #fff8;border-radius:5px;font:600 13px/1.4 var(--ui);padding:0 5px;margin-right:3px}
+.onTouch #coverAction kbd,#coverAction:not([hidden])~#hint,.searching :is(#ui,#pins,#aim,#chat,#toast),.showFind #mini{display:none!important}
+#coverDialog{--size:min(86vw,68vh,460px);width:var(--size);overflow:visible;padding:0;background:none;color:#f8f8f7;border:none;border-radius:0;box-shadow:none;backdrop-filter:none}
+@supports(height:1dvh){#coverDialog{--size:min(86vw,68dvh,460px)}}
+body.searching #scene #aim{display:none!important}
+#coverDialog::backdrop{background:rgba(27,29,31,.74);backdrop-filter:grayscale(1) blur(5px);-webkit-backdrop-filter:grayscale(1) blur(5px)}
+#coverDialog header{display:flex;gap:12px;align-items:center;padding:0 0 0 17px;margin:0 0 9px;min-height:44px;background:repeating-linear-gradient(-45deg,#f1958d12 0 2px,transparent 2px 6px) 0 0/34% 100% no-repeat,linear-gradient(100deg,#a73e35,#732928 60%,#712f2c);border:1px solid #db776675;border-left:3px solid #d75547;box-shadow:0 5px 30px #1612133d;letter-spacing:.075em;font-size:clamp(14px,2vw,17px)}
+#coverDialog header strong{font-weight:600}
+#coverClose{background:transparent;color:#f1ded8;border:0;margin-left:auto;border-radius:0;font:300 30px/1 Arial;width:48px;height:46px;padding:0}
+#coverClose:hover{background:#ffffff21;color:#fff}
+#coverClose:focus-visible{outline:2px solid white;outline-offset:-5px}
+.searchGlass{display:block;width:1em;height:1em;position:relative;font-size:16px;color:#ffece2}
+.searchGlass::before,.searchGlass::after{content:'';position:absolute}
+.searchGlass::before{left:0;top:0;width:68%;height:68%;border:.105em solid;border-radius:50%;box-sizing:border-box}
+.searchGlass::after{left:55%;top:52%;width:55%;height:13%;border-radius:1px;background:currentColor;transform:rotate(45deg);transform-origin:8% center}
+.searchGrid{width:100%;aspect-ratio:1;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);background:linear-gradient(to right,#b1c3c537 1px,transparent 1px) 0 0/20% 100%,linear-gradient(#b1c3c537 1px,transparent 1px) 0 0/100% 20%,linear-gradient(144deg,#394246df,#242a2dea);border-right:1px solid #b1c3c537;border-bottom:1px solid #b1c3c537;box-shadow:0 10px 28px #0003}
+#coverSlot{appearance:none;width:100%;height:100%;border-radius:0;padding:0;color:inherit;font:inherit;opacity:1;position:relative;min-width:0;min-height:0;isolation:isolate;overflow:hidden;display:grid;grid-template-rows:auto 1fr;justify-items:center;border:1px solid #849698;background:repeating-linear-gradient(-45deg,#334143 0 2px,#202a2d 2px 5px)}
+#coverSlot:disabled{cursor:default;pointer-events:none}
+#coverSlot:enabled{cursor:pointer;touch-action:manipulation}
+#coverSlot:enabled:is(:hover,:focus-visible){outline:2px solid #ffe6be;outline-offset:-3px}
+#coverLens{position:absolute;top:50%;left:50%;font-size:calc(var(--size)*.061);color:#eff8f8;filter:drop-shadow(0 2px 2px #121719)}
+#coverDialog:not([data-stage=found]) :is(#findName,#findIcon),#coverDialog[data-stage=found] #coverLens{display:none}
+#coverDialog[data-stage=found] #coverSlot{background:radial-gradient(ellipse at 50% 60%,#942b34,#64151e 95%);border-color:#e66c68}
+#coverDialog[data-stage=found] #coverSlot::after{content:'';position:absolute;inset:0;opacity:0;background:#ff3833;box-shadow:inset 0 0 24px #ff9d86;animation:findPulse .41s ease-out both;pointer-events:none}
+@keyframes findPulse{0%{opacity:.4}20%{opacity:1}100%{opacity:0}}
+#findName{font-weight:500;line-height:1.4;font-size:clamp(9px,calc(var(--size)*.032),14px);padding-top:.12em;letter-spacing:.01em}
+#findIcon{position:absolute;width:72%;height:72%;bottom:2%;left:14%;filter:drop-shadow(0 2px 3px #20080795)}
+#coverHeld{position:fixed;z-index:3;bottom:0;left:0;pointer-events:none;width:min(47vw,62vh,474px);height:auto;filter:drop-shadow(0 6px 9px #0003);animation:holdFind 5s ease both}
+@keyframes holdFind{0%,100%{opacity:0;transform:translateY(19%)}5%,94%{opacity:1;transform:none}}
+@media(max-width:700px){#coverHeld{width:min(63vw,53vh);bottom:calc(var(--bottom) + 100px)}}
+@media(prefers-reduced-motion:reduce){#coverHeld,#coverDialog[data-stage=found] #coverSlot::after{animation:none}}
+
+/* 同一类操作只用一个面板。图标和分隔线沿用地图和校区切换的间距。 */
+#ui #moments,#ui #rail{border-radius:24px;gap:1px;padding:3px}
+#ui #moments > button.glass,#ui #rail > .glass{
+ background:transparent;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none
+}
+#ui #rail > .vgroup{padding:0}
+#ui #rail > .vgroup+.vgroup{border-top:1px solid #164d4021;border-radius:0}
+#ui #rail #north{width:41px;height:41px}
+#ui #rail #north svg{width:38px;height:38px}
+#ui #rail button{border-radius:50%}
+#ui #moments button.glass{padding:0 9px;width:auto;height:37px;min-width:0;border-radius:21px;justify-content:center;gap:5px;font-size:13px}
+#ui #moments button.glass:not(#campusBoard) span{display:inline}
+#ui #moments #campusBoard.glass{position:static;min-width:0;padding:0 11px 0 8px;width:auto;gap:0;color:var(--green)}
+#ui #moments #campusBoard i{margin-right:5px}
+#ui #moments button.glass[aria-pressed=true]{color:#fff;background:var(--green)}
+#ui #moments #festival.glass[aria-pressed=true]{color:#fff1ca;background:#97301e}
+#ui #viewMore{display:none}
+#time[aria-expanded=true],#ui #viewMore[aria-expanded=true]{background:#d8eadd}
+body.skyOpen #ui>:not(#clockPanel,#utilities,#brand),body.skyOpen :is(#pins,#aim,#wallLayer){visibility:hidden}
+#clockPanel header{gap:2px;margin:0;position:sticky;top:0}
+#clockPanel #clockTitle{display:flex;align-items:center;margin-right:auto;gap:1px}
+#clockTitle button{min-height:34px;padding:0 12px;font-size:14px;border-radius:18px}
+#clockTitle button[aria-pressed=true]{color:#fff;background:var(--green)}
+#timePage,#weatherPage,#starPage{padding-bottom:5px}
+:is(#starPage,#weatherPage) .skyRow:first-child{border-top:none;margin-top:2px}
+#clockPanel #starNote{font-size:12px;color:#355367;margin:10px 0}
+#clockPanel #skyReset{font-weight:600;letter-spacing:0}
+#clockVista #clockCaption{font-size:12px;letter-spacing:0}
+#keyboardGuide summary{cursor:pointer;font-weight:650;color:#13594a;padding:11px 0;border-bottom:1px solid #dce8de}
+#ui #hint{letter-spacing:0}
+#about #manual{display:flex;flex-direction:column;font-size:14px}
+#about #manual>*{flex:none}
+#manual .campusLinks{order:2;border-top:1px solid #dbe4dd;padding:14px 0 0;margin:14px 0 0}
+#manual .campusLinks a::after{content:none}
+#manual .viewOptions{display:flex;gap:7px;padding-bottom:12px}
+#manual .viewOptions button{font-size:13px;padding:5px 10px;min-height:40px;border:1px solid #d3e4dc;border-radius:11px;color:#165f54;background:#fbfdf9;flex:1;gap:5px}
+#manual .viewOptions svg{width:17px;height:17px}
+#manual .viewOptions kbd{font-size:12px}
+.no3d #manual .viewOptions,.onTouch #manual .viewOptions kbd,.onTouch #keyboardGuide{display:none}
+#ui #rail,#moments,#utilities,#switcher{box-shadow:0 3px 14px #102e2529}
+#overlayHelp{top:var(--top);right:auto;left:50%;transform:translateX(-50%);border-radius:22px;pointer-events:auto;gap:6px;color:var(--ink);padding:0 16px}
+#showui{min-height:40px;border-radius:24px;opacity:.82;font-size:13px;padding:0 13px}
+#showui svg{width:17px}
+@media(hover:hover){
+ #ui #rail button:hover,#ui #moments button.glass:hover,#manual .viewOptions button:hover{background:#d9efe4;color:var(--green)}
+}
+@media(max-width:815px){
+ #ui #moments button.glass{width:36px;height:35px}
+ #ui #moments #campusBoard.glass{min-width:43px;padding:0 7px}
+}
+@media(max-width:715px){
+ #ui #moments #campusBoard.glass i,#ui #moments #campusBoard.glass span{display:none}
+ #ui #moments button.glass{width:clamp(30px,9vw,37px)}
+ #ui #moments #campusBoard.glass{padding-inline:5px;font-size:12px;min-width:40px}
+ #ui #moments{gap:0}
+ #ui #rail #north{width:36px;height:36px}
+ #ui #rail #north svg{width:34px;height:34px}
+ #manual .viewOptions button{padding:6px 3px;gap:3px;font-size:12px}
+ #manual .viewOptions kbd{display:none}
+ #ui #clockPanel{top:auto;bottom:var(--bottom);width:min(355px,calc(100% - var(--right) - var(--left)));max-height:min(67dvh,calc(100% - var(--top) - var(--bottom) - 52px));transform-origin:80% bottom}
+}
+@media(max-width:375px){
+ #clockTitle button{padding-inline:8px;font-size:13px}
+ #clockPanel #skyReset{padding-inline:3px;font-size:11px}
+ #ui #moments button.glass{width:clamp(28px,calc((100vw - 212px)/4),33px)}
+ #ui #moments #campusBoard.glass{min-width:40px}
+ #ui #switcher button{min-width:clamp(53px,16vw,60px)}
+ #ui #moments button.glass svg{width:17px}
+ #manual .viewOptions{gap:4px}
+ #manual .viewOptions button svg{width:15px}
+}
+@media(max-width:715px),(max-height:500px){
+ body.onTouch #ui #rail #viewMore{display:inline-flex;width:36px;height:36px}
+ body.onTouch #ui #viewMore[aria-expanded=false]~.vgroup{display:none}
+ body.onTouch #ui #viewMore[aria-expanded=true]~.vgroup+.vgroup{border:0}
+}
+@media(max-height:540px) and (orientation:landscape){
+ body.skyOpen #ui #utilities{visibility:hidden}
+ #ui #clockPanel{top:var(--top);bottom:auto;max-height:calc(100% - var(--top) - var(--bottom));width:min(335px,60vw)}
+ #ui #moments button.glass{height:31px;width:33px}
+ #ui #rail{padding:2px;gap:0}
+ #ui #rail #north{width:32px;height:32px}
+ #ui #rail #north svg{width:31px;height:31px}
+}
+@media(max-height:380px) and (orientation:landscape){
+ #clockPanel:has(#weatherPage:not([hidden])) #clockVista{height:42px}
+ #clockVista>div{display:flex;align-items:center;gap:8px}
+ #clockVista #clockValue{font-size:20px;padding:0;width:95px;line-height:1}
+ #weatherPage .skyRow:first-child{display:none}
+ #weatherChoices{margin-top:6px}
+ #weatherPage .skyRow{margin-top:3px;padding-block:1px}
+ #skyPalette span{height:20px}
+}
+@media(prefers-reduced-motion:no-preference){
+ dialog[open]:is(#about,#levels,#atlas,#club),#clockPanel :is(#timePage,#weatherPage,#starPage):not([hidden]){
+  animation:paperIn .17s ease-out
+ }
+ @keyframes paperIn{from{opacity:.55;translate:0 4px}to{opacity:1;translate:0 0}}
+ #overlayHelp:not([hidden]){animation:hKey 2.44s both}
+ @keyframes hKey{0%{opacity:.1}10%,80%{opacity:.94}100%{opacity:0}}
+}
+@media(prefers-reduced-motion:reduce){#clockPanel button,#ui button,#ui #fade,dialog button{transition:none}}
+
+/* 常用入口在触屏上也有短标签。宽屏横排，窄屏保留原有的按钮宽度。 */
+#ui #utilities :is(#full,#shot){width:auto;border-radius:19px;gap:5px;padding-inline:9px;font-size:13px}
+#time .clockShort{display:none}
+#ui #viewMore{flex-direction:column;gap:0;line-height:1.1;font-size:11px;padding:0}
+#ui #viewMore svg{width:16px;height:16px}
+@media(max-width:1199px),(max-height:540px){
+ #ui #moments button.glass:not(#campusBoard),#ui #utilities :is(#full,#shot){flex-direction:column;padding:0;gap:1px;font-size:11px;line-height:1.16;letter-spacing:0}
+ #ui #moments button.glass:not(#campusBoard){width:38px}
+ #ui #utilities :is(#full,#shot){width:34px}
+ #ui #moments button.glass:not(#campusBoard) svg,#ui #utilities :is(#full,#shot) svg{width:16px;height:16px}
+ #ui #moments button.glass:not(#campusBoard) span{white-space:nowrap}
+}
+@media(max-width:960px),(max-height:540px) and (orientation:landscape){
+ #ui #utilities #time{flex-direction:column;width:34px;padding:0;gap:1px;border-radius:17px}
+ #ui #utilities #time span{display:none}
+ #ui #utilities #time .clockShort{display:block;font-size:11px;font-weight:600;line-height:1.16}
+ #ui #utilities #time svg{width:16px;height:16px}
+}
+@media(max-width:715px){
+ #ui #moments button.glass:not(#campusBoard){width:clamp(30px,9vw,37px)}
+}
+@media(max-width:375px){
+ #ui #moments button.glass:not(#campusBoard){width:clamp(28px,calc((100vw - 212px)/4),33px)}
+ #ui #utilities :is(#full,#shot,#time){width:30px}
+ #ui #moments #festival.glass:not(#campusBoard){min-width:32px;font-size:10.5px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #ui #moments button.glass:not(#campusBoard){width:33px}
+ #ui #moments button.glass:not(#campusBoard) svg{height:14px;width:14px}
 }

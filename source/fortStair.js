@@ -1,6 +1,7 @@
-import {W,at,box,cyl,ell,face,beam,sign,shadow,block,lineMark} from './world.js'
+import {W,at,loc,box,cyl,ell,face,beam,sign,shadow,block,lineMark} from './world.js'
 import {brickHouse as b} from './dimensions.js'
 import {rng} from './data.js'
+import {wallTablet} from './wallRelics.js'
 import {flight as f} from './fortPlan.js'
 
 const {edge,start,knee,back,out,top,center,turn,deck,lower,upper,rise,shelf}=f
@@ -26,10 +27,62 @@ function topStone(){
   box((top+edge)/2,deck-.023,z,edge-top,.077,.249,rim,'stone')
  }
 }
+// 水城古城墙全景：门外只露两级，门内旧梯保持可登台。灰铁门在漫游者走近时向外让开。
+function stairGate(run){
+ const z=start-2*run,base=2*rise,white='#e7e5db',blue='#858f99',iron='#626767'
+ const cap=(x,y,v,w,d)=>{
+  box(x,y,v,w+.099,.119,d+.144,'#964635','stone')
+  const n=Math.ceil(w/.168)
+  for(let i=0;i<n;i++){
+   const u=x+w*((i+.5)/n-.5)
+   beam([u,y+.141,v-.218],[u,y+.036,v+.296],.072,'#ae4836','flat',8)
+  }
+ }
+ const lintel=base+2.32
+ W.fortGate={origin:loc(center,base,z+.222),angle:W.a}
+ for(const s of [-1,1]){
+  const u=center+s*1.207
+  box(u,lintel/2,z,.273,lintel,.435,white,'cream')
+  box(u,.466,z,.298,.932,.458,blue,'stone')
+ }
+ box(center,lintel+.225,z,2.69,.45,.432,white,'cream')
+ box(center,lintel-.031,z+.082,2.19,.064,.171,iron,'metal')
+ cap(center,lintel+.475,z,2.77,.52)
+ // 梯道外侧用实墙挡住梯身。转角至宿舍红瓦墙西端的墙脚为蓝灰色。
+ const end=8.932,side=out-.111
+ box((end+side)/2,1.007,z,end-side+.12,2.014,.265,white,'cream')
+ box((end+side)/2,.471,z,end-side+.12,.942,.309,blue,'stone')
+ cap((end+side)/2,2.037,z,end-side+.12,.312)
+ block((end+side)/2,z,end-side+.12,.31,2.18)
+ const junction=4.914
+ box(end,1.008,(z+junction)/2,.253,2.016,z-junction,white,'cream')
+ box(end,.471,(z+junction)/2,.315,.942,z-junction,blue,'stone')
+ block(end,(z+junction)/2,.315,z-junction,2.18)
+ for(let i=0;i<17;i++){
+  const v=junction+(i+.5)*(z-junction)/17
+  beam([end-.269,2.062,v],[end+.22,2.162,v],.094,'#a24536','flat',8)
+ }
+ box(side,1.117,(z+back)/2,.245,2.234,z-back,white,'cream')
+ box(side,.471,(z+back)/2,.268,.942,z-back,blue,'stone')
+ for(let j=2;j<lower;j++){
+  const v=start-(j+.5)*run
+  const h=Math.max(2.29,(j+1)*rise+1.05)
+  box(side,(h+2.22)/2,v,.255,h-2.22,run+.002,'#aaaba0','agedBrick')
+  box(side,h,v,.292,.077,run+.012,rim,'stone')
+ }
+ box(side,(shelf+1.05)/2,turn,.255,shelf+1.05,knee-back,brick,'agedBrick')
+ box(side,shelf+1.05,turn,.292,.077,knee-back,rim,'stone')
+ box(4.61,1.126,z,.966,2.252,.43,white,'cream')
+ box(4.61,.478,z,.985,.956,.461,blue,'stone')
+ box(4.61,2.695,z,.966,.916,.427,white,'cream')
+ cap(4.61,3.178,z,.967,.52)
+ box(4.26,.028,9.06,8.72,.098,2.07,'#a19d93','stone')
+ wallTablet(2.62,9.051)
+}
 // 搪瓷告示牌的背面、管柱、禁令图形和四个铆钉。
 function notice(){
  const ink='#303333',rail='#878b89'
- at(4.38,8.969,.23,()=>{
+ at(-2.82,9.038,-.06,()=>{
   block(0,0,1.37,.16,1.715)
   for(const k of [-1,1]){
    const x=k*.463
@@ -81,7 +134,7 @@ export function fortStairs(){
   const z=start-(j+.5)*run,h=(j+1)*rise
   box(x,h/2-.074,z,span,h+.004,run,brick,'agedBrick')
   box(x,h-.039,z,span+.02,.078,run+.029,stone(),'stone')
-  edgeStone(out-.13,z,.26,run,h+.379)
+  if(j<2)edgeStone(out-.13,z,.26,run,h+.075)
   if(j%3!==1)ell(edge+.134+rand()*.095,h+.007,z,.113+rand()*.094,.012,.066,'#747e52','grass','bush')
   if(j%4===1)ell(out-.343,h+.004,z+.02,.116,.016,.115,'#747e52','grass','bush')
   if(j%3===0){
@@ -92,7 +145,7 @@ export function fortStairs(){
  // 拐角有一小块水平平台。内梯两边是剖开的原灰砖墙。
  box(x,shelf/2-.061,turn,span,shelf+.041,knee-back,brick,'agedBrick')
  box(x,shelf-.026,turn,span,.052,knee-back,rim,'stone')
- edgeStone(out-.13,turn,.26,knee-back,shelf+.379)
+ stairGate(run)
  edgeStone((edge+out)/2,back-.13,out-edge,.26,shelf+.379)
  const length=(edge-top)/upper
  for(let j=0;j<upper;j++){

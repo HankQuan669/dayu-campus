@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>洲洲 · 大余中学同学录</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#133e37;--muted:#5f756d;--line:#d5dfd6;--accent:#126755;--serif:"Songti SC","Noto Serif CJK SC","SimSun",serif}
+body{margin:0;color:var(--ink);font:15px "PingFang SC","Microsoft YaHei",sans-serif;background:#e9eeea}
+main{max-width:1380px;min-height:540px;height:100vh;height:100dvh;margin:auto;display:grid;grid-template-columns:57% 43%;background:#fffef9}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap;background:none;border:0;color:inherit;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:.43em;border-radius:60px;min-height:40px;transition:background .18s,color .18s,transform .18s}
+button:active{transform:scale(.96)}
+button:focus-visible,canvas:focus-visible{outline:3px solid #46897d;outline-offset:3px}
+svg{width:1.23em;height:1.23em;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.stage{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse 82% 75% at 47% 42%,#f9fbf2,#deebe5 74%,#d7e4df)}
+.stage:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(117deg,#fff9,transparent 37%,transparent 77%,#cddfd960);z-index:-1}
+#turn{position:absolute;inset:5% 0 0;width:100%;height:95%;touch-action:none;cursor:grab;display:block;-webkit-tap-highlight-color:transparent}
+#turn:active{cursor:grabbing}
+.viewTools,.actions{display:flex;align-items:center;gap:7px}
+.viewTools{position:absolute;left:50%;bottom:clamp(16px,4vh,50px);transform:translateX(-50%)}
+#view,.circle{display:flex;padding:4px;background:#fffffff0;box-shadow:0 3px 16px #1843330d;border-radius:60px;white-space:nowrap}
+#view button{width:clamp(62px,6vw,87px);font-weight:600}
+button[aria-pressed=true],#next{background:var(--accent);color:white}
+.circle{width:48px;height:48px}
+.circle svg{width:21px;height:21px}
+#hint{position:absolute;top:24px;left:26px;color:var(--muted);letter-spacing:.07em;display:flex;align-items:center;gap:.5em;font-size:13px;pointer-events:none}
+#hint svg{width:25px;height:25px}
+#poster{position:absolute;inset:2%;width:96%;height:96%;object-fit:contain}
+.bio{padding:clamp(30px,6vh,90px) clamp(38px,5.4vw,91px);display:flex;flex-direction:column}
+header,.portrait,.controls,.label{display:flex;align-items:center}
+header{gap:12px}
+header img{width:43px;height:43px}
+em.schoolInk{width:165px}
+header b{font:600 14px var(--serif);letter-spacing:.2em;color:#566e65;margin-left:3px;border-left:1px solid var(--line);padding-left:16px}
+.portrait{gap:22px;margin-top:auto;margin-bottom:clamp(15px,3.6vh,46px);padding-top:15px}
+h1{font:700 clamp(52px,5.1vw,76px)/1.2 var(--serif);letter-spacing:.05em;margin:0;white-space:nowrap}
+.details{font-size:14px;letter-spacing:.11em;color:var(--muted);display:grid;gap:6px}
+.details span+span{display:flex;align-items:center;gap:7px}
+.dot{width:11px;height:11px;display:inline-block;background:#1c3150;border-radius:50%;outline:1px solid #d2d8df;box-shadow:inset 0 0 0 1px white}
+.words{border-top:1px solid var(--line);position:relative;padding-top:clamp(25px,5vh,60px)}
+.label{font-size:13px;color:var(--muted);gap:.6em;letter-spacing:.09em}
+.label:before{content:"“";font:700 46px/0 Georgia,serif;color:#8daea1;transform:translateY(8px)}
+blockquote{margin:clamp(12px,2.2vh,22px) 0 20px;height:5.35em;font:600 clamp(22px,1.86vw,29px)/1.78 var(--serif)}
+blockquote span{display:block;color:#6b7c74;transition:color .28s}
+blockquote span.read{color:var(--ink)}
+.controls{gap:13px}
+#next{padding:0 24px;min-height:46px;font-weight:600}
+#play{padding:0 9px;color:var(--muted);font-size:14px}
+.actions{padding-top:20px;margin-top:auto;border-top:1px solid var(--line);gap:12px;color:#315d51}
+.actions button{padding:0 18px;min-width:70px;border:1px solid var(--line);font-size:14px}
+.actions button[aria-pressed=true]{background:#e5efe9;color:#144d3f;border-color:#acc7ba}
+.actions small{letter-spacing:.08em;font-size:13px;color:var(--muted);margin-right:8px}
+[hidden]{display:none!important}
+@media(hover:hover){
+ button:hover:not([aria-pressed=true]){background:#e5f1e9}
+ #next:hover{background:#0d5546}
+}
+@media(min-width:820px) and (min-height:740px){
+ body{padding:3.5vh 3vw}
+ main{height:93vh;height:93dvh;overflow:hidden;border-radius:28px;box-shadow:0 12px 55px #18433311}
+}
+@media(max-width:1060px){
+ main{grid-template-columns:52% 48%}
+ .bio{padding:28px 30px}
+ .actions{gap:8px}
+ .actions small{margin-right:0}
+ .actions button{padding:0 14px;min-width:58px}
+ header{gap:7px}
+ header b{font-size:13px;padding-left:12px}
+ em.schoolInk{width:142px}
+}
+@media(max-width:760px) and (orientation:portrait), (max-width:580px){
+ main{position:relative;grid-template-columns:100%;grid-template-rows:minmax(315px,1fr) auto;min-height:570px}
+ .bio{display:grid;padding:15px 22px max(15px,env(safe-area-inset-bottom));gap:0;grid-template-columns:1fr auto;align-items:center}
+ header{position:absolute;left:21px;top:18px;pointer-events:none}
+ header img{width:30px;height:30px}
+ header b{display:none}
+ em.schoolInk{width:114px}
+ #hint{left:auto;right:17px;top:22px;letter-spacing:0;font-size:11px;gap:4px}
+ #hint svg{width:18px;height:18px}
+ #turn{inset:57px 0 0;height:calc(100% - 57px)}
+ .viewTools{bottom:12px}
+ #view,.circle{padding:3px}
+ #view button{font-size:13px;width:60px;min-height:34px}
+ .circle{width:40px;height:40px}
+ .portrait{margin:0;padding:0;gap:12px}
+ h1{font-size:36px}
+ .details{font-size:11px;gap:3px;letter-spacing:.03em}
+ .dot{width:9px;height:9px}
+ .actions{padding:0;border:0;gap:5px;margin:0;grid-row:1;grid-column:2}
+ .actions small,.label{display:none}
+ .actions button{font-size:13px;padding:0 10px;min-width:46px;min-height:36px}
+ .words{grid-column:1/-1;padding-top:11px;margin-top:12px}
+ blockquote{margin:0 0 10px;font-size:clamp(17px,5.16vw,22px);height:5.1em;line-height:1.7}
+ #next{min-height:40px;font-size:14px}
+ .controls{justify-content:space-between}
+}
+@media(max-height:539px) and (orientation:landscape){
+ main{min-height:315px;grid-template-columns:49% 51%}
+ .bio{padding:13px 22px}
+ #hint{font-size:11px;top:10px;left:15px}
+ #hint svg{width:18px;height:18px}
+ header img{width:26px;height:26px}
+ em.schoolInk{width:108px}
+ header b{font-size:11px}
+ h1{font-size:34px}
+ .portrait{gap:13px;margin-bottom:9px;padding-top:6px}
+ .details{font-size:11px;gap:3px}
+ .label,.actions small{display:none}
+ .words{padding-top:10px}
+ blockquote{margin:0 0 10px;font-size:clamp(16px,2.27vw,22px);line-height:1.62;height:4.9em}
+ #next,.actions button,#play,#view button{min-height:32px;font-size:13px}
+ .actions{padding-top:6px;border:0}
+ .viewTools{bottom:9px}
+ #view,.circle{padding:2px}
+ #view button{width:54px}
+ .circle{height:36px;width:36px}
+ #turn{height:calc(100% - 19px);top:19px}
+}
+@media(max-width:354px){
+ .bio{padding:12px 14px}
+ .portrait{gap:6px}
+ h1{font-size:30px}
+ .actions button{padding:0 7px;min-width:42px;font-size:12px}
+ header{left:14px}
+ #hint{right:13px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+ <section class="stage" aria-label="洲洲的三维模型">
+  <canvas tabindex="0" id="turn" aria-label="拖动或按左右键旋转，滚轮或双指缩放，点一下换句话"></canvas>
+  <img id="poster" alt="洲洲的正面与侧面" hidden>
+  <div id="hint"><svg viewBox="0 0 24 24"><path d="M16 5q8 1 6 6t-14 5H4l3-3m-3 3 3 3M8 5Q-1 7 3 12M12 3v8m0 9v1"/></svg><span>拖动旋转 · 滚轮缩放</span></div>
+  <div class="viewTools" id="tools">
+   <div id="view" role="group" aria-label="查看距离">
+    <button data-zoom="0" aria-pressed="true">全身</button>
+    <button data-zoom="1" aria-pressed="false">半身</button>
+    <button data-zoom="2" aria-pressed="false">近景</button>
+   </div>
+   <button class="circle" id="front" aria-label="转回正面" title="转回正面"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4.5 10a8 8 0 1 1 .8 6"/></svg></button>
+  </div>
+ </section>
+ <section class="bio">
+  <header><img src="__SCHOOL_EMBLEM__" alt=""><em class="schoolInk">江西省大余中学</em><b>同学录</b></header>
+  <div class="portrait"><h1>洲洲</h1><div class="details"><span>老款校服</span><span><i class="dot"></i>藏青领短袖</span></div></div>
+  <div class="words">
+   <div class="label">洲洲说</div>
+   <blockquote id="saying" aria-live="polite" aria-atomic="true"></blockquote>
+   <div class="controls">
+    <button id="next"><svg viewBox="0 0 24 24"><path d="M3 6h2c7 0 7 12 14 12h2m-3-3 3 3-3 3M3 18h2q3 0 5-3m4-6q2-3 5-3h2m-3-3 3 3-3 3"/></svg>换一句</button>
+    <button id="play"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></svg><span>暂停</span></button>
+   </div>
+  </div>
+  <div class="actions" role="group" aria-label="人物动作">
+   <small>动作</small>
+   <button id="wave" aria-pressed="false">招手</button>
+   <button id="nod" aria-pressed="false">点头</button>
+   <button id="walk" aria-pressed="false">走路</button>
+  </div>
+ </section>
+</main>
+<!--script-->
+</body></html>

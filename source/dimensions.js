@@ -1,20 +1,32 @@
 // 老校区局部坐标，单位 m。数字是还原模型的取值，并非竣工测量。
 // x 从光华楼指向东门，z 向实验楼。地面金球中心 (140, -10)。
 // 光华楼楼长来自 18 级卫星影像，侧跨与梯间来自航拍和篮球场镜头的窗列透视拟合。
-// 萤竹楼和梅国楼走廊口标高一致。机房、退台和顶层分间不能由工程总面积唯一确定。
+// 两楼首层相平，萤竹楼上层统一比梅国楼高两级。机房、退台和顶层分间不能由工程总面积唯一确定。
 // 建桂街校区纵轴以南门中线为准，依次穿过图书馆、丽泽楼、宿舍院门及各排穿堂。
 export const schoolAxis=-42
 // 书院东厢房南端，木柱与长椅之间。以地砖表面为脚底。
-export const orangeSpot={x:-42.94,z:-211.56,y:9.662,dir:-2.107}
+// 道源书院地板与萤竹楼四层顶齐平，草坡略低于石坪。
+export const teachingRise=4.02,academyFloor=4*teachingRise,hillScale=(academyFloor-.049)/9.571
+export const plazaPaving='#ebe6d8'
+export const orangeSpot={x:-42.94,z:-211.56,y:academyFloor+.042,dir:-2.107}
 // 两个街角都能看到穿堂的侧窗。南墙伸出量按窗宽和一层层高估计，教学楼主体尺寸不变。
-export const liPorch={depth:3.94,half:11.64,shoulder:7.72,opening:5.16,wall:.34,recess:1.86}
+export const liPorch={depth:4.31,half:11.64,shoulder:7.72,opening:5.16,wall:.34,recess:1.86}
 export const dimensions={
  guang:{x:-116.8,z:-15.5,width:61.2,depth:10.38,H:3.9,corridor:2.38,stair:3.9,outer:12.9,run:3.64,steps:13},
- li:{x:schoolAxis,z:-15.15,width:54,depth:10.05,H:3.62,corridor:2.39,stair:3.94,outer:9.72,centre:7.46,run:3.6,steps:12},
- ying:{x:40.09,z:-14.68,width:77,depth:11.48,H:3.78,corridor:2.48,stair:4.38,run:3.6,steps:12},
- mei:{x:103.46,z:-14.01,width:47.88,depth:10.14,H:3.78,corridor:2.48,stair:4.08,run:3.6,steps:12}
+ li:{x:schoolAxis,z:-15.15,width:54,depth:10.05,H:3.62,corridor:2.39,stair:4.30,outer:9.72,centre:7.10,run:3.6,steps:12},
+ ying:{washWidth:8.58,x:40.09,z:-14.84,width:77,depth:12.5,H:3.78,corridor:3.6,stair:4.38,run:3.6,steps:12},
+ mei:{westRoom:8.86,x:103.995,z:-14.01,width:46.81,depth:10.14,H:3.78,corridor:2.18,stair:4.08,run:3.6,steps:12}
 }
-export const southBlock={depth:14.13,H:4.02,corridor:3.01,stair:4.38,run:3.86,steps:13}
+// 校友指认及“教室走廊”全景。保留萤竹南檐和梅国东山墙。楼缝约 2 米，桥面仍比梅国廊宽约 1 米。
+const {ying,mei}=dimensions
+const left=ying.x+ying.width/2,right=mei.x-mei.width/2
+const edgeZ=ying.z+ying.depth/2
+export const eastBridge={
+ left,right,near:edgeZ,far:edgeZ-(mei.corridor+1),rise:.15,
+ // 由梅国楼向西上两级，中间踏面和两端平台均有落脚宽度。
+ cuts:[left+(right-left)/3,right-(right-left)/3]
+}
+export const southBlock={depth:14.13,H:teachingRise,corridor:3.01,stair:4.38,run:3.86,steps:13}
 // 新校区前排和两座转角塔楼，环廊在各自的北墙收口。
 export const courtFront={
  z:-33.9,depth:19.75,towerZ:-34,officeWidth:74,
@@ -49,6 +61,25 @@ export const oldHalls={
  // 按 K、L、N 的屋面与地面偏移估计位置。M 的楼高和年代仍待确认。
  dormM:{x:-49.5,z:-107.65,width:45,depth:10.5,H:3.25,floors:4,uncertain:true}
 }
-// 食堂西门向南移一跨，门北一扇格窗、南侧四扇。门心和宿舍院铺装共用同一南北坐标。
+// 第一实验楼与前坪共用台基。西沿齐西山墙，东沿顺支路伸到楼后，南沿随斜路延至西角。
+// 灰白条砖为 600 × 300 mm，按一块砖的短边估算台阶高度。
+const labWest=oldHalls.lab1w.x-oldHalls.lab1w.width/2
+const labNorth=oldHalls.lab1w.z-oldHalls.lab1w.depth/2
+export const labCourt={
+ rise:.3,west:labWest,north:labNorth,
+ outline:[[labWest,labNorth],[labWest,56.63+(57.53-labWest)*13.15/55.45],[112.98,43.48],[109.77,labNorth]]
+}
+// 旗台西侧为可供三四人并行的步道。宽度沿法线量取，西沿贴第一实验楼前坪。
+const [,,[cornerX,cornerZ],[backX,backZ]]=labCourt.outline
+const pathSlope=(cornerX-backX)/(cornerZ-backZ)
+export const labWalkWidth=2.16
+export function labWalkEdge(z,fraction=0){
+ return backX+(z-backZ)*pathSlope+fraction*labWalkWidth*Math.hypot(1,pathSlope)
+}
+// 宿舍前墙与蓝顶屋的临街面齐平于食堂南面。门前横道和宿舍路口共用边线。
+export const diningFront=oldHalls.dining.z+oldHalls.dining.depth/2
+export const dormStreet={z:-57.32,width:4.42}
+export const gateHouse={west:-12.62,east:oldHalls.dining.x-oldHalls.dining.width/2-.22,depth:3.56}
+// 从宿舍楼 2 向东看，玻璃门位于两根圆柱之间。以西南梯、蓝顶屋和宿舍墙定位，门心暂取靠南一跨。
 export const diningWestBay=4.407
-export const diningWestZ=oldHalls.dining.z-7.85+diningWestBay
+export const diningWestZ=oldHalls.dining.z-7.85+2*diningWestBay

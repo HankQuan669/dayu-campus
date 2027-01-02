@@ -1,0 +1,16 @@
+/* 原生弹出菜单可能脱离网页绘制。分别为收起的控件和弹出的列表指定成对的字色、底色。 */
+select,optgroup,option{color-scheme:light;background-color:#fffef9;color:#193c34;-webkit-text-fill-color:currentColor}
+select option:checked{background:#dcefe4;color:#123f35}
+select option:disabled{color:#596c65}
+button{-webkit-text-fill-color:currentColor}
+@media(forced-colors:active){
+ :is(select,optgroup,option,textarea,input:not([type=range],[type=checkbox],[type=radio])){
+  color-scheme:normal!important;background-color:Canvas!important;color:CanvasText!important;-webkit-text-fill-color:CanvasText!important
+ }
+ button,[role=button]{color:ButtonText!important;-webkit-text-fill-color:ButtonText!important;background-color:ButtonFace!important}
+ option:checked{color:HighlightText!important;background-color:Highlight!important;-webkit-text-fill-color:currentColor!important}
+ /* Chromium 会在反色文字后再画一层底色，选中按钮用系统选区色成对绘制。 */
+ button[aria-pressed=true],button[aria-selected=true]{forced-color-adjust:none;color:HighlightText!important;background:Highlight!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important}
+ :is(input,select,button,option):disabled,select:disabled option{color:GrayText!important;-webkit-text-fill-color:GrayText!important;background-color:Canvas!important;opacity:1!important}
+ :is(select,button,input,textarea):focus-visible{outline:2px solid Highlight!important}
+}

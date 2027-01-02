@@ -1,6 +1,6 @@
-import {W,box,at,sign,cyl} from './world.js'
+import {W,box,glassPanel,at,sign,cyl} from './world.js'
 import {barrier} from './storey.js'
-import {roomFront} from './libraryPlan.js'
+import {roomFront,officeDoor} from './libraryPlan.js'
 import {PI} from './data.js'
 const plaster='#eeeDE6',base='#abb4ad',trim='#526868',wood='#af8961',ivory='#f2eedf',ink='#2d5f55'
 
@@ -41,8 +41,16 @@ export function libraryInterior(b){
     for(const dx of [-6,-12,-18])wall(dx,4.731,.171,5.805)
     for(const u of [-9,-15]){
      const xx=x+u
-     for(const k of [-1,1])wall(u+k*1.959,roomFront,2.082,.2)
-     at(xx,z+roomFront,PI,()=>door(6,y,H,true,u===-9?'04':'05',f))
+     if(f===1&&u===-15){
+      // F205 团委办公室从内廊前后两门进入，外侧窗台保持连续。
+      const span=officeDoor-.7,end=3-officeDoor-.7
+      wall(u,roomFront,2*span,.2,plaster,1.07)
+      for(const k of [-1,1])wall(u+k*(3-end/2),roomFront,end,.2)
+      at(xx,z+roomFront,PI,()=>staffFront(y,H,span))
+     }else{
+      for(const k of [-1,1])wall(u+k*1.959,roomFront,2.082,.2)
+      at(xx,z+roomFront,PI,()=>door(6,y,H,true,u===-9?'04':'05',f))
+     }
      at(xx,z+7.455,PI,()=>windowDesk(y))
      if(f)office(b,f,xx,z,u===-9)
     }
@@ -120,6 +128,18 @@ function door(w,y,H,staff,num,f){
   sign(ref+'　'+(f?num==='04'?'团委学生会':'团委办公室':num==='04'?'打印室':'档案室、仓库'),0,y+2.79,.168,1.605,.294,ivory,'',0,'sans')
  }
 }
+function staffFront(y,H,span){
+ box(0,y+(H+2.514)/2,0,6,H-2.514,.2,plaster,'cream')
+ glassPanel(0,y+1.792,0,2*span,1.445)
+ for(const k of [-1,0,1])box(k*span,y+1.792,0,.065,1.445,.145,trim)
+ box(0,y+1.07,0,2*span,.072,.263,ivory)
+ for(const k of [-1,1]){
+  const p=k*officeDoor
+  for(const j of [-1,1])box(p+j*.7,y+1.253,0,.077,2.506,.24,trim,'metal')
+  box(p,y+2.503,0,1.47,.107,.24,trim)
+ }
+ sign('F205　团委办公室',0,y+2.79,.114,1.805,.353,ivory,ink,0,'sans')
+}
 function windowDesk(y){
  box(0,y+1.983,0,4.17,1.962,.143,trim)
  for(let j=0;j<4;j++)box((j-1.5)*1.011,y+1.974,.083,.962,1.84,.048,'#ccdedd','glass')
@@ -142,11 +162,12 @@ function office(b,f,x,z,student){
    for(const m of [-1,1])for(const n of [-1,1])cyl(u+.19*m,.196,-6.203+n*.19,.026,.394,trim)
    barrier(b,f,x-u,z+5.716,1.892,1.864)
   }
-  box(-2.51,1.068,-3.56,.62,2.119,2.221,'#b5bcb2','metal')
-  barrier(b,f,x+2.51,z+3.56,.64,2.25)
-  for(let j=0;j<4;j++){
-    box(-2.186,1.101,-2.752-j*.537,.059,1.956,.507,'#dbe1d6')
-    box(-2.148,1.188,-2.748-j*.537,.044,.212,.067,trim)
+  const count=student?4:2,depth=.537*count+.073,cz=4.67-depth/2
+  box(-2.51,1.068,-cz,.62,2.119,depth,'#b5bcb2','metal')
+  barrier(b,f,x+2.51,z+cz,.64,depth)
+  for(let j=0;j<count;j++){
+    box(-2.186,1.101,-4.37+j*.537,.059,1.956,.507,'#dbe1d6')
+    box(-2.148,1.188,-4.37+j*.537,.044,.212,.067,trim)
   }
   box(2.877,1.739,-4.648,.084,1.347,2.873,wood)
   box(2.821,1.739,-4.648,.054,1.21,2.705,student?'#477670':'#914a3a')

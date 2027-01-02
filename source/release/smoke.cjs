@@ -26,7 +26,7 @@ const uri=site+'?still=1&v='+id.revision+'#old/view/archway'
     const file=u.pathname.split('/').pop()||'index.html'
     if(href.startsWith(site+'mobile/')&&/^(?:standard-\d+\.bin|school\.webp|school-name\.png|favicon\.png)$/.test(file))
      return r.fulfill({path:path.join(folder,'mobile',file)})
-    if(!/^(?:channel\.json|community\.json|(?:scene|guide|role|atlas|index)\.html|sw\.js)$/.test(file))return r.abort()
+    if(!/^(?:channel\.json|community(?:-folded|-camera)?\.json|(?:scene|guide|role|atlas|index|updates)\.html|sw\.js)$/.test(file))return r.abort()
     return r.fulfill({path:path.join(folder,file),headers:{'Access-Control-Allow-Origin':'*','Cache-Control':'no-store'}})
   })
   const p=await c.newPage(),errors=[]
@@ -59,6 +59,11 @@ const uri=site+'?still=1&v='+id.revision+'#old/view/archway'
   await q('#putAway').click()
   await q('#loading').waitFor({state:'hidden'})
   await capture('lize')
+  if(await q('body[data-pk=quick]').count()){
+   await q('#pkPhone').click();await q('#pkApps [data-run=help]').click()
+   await q('#pkScreen [data-link=pocketScheme]').selectOption('classic')
+   await q('#pkScreen .pxClose:visible').click()
+  }
   await q('#help').click()
   for(const [button,anchor] of [['#postNote','#board'],['#addSpot','#add']]){
    const link=new URL(await q(button).getAttribute('href'))
@@ -90,19 +95,30 @@ const uri=site+'?still=1&v='+id.revision+'#old/view/archway'
   assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('dayu.letter.sent.v1')).length),1)
   assert(!mail.sent[0].includes('玉兰'))
   await mail.check(mail.sent[0],q('.postReceipt'))
-  const response=p.waitForResponse(r=>r.url().startsWith(site+'community.json'))
+  const response=Promise.all(['community.json','community-folded.json','community-camera.json'].map(file=>p.waitForResponse(r=>r.url().startsWith(site+file))))
   await q('#allLetters').click()
   const res=await response
-  assert(res.ok(),'公开寄语读取失败')
+  assert(res.every(r=>r.ok()),'公开寄语读取失败')
+  const [regular,companion,photos]=await Promise.all(res.map(async r=>require('../community/mail.cjs').readBoard(await r.json())))
+  assert(companion.every(r=>r.folds))
+  assert(photos.every(r=>r.shot))
   await q('#letterIndex > *').first().waitFor()
   assert(!/联网|没能取到/.test(await q('#letterIndex').innerText()))
   await q('#shelfKinds [data-kind=memoir]').click()
-  assert.equal(await q('#letterIndex button').count(),Math.min(12,require('../community/memoir.json').length))
+  assert.equal(await q('#letterIndex > *').count(),Math.min(12,require('../community/memoir.json').length))
   await q('#shelfKinds [data-kind=letters]').click()
-  assert.equal(await q('#letterIndex button').count(),Math.min(12,(await res.json()).entries.filter(v=>v.type==='note').length))
+  assert.equal(await q('#letterIndex > *').count(),Math.min(12,[...regular,...companion,...photos].filter(v=>v.type==='note').length))
   await capture('mail')
   await q('#closeDesk').click()
+  // 关闭信箱后父页恢复导航，跨进程的漫游页随后才缩回去。等两个视口对齐，
+  // 再从导航移到楼距按钮，避免点到上一帧同一坐标下的校徽。
+  await p.locator('#bar').waitFor({state:'visible'})
+  const height=await p.locator('#frame-scene').evaluate(f=>f.clientHeight)
+  const scene=await (await p.locator('#frame-scene').elementHandle()).contentFrame()
+  await scene.waitForFunction(h=>innerHeight===h,height)
+  await p.locator('[data-page=atlas]').hover()
   await open('atlas')
+  assert.equal(await p.locator('[data-page=atlas]').getAttribute('aria-pressed'),'true')
   const a=s=>frame('atlas').locator(s)
   await a('.toMap').click()
   const rows=fs.readFileSync(path.join(folder,'building-distances.csv'),'utf8').split(/\r?\n/)
@@ -130,6 +146,28 @@ const uri=site+'?still=1&v='+id.revision+'#old/view/archway'
   await p.click('#versions')
   await p.locator('#log').filter({hasText:/已是本机可用的最新版本/}).waitFor()
   await capture('version')
+  assert.equal(await p.locator('#historyLink').getAttribute('href'),site+'updates.html')
+  assert.equal(await p.locator('#creditsLink').getAttribute('href'),site+'contributors.html')
+  const pageCount=c.pages().length
+  for(const link of ['historyLink','creditsLink']){
+   await p.locator('#'+link).click()
+   const board=q('#campusBulletin[open]')
+   await board.waitFor()
+   if(link==='historyLink')assert.equal(await board.locator('.nbRecords article summary small').first().innerText(),id.version)
+   else assert.match(await board.innerText(),/1141948197/)
+   await board.locator('[data-nb="close"]').click()
+   await p.locator('#settings[open]').waitFor()
+   assert.equal(c.pages().length,pageCount)
+  }
+  const record=await c.newPage()
+  await record.goto(site+'updates.html',{waitUntil:'domcontentloaded'})
+  try{
+   await record.locator('article h3 a').first().waitFor()
+   assert.equal(await record.locator('article h3 a').first().textContent(),id.version)
+   assert(await record.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+   await record.locator('nav a[href="#early"]').click()
+   assert.equal(new URL(record.url()).hash,'#early')
+  }finally{await record.close()}
   assert.equal(await p.locator('#version').textContent(),'v'+id.version)
   if(live){
    await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>true))

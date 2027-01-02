@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub 贡献记录 · 大余中学双校区漫游</title>
+<meta name="description" content="从校门到教室，按 GitHub 账号翻看大余中学双校区漫游的建模、程序、审阅与发布记录。">
+<style>
+:root{--pine:#0a554c;--ink:#1e3935;--muted:#4b6059;--sand:#f9f8f2;--rule:#d1dbd1;--rust:#9b482a;--song:STSong,"Songti SC",SimSun,serif}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.78 system-ui,"Microsoft YaHei",sans-serif;background:var(--sand);color:var(--ink);overflow-wrap:anywhere}
+a{color:var(--pine);text-decoration:underline;text-decoration-color:#86afa4;text-underline-offset:4px}
+a:focus-visible,summary:focus-visible{outline:3px solid #cc7849;outline-offset:3px}
+a:hover{text-decoration-color:currentColor}
+.frame,main,footer{width:min(996px,100% - 52px);margin:auto}
+header{background:var(--pine);color:#f8f5e9}
+header a{color:white}
+header .frame{padding:25px 0 33px}
+.bar,nav,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 18px}
+.bar{font-size:15px;letter-spacing:.06em}
+h1{margin:36px 0 10px;font:700 clamp(30px,5vw,48px)/1.4 var(--song);letter-spacing:.045em}
+h1 span{font:bold .78em/1.15 system-ui;letter-spacing:.01em;color:#f4d398}
+header p{margin:0;color:#e1eee3;max-width:49em;font-size:15px}
+nav{justify-content:flex-start;gap:3px 22px;border-bottom:1px solid var(--rule);padding:12px 0}
+nav a{padding:5px 0;color:var(--pine);font-weight:650;text-decoration:none;box-shadow:inset 0 -2px transparent}
+nav a:hover{box-shadow:inset 0 -2px}
+nav a:last-child{margin-left:auto;color:var(--rust)}
+section{margin:0;padding-top:44px;scroll-margin-top:-12px}
+h2{margin:0 0 9px;color:var(--pine);font:700 clamp(23px,4.8vw,30px)/1.36 system-ui}
+h2 a{text-decoration:none}
+h2:after{display:inline-block;content:"";width:9px;height:9px;margin:0 0 4px 13px;border-radius:50%;background:#c57446}
+.intro{margin:0 0 23px;max-width:47em;color:var(--muted)}
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:42px;border-top:2px solid var(--pine)}
+article{padding:19px 0;border-bottom:1px solid var(--rule);break-inside:avoid}
+small{color:var(--rust);font-size:14px;font-weight:600}
+h3{font-size:19px;margin:3px 0;line-height:1.6}
+article p{margin:7px 0 11px;font-size:15px;line-height:1.81;color:#374c47}
+.refs{font:14px/1.8 ui-monospace,Consolas,monospace;color:var(--rust)}
+.refs a{display:inline-block;white-space:nowrap;padding:3px 0}
+details{padding:8px 0;color:var(--muted);border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;padding:3px 0;font-size:14px}
+dl{display:grid;grid-template-columns:6em 1fr;gap:3px 0;margin:10px 0 0;font-size:15px}
+dt{color:var(--muted)}
+dd{margin:0}
+footer{padding:23px 0 36px;margin-top:32px;border-top:1px solid var(--rule);font-size:15px}
+@media(max-width:740px){
+.frame,main,footer{width:calc(100% - 40px)}
+header .frame{padding:17px 0 22px}
+h1{margin-top:19px}
+header p,.bar{font-size:14px}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:1px 12px;padding:9px 0}
+nav a:last-child{margin:0}
+nav a{font-size:15px}
+section{padding-top:29px;scroll-margin-top:-5px}
+.work{grid-template-columns:1fr}
+.intro{margin-bottom:15px;font-size:15px}
+article{padding:15px 0}
+footer{font-size:14px}
+}
+@media print{
+body,header{background:white;color:var(--ink)}
+header a,header p,h1 span{color:var(--pine)}
+header .frame{padding:0}
+nav,footer,.bar{display:none}
+section{padding-top:20px}
+.work{gap:0 22px}
+h1,h2{break-after:avoid}
+article p{font-size:11pt}
+}
+</style>
+</head>
+<body id="top">
+<header><div class="frame">
+<div class="bar"><a href="https://dayucampus.github.io/dayu-campus/">大余中学 · 双校区漫游</a><a href="updates.html">历次更新</a></div>
+<h1><span>GitHub</span> 贡献记录</h1>
+<p>{{basis}}</p><p>{{about}}</p>
+</div></header>
+<main>
+<nav aria-label="按贡献者浏览"><a href="#thanks">特别致谢</a>{{nav}}<a href="#pulls">PR 与合入记录</a></nav>
+<section id="thanks"><h2>特别致谢</h2><div class="work">{{cards}}</div></section>
+{{sections}}
+<section id="pulls">
+<h2>PR 与合入记录</h2><p class="intro">{{early}}</p>
+<div class="work">{{table}}</div>
+</section>
+</main>
+<footer><a href="https://github.com/DayuCampus/dayu-campus">GitHub 主仓库</a><a href="contributions.json" download>提交数据 ↓</a><a href="#top">回到页首 ↑</a></footer>
+</body>
+</html>

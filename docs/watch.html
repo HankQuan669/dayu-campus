@@ -113,6 +113,16 @@ footer{margin-top:32px;padding:20px 0 30px;gap:16px;flex-wrap:wrap;border-top:1p
  .enter{padding:8px 10px}
  .scene strong{font-size:15px}
 }
+select,optgroup,option{color-scheme:light;color:var(--ink);background-color:#fffef8;-webkit-text-fill-color:currentColor}
+option:checked{background-color:#dcefe4;color:#123f35}
+@media(forced-colors:active){
+ button{color:ButtonText!important;background-color:ButtonFace!important;-webkit-text-fill-color:currentColor!important}
+ button:disabled{color:GrayText!important;opacity:1}
+ :is(button,input,textarea,select):focus-visible{outline:2px solid Highlight}
+ select,optgroup,option{color-scheme:normal;background-color:Canvas!important;color:CanvasText!important;-webkit-text-fill-color:CanvasText!important}
+ option:checked,button[aria-pressed=true]{forced-color-adjust:none;background-color:Highlight!important;color:HighlightText!important;-webkit-text-fill-color:currentColor!important}
+ button[aria-pressed=true] :is(time,strong){color:inherit}
+}
 </style>
 </head>
 <body>

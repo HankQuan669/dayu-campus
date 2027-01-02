@@ -1,12 +1,12 @@
 // Windows 当前用户的留言收件钥匙。网页只使用公开的 SPKI，和版本签名分开。
 'use strict'
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto')
-const {keyName,exportPublic,dpapi}=require('../release/key.cjs')
+const {outsideRepository,keyName,exportPublic,dpapi}=require('../release/key.cjs')
 const pubFile=path.join(__dirname,'mailbox.json')
 const cfg=()=>JSON.parse(fs.readFileSync(pubFile,'utf8'))
 function privatePath(pub){
  if(process.platform!=='win32'||!process.env.LOCALAPPDATA)throw Error('请在维护者的 Windows 用户下审核收件箱')
- return path.join(process.env.LOCALAPPDATA,'DayuCampus','InboxKeys',keyName(pub)+'.dpapi')
+ return outsideRepository(path.join(process.env.LOCALAPPDATA,'DayuCampus','InboxKeys',keyName(pub)+'.dpapi'))
 }
 function openKey(){
  const c=cfg(),raw=dpapi(fs.readFileSync(privatePath(c.publicKey)),false)
@@ -33,8 +33,7 @@ function create(){
 function backup(file,restore){
  const passphrase=process.env.DAYU_MAIL_PASSPHRASE
  if(!file||!path.isAbsolute(file)||!passphrase||passphrase.length<16)throw Error('需要仓库外的完整路径和口令 DAYU_MAIL_PASSPHRASE（至少 16 位）')
- const rel=path.relative(path.resolve(__dirname,'../..'),path.resolve(file))
- if(!rel.startsWith('..'+path.sep)&&!path.isAbsolute(rel))throw Error('收件钥匙不能存入仓库')
+ file=outsideRepository(file)
  if(restore){
   const k=crypto.createPrivateKey({key:fs.readFileSync(file),format:'pem',passphrase})
   if(exportPublic(k)!==cfg().publicKey)throw Error('备份和现有收件公钥不对应')

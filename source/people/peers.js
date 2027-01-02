@@ -4,6 +4,7 @@ import {byCode} from '../rooms/catalog.js'
 import {cellInfo,arrive} from '../rooms/doors.js'
 import {figure} from './figure.js'
 import {nameTag} from './nameTag.js'
+import {shuffleLines} from './dialogue.js'
 import {address} from '../roles/profile.js'
 const TAU=Math.PI*2
 const $=id=>document.getElementById(id)
@@ -70,13 +71,13 @@ export function locatePeer(w,q,list=[]){
  cam.name=q.name+' · '+where
  return {...place,dir,cam,where,q}
 }
-function simpleShadow(){
+export function simpleShadow(){
  const shadow=new T.Mesh(new T.CircleGeometry(.315,26),new T.MeshBasicMaterial({color:0x352c24,transparent:true,opacity:.21,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}))
  shadow.rotation.x=-Math.PI/2;shadow.scale.y=.65
  return shadow
 }
-export function friends(w,scene,items,mark){
- let current=null,last=null,now=0,index=0
+export function friends(w,scene,items,mark,light){
+ let current=null,last=null,now=0,index=0,timer,draw
  const others=[],group=new T.Group();group.name='校园同学'
  scene.add(group)
  for(let q of items){
@@ -85,11 +86,21 @@ export function friends(w,scene,items,mark){
   if(!pos)continue
   others.push(pos)
  }
- function hide(){current=null;$('chat').hidden=true}
+ function hide(){clearTimeout(timer);current=null;$('chat').hidden=true}
+ function autoTalk(){
+  if(!current)return
+  if(document.hidden||document.querySelector('dialog[open]')){timer=setTimeout(autoTalk,700);return}
+  let next=draw()
+  if(next===index)next=draw()
+  index=next;current.since=performance.now()/1000
+  show();mark()
+ }
  hide()
  function show(){
   if(!current)return
   const {q}=current
+  clearTimeout(timer)
+  if(q.words.length>1)timer=setTimeout(autoTalk,Math.max(6900,q.words[index].length*290)+Math.random()*1600)
   $('chat').hidden=false;$('chatName').textContent=q.name
   $('chatWords').textContent=q.words[index]||'和你打了个招呼。'
   $('speak').textContent=q.words.length>1&&index===0?'再聊一句':'回应'
@@ -114,10 +125,12 @@ export function friends(w,scene,items,mark){
   if(last&&(distance(last,view.x,view.z)>5.15||Math.abs(view.y-last.y-1.68)>1.1))last=null
   if(!best){if(current)hide();return}
   if(best!==current&&best!==last){
-   current=best;index=0;current.since=t;show()
+   current=best;index=0;draw=shuffleLines(best.q.words.length);current.since=t;show()
   }
  }
- function frame(view,t,allow){
+ function frame(view,t,allow,shown=true){
+  group.visible=shown
+  if(!shown){if(current)hide();last=null;return}
   now=t;near(t,view,allow)
   const visible=others.filter(p=>{
    p.d3=Math.hypot(view.x-p.x,view.y-p.y-1.25,view.z-p.z)
@@ -136,6 +149,7 @@ export function friends(w,scene,items,mark){
     group.add(m.root,p.shadow,p.tag.sprite)
    }
    const {q,model}=p
+   light(model.root)
    const face=!q.place.face&&p.d3<6
    let dir=face?Math.atan2(view.x-p.x,view.z-p.z):p.dir
    const k=model.root.rotation.y

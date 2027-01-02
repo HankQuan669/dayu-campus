@@ -103,18 +103,24 @@ export function cropPhoto(img,focus=[1,0,0]){
  c.drawImage(img,-(w-540)*(1+dx)*.5,-(h-720)*(1+dy)*.5,w,h)
  return out
 }
+import {inspectPhoto,checkPixels,pictureSize} from '../photo-transfer/inspect.js'
 export async function readPhoto(file){
  if(!file||file.size>20*1024*1024||!/^image\/(jpeg|png|webp|bmp|avif|heic|heif)$/i.test(file.type))throw Error('请选择 20 MB 以内的 JPG、PNG 或 WebP 照片')
+ await inspectPhoto(file)
  const u=URL.createObjectURL(file)
  try{
   const img=new Image()
   img.src=u;await img.decode()
-  if(!img.naturalWidth||!img.naturalHeight||img.naturalWidth*img.naturalHeight>58000000)throw Error('像素过多')
+  checkPixels(img.naturalWidth,img.naturalHeight)
   return img
  }catch{throw Error('这张图片在当前浏览器里无法读取，请使用 JPG 或 PNG')}
  finally{URL.revokeObjectURL(u)}
 }
 export async function preloadPhoto(data){
  if(!data||!/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(data)||data.length>2500000)return
- const img=new Image();img.src=data;await img.decode();return img
+ const [format,raw]=data.split(',')
+ pictureSize(Uint8Array.from(atob(raw),c=>c.charCodeAt(0)),format.slice(5,-7),4000000)
+ const img=new Image();img.src=data;await img.decode()
+ checkPixels(img.naturalWidth,img.naturalHeight,4000000)
+ return img
 }

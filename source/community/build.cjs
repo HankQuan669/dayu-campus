@@ -1,7 +1,7 @@
 'use strict'
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto')
 const {buildSync,transformSync}=require('esbuild')
-const {locate,checkBoard}=require('./validate.cjs')
+const {locate,archives}=require('./validate.cjs')
 const gallery=require('./gallery.json'),records=require('./records.json')
 const brand=require('../art/brand.cjs')
 const dest=path.resolve(__dirname,'../../docs')
@@ -21,9 +21,9 @@ for(const id of images){
  if(fs.existsSync(src))fs.copyFileSync(src,end)
  if(!fs.existsSync(end)||fs.statSync(end).size<512)throw Error('缺少校园画面 '+id+'，请先生成视点图片')
 }
-const board=checkBoard(JSON.parse(fs.readFileSync(path.join(dest,'community.json'),'utf8')))
-const css=transformSync(['site','reply','grid-latin','grid-fang','manuscript'].map(k=>read(k+'.css')).join('\n'),{loader:'css',minify:true,charset:'utf8'}).code
-const js=buildSync({absWorkingDir:__dirname,entryPoints:['app.js'],minify:true,write:false,bundle:true,format:'iife',platform:'browser',target:'es2022',charset:'utf8',legalComments:'inline'}).outputFiles[0].text.replace(/<\/script/ig,'<\\/script')
+const board=archives().rows
+const css=transformSync(['site','reply','grid-latin','grid-fang','manuscript','leaflet'].map(k=>read(k+'.css')).join('\n')+read('../camera/album.css')+read('../people/leaf.css'),{loader:'css',minify:true,charset:'utf8'}).code
+const js=buildSync({absWorkingDir:__dirname,entryPoints:['app.js'],loader:{'.svg':'text'},minify:true,write:false,bundle:true,format:'iife',platform:'browser',target:'es2022',charset:'utf8',legalComments:'inline'}).outputFiles[0].text.replace(/<\/script/ig,'<\\/script')
 const hash=crypto.createHash('sha256').update(js).digest('base64')
 // 独立信箱先送达表单，校徽和字体交给浏览器按需加载、跨页复用。
 const fonts=css.replace(/data:font\/(woff2?);base64,([a-z0-9+/=]+)/gi,(_,type,b64)=>{

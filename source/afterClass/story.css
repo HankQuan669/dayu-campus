@@ -1,0 +1,80 @@
+#afterClass{--edge:max(14px,env(safe-area-inset-left),env(safe-area-inset-right));position:fixed;inset:0;z-index:105;color:#fffdf5;background:linear-gradient(#15120f7a,transparent 26%,transparent 62%,#150f0bc7),#65331509;user-select:none;touch-action:manipulation;outline:none}
+#afterClass:after{content:"";position:absolute;inset:0;background:#070604;opacity:var(--shade,0);pointer-events:none}
+#afterClass .acExit{position:absolute;top:max(12px,env(safe-area-inset-top));right:var(--edge);width:40px;height:40px;border:1px solid #ffffff61;background:#10251eb5;color:white;z-index:2;border-radius:50%;font:400 27px/1 Arial}
+#afterClass .acStage{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:clamp(8px,2.3vh,26px);padding:var(--edge) var(--edge) max(6vh,env(safe-area-inset-bottom),16px)}
+.acStage .acCaption{text-align:center;font:600 clamp(17px,min(2.22vw,4.3vh),30px)/1.52 "Songti SC","STSong","SimSun",serif;text-wrap:balance;text-shadow:0 1px 5px #120e0d,0 1px 18px #16100d;letter-spacing:.04em}
+.acCaption b:not(:empty){color:#ffe1a4;margin-right:.63em}
+.acCaption b:not(:empty):after{content:' ·'}
+.acChoices{display:flex;align-items:center;justify-content:center;gap:8px}
+#afterClass .acChoices button{transition:box-shadow .16s,transform .16s;padding:0 1.3em;min-height:45px;background:#fffff5ed;color:var(--ink);border:1px solid transparent;border-radius:26px;box-shadow:0 3px 13px #1113;font-size:clamp(14px,1.6vw,18px)}
+#afterClass .acChoices button:is(:hover,:focus-visible),#afterClass .acExit:hover{background:var(--green);color:white;border-color:#fffff6}
+#afterClass button:focus-visible{outline:3px solid #edb951;outline-offset:2px}
+#afterClass [hidden]{display:none!important}
+#afterClass[data-scene=map],#afterClass[data-scene=fade],#afterClass[data-scene=letter]{background:#162f2c}
+#afterClass:has(.mapWrap) .acStage{width:100%;max-width:1280px;margin:auto;gap:9px;justify-content:flex-start;padding-block:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-bottom));color:#e6ebe2}
+.routeHeader,.directions,.routeKey,.handControls{display:flex;align-items:center;justify-content:center;gap:18px}
+.routeHeader{min-height:42px;margin:0 46px;color:#bbd8c9;font-size:15px}
+.routeHeader b{color:white;font-size:18px}
+.routeHeader span{font-feature-settings:"tnum";font-weight:600}
+.mapWrap{flex:1 1 0;min-height:0;width:100%;display:grid;place-items:center;overflow:hidden;contain:size}
+.mapWrap canvas{border-radius:10px;outline:none;box-shadow:0 2px 12px #0b14142c}
+.directions{width:100%;gap:6px;flex-direction:column;font-size:15px;text-align:center}
+.routeKey{font-size:13px;font-weight:600;color:#ffe89c}
+.routeKey span+span{color:#ffa491}
+.routeHint.shout{color:#ffdd9c;font-weight:700}
+.useKeys{color:#b3c8c0;font-size:13px}
+.handControls{display:none}
+#afterClass:has(.reviewPaper) .acStage{flex-direction:row;justify-content:center;--paper:min(62vh,78vw,510px);gap:clamp(8px,3vw,42px);padding:0 var(--edge);background:radial-gradient(ellipse at 53% 38%,#35534b,transparent 69%)}
+.reviewPaper{background:#fcf8eb;color:#24352f;width:var(--paper);box-shadow:1px 2px 0 #c6bda8,2px 4px 0 #efe9dd,0 9px 48px #02090761;transform:rotate(-.75deg);font:normal calc(var(--paper)*.062)/1.2 "KaiTi","Kaiti SC","STKaiti","FangSong",serif;padding:calc(var(--paper)*.069)}
+.reviewPaper h2{text-align:center;margin:0 0 .82em;font-size:1.22em;font-weight:600;letter-spacing:.3em;text-indent:.3em}
+.reviewPaper footer{display:flex;justify-content:space-between;font:500 .55em/1.5 system-ui,sans-serif;color:#616c60;margin-top:1.65em}
+.penGrid{display:grid;grid-template-columns:repeat(10,1fr);background:linear-gradient(to right,#bc685941 1px,transparent 1px),linear-gradient(#bc685941 1px,transparent 1px);background-size:10% 10%;box-shadow:0 0 0 1px #bc685977;aspect-ratio:1}
+.penGrid span{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1;line-height:1;transform:rotate(var(--tilt,0deg))}
+.penGrid small{font-size:.68em;position:absolute;left:85%;bottom:2%}
+.writeEdge{display:grid;text-align:center;justify-items:center;gap:12px;color:#eee5c6;font-size:14px}
+#afterClass .writeEdge button{width:62px;height:62px;touch-action:manipulation;border-radius:50%;border:1px solid #ffe9ae50}
+.writeEdge i{display:block;width:33px;height:33px;box-shadow:0 0 19px #ffcc746f,inset 0 0 17px #ffcc7463;border:2px solid #ffde95;border-radius:50%}
+.writeEdge button:active i{background:#ffe3a7;transform:scale(.86)}
+.writeEdge button:disabled{opacity:.57}
+@media(prefers-reduced-motion:no-preference){
+ .inked{animation:penDown .21s ease-out}
+ .writeEdge button:enabled:not(:active) i{animation:penGlow 1.83s infinite alternate ease-in-out}
+ .acChoices{animation:penDown .37s ease-out}
+}
+@keyframes penDown{from{opacity:.12;translate:0 -3px}to{opacity:1;translate:none}}
+@keyframes penGlow{to{box-shadow:0 0 24px #ffcf76b0,inset 0 0 15px #ffc5659e;scale:1.14}}
+@media(pointer:coarse),(any-pointer:coarse){
+ .handControls{display:flex;justify-content:space-between;width:100%;padding-inline:min(8vw,45px)}
+ .useKeys{display:none}
+ .handControls .stick,.handControls .dash{touch-action:none;border:1px solid #b4d9c9b0;background:#b4d9c91a;border-radius:50%;height:80px;width:80px;display:grid;place-items:center;color:#edf6ed;font-weight:700}
+ .handControls .stick i{display:block;width:34px;height:34px;border-radius:50%;background:#b9ded0;box-shadow:0 1px 4px #142a2577}
+ .handControls .dash{width:65px;height:65px}
+ .handControls .dash.pressed{background:#e6d17c;color:#173f36}
+ .directions{gap:2px}
+ .routeHint{font-size:13px}
+}
+@media(orientation:landscape) and (max-height:590px){
+ #afterClass:has(.mapWrap) .acStage{gap:3px;padding-block:3px max(5px,env(safe-area-inset-bottom))}
+ .routeHeader{min-height:37px}
+ .routeKey{display:none}
+ .directions,.routeHeader{font-size:13px}
+ .handControls{position:absolute;bottom:max(15px,env(safe-area-inset-bottom));left:0;padding-inline:max(13px,env(safe-area-inset-left),env(safe-area-inset-right));pointer-events:none}
+ .handControls>*{pointer-events:auto}
+ .acStage:has(.mapWrap) .mapWrap{max-width:calc(100% - 174px)}
+ #afterClass .acChoices button{min-height:38px}
+}
+@media(max-width:570px){
+ #afterClass .acChoices{display:grid;grid-template-columns:1fr 1fr;max-width:350px;width:96%}
+ #afterClass .acChoices button:first-child{grid-column:1/-1}
+ #afterClass .acChoices button{padding:0 5px;min-height:42px}
+ .routeHeader b{display:none}
+ .routeHeader span{letter-spacing:0;font-size:14px}
+ #afterClass:has(.reviewPaper) .acStage{--paper:min(61vh,calc(100vw - 96px))}
+ .reviewPaper{padding:calc(var(--paper)*.044)}
+ .writeEdge{font-size:12px}
+ #afterClass .writeEdge button{width:54px;height:54px}
+}
+@media(max-width:570px) and (max-height:540px){
+ #afterClass .acChoices{display:flex;width:100%;max-width:400px}
+ #afterClass .acChoices button{flex:auto;min-height:38px}
+}

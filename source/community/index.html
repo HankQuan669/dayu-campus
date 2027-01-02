@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self' data:; style-src 'unsafe-inline'; font-src 'self' data: https://dayucampus.github.io/dayu-campus/fonts/dayu-fang-2d55eb51.woff2; script-src 'sha256-__HASH__'; connect-src https://formspree.io/f/ 'self' https://dayucampus.github.io/dayu-campus/print/ https://api.github.com https://dayu-campus-mail.jelsonwang.chatgpt.site/api/deliver https://dayu-campus-mail.jelsonwang.chatgpt.site/api/submit https://dayu-campus-mail.jelsonwang.chatgpt.site/api/board">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src https://dayucampus.github.io/dayu-campus/print/scenery.html; base-uri 'none'; form-action 'none'; img-src 'self' data: blob:; media-src blob:; style-src 'unsafe-inline'; font-src 'self' data:; script-src 'sha256-__HASH__'; connect-src https://formspree.io/f/ 'self' https://dayucampus.github.io/dayu-campus/print/ https://dayucampus.github.io/dayu-campus/field/ https://api.github.com https://dayu-campus-mail.jelsonwang.chatgpt.site/api/deliver https://dayu-campus-mail.jelsonwang.chatgpt.site/api/submit https://dayu-campus-mail.jelsonwang.chatgpt.site/api/board">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f5ed">
@@ -45,7 +45,7 @@
  <button id="toWrite" class="solid" hidden>写一封寄语</button>
  <div class="split">
   <div class="left" id="feed" hidden>
-   <div class="feedHead"><button id="randomNote" class="text" type="button">随机抽信</button>
+   <div class="feedHead"><button id="randomNote" class="text" type="button" title="随机抽一封信或一张便签">随机抽信</button>
     <label class="sr" for="filter">筛选留言</label><input id="filter" type="search" placeholder="搜标题、作者、正文或年份" maxlength="40"><button id="reload" class="text">刷新</button>
    </div>
    <div class="letterKinds" id="noteKinds" role="group" aria-label="留言来源"></div>
@@ -80,7 +80,7 @@
     <div class="pair" id="sender">
      <label><b id="aliasTitle">署名</b><span class="optionalTitle"> 选填</span><input id="alias" placeholder="选填，可用昵称" maxlength="16"></label>
      <label><b id="yearTitle">年份或届别</b><span class="optionalTitle"> 选填</span><input id="year" title="选填，如届别、班级" placeholder="如 2022 届" maxlength="32"></label>
-     <label class="privateLine" hidden>联系方式<input id="contact" title="选填，仅维护者可见" autocomplete="off" spellcheck="false" maxlength="64"></label>
+     <label class="privateLine" hidden>联系方式<input id="contact" title="选填，仅维护者可见，不存入本机草稿" placeholder="选填，不存入草稿" autocomplete="off" spellcheck="false" maxlength="64"></label>
     </div>
     <div id="writingBody"><div class="rowLabel"><label for="body" id="ask"></label><output id="limit" for="body"></output></div>
      <textarea id="body" rows="5" required aria-describedby="limit"></textarea></div>

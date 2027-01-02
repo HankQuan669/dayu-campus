@@ -1,5 +1,5 @@
 import {PI} from './data.js'
-import {box,beam,cyl,ell,loc,item,sign,face} from './world.js'
+import {box,beam,cyl,ell,loc,item,sign,face,dial} from './world.js'
 
 const blue='#305ba8',wood='#e6c997',frame='#b5b6b0',steel='#c7c8bf',graphite='#414753'
 function rounded(x,y,z,w,h,d,c,mat='flat'){item('softDesk',mat,c,loc(x,y,z),[w,h,d])}
@@ -93,6 +93,7 @@ export function modernFront(L,exam){
 export function boardLabels(L,y,exam){
  sign('校徽',L+1.64,y+1.003,.118,.228,.228,'','',PI/2,'lectern')
  sign('挂钟',L+.259,y+3.018,0,.423,.423,'','',PI/2,'dial')
+ dial(L+.267,y+3.018,0,.185,PI/2)
  if(exam){
   sign('考场电子屏',L+.312,y+1.895,0,2.683,1.579,'','',PI/2,'darkLcd')
   sign('沉着应试创佳绩',L+.269,y+1.88,-2.17,1.581,1.655,'','',PI/2,'examBoard')

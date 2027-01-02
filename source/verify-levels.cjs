@@ -1,6 +1,7 @@
 const esbuild=require('esbuild')
 const root=`
 import {campuses,len,mix} from './data.js'
+import {eastBridge} from './dimensions.js'
 import {use} from './world.js'
 import {oldSite} from './old.js'
 import {newSite} from './new.js'
@@ -52,7 +53,9 @@ for(let id of ['old','new']){
       check(w,route3(w,street,a),desc+' 从楼下进入')
       check(w,route3(w,a,street),desc+' 离开')
       if(o.kind==='C'||o.kind==='B'){
-       let door=[o.x-o.door,b.hall,l.y],inside=[o.x-o.door,b.front-1.62,l.y]
+       const frontX=o.x-o.axis*o.door
+       if(b.mapId==='westclass'&&!(o.axis===-1&&o.boardX>o.x&&a[0]<o.x))bad(desc,'萤竹楼应从西侧后排看东墙黑板')
+       let door=[frontX,b.hall,l.y],inside=[frontX,b.front-1.62,l.y]
        check(w,[door,inside],desc+' 经前门')
        check(w,[[a[0],b.hall,l.y],a],desc+' 经后门')
       }
@@ -187,9 +190,84 @@ for(let id of ['old','new']){
     }
    }
  }else{
+   // 只查几何体和障碍，避免把贴在栏板上的竖线当成柱子。
+   const li=w.buildings.find(b=>b.id==='li'),z=li.F
+   const wings=li.slots.filter(r=>Math.abs(r.x-li.x)>li.lobby.porch.half)
+   const axes=[...wings.map(r=>r.x),li.slots[0].r,li.slots.at(-1).l]
+   const posts=w.batches['box:cream'].filter(([[x,y,t],[a,h,d]])=>
+    Math.abs(t-z)<.01&&Math.abs(x-li.x)<li.width/2&&a>=.3&&d>=.3&&h>li.H-.4)
+   if(axes.length!==6)bad('丽泽楼两翼柱位数量')
+   for(let f=0;f<4;f++){
+    const y=li.y(f),next=li.y(f+1)
+    for(const x of axes){
+     const matches=posts.filter(([[u,v],[a,h]])=>Math.abs(u-x)<.01&&v-h/2<=y+.01&&v+h/2>=next-.23)
+     if(matches.length!==1)bad('丽泽外柱缺失、重复或未接梁',f+1,x)
+     // 沿柱脚靠山墙的半边试走，避开二楼西侧原有的同学站位。
+     const testX=x+Math.sign(x-li.x)*.158
+     if(stepY(w,testX,z-.45,y,.305)!=null||stepY(w,testX,z-.57,y,.305)==null)bad('丽泽柱脚边界',f+1,x)
+     const hall=point(hallPose(li,f,x))
+     if(stepY(w,...hall,.305)==null)bad('丽泽柱前走廊落点',f+1,x)
+    }
+    const west=point(hallPose(li,f,li.left+1.2)),east=point(hallPose(li,f,li.right-1.2))
+    for(const [p,q] of [[west,east],[east,west]]){
+     const path=route3(w,p,q)
+     check(w,path,'丽泽楼外廊东西对穿')
+     if(path?.some(t=>Math.abs(t[2]-y)>.01))bad('丽泽走廊不应绕行其他楼层',f+1)
+    }
+   }
+   console.log('丽泽外廊 6 处柱位 × 4 层，柱脚碰撞与横向通行已检查')
    let a=w.buildings[2],b=w.buildings[3]
+   const {left,right,far,near,rise}=eastBridge,midX=(left+right)/2
+   if(Math.abs(right-left-2)>1e-6||Math.abs(a.right-left)+Math.abs(b.left-right)>1e-6)bad('两楼净距和桥长')
+   if(Math.abs(a.F-a.front-3.6)>1e-6)bad('萤竹走廊宽度')
+   if(Math.abs((near-far)-(b.F-b.front)-1)>1e-6)bad('天桥宽度')
+   if(stepY(w,midX,a.hall,a.y(5))!==null)bad('六层出现悬空天桥')
    for(let f=0;f<5;f++){
-    let middle=[.5*(a.right+b.left),a.hall,a.y(f)]
+    const z=b.hall,middle=[midX,z,(a.y(f)+b.y(f))/2]
+    if(Math.abs(a.y(f)-b.y(f)-(f?2*rise:0))>1e-6)bad('跨楼高差',f)
+    for(const v of f?[far+.06,near-.06]:[near-.06])if(stepY(w,midX,v,middle[2])!==null)bad('越过桥栏',f,v)
+    if(!f){
+     const north=-22.1
+     for(const x of [midX-.46,midX,midX+.46]){
+      const hall=[x,z,homeY],yard=[x,north,floorY(w,x,north)]
+      for(const [from,to] of [[hall,yard],[yard,hall]]){
+       let h=from[2]
+       for(let i=1;i<=320;i++){
+        const v=mix(from[1],to[1],i/320),next=stepY(w,x,v,h,BODY)
+        if(next==null||Math.abs(next-h)>.175){bad('小天桥北口通道受阻',x,v,h,next);break}
+        h=next
+       }
+       if(Math.abs(h-to[2])>.001)bad('北口落脚高度',x,h,to[2])
+       if(x===midX){
+        const path=route3(w,from,to)
+        check(w,path,'小天桥首层北口至车棚')
+        if(path?.some(p=>Math.abs(p[0]-x)>.68))bad('小天桥北口绕行',path)
+       }
+      }
+     }
+    }
+    const west=[left-.63,z,a.y(f)],east=[right+.63,z,b.y(f)]
+    for(const [from,to] of [[west,east],[east,west]]){
+     let h=from[2],count=0
+     for(let i=1;i<=80;i++){
+      const x=mix(from[0],to[0],i/80),next=stepY(w,x,z,h)
+      if(next==null){bad('桥面断开',f,x);break}
+      if(Math.abs(next-h)>.001){
+       if(Math.abs(Math.abs(next-h)-rise)>.001)bad('单级高度',f,x,h,next)
+       count++
+      }
+      h=next
+     }
+     if(count!==(f?2:0)||Math.abs(h-to[2])>.001)bad('双向踏步',f,h,count)
+     const path=route3(w,from,to)
+     check(w,path,'跨楼双向步行')
+     if(path&&(Math.abs(path[0][2]-from[2])>.001||Math.abs(path.at(-1)[2]-to[2])>.001))bad('天桥路线两端标高',f)
+     if(f){
+      const tx=to===east?right-.16:left+.16,dy=to[2]-from[2]-1.65
+      const hit=roomRay(w,{x:from[0],y:from[2]+1.65,z},{x:tx-from[0],y:dy,z:0},from[2])
+      if(!hit||Math.abs(hit[2]-to[2])>.001)bad('点选对面平台',f,tx,hit)
+     }
+    }
     check(w,route3(w,middle,gate),'跨楼后返回校门')
     for(let t of [a,b])check(w,route3(w,middle,point(hallPose(t,f))),'外廊中途转向')
    }

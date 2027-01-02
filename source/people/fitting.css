@@ -1,0 +1,99 @@
+/* 立体试衣镜。小样和人物采自同一组网格，选项区单独滚动。 */
+#issue[data-page="0"]{width:min(952px,calc(100vw - 32px));overflow:hidden}
+#issue[data-page="0"] #idDesk{height:min(778px,calc(100dvh - 32px));min-height:0;grid-template-rows:minmax(0,1fr)}
+#issue[data-page="0"] #stageMount{min-height:0}
+#issue[data-page="0"] #faceClose{min-height:34px;font-size:12px}
+#issue[data-page="0"] #stageMount:before{display:none}
+#issue[data-page="0"] #makeID{min-height:0;padding:clamp(14px,3dvh,28px) clamp(17px,3vw,36px) clamp(13px,2.4dvh,24px)}
+#issue[data-page="0"] #idTitle{font-size:clamp(20px,3.3dvh,26px);margin:17px 0 15px}
+#issue[data-page="0"] #privatenote{margin:4px 0 8px;font-size:12px}
+#issue[data-page="0"] #idError:empty{display:none}
+:is(#makeID,#pages) .fitPanel{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;min-height:0;min-width:0;color:#264b42}
+#makeID #appearance{flex:1}
+#fitQuick,#roleQuick{display:grid;gap:14px}
+#makeID #fitQuick .idGroup{grid-template-columns:41px minmax(0,1fr)}
+#makeID #fitQuick .idGroup>b,#makeID #fitQuick .idField{font-size:14px}
+#makeID #fitQuick :is(#earlyPhoto,#styleSet) button{min-height:35px;padding:8px 5px}
+#issue:not(.earlyCrop) #earlyPhoto p{display:none}
+#issue.earlyCrop #fitQuick>:not(#earlyPhoto,#looks):not(:has(#kitSet)){display:none}
+#makeID #fitQuick #kitSet button{display:grid;grid-template-columns:auto auto;align-items:center;gap:3px 6px;text-align:left;justify-items:start;font-size:13px;padding:6px 3px}
+#makeID #kitSet .fitSample{grid-row:span 2;width:clamp(32px,4vw,46px);border-radius:7px;background-color:#cfe1d7}
+#makeID #kitSet button small{font-size:11px}
+.fitTabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:center;padding:4px;background:#e9eee7;border-radius:13px;gap:2px}
+:is(#makeID,#pages) .fitTabs button{border-radius:10px;background:none;border:0;box-shadow:none;min-height:34px;padding:4px 0;font-size:14px;letter-spacing:.03em;color:#31544a;white-space:nowrap}
+:is(#makeID,#pages) .fitTabs button[aria-pressed=true]{font-weight:700;color:#fff;background:#12594e;box-shadow:0 2px 4px #124b3b25}
+.fitPanel :is(.fitBody,.fitOptions,.fitRow){min-width:0;min-height:0}
+.fitBody{padding:3px 5px 5px 3px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#a5bdb1 transparent;touch-action:pan-y}
+.fitBody [hidden]{display:none!important}
+.fitOptions{display:grid;gap:12px}
+.fitRow{display:grid;gap:7px}
+.fitGrid{display:grid;gap:7px;grid-template-columns:repeat(var(--cells),minmax(0,1fr))}
+:is(#makeID,#pages) button.fitOption{background:#edf1e9;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;justify-content:center;border-radius:12px;padding:5px 3px 7px;min-width:0;font-size:12px;line-height:1.35;font-weight:500;white-space:normal;transition:background .16s ease}
+:is(#makeID,#pages) button.fitOption[aria-pressed=true]{box-shadow:inset 0 0 0 2px #176557;background:#d7eddf;color:#124938;font-weight:700}
+.fitOption[aria-pressed=true]:after{content:"";width:7px;height:7px;position:absolute;right:6px;top:6px;background:#176557;border-radius:50%;box-shadow:0 0 0 2px #fffdf7}
+.fitSample{display:block;aspect-ratio:1;width:min(100%,78px);border-radius:9px;overflow:hidden;background-image:var(--samples);background-repeat:no-repeat}
+.fitRow:is([data-group=brow],[data-group=eyes],[data-group=nose],[data-group=mouth]) .fitSample{width:min(100%,56px);border-radius:50%}
+.fitRow[data-group=action] .fitSample{width:min(100%,103px)}
+.fitRow[data-group=bag] .fitSample,.fitRow[data-group=kit] .fitSample{width:min(100%,79px)}
+.fitRange{display:grid;gap:6px;font-weight:650;background:#f0f3ec;padding:11px 16px 9px;border-radius:12px;font-size:14px}
+.fitRange>span{display:flex;justify-content:space-between;align-items:center}
+.fitRange output{color:#1e6056;font-size:13px;font-variant-numeric:tabular-nums}
+.fitRange input[type=range]{width:100%;cursor:ew-resize;accent-color:#136457;margin:0;height:23px;touch-action:pan-y}
+.fitEnds small{color:#586f64;font-size:12px;font-weight:400}
+.fitTools{display:flex;align-items:center;gap:6px;padding-top:5px;border-top:1px solid #ced8cc}
+.fitChoice{font-size:12px;color:#49695c;margin-right:auto}
+:is(#makeID,#pages) .fitTools button{min-height:31px;background:transparent;padding:3px 9px;border-radius:7px;font-size:13px;font-weight:600;color:#176252;white-space:nowrap}
+:is(#makeID,#pages) .fitTools button:disabled{color:#788c83;opacity:.73;cursor:default}
+#pages .fitBody{max-height:375px}
+#pages #roleQuick .two{margin:0}
+@media(max-width:755px) and (min-height:480px){
+ #desk.fitActive aside{position:sticky;top:6px;z-index:2;align-self:start}
+ #desk.fitActive #studio{height:clamp(145px,27dvh,205px)}
+ #desk.fitActive #sample{padding:6px 9px}
+ #desk.fitActive #roleFit{scroll-margin-top:calc(29dvh + 18px)}
+ #desk.fitActive #roleFit :is(input,select,button){scroll-margin-top:calc(28dvh + 15px)}
+ #pages .fitBody{max-height:min(350px,42dvh)}
+}
+@media(max-width:820px){
+ #makeID #fitQuick #kitSet button{display:flex;gap:3px;align-items:center}
+ #makeID #fitQuick .idGroup{grid-template-columns:34px minmax(0,1fr)}
+ #makeID #fitQuick{gap:11px}
+ #makeID #kitSet .fitSample{width:36px}
+}
+@media(max-height:610px){
+ #issue[data-page="0"] #idTitle,#issue[data-page="0"] #privatenote{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ #issue[data-page="0"] #steps{margin-bottom:12px}
+ #makeID #appearance{gap:6px}
+ #issue[data-page="0"] #confirmBar{margin-top:7px}
+ #issue[data-page="0"] #confirmBar button{min-height:38px;padding-block:8px}
+}
+@media(max-width:660px) and (orientation:portrait){
+ #issue[data-page="0"]{width:calc(100vw - 16px);max-height:calc(100dvh - 16px)}
+ #issue[data-page="0"] #idDesk{height:min(940px,calc(100dvh - 16px))}
+ #issue[data-page="0"] #stageBox,#issue[data-page="0"] #idDesk:has(#crop:not([hidden])) #stageBox{flex:none;height:clamp(138px,34dvh,336px);min-height:0;padding:4px;position:relative}
+ #issue[data-page="0"] #studioTop{position:absolute;top:9px;left:8px;width:auto;max-width:30%;padding:0}
+ #issue[data-page="0"] #studioTop b{display:none}
+ #issue[data-page="0"] #turnHint{position:absolute;bottom:10px;right:9px;max-width:21%;color:#365d51}
+ #issue[data-page="0"] #showPerson{font-size:0}
+ #issue[data-page="0"] #faceClose{font-size:12px;padding:8px;white-space:nowrap}
+ #issue[data-page="0"] #makeID{padding:10px 11px 11px;flex:1}
+ #issue[data-page="0"] #idTitle,#issue[data-page="0"] #privatenote{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ #issue[data-page="0"] #steps{margin-bottom:12px}
+ #makeID #appearance{gap:6px}
+ #issue[data-page="0"] #confirmBar{margin-top:7px}
+ .fitGrid{gap:5px}
+ .fitOptions{gap:9px}
+ .fitBody{padding:3px 2px 6px}
+ :is(#makeID,#pages) .fitTabs button{font-size:13px}
+ :is(#makeID,#pages) button.fitOption{font-size:11px}
+}
+@media(max-height:420px) and (orientation:landscape){
+ #issue[data-page="0"] #makeID{padding:9px 12px}
+ #issue[data-page="0"] #stageBox #studioTop{display:none}
+ #issue[data-page="0"] #showPerson{font-size:0}
+ #issue[data-page="0"] #faceClose{font-size:12px}
+ #issue[data-page="0"] .fitTabs button{font-size:12px;min-height:30px}
+ #issue[data-page="0"] #appearance{gap:4px}
+ #issue[data-page="0"] .fitTools{padding:0;border:none}
+}
+@media(prefers-reduced-motion:reduce){.fitOption{transition:none!important}}

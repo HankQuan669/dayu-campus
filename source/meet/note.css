@@ -1,0 +1,61 @@
+#pnDesk{box-sizing:border-box;background:#f9f7ef;color:#143f37;border:0;border-radius:22px;margin:auto;width:min(724px,calc(100% - 20px));max-width:calc(100% - 16px);max-height:94dvh;overflow:auto;overscroll-behavior:contain;box-shadow:0 18px 60px #142f3444;font:14px/1.55 var(--ui);padding:clamp(13px,2.2vw,24px)}
+#pnDesk::backdrop{background:#062e2bba}
+#pnDesk.pnExpanded{width:min(935px,calc(100% - 20px))}
+#pnDesk header,#pnPick,#pnPrint,#pnTurns,#pnDesk .pnStrip,#pnInbox>div,#meetInbox>div,#pnTones,#pnTarget,#pnHandOver{display:flex;align-items:center;gap:9px}
+#pnDesk header,#pnTurns{justify-content:space-between}
+#pnDesk h2{margin:0;font:700 26px/1.4 STZhongsong,STSong,SimSun,serif;letter-spacing:.05em}
+#pnDesk p{margin:9px 0;line-height:1.6}
+#pnDesk .pnWarning{color:#8b4423;font-size:13px}
+#pnDesk small{display:block;color:#587168;font-size:13px;line-height:1.65}
+#pnDesk button,#pnDesk input,#pnDesk select,#pnDesk textarea{box-sizing:border-box;font:600 14px/1.4 var(--ui);min-height:38px;padding:8px 12px;border:1px solid transparent;border-radius:12px;max-width:100%;color:#17493f}
+#pnDesk select,#pnDesk textarea{background:#fffffc;border-color:#bccdc1;min-width:0;flex:1 1 84px}
+#pnDesk button{background:#e3ece2;white-space:nowrap}
+#pnDesk button:disabled{opacity:.45;cursor:default}
+#pnDesk :focus-visible{outline-offset:1px;outline:2px solid #b87343}
+#pnDesk #pnClose{height:38px;width:38px;padding:0;border-radius:50%;font-size:22px}
+#pnDesk #pnText{font:16px/1.6 var(--ui);width:100%;resize:vertical;user-select:text;display:block;touch-action:auto}
+#pnDesk #pnSend,#pnDesk #pnSave,#pnDesk #pnGift,#pnInbox .pnYes,#meetRoom #meetInbox .pnYes{background:#125d50;color:white}
+#pnDesk #pnStop,#pnDesk #pnSend{width:100%;margin-top:9px}
+#pnDesk #pnStop{color:#813316;background:#ffe8d4}
+#pnDesk #pnTime{white-space:pre-line;overflow-wrap:anywhere;color:#4a655b;font-size:13px;line-height:1.6}
+#pnDesk #pnLeft{font-size:13px;color:#4a655b;margin:4px 0 8px}
+#pnDesk .pnWork{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(234px,1fr);align-items:center;gap:clamp(14px,2.3vw,32px);margin:19px 0 16px}
+#pnDesk #pnTurns{margin-top:21px}
+#pnDesk #pnTurns button{min-height:34px;padding:6px 11px;font-size:13px}
+#pnDesk canvas{position:static;display:block;width:100%;max-width:100%;height:auto;margin:auto;padding:0;border-radius:0;border:0}
+#pnDesk #pnLarge{width:auto;max-height:51dvh;box-shadow:0 2px 13px #6a491c35}
+#pnDesk .pnKey{display:flex;gap:10px;margin:0 0 12px}
+#pnDesk .pnKey i,#pnDesk .pnKey b{color:#a82e2a;font:600 14px/1.35 var(--ui)}
+#pnDesk .pnKey b{color:#224d88}
+#pnDesk .pnKey :is(i,b):before{content:'';width:9px;height:9px;display:inline-block;margin-right:6px;border-radius:50%;background:currentColor}
+#pnDesk .pnStrip{flex-wrap:wrap;margin:10px 0 14px}
+#pnDesk #pnTones{justify-content:center;gap:clamp(4px,1vw,12px);padding:12px 0 4px}
+#pnDesk #pnTones button{height:27px;width:27px;min-height:27px;border-radius:50%;padding:0;background:var(--paperColor);border:1px solid #052f2442}
+#pnDesk #pnTones button[aria-pressed=true]{outline:2px solid #1e554d;outline-offset:2px}
+#pnDesk #pnDesign{margin:13px 0 4px}
+#pnDesign input[type=checkbox]{min-height:14px;margin:0 6px 0 0;accent-color:#145c4d;vertical-align:middle}
+#pnDesign label{display:flex;align-items:center;padding:4px 0}
+#pnInbox>div,#meetInbox>div{margin:12px 0;padding:9px 12px;background:#fff1c9;border-radius:14px;flex-wrap:wrap}
+#pnInbox span,#meetInbox span{flex:1 1 106px;font:600 14px/1.55 var(--ui);overflow-wrap:anywhere;unicode-bidi:plaintext}
+#pnDesk #pnMsg{color:#9b4028;font-weight:600}
+#pnPrint{gap:5px;flex-wrap:wrap}
+#pnDesk #pnPrint button{flex:1;padding-inline:8px}
+#pnDesk #pnPost{background:#f5dfad;color:#603c10}
+#pnDesk #pnResult{font-weight:650;user-select:text;overflow-wrap:anywhere}
+#friendsBtn.meetOn.pnWaiting:after{content:"笺";background:#b44130}
+#meetRoom #meetRoster .passTo{background:#f9ebbb;color:#6c421d}
+#meetRoom #meetNotes{padding:7px 10px;border-radius:10px;margin:9px 0 0;background:#f8efd2;color:#5d4527}
+@media(max-width:610px){
+ #pnDesk .pnWork{grid-template-columns:1fr;gap:14px;margin:13px 0}
+ #pnDesk #pnPreview{width:100%;max-width:302px;margin:auto}
+ #pnDesk .slipPad{width:min(100%,max(226px,30dvh))}
+ #pnDesk #pnTurns{margin-top:17px}
+ #pnDesk #pnTones{padding-top:8px}
+ #pnDesk .pnKey{margin-bottom:6px}
+ #pnDesk #pnText{height:66px}
+ #pnDesk :is(button,select){font-size:13px;padding:8px 10px}
+ #pnDesk #pnArt{flex:1 1 100%}
+ #pnDesk #pnTime{font-size:12px}
+ #pnDesk #pnDesign button{flex:1}
+ #meetRoom #meetRoster>div:has(button:nth-child(6)) strong{flex-basis:58%}
+}

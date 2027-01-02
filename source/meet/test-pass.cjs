@@ -1,0 +1,132 @@
+'use strict'
+const assert=require('node:assert/strict'),fs=require('fs')
+module.exports=async({open,wait,visible,press,shot,enter,join,a,b})=>{
+ const click=(p,k)=>p.click('#pn'+k),yes=async p=>p.click(await p.locator('#pnDesk[open]').count()?'#pnInbox .pnYes':'#meetInbox .pnYes')
+ const until=(p,selector)=>p.waitForSelector(selector,{timeout:12500})
+ const body=p=>p.getAttribute('#pnPage','aria-label')
+ const text=(p,s)=>p.fill('#pnText',s)
+ const opened=p=>until(p,'#pnDesk[open]')
+ const rooms=p=>p.locator('#meetRoster .passTo').first().click()
+ const art=async(p,name,full=true)=>{
+  await until(p,'#pnSave:enabled')
+  const save=p.waitForEvent('download');await click(p,'Save')
+  const file=await save,path='test-images/meet-'+name+'.png'
+  await file.saveAs(path)
+  const bytes=fs.readFileSync(path)
+  const edge=full?2220:1200,border=Math.ceil(edge*.021/2)*2
+  assert.equal(bytes.readUInt32BE(16),edge+2*border)
+  assert.ok(bytes.readUInt32BE(20)>(full?1320:1200)+border+.1*edge)
+  assert.ok(bytes.length>18000)
+  return path
+ }
+ const colored=async p=>p.evaluate(()=>{
+  const lines=document.querySelector('#pnPage').getContext('2d').getImageData(0,152,1000,769).data
+  let red=0,blue=0
+  for(let j=0;j<lines.length;j+=4){
+   if(lines[j]>150&&lines[j+2]<100&&lines[j+1]<100)red++
+   if(lines[j]<70&&lines[j+1]<115&&lines[j+2]>95)blue++
+  }
+  return [red>100,blue>100]
+ })
+ await enter(b);await rooms(a)
+ await a.click('#pnTones [data-tone=绿]')
+ const note='操场的灯还亮着。'
+ await text(a,note);await shot(a,'pen-a')
+ await click(a,'Send')
+ await until(b,'#meetInbox .pnNo')
+ assert.ok(!await b.evaluate(s=>document.body.innerText.includes(s),note))
+ await shot(b,'receive')
+ await b.click('#meetInbox .pnNo')
+ await until(a,'#pnSend:visible')
+ assert.equal(await a.inputValue('#pnText'),note)
+ await a.waitForTimeout(3200) // 拒绝后留出再次邀请的冷却时间。
+ await click(a,'Send')
+ await until(b,'#meetInbox .pnYes')
+ await yes(b);await opened(b)
+ await a.waitForSelector('#pnSend',{state:'hidden'})
+ assert.match(await body(b),/操场的灯/)
+ assert.deepEqual(await colored(b),[false,true])
+ await text(b,'我们再走一圈吧。')
+ assert.deepEqual(await colored(b),[true,true])
+ await shot(b,'pen-b')
+ await click(b,'Gift')
+ await art(b,'gift')
+ await b.selectOption('#pnBorder','instant')
+ await b.selectOption('#pnArt','N105')
+ await art(b,'gift-instant')
+ await shot(b,'print-b')
+ await b.setInputFiles('#pnFile','test-images/meet-pen-a.jpg')
+ await b.waitForFunction(()=>document.querySelector('#pnArt').value==='mine')
+ await art(b,'local')
+ await click(b,'Return')
+ const mail=require('../community/test-delivery.cjs')(b)
+ await mail.ready
+ await click(b,'Post')
+ await until(b,'#pnPost:has-text("已投稿")')
+ assert.equal(mail.sent.length,1)
+ assert.equal(mail.candidates.length,0)
+ assert.equal(mail.relayed.length,0)
+ assert.deepEqual(mail.errors,[])
+ assert(await b.isDisabled('#pnPost'))
+ if(process.argv.includes('--owner')){
+  const {content:m}=await require('../community/review.cjs').openLetter(mail.sent[0],require('../community/key.cjs').openKey())
+  assert.equal(m.alias,'')
+  assert.equal(m.title,'〔绿色便签〕')
+  assert.equal(m.body,note+'我们再走一圈吧。')
+  assert.ok(!m.year&&!m.site&&!m.shot&&!m.contact&&!m.writtenOn&&!m.guess)
+ }
+ await click(b,'Send')
+ await yes(a)
+ await a.waitForFunction(()=>document.querySelector('#pnPage').getAttribute('aria-label').includes('再走一圈'))
+ assert.deepEqual(await colored(a),[true,true])
+ // 对方已经写过的部分和未确认的拼音不得挤掉最后两个格子。
+ const left=72-Array.from(note+'我们再走一圈吧。').length
+ await a.bringToFront()
+ const cdp=await a.context().newCDPSession(a)
+ try{
+  await text(a,'灯'.repeat(left-2))
+  await a.locator('#pnText').evaluate(e=>e.setSelectionRange(e.value.length,e.value.length))
+  await cdp.send('Input.imeSetComposition',{text:'huijia',selectionStart:6,selectionEnd:6})
+  assert.match(await a.inputValue('#pnText'),/huijia$/)
+  assert.match(await a.innerText('#pnLeft'),/还可以写 2 格/)
+  assert(!/huijia/.test(await body(a)))
+  await cdp.send('Input.insertText',{text:'回家'})
+  await until(a,'#pnLeft:has-text("写满了")')
+  assert.match(await a.inputValue('#pnText'),/回家$/)
+  assert((await body(a)).includes('回家'))
+ }finally{await cdp.detach()}
+ await text(a,'灯'.repeat(140))
+ await until(a,'#pnLeft:has-text("写满了")')
+ assert.equal([...await a.inputValue('#pnText')].length+Array.from(note+'我们再走一圈吧。').length,72)
+ await click(a,'Next')
+ await text(a,'我在红塔下等你。')
+ await click(a,'Only');await art(a,'plain-note',false);await click(a,'Return')
+ await click(a,'Send')
+ await click(b,'Close');await yes(b)
+ await opened(b)
+ await until(b,'#pnNo:has-text("2 / 2")');await click(b,'Prev')
+ assert.match(await body(b),/再走一圈/)
+ await click(b,'Next')
+ await click(a,'Close');await press(a,'More')
+ const c=await open('desk-c',824,686,'new/rock')
+ await join(a,c,'晚星',3)
+ await c.click('#friendsBtn.meetOn',{timeout:60000})
+ await visible(c,'Live')
+ await b.waitForSelector('#pnTo option[value="2"]',{state:'attached'})
+ await b.selectOption('#pnTo','2')
+ assert.equal(await b.textContent('#pnSend'),'原样传递')
+ await click(b,'Send')
+ await yes(c);await opened(c)
+ await c.waitForFunction(()=>document.querySelector('#pnPage').getAttribute('aria-label').includes('红塔'))
+ await click(c,'Prev')
+ assert.deepEqual(await colored(c),[false,true])
+ await shot(c,'third')
+ await click(c,'Gift');await art(c,'third-gift');await click(c,'Return')
+ await click(c,'Close');await press(c,'Quit')
+ assert.equal(await c.getAttribute('#pnPage','aria-label'),null)
+ assert.equal(await c.locator('#pnList option').count(),0)
+ await c.reload({waitUntil:'domcontentloaded'})
+ await c.locator('#friendsBtn:not([hidden])').waitFor({state:'attached',timeout:62000})
+ assert.equal(await c.locator('#pnList option').count(),0)
+ console.log('PASS three people · reject, consent, two inks, 72 slots, second page, forward, private prints, clear on leave')
+}

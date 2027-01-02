@@ -94,7 +94,8 @@ function amap(type,open=false){
  }
  const f=document.createElement('iframe')
  f.title=type==='satellite'?'高德地图 · 卫星影像':'高德地图 · 标准地图'
- f.referrerPolicy='strict-origin-when-cross-origin';f.allowFullscreen=true;f.src=url
+ f.setAttribute('sandbox','allow-scripts allow-same-origin')
+ f.referrerPolicy='no-referrer';f.allowFullscreen=true;f.src=url
  pane.hidden=$('dismiss').hidden=false
  pane.replaceChildren(f)
  if(open)$('amap').scrollIntoView({block:'start'})

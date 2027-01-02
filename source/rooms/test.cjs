@@ -43,6 +43,16 @@ async function test(){
   })
   console.log('width',width,'layout',bad.length?JSON.stringify(bad):'ok')
   if(bad.length)errors.push('overflow '+width)
+  // 两份网页都能切校区。点页首校名应回到当前校区的第一栋楼。
+  for (const [site,start] of [['old','A'],['new','XA']]){
+   await $('button[data-site='+site+']').click()
+   await $('#which').selectOption({index:1})
+   assert.notEqual(await $('#which').inputValue(),start)
+   assert.equal(await $('header .mark').getAttribute('href'),'#'+start)
+   await $('header .mark').click()
+   await page.waitForFunction(v=>document.getElementById('which').value===v,start)
+   assert.equal(await $('#sites [aria-pressed=true]').getAttribute('data-site'),site)
+  }
   if(width===320){await page.close();continue}
   await $('button[data-site=old]').click()
   await $('.positionMap a[href="#F"]').click();assert.equal(await $('#which').inputValue(),'F')
@@ -88,6 +98,7 @@ async function test(){
   await $('#saveView').click()
   const pic=page.waitForEvent('download')
   await $('#savePic').click()
+  if(width<600)await require('../check-media.cjs')(page)
   await (await pic).saveAs('../test-images/新校标注-'+width+'.png')
   await $('#picture .close').click()
   await $('#mine .record').first().click();await $('#remove').click();await $('#remove').click()

@@ -67,7 +67,7 @@ async function check(){
   assert.equal(await loc(),'萤竹楼 · 四层 · 405')
   await shot('merge')
   console.log('PASS continuous fourth-floor walk from 梅国楼 to 萤竹楼')
-  for(let [camp,expected] of [['old',34],['new',30]]){
+  for(let [camp,expected] of [['old',35],['new',30]]){
     if(camp==='new'){await click('new');await page.waitForSelector('#loading[hidden]',{state:'attached',timeout:55000})}
     await click('floors')
     let floors=0
@@ -82,7 +82,11 @@ async function check(){
       assert(await page.locator('#pickedLevel').textContent())
       await click('visitNow');await page.waitForTimeout(218)
       let name=await loc()
-      assert(name.includes('一二三四五六'[f-1]+'层'),b+f+' '+name)
+      if(camp==='old'&&b==='ying'&&f===7){
+       assert.equal(name,'萤竹楼 · 屋面')
+       assert(await page.locator('#upOne').isDisabled())
+       assert(await page.locator('#downOne').isEnabled())
+      }else assert(name.includes('一二三四五六'[f-1]+'层'),b+f+' '+name)
       if(f===count)await shot(b+'-top')
       await key('b');floors++
      }
@@ -107,7 +111,7 @@ async function check(){
  await touch('[data-level="6"]');await touch('[data-unit="602"]');await touch('#visitNow')
  await m.waitForTimeout(660);assert.equal(await m.locator('#locationText').textContent(),'萤竹楼 · 六层 · 602')
  await m.screenshot({path:'test-images/phone_room.png'})
- assert(await m.locator('#upOne').isDisabled())
+ assert(await m.locator('#upOne').isEnabled())
  await touch('#downOne');await m.waitForSelector('#travel',{state:'visible'})
  await touch('#speed');await touch('#speed')
  await m.waitForSelector('#travel[hidden]',{state:'attached',timeout:67000})

@@ -1,6 +1,9 @@
-import {W,random as R,choose,loc,pos,at,mark,lineMark,block,stair,item,box,ell,cyl,beam,face,sign,seg,strip,arc,rounded,pad,shadow,zone} from './world.js'
+import {lanes} from './newPlan.js'
+import {steps} from './architecture.js'
+import {pingPong} from './tableTennis.js'
+import {W,random as R,choose,loc,pos,at,mark,polyMark,lineMark,block,stair,item,box,ell,cyl,beam,face,sign,seg,strip,arc,rounded,pad,shadow,zone} from './world.js'
 import {rostrum} from './arrival.js'
-import {PI,TAU,D,oldCourt,courtEast,sportsFlag,trackSite,oldGoal} from './data.js'
+import {PI,TAU,rng,D,fieldBank,pingSite,oldCourt,courtEast,sportsFlag,trackSite,oldGoal,newTrack,newGoal} from './data.js'
 import {lamp,smallTree,flag,bench,hedge} from './landscape.js'
 const white='#fff6e1'
 function courtLine(points,w=.093,y=.138,c=white){
@@ -151,20 +154,19 @@ export function basketball(x,z,ang=0,modern=false){
   })
  })
 }
-function goals(w,d){
- const gw=w>50?7.32:5.4,h=w>50?2.44:2.03
+function goals(){
+ const {z,half,post,brace,bar}=newGoal,gw=2*half,h=bar-.15
  for(let i=0;i<2;i++)at(0,0,i*PI,()=>{
-  let z=d/2
   for(let a of [-1,1]){
-   box(a*gw/2,h/2+.15,z,.135,h,.135,white)
-   beam([a*gw/2,h+.15,z],[a*gw/2,.15,z+1.97],.054,white)
+   box(a*gw/2,h/2+.15,z,2*post,h,2*post,white)
+   beam([a*gw/2,h+.15,z],[a*gw/2,.15,z+brace],.054,white)
    block(a*gw/2,z,.14,.14,h)
   }
   for(let j=0;j<=10;j++){
    let r=j/10
-   box(0,.15+h*(1-r),z+1.97*r,gw,.024,.024,white,'trim')
+   box(0,.15+h*(1-r),z+brace*r,gw,.024,.024,white,'trim')
   }
-  for(let i=-gw/2;i<=gw/2;i+=.24)beam([i,h+.15,z],[i,.15,z+1.97],.013,white,'trim',3)
+  for(let i=-gw/2;i<=gw/2;i+=.24)beam([i,h+.15,z],[i,.15,z+brace],.013,white,'trim',3)
   box(0,h+.15,z,gw,.127,.135,white);block(0,z+1.7,gw,.11,1.1)
  })
 }
@@ -195,16 +197,73 @@ function flagRailing(){
  }
 }
 
+// 新校区两端沿用跑道塑胶。尺寸按卫星图和球门宽度估算。
+function fieldEnds(end){
+ const rand=rng(731)
+ for(const side of [-1,1]){
+  // 从外侧水泥投掷台向中间展开，保留球门背后的通道。
+  const tip=-end-3.6
+  const cx=23.6*side,cz=tip-.35,r=1.07
+  const sand=[[cx,cz],[5.6*side,tip],[8*side,tip-10]]
+  if(side<0)sand.reverse()
+  face(sand.map(([x,z])=>[x,.093,z]),'#d5bd8c','stone')
+  polyMark(sand,'#d5bd8c',3.2)
+  pad(cx,cz,2*r,2*r,.099,'#c4c3b9','stone',r)
+  mark(cx,cz,2*r,2*r,'#c4c3b9',3.3,r)
+  if(W.render)for(let i=0;i<320;i++){
+   // 重心坐标采样，草簇不越过沙地边界。
+   const u=Math.sqrt(rand()),v=rand()
+   const x=side*(22-u*(15.6-2.1*v)),z=tip-.53+u*(.3-9*v)
+   const color=rand()<.5?'#93964d':'#aaae68'
+   for(let j=-1;j<=1;j++){
+    const a=rand()*TAU,dx=.07*Math.cos(a),dz=.07*Math.sin(a),p=x+j*.072
+    face([[p-dx,.096,z-dz],[p+dx,.096,z+dz],[p+j*.064,.15+rand()*.085,z+.07]],color,'grass')
+   }
+  }
+ }
+ // 南球网深约两米，留两米净距。蓝色压型钢板、平屋顶和朝南双扇门。
+ at(0,end+6,0,()=>{
+  block(0,0,4,4,4.07)
+  mark(0,0,4,4,'#347cbb',4)
+  shadow(0,0,5,5,.65,.09)
+  box(0,2.07,0,4,4,4,'#2769ac','metal')
+  box(0,4.11,0,4.16,.1,4.16,'#579ddd','metal')
+  for(let i=-9;i<=9;i++){
+   box(i*.21,4.17,0,.043,.04,4.1,'#85b6df','metal')
+   for(let s of [-1,1]){
+    box(s*2,2.06,i*.21,.044,3.95,.045,'#478aca','metal')
+    if(s<0||Math.abs(i)>5)box(i*.21,2.06,s*2,.045,3.95,.044,'#478aca','metal')
+   }
+  }
+  for(let s of [-1,1]){
+   box(s*.55,1.39,2.033,1.07,2.6,.065,'#184e84','metal')
+   box(s*.55,1.39,2.071,.99,2.51,.026,'#327cc0','metal')
+   box(s*.1,1.22,2.11,.042,.28,.055,'#ced6d8','metal')
+  }
+ })
+}
+
+// 与球场线叠放，单独一层，避免和自行车棚、停车棚的屋面混在一起。
+function markGoal({spot,z,half,brace}){
+ mark(0,spot,1.54,1.54,'#fffef8',3.21,.77)
+ mark(0,z+brace/2,half*2,brace,'#365f51',3.21)
+}
+
 export function stadium(x,z,angle,modern){
  at(x,z,angle,()=>{
   W.part='田径场与看台'
-  let n=modern?8:6,r=modern?36.5:trackSite.r,L=modern?84.39:trackSite.L,w=modern?66:45,d=modern?104:83,wide=r+n*1.195+(modern?1.7:.94)
+  let n=modern?8:6,r=modern?newTrack.r:trackSite.r,L=modern?newTrack.L:trackSite.L,w=modern?newTrack.width:45,d=modern?newTrack.length:83,wide=r+n*1.195+(modern?1.7:.94)
   let outer=wide*2
   pad(0,0,outer+5,L+outer+6,.04,'#b1b4a3','stone',wide+1)
   pad(0,0,outer,L+outer,.07,'#c2594b','sport',wide)
   mark(0,0,outer,L+outer,'#d66f5d',3,wide)
-  pad(0,0,2*r-.6,L+2*r-.6,.093,'#71a955','grass',r-.3)
-  mark(0,0,2*r,L+2*r,'#90b878',3.1,r)
+  if(modern){
+   mark(0,0,w+.78,d,'#90b878',3.1)
+   fieldEnds(d/2)
+  }else{
+   pad(0,0,2*r-.6,L+2*r-.6,.093,'#71a955','grass',r-.3)
+   mark(0,0,2*r,L+2*r,'#90b878',3.1,r)
+  }
   let nStrip=modern?18:0
   for(let i=0;i<nStrip;i++)pad(0,-d/2+(i+.5)*d/nStrip,w+.78,d/nStrip+.007,.113,i%2?'#68a456':'#84b94b','grass')
   for(let j=0;j<=n;j++){
@@ -224,21 +283,32 @@ export function stadium(x,z,angle,modern){
    })
   }
   if(modern){
+  // 草坪两端各留出两米球网和四十厘米余量。
+  d=2*newGoal.z
+  const outline=pts=>lineMark(pts,.52,'#f3f5dc',3.2)
+  outline([[-w/2,-d/2],[w/2,-d/2],[w/2,d/2],[-w/2,d/2],[-w/2,-d/2]])
+  outline([[-w/2,0],[w/2,0]])
+  outline(arc(0,0,9.15,0,TAU,42))
   rectLine(0,0,w,d,.156,.14)
   courtLine([[-w/2,0],[w/2,0]],.159,.14)
   let scale=w/66
   courtLine(arc(0,0,9.15*scale,0,TAU,55),.141,.14)
   cyl(0,.143,0,.255,.017,white,'line')
   for(let i=0;i<2;i++)at(0,0,i*PI,()=>{
-    for(let [ww,dd] of [[40.32,16.5],[18.32,5.5]])rectLine(0,d/2-dd*scale*.5,ww*scale,dd*scale,.15,.14)
-    courtLine(arc(0,d/2-11*scale,9.15*scale,-2.495,-.646,22),.133,.14)
-    cyl(0,.144,d/2-11*scale,.195,.017,white,'line')
+    for(let [ww,dd] of [[40.32,16.5],[18.32,5.5]]){
+     rectLine(0,d/2-dd*scale*.5,ww*scale,dd*scale,.15,.14)
+     const u=ww*scale/2,v=d/2-dd*scale
+     outline([[-u,d/2],[-u,v],[u,v],[u,d/2]])
+    }
+    markGoal(newGoal)
+    courtLine(arc(0,newGoal.spot,9.15*scale,-2.495,-.646,22),.133,.14)
+    cyl(0,.144,newGoal.spot,.195,.017,white,'line')
     for(let s of [-1,1]){
      cyl(w/2*s,.89,d/2,.039,1.5,'#f2f0e9','metal',.032,6)
      face([[w/2*s,1.64,d/2],[w/2*s+.46,1.47,d/2+.1],[w/2*s,1.32,d/2]],'#f5a82f','flat')
     }
   })
-  goals(w,d)
+  goals()
   }else{
     // 河岸一侧的直道外伸。原航拍中场内为连续草地，南弯处有红色扇面。
     pad(r+3.525,5,7.26,L+70,.062,'#b55045','sport')
@@ -257,6 +327,7 @@ export function stadium(x,z,angle,modern){
      beam([f*half,bar,line],[f*half,.124,line+brace],.041,'#93928a','metal',6)
     }
     box(0,bar,line,half*2+.13,.112,.125,'#93948e')
+    markGoal(oldGoal)
     cyl(0,.098,spot,.148,.009,white,'line',.148,24)
     pad(19.77,54.61,29.738,26.227,.045,'#d1c2ae','paving')
     for(let a=0;a<30;a++)for(let b=0;b<26;b++)if((a+b)%2===0){
@@ -281,15 +352,40 @@ export function stadium(x,z,angle,modern){
   if(modern){
    at(-54,0,PI/2,rostrum)
    // 成人礼照片里，正对中线的三根旗杆在跑道和教学区之间。
+   // 旗台留在校道边，基座向下补到坡脚，不占成人礼中轴通道。
    at(51.72,0,-PI/2,()=>{
+    box(0,-fieldBank.drop/2,0,7.638,fieldBank.drop+.12,1.89,'#a39f98','stone')
+    block(0,0,7.638,1.89,.72,-fieldBank.drop)
     pad(0,0,7.638,1.89,.193,'#b2afab','stone',.139)
     for(const j of [-1,0,1])flag(j*2.32,0,j?12.89:13.86,!j&&'national',.167,2.72)
     flagRailing()
     zone('fieldstaff',0,0,7.638,1.89,13.86)
-   })
+   },fieldBank.drop)
   }
   zone(modern?'sports':'track',0,0,outer,L+outer,.25)
- },modern?0:-oldCourt.drop)
+ },modern?-fieldBank.drop:-oldCourt.drop)
+ if(modern){
+  const {toe,run,width,stairs,ramp,drop}=fieldBank
+  const mid=toe+run/2
+  at(mid,stairs,-PI/2,()=>steps(0,0,width,run,drop,4,.07-drop,'#b9b9b3'))
+  // 塑胶穿过灰色环带，直接接到跑道。
+  for(const [z,c,m] of [[stairs,'#b9b9b3','stone'],[ramp,'#c2594b','sport']]){
+   // 沿教学区西路的斜边收口，铺面伸入路缘下方。
+   const road=lanes[1],i=road.findIndex(p=>p[1]<z)
+   const [x0,z0]=road[i-1],[x1,z1]=road[i],slope=(x1-x0)/(z1-z0)
+   const edge=v=>x0+(v-z0)*slope-2.8*Math.hypot(1,slope)+.18
+   const lo=z-width/2,hi=z+width/2
+   const landing=[[toe+run,lo],[toe+run,hi],[edge(hi),hi],[edge(lo),lo]]
+   face(landing.map(([u,v],j)=>[u,j<2?.07:.108,v]),c,m)
+   polyMark(landing,c,3.1)
+   const apron=2.52
+   pad(toe-apron/2,z,apron,width,.071-drop,c,m)
+   mark(mid-apron/2,z,run+apron,width,c,3.1)
+  }
+  const a=ramp-width/2,b=ramp+width/2
+  for(const z of [a,b])face([[toe,.07-drop,z],[toe+run,.07,z],[toe+run,-.05,z],[toe,-.05-drop,z]],'#ae493d','sport')
+  face([[toe,.07-drop,a],[toe,.07-drop,b],[toe+run,.07,b],[toe+run,.07,a]],'#c2594b','sport')
+ }
 }
 
 export function ballFence(points){
@@ -300,5 +396,49 @@ export function ballFence(points){
   for(let y of [.14,2.365,h])box(0,y,0,len,.045,.046,col,'metal')
   face([[-len/2,.14,0],[len/2,.14,0],[len/2,h,0],[-len/2,h,0]],col,'cyclone',[[0,0],[len*2,0],[len*2,8],[0,8]])
   block(0,0,len,.058,h)
+ })
+}
+
+export function pingYard(){
+ const {x,z,a,w,d,ramp,h}=pingSite
+ at(x,z,a,()=>{
+  W.part='看台北侧乒乓区'
+  const red='#c76151'
+  pad(0,0,w,d,h,red,'sport')
+  mark(0,0,w,d,red,3.2)
+  for(let i=0;i<4;i++)at(0,0,i*PI/2,()=>{
+   const u=(i%2?d:w)/2,v=(i%2?w:d)/2
+   // 沿原坡度延长到低坪以下，由周围草地截出实际坡脚。
+   const bottom=-fieldBank.drop-.05,toe=ramp*(1-bottom/h)
+   face([[-u,h,v],[-u-toe,bottom,v+toe],[u+toe,bottom,v+toe],[u,h,v]],'#86b955','grass')
+  })
+  at(0,0,0,()=>{
+   for(const u of [-4.2,4.2])for(const v of [-5.3,0,5.3]){
+    at(u,v,PI/2,()=>pingPong(0,0))
+    mark(u,v,2.74,1.525,'#466194',3.3)
+   }
+  },h-.093)
+ })
+}
+
+export function tennis(x,z){
+ at(x,z,0,()=>{
+  W.part='网球场'
+  // 参考图内场约为篮球场宽度的 52%、长度的 61%。
+  const w=7.8,d=17,singles=w*.75,service=d*.269
+  pad(0,0,w,d,.115,'#da896b','sport')
+  mark(0,0,w,d,'#da896b',3.1)
+  rectLine(0,0,w,d,.075)
+  rectLine(0,0,singles,2*service,.065)
+  courtLine([[0,-service],[0,service]],.065)
+  for(const s of [-1,1]){
+   courtLine([[s*singles/2,-d/2],[s*singles/2,d/2]],.065)
+   courtLine([[0,s*d/2],[0,s*(d/2-.15)]],.065)
+   const end=s*(w/2+.75)
+   box(end,.65,0,.085,1.1,.085,'#28534b','metal')
+   face([[0,.14,0],[end,.14,0],[end,1.18,0],[0,1.025,0]],'#253b40','cyclone',[[0,0],[13,0],[13,2],[0,2]])
+   beam([0,1.025,0],[end,1.18,0],.025,white,'line',6)
+  }
+  block(0,0,w+1.58,.09,1.18)
  })
 }

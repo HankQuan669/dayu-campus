@@ -103,17 +103,29 @@ for(let id of ['old','new']){
       check(path,'梯间 '+(f+1))
       for(const offset of [-.34,.34]){
        const [p,q]=path.slice(3,5)
-       check([p,q].map(([x,z,y])=>[x,z+offset,y]),'转弯平台 '+(f+1))
+       check([p,q].map(([x,z,y])=>s.entry&&!f?[x+offset,z,y]:[x,z+offset,y]),'转弯平台 '+(f+1))
       }
     }
-    if(b.lobby&&f===1){
-     const p=b.stairs.map(s=>s.x-s.dir*1.02),z=b.lobby.exit
-     check([[l.left+.86,b.hall],[p[0],b.hall],[p[0],z],[p[1],z],[p[1],b.hall],[l.right-.86,b.hall]].map(p=>p.concat(l.y)),'二层梯前横廊')
-    }else if(b.dining&&f===0)check([[l.left+1,-77,l.y],[l.right-.47,-77,l.y]],'穿过东侧通道')
+    if(b.dining&&f===0)check([[l.left+1,-77,l.y],[l.right-.47,-77,l.y]],'穿过东侧通道')
+    else if(b.id==='ying'&&f===0){
+     // 两扇锁门把首层分为西梯厅、阅览室和东梯厅。分别探查净空，跨段按实际路线走正门。
+     const west=b.stairs[0].r,east=b.stairs[1].l
+     const at=x=>[x,b.hall,l.y]
+     for(const [a,c,label] of [[l.left+.86,west-.5,'西梯厅'],[west+.5,east-.5,'阅览室窗边'],[east+.5,l.right-.86,'东梯厅']]){
+      check([at(a),at(c)],label)
+     }
+     for(const [door,inside] of [[west,1],[east,-1]]){
+      if(!inspect(door,l.y+1,b.hall,.05)||w.walk(door,b.hall,BODY)){
+       fail++;console.log('missing locked door',b.name,door)
+      }
+      const lobby=at(door-inside),room=at(door+inside)
+      for(const [a,c] of [[lobby,room],[room,lobby]])check(route3(w,a,c),'绕行阅览室正门')
+     }
+    }
     else check([[l.left+.86,b.hall,l.y],[l.right-.86,b.hall,l.y]],'整条走廊')
     if(f===0)for(const s of b.stairs)if(s.rear||s.entry){
      const x=s.entry?.pass??s.x-s.dir*s.w/4
-     for(const k of [-.14,0,.14])check([[x+k,b.N-1.65,l.y],[x+k,b.hall,l.y]],'楼梯后门')
+     for(const k of [-.14,0,.14])check(s.entry?[[x+k,b.N-1.65,l.y],[x+k,b.B-.8,l.y],[b.x,b.B-.8,l.y],[b.x,b.hall,l.y]]:[[x+k,b.N-1.65,l.y],[x+k,b.hall,l.y]],'楼梯后门')
     }
    }
    console.log(b.name,'paths',paths-p0,'probes',tests-n0,'hits',hits.size)

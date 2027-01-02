@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data: https://dayucampus.github.io/dayu-campus/fonts/dayu-fang-2d55eb51.woff2; img-src data: blob:; connect-src https://formspree.io/f/ https://dayucampus.github.io/dayu-campus/community.json https://dayucampus.github.io/dayu-campus/print/ https://dayu-campus-mail.jelsonwang.chatgpt.site/api/deliver https://dayu-campus-mail.jelsonwang.chatgpt.site/api/submit https://dayu-campus-mail.jelsonwang.chatgpt.site/api/board; worker-src blob:; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data: blob: https://dayucampus.github.io/dayu-campus/mobile/album/; connect-src https://dayucampus.github.io/dayu-campus/fonts/dayu-fang-2d55eb51.woff2 https://dayucampus.github.io/dayu-campus/postcards/ wss://0.peerjs.com https://formspree.io/f/ https://dayucampus.github.io/dayu-campus/community.json https://dayucampus.github.io/dayu-campus/community-folded.json https://dayucampus.github.io/dayu-campus/community-camera.json https://dayucampus.github.io/dayu-campus/print/ https://dayucampus.github.io/dayu-campus/field/ https://dayu-campus-mail.jelsonwang.chatgpt.site/api/deliver https://dayu-campus-mail.jelsonwang.chatgpt.site/api/submit https://dayu-campus-mail.jelsonwang.chatgpt.site/api/board; worker-src blob:; media-src blob:; object-src 'none'; form-action 'none'; frame-src https://dayucampus.github.io/dayu-campus/print/scenery.html; base-uri 'none'">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#154e43">
 <meta name="color-scheme" content="light">
 <title>江西省大余中学 · 双校区漫游</title>
@@ -18,8 +20,19 @@
  </symbol></defs>
 </svg>
 <dialog id="issue" aria-labelledby="idTitle"></dialog>
+<dialog id="coverDialog" aria-labelledby="coverTitle">
+ <header><i class="searchGlass" aria-hidden="true"></i><strong id="coverTitle" role="status">正在搜索物资</strong><button id="coverClose" aria-label="关闭搜索，返回校园" aria-keyshortcuts="Escape E">×</button></header>
+ <div class="searchGrid">
+  <button type="button" id="coverSlot" hidden disabled>
+   <i class="searchGlass" id="coverLens" aria-hidden="true"></i>
+   <span id="findName"></span>
+   <canvas id="findIcon" aria-hidden="true"></canvas>
+  </button>
+ </div>
+</dialog>
+<canvas id="coverHeld" hidden role="img"></canvas>
 <main id="scene" aria-label="校园三维地图">
- <canvas id="view" tabindex="0" aria-label="三维校园。可拖动或用方向键操作，按问号查看说明"></canvas>
+ <canvas id="view" tabindex="0" aria-label="三维校园。可拖动或用方向键操作，按 Tab 或 O 打开校园手机，按问号查看说明"></canvas>
  <div id="wallLayer" hidden>
   <svg aria-hidden="true" width="100%" height="100%"><path id="bankStroke"/><path id="fortStroke"/></svg>
  </div>
@@ -43,23 +56,69 @@
   <button id="old" aria-pressed="false">老校区</button>
   <button id="new" aria-pressed="true">新校区</button>
  </nav>
- <div id="moments">
- <button class="glass" id="festival" hidden aria-label="百年校庆" title="切换 2023 年百年校庆布置  C" aria-pressed="false"><i data-icon="lantern"></i><span>百年校庆</span></button>
+ <div id="moments" class="glass" role="group" aria-label="校园活动与校友">
+ <button class="glass" id="festival" hidden aria-label="百年校庆" title="切换 2023 年百年校庆布置  C" aria-pressed="false"><i data-icon="lantern"></i><span>校庆</span></button>
  <button class="glass" id="idBtn" title="举起校牌  I" aria-label="举起校牌" hidden><i data-icon="pass"></i><span>校牌</span></button>
- <button class="glass" id="friendsBtn" title="校园同学录  N" aria-label="校园同学录" hidden><i data-icon="group"></i><span>同学</span></button>
- <button class="glass" id="openViews" title="影像视点  J" aria-label="影像视点"><i data-icon="frames"></i><span>影像视点</span></button>
+ <button class="glass" id="friendsBtn" title="同学录 N · 联机 U" aria-label="校园同学录与联机" hidden><i data-icon="group"></i><span>同学</span></button>
+ <button class="glass" id="openViews" title="影像视点  J" aria-label="影像视点"><i data-icon="frames"></i><span>影像</span></button>
  <button id="campusBoard" class="glass" aria-label="校友寄语信箱" title="校友寄语 · 写信和读信"><i data-icon="letter"></i><span>校友</span>寄语</button>
  </div>
+ <button id="noticeTap" aria-keyshortcuts="E" hidden><i data-icon="info"></i>校园公告栏<kbd>E</kbd></button>
  <button id="boxTap" hidden><i data-icon="letter"></i>校友信箱<kbd>E</kbd></button>
  <div id="utilities" class="glass">
   <button id="perspective" hidden aria-label="第三人称" aria-pressed="false" aria-keyshortcuts="Y" title="切换到第三人称  Y">第三人称</button>
-  <button id="time" title="切换时段  T"><i data-icon="sun"></i><span>晴日</span></button>
+  <button id="time" title="校园时间 · 按 T 调整时间" aria-expanded="false" aria-controls="clockPanel"><i data-icon="sun"></i><span>时间</span></button>
   <b class="divider"></b>
-  <button id="shot" class="icon" title="保存无界面照片  P" aria-label="保存照片"><i data-icon="camera"></i></button>
-  <button id="full" class="icon" title="全屏  F" aria-label="切换全屏"><i data-icon="full"></i></button>
+  <button id="shot" class="icon" title="打开校园相机  P" aria-label="打开校园相机"><i data-icon="camera"></i><span>拍照</span></button>
+  <button id="full" class="icon" title="全屏  F" aria-label="切换全屏"><i data-icon="full"></i><span>全屏</span></button>
   <button id="help" class="icon" aria-label="操作与设置" title="操作与设置  ?"><i data-icon="info"></i><span>操作</span></button>
  </div>
- <aside id="rail" aria-label="视图控制">
+ <section id="clockPanel" class="glass" aria-labelledby="clockTitle" hidden>
+  <header>
+   <div id="clockTitle" role="group" aria-label="时间与天气">
+    <button aria-controls="timePage" aria-pressed="true">时间</button>
+    <button aria-controls="weatherPage" aria-pressed="false">天气</button>
+    <button aria-controls="starPage" aria-pressed="false">观星</button>
+   </div><button id="skyReset">恢复自动</button><button id="clockClose" aria-label="收起时间设置"><i data-icon="close"></i></button></header>
+  <div id="clockVista">
+   <svg viewBox="0 0 300 95" preserveAspectRatio="none" aria-hidden="true">
+    <g id="clockStars" fill="#fff9dc"><circle cx="172" cy="22" r="1"/><circle cx="191" cy="52" r="1.2"/><circle cx="220" cy="13" r=".8"/><circle cx="250" cy="41" r=".9"/><circle cx="279" cy="7" r="1.3"/><circle cx="284" cy="28" r=".8"/></g>
+    <g id="clockOrb"><circle r="22" fill="#fff4b0" opacity=".18"/><circle r="14" fill="#fff8d6"/></g>
+    <path fill="#2a505d" opacity=".52" d="M0 90L45 79 87 86 125 65 143 66 153 58 164 60 185 46 194 50 209 47 236 64 254 68 276 55 300 50V95H0Z"/>
+    <path fill="#133c42" opacity=".84" d="M0 89Q35 83 61 90T109 83L127 81Q134 70 142 78L150 75 158 78 176 68 200 72 241 81 265 70 272 69 300 61V95H0Z"/>
+    <path fill="#102f35" d="M242 88V69L237 66H246V61L242 58H248V53L245 51H250V47L248 45H252L255 35 258 45H262L260 47V51H265L262 53V58H268L264 61V66H273L268 69V88Z"/>
+    <path fill="#ffdc8d" d="M248 69h3v5h-3zm10 0h3v5h-3zm-5-9h3v4h-3z"/>
+    <path fill="#102f35" d="M110 95Q132 85 151 88Q164 72 176 87Q181 73 197 81Q221 72 242 81Q264 75 277 80Q293 67 300 73V95Z"/>
+   </svg>
+   <div><input id="clockValue" type="time" step="60" aria-label="设定校园时间"><span id="clockCaption"></span></div>
+  </div>
+  <div id="timePage">
+  <input id="clockRange" aria-label="调节校园时间" type="range" min="0" max="1439" step="1">
+  <div class="clockTicks" aria-hidden="true"><span>0</span><span>6</span><span>12</span><span>18</span><span>24 时</span></div>
+  <div id="clockPresets" role="group" aria-label="时段"><button data-solar="rise">日出</button><button data-phase="0">正午</button><button data-phase="1">黄昏</button><button data-solar="set">日落</button><button data-phase="2">入夜</button></div>
+  <button id="clockLive" role="switch" aria-checked="true"><span>跟随设备时间<small id="clockZone"></small></span><b></b></button>
+  <div class="seasonDate"><label for="campusDate">校园日期</label><input id="campusDate" type="date" min="1900-01-01" max="2100-12-31" aria-label="校园日期"><button id="seasonAuto">今天</button></div>
+  <div id="seasons" aria-label="四季" role="group"><button>春</button><button>夏</button><button>秋</button><button>冬</button></div>
+  </div>
+  <div id="weatherPage" hidden>
+  <div class="skyRow"><strong>天气</strong><small id="forecastNote"></small></div>
+  <div id="weatherChoices" role="group" aria-label="天气">
+   <button data-weather="auto">自动</button><button data-weather="sunny"><i data-icon="sun"></i>晴</button><button data-weather="overcast"><i data-icon="overcast"></i>阴</button><button data-weather="rain"><i data-icon="rain"></i>雨</button><button data-weather="snow" id="snowfall"><i data-icon="snow"></i>雪</button>
+  </div>
+  <div class="skyRow"><strong>朝霞与晚霞</strong><button id="skyAuto">随日期</button><button id="skyNext">换一片 ↻</button></div>
+  <div id="skyPalette" role="group" aria-label="霞光颜色"></div>
+  <small id="paletteNote" class="skyHint"></small>
+  </div>
+  <div id="starPage" hidden>
+  <div class="skyRow"><strong>此处夜空</strong><small id="starPlace"></small></div>
+  <div class="weatherOptions"><button id="showStars" aria-pressed="true">显示星空</button><button id="starGuide" aria-pressed="false">星图标注</button></div>
+  <p id="starNote" class="skyHint"></p>
+  <button id="watchSky">去操场看星空 ↗</button>
+  <small class="skyHint">按大余的方位和东八区表盘时间绘制星空。星表取自 XHIP，校园灯光和天气为模拟效果。</small>
+  </div>
+ </section>
+ <aside id="rail" class="glass" aria-label="视图控制">
+  <button id="viewMore" class="icon" aria-label="展开视图工具" aria-expanded="false" title="缩放、复位和地点标注"><i data-icon="adjust"></i><span>视图</span></button>
   <button id="north" class="glass" title="朝向北方" aria-label="朝向北方">
    <svg id="needle" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" stroke="#286558" stroke-opacity=".15" fill="none"/>
     <g stroke="#a3aea8"><path d="M6 24H3M42 24h3M24 43v2"/></g>
@@ -86,6 +145,7 @@
   <div id="miniCaption"><i data-icon="loc"></i><span id="miniName">全校鸟瞰</span><button id="fold" title="折叠小地图" aria-label="折叠小地图"><i data-icon="down"></i></button></div>
  </div>
  <div id="stick" hidden aria-label="移动摇杆"><span id="paceRing" aria-hidden="true"></span><div id="thumb"></div></div>
+ <button id="npcToggle" type="button" aria-pressed="false" aria-keyshortcuts="Shift+N" title="隐藏所有 NPC，保留自己和联机同学"><i data-icon="eye"></i><span>隐藏 NPC</span><kbd>Shift + N</kbd></button>
  <button id="jumpBtn" hidden aria-label="跳跃，长按连续跳跃" aria-pressed="false"><svg viewBox="0 0 24 20" width="24" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10l7-7 7 7M12 4v11M5 18h14"/></svg></button>
  <div id="localFloor" hidden class="glass">
   <button id="downOne" title="走到下一层" aria-label="下楼"><i data-icon="down"></i></button>
@@ -95,6 +155,7 @@
   <button id="sit" hidden aria-pressed="false" title="在长椅或课桌前坐下或起身  E">坐下</button>
  </div>
  <div id="dock">
+  <button id="coverAction" hidden aria-keyshortcuts="E"><kbd>E</kbd> 搜索井盖</button>
   <button id="binAction" hidden aria-keyshortcuts="E"><kbd>E</kbd><span>打开桶盖</span></button>
   <div id="penalty" hidden role="group" aria-label="老校区点球">
    <strong id="shotGoal" hidden role="status">好球！</strong>
@@ -171,16 +232,22 @@
 <dialog id="club" aria-label="校园同学录"></dialog>
 <div id="chat" class="glass" hidden><div aria-live="polite"><b id="chatName"></b><span id="chatWords"></span></div><button id="speak" title="对话  K">回应</button><button id="chatEnd" aria-label="结束对话">×</button></div>
 <dialog id="postOffice" aria-label="校友寄语"></dialog>
-<button id="overlayHelp" class="glass" hidden>操作</button>
-<button id="showui" class="glass icon" title="显示界面  H" aria-label="显示界面" hidden><i data-icon="eye"></i></button>
+<button id="overlayHelp" class="glass" hidden aria-label="操作与设置">再按 <kbd>H</kbd> 恢复界面</button>
+<button id="showui" class="glass" title="显示界面  H" aria-label="显示界面" hidden><i data-icon="eye"></i>显示界面</button>
 <dialog id="atlas" aria-label="校园地图">
  <div class="windowTop"><div><div class="kicker" id="mapTitle"></div><h2>校园地图</h2></div>
  <button class="glass" id="mapMail"><i data-icon="letter"></i>校友寄语</button>
  <button class="icon" id="closeMap" title="关闭地图" aria-label="关闭地图"><i data-icon="close"></i></button></div>
  <div class="split">
   <section id="planArea">
-   <canvas id="bigMap" aria-label="校区平面图，点击编号查看地点"></canvas>
-   <div class="legend"><span>校园地点</span><span>示意室内</span><span>当前选择</span></div>
+   <canvas id="bigMap" aria-label="校园地图。拖动平移，滚轮或双指缩放，点编号查看地点。"></canvas>
+   <div id="mapTools" role="group" aria-label="地图视野">
+    <button id="mapMe" title="回到我的位置  0" aria-label="回到我的位置"><i data-icon="loc"></i></button>
+    <button id="mapAll" title="查看全校" aria-label="查看全校">全校</button>
+    <button id="mapMore" title="放大  +" aria-label="放大地图"><i data-icon="plus"></i></button>
+    <button id="mapLess" title="缩小  −" aria-label="缩小地图"><i data-icon="minus"></i></button>
+   </div>
+   <div class="legend"><span>校园地点</span><span>示意室内</span><span>当前选择</span><span>我的朝向</span></div>
   </section>
   <aside id="directory">
    <label id="find"><i data-icon="search"></i><input id="query" type="search" autocomplete="off" spellcheck="false" placeholder="搜索楼名或地点" aria-label="搜索楼名或地点"></label>
@@ -225,7 +292,7 @@
  <div class="windowTop"><h2><svg class="manualBadge" aria-hidden="true"><use href="#badge"/></svg><em class="schoolInk">江西省大余中学</em><small>双校区漫游</small></h2><button class="icon" id="closeHelp" aria-label="关闭说明" title="关闭说明"><i data-icon="close"></i></button></div>
  <nav id="pages"><button id="manualTab" aria-pressed="true">操作与设置</button><button id="viewsTab" aria-pressed="false">影像视点</button><button id="sourceTab" aria-pressed="false">建模依据</button></nav>
  <section id="views" class="prose" hidden>
- <header><div><button id="viewOld" aria-pressed="true">老校区</button><button id="viewNew" aria-pressed="false">新校区</button></div><span>点击画面进入模型</span></header>
+ <header><div><button id="viewOld" aria-pressed="true">老校区</button><button id="viewNew" aria-pressed="false">新校区</button></div><span id="viewTip">点击画面进入模型</span></header>
  <div id="trailLinks" class="trailLinks" aria-label="建桂街路线与老城墙">
   <button data-trail="axis"><b>走中轴</b><small>南大门 → 图书馆 → 丽泽楼 → 宿舍</small></button>
   <button data-trail="meal"><b>去食堂</b><small>宿舍院 → 西门 → 售饭窗 → 东院</small></button>
@@ -235,7 +302,13 @@
  <div id="thumbnails"></div>
  </section>
  <section id="manual" class="prose">
+  <nav class="viewOptions" aria-label="画面">
+   <button id="hideView" aria-keyshortcuts="H"><i data-icon="eye"></i><span>隐藏界面</span><kbd>H</kbd></button>
+   <button id="chooseWeather"><i data-icon="sunset"></i>时间与天气</button>
+   <button id="chooseStars"><i data-icon="stars"></i>观星</button>
+  </nav>
   <nav class="campusLinks" aria-label="校友共建">
+   <button id="meetHelp" hidden>联机与合影</button>
    <button id="postOfficeLink">校友寄语信箱</button>
    <a id="postNote" target="_blank" rel="noopener noreferrer">校友留言板 ↗</a>
    <a id="addSpot" target="_blank" rel="noopener noreferrer">补充这里 ↗</a>
@@ -245,9 +318,19 @@
    <div><strong>人物与校牌</strong><span>昵称、班级、形象和照片</span></div>
    <div class="personActions"><button id="reopenLetter">重看录取通知书</button><button id="editProfile" class="primary">修改个人信息</button></div>
   </section>
+  <section id="pocketSettings" aria-label="校园手机">
+   <h3>校园手机 <kbd>Tab</kbd> / <kbd>O</kbd></h3>
+   <div><label>画质<select id="graphicsQuality"><option value="auto">自动</option><option value="low">流畅</option><option value="medium">均衡</option><option value="high">高清</option></select></label>
+   <label>场景动效<select id="sceneMotion"><option value="auto">自动</option><option value="full">完整</option><option value="light">轻量</option><option value="reduce">减少动态</option></select></label></div>
+   <p id="graphicsStatus"></p>
+   <div><label>漫游界面<select id="pocketScheme"><option value="quick">手机和常用功能</option><option value="full">只留手机</option><option value="classic">原界面</option></select></label>
+   <label>手机与骑行动画<select id="pocketMotion"><option value="on">开启动画</option><option value="auto">跟随系统</option><option value="off">关闭动画</option></select></label></div>
+   <p>漫游时按 Tab 打开手机，再按一次就能收起。进入应用后，Tab 可切换焦点，Esc 逐层返回。O 也能开关手机。去另一座校园时，打开「地图出行」，点「收藏地点」里的另一校区，再点「开始骑行」。</p>
+  </section>
   <div id="device">
    <div><strong id="inputName">自动识别</strong><select id="inputScheme" aria-label="操作方式"><option value="auto">自动识别</option><option value="touch">触屏摇杆</option><option value="mouse">键盘和鼠标</option></select></div>
    <label class="motionPick">漫游方式<select id="motion"><option value="stable">舒适步行</option><option value="still">定点看景</option><option value="classic">经典步行</option></select></label>
+   <label class="naturePick">环境音效<input type="checkbox" id="natureSound" checked></label>
    <div id="motionChoice"><span id="motionNote"></span><button id="restMap">静止地图</button></div>
    <div id="mouseSettings"><label>步行视角<select id="turnStyle"><option value="free">跟随鼠标</option><option value="drag">按住鼠标拖动</option></select></label><button id="startMouse" class="primary">开始鼠标跟随</button></div>
    <div id="speedWrap">
@@ -258,39 +341,54 @@
   </div>
   <div id="touchGuide">
    <div class="moveLine"><b>左下角摇杆</b><span id="stickGuide"></span></div>
-   <div class="moveLine"><b>切换视角</b><span>步行时点右上角「第三人称」看自己的角色，点「第一人称」切回。小屏上显示 3P 和 1P。</span></div>
+   <div class="moveLine"><b>切换视角</b><span>步行时打开手机，点底部「第三人称」看自己的角色，再点「第一人称」切回。原界面在右上角切换。</span></div>
    <div class="moveLine"><b>右下角跳跃</b><span>点按跳一次，长按落地连跳。可同时推左侧摇杆控制方向。</span></div>
    <div class="moveLine"><b>右手滑动画面</b><span>左右转身，上下抬头低头。两只手可以同时操作。</span></div>
    <div class="moveLine"><b>点地面</b><span>让人物自己走过去，推摇杆就能接手。</span></div>
    <div class="moveLine"><b>进教学楼</b><span>选楼层和房间，可以直接到达，也能从楼下走上去。图书馆和食堂也在这里。</span></div>
    <div class="moveLine"><b>坐下和起身</b><span>靠近长椅或进入教室后点「坐下」，推摇杆也能起身。</span></div>
    <div class="moveLine"><b>校牌和合影</b><span>点校牌图标，换边或拉近，再点「合影」。</span></div>
+   <div class="moveLine"><b>联机与合影</b><span>打开手机点「联机」发邀请，也可以在同一 Wi-Fi 下互传配对卡。点「合影」可选镜头和昵称。</span></div>
    <div class="moveLine"><b>校园同学录</b><span>点双人图标，可导入同学、读入门牌。走近同学，点对话框聊一聊。</span></div>
    <div class="moveLine"><b>返回鸟瞰</b><span>单指旋转，双指缩放和平移，双击空地落到地面。</span></div>
   </div>
   <div id="mouseGuide">
    <div class="moveLine"><b>按 Q 自由步行</b><span>结束导览或定点看景，从原地跟随鼠标。按 Esc 放开鼠标，再点画面继续。</span></div>
    <div class="moveLine"><b>WASD 或 ↑↓←→</b><span>前后左右移动。按住 Shift 加速，Z / X 左右转身。</span></div>
-   <div class="moveLine"><b>踢球</b><span>老校区田径场靠城墙的球门前，碰到足球就能带球。按住 F 蓄力，用鼠标或方向键瞄准。手机按住踢球键直接滑动。左右调方向，上下调仰角，松开踢出。虚线只提示出脚的一小段。在点球点按 E 或点「放回球」复位。离开足球后，F 仍可切换全屏。</span></div>
+   <div class="moveLine"><b>校园地图</b><span>点左上角的小地图或按 M，先看身边。蓝箭头指向你面朝的方向。拖动地图，滚轮或双指缩放，点定位箭头回到自己身边，点「全校」看全景。</span></div>
+   <div class="moveLine"><b>全屏</b><span>点右上角的四角图标或按 F。再次点击就能退出。若聊天窗口保留顶栏，可从右上角菜单转到系统浏览器。</span></div>
+   <div class="moveLine"><b>踢球</b><span>老校区靠城墙的球门前、新校区田径场两端的点球点都有足球。碰球就能带球，进球会有礼花。按住 F 蓄力，用鼠标或方向键瞄准。手机按住踢球键直接滑动。左右调方向，上下调仰角，松开踢出。虚线只提示出脚的一小段。在点球点按 E 或点「放回球」复位。离开足球后，F 仍可切换全屏。</span></div>
    <div class="moveLine"><b>按 Y 切换视角</b><span>步行时在第一、第三人称之间切换。镜头靠近墙壁时自动收近。</span></div>
    <div class="moveLine"><b>跟随鼠标</b><span>步行时单击画面，移动鼠标就能看四周。按 Esc 或点右键可放开鼠标，重新操作菜单。</span></div>
    <div class="moveLine"><b>走到指定位置</b><span>放开鼠标后，按住 Alt 点地面。也可以在上方切换为按住拖动，再直接点地面。</span></div>
    <div class="moveLine"><b>鸟瞰</b><span>拖动旋转，右键平移，滚轮缩放。双击空地落到地面。</span></div>
   </div>
+  <details id="keyboardGuide"><summary>键盘快捷键</summary>
   <div id="keyGrid">
-   <b><kbd>?</kbd> 查看操作</b><b><kbd>Esc</kbd> 释放鼠标或返回</b>
+   <b><kbd>Tab</kbd> / <kbd>O</kbd> 校园手机</b><b><kbd>?</kbd> 查看操作</b><b><kbd>Esc</kbd> 释放鼠标或返回</b>
    <b><kbd>V</kbd> 鸟瞰与步行</b><b><kbd>M</kbd> 开关地图</b>
    <b><kbd>Y</kbd> 第一、第三人称</b><b><kbd>Shift</kbd> 按住加速</b>
-   <b><kbd>B</kbd> 楼层和教室</b><b><kbd>E</kbd> 坐下或起身</b>
-   <b><kbd>N</kbd> 校园同学录</b><b><kbd>K</kbd> 对话</b>
-   <b><kbd>I</kbd> 举牌或收起</b><b><kbd>P</kbd> 保存照片</b>
+   <b><kbd>B</kbd> 楼层和教室</b><b><kbd>E</kbd> 场景互动、坐下或起身</b>
+   <b><kbd>N</kbd> 校园同学录</b><b><kbd>U</kbd> 联机</b><b><kbd>K</kbd> 或 <kbd>E</kbd> 对话</b>
+   <b><kbd>I</kbd> 举牌或收起</b><b><kbd>P</kbd> 打开相机</b>
    <b><kbd>1</kbd><kbd>2</kbd> 切换校区</b><b><kbd>G</kbd> 自动导览</b>
    <b><kbd>空格</kbd> 跳跃（长按连跳）/ 导览暂停</b><b><kbd>J</kbd> 影像视点</b>
-   <b><kbd>T</kbd> 切换时段</b><b><kbd>C</kbd> 校庆 / 成人礼</b>
-   <b><kbd>L</kbd> 地点标注</b><b><kbd>H</kbd> 收起界面</b>
+   <b><kbd>T</kbd> 天气与时间</b><b><kbd>Shift</kbd> + <kbd>T</kbd> 切换时段</b>
+   <b><kbd>WASD</kbd> 或方向键移动</b><b><kbd>Z</kbd> / <kbd>X</kbd> 转身</b>
+   <b><kbd>+</kbd> / <kbd>−</kbd> 调整视野</b><b><kbd>C</kbd> 校庆 / 成人礼</b>
+   <b><kbd>Shift</kbd> + <kbd>N</kbd> 隐藏或显示所有 NPC，保留自己和联机同学</b>
+   <b><kbd>L</kbd> 地点标注</b><b><kbd>H</kbd> 隐藏或恢复界面</b>
    <b><kbd>R</kbd> 初始视角</b><b><kbd>F</kbd> 全屏</b>
   </div>
+  </details>
+  <p>点右上角的时间或手机桌面时钟，切换四季、天气或星空。选「恢复自动」回到设备当前的日期和时间。按 H 可以隐藏或恢复界面，手机上点「显示界面」即可回来。</p>
+  <p>留意路上的圆形井盖。走近后按 <kbd>E</kbd> 或点「搜索井盖」，等搜索完成后点物品方框或右上角的 ×，看看手里多了什么。</p>
   <details id="basicMore"><summary>楼梯、导览与拍照的更多操作</summary>
+  <h3>把这一刻带回去</h3>
+  <p>点「拍照」或按 <kbd>P</kbd> 打开相机，镜头朝前。用手机时点「自拍」翻转，再点「后置」切回来。手机和 CCD 都能边走边拍，CCD 移动时会有拖影。手持单反时要站稳取景，固定后再走位。</p>
+  <p>按白色快门拍照，点「录像」开始或停止。作品先留在当前浏览器的网页图库。手机上点开单张，点「保存」后长按图片，或用系统分享。点「下载文件」可在浏览器下载记录里找，点「多选」可打包下载。</p>
+  <p>点「天气」临时改变季节、时间和晚霞，回到漫游就会恢复。点「专业」调亮度、色温和景深。想虚化背景，开大光圈，再点画面里想拍清楚的地方。</p>
+  <p>点「固定」架好相机，用 WASD 或摇杆走进画面。左下角圆图里，扇形是镜头范围，箭头标出你的位置和朝向。想转过身来，点「面向镜头」。同游时可以点「邀请同学」，对方接受后共用这个机位。每个人可以单独选择是否显示昵称、什么时候按快门。照片各自保存。</p>
   <h3>从空中看校园</h3>
   <p>拖动旋转，滚轮拉近或拉远。按住右键拖动可平移。手机上用双指缩放、平移。点击楼栋或名字查看介绍，双击空地就能落到地面。</p>
   <h3>沿路走一走</h3>
@@ -301,12 +399,13 @@
   <h3>走进一间教室</h3>
   <p>点「进教学楼」或按 <kbd>B</kbd>，选择楼栋、楼层和教室。首次进入老校区时，默认选中光华楼三层 303。「从楼下走起」从楼前出发，沿楼梯、外廊进入教室。「直接进入」落在教室后排。步行中还可以选「从这里走」，接着当前位置走到另一间教室。</p>
   <p>输入标注图上的编号可直接传送，例如 A303 和 XA303。点「回忆门牌」可读入自己或同学导出的标注，按年份复原门牌。只有外观的位置会到附近地标。</p>
-  <p>走近长椅或进入教室，点「坐下」或按 <kbd>E</kbd>。坐在长椅上可以环顾四周，坐在课桌前会面向黑板。点「起身」、再按一次 <kbd>E</kbd> 或移动即可站起来。</p>
-  <p>多数楼梯在中间平台折返。丽泽楼一层从穿堂往两边上楼。点上方楼层两侧的箭头可沿楼梯上下一层。走动时可随时按移动键接手，按 <kbd>Esc</kbd> 停在原地。</p>
+  <p>靠近黑板或图书馆的水写台，点板面或按 <kbd>E</kbd> 练字。在课桌旁，可以按 <kbd>Shift</kbd> + <kbd>E</kbd> 写黑板。单人笔迹保存在本机。同游时大家共写另一块板，退出后可保留或合并黑板。纸条在联机名单里传，离房前记得下载。</p>
+  <p>走近长椅或站在课桌旁，点「坐下」或按 <kbd>E</kbd>。坐在长椅上可以环顾四周，坐在课桌前会面向黑板。点「起身」、再按一次 <kbd>E</kbd> 或移动即可站起来。</p>
+  <p>多数楼梯在中间平台折返。丽泽楼一层从穿堂往两边上楼。在快捷布局里，点左上角的「快速步行」可选楼层和房间，点小地图可展开地图。点楼层箭头可沿楼梯上下一层。走动时可随时按移动键接手，按 <kbd>Esc</kbd> 停在原地。</p>
   <p>老校区萤竹楼和梅国楼一至五层的外廊相接。新校区可沿二层连廊在同侧教学楼之间走动。连廊接入层位按总图与外观推演。</p>
   <h3>和校牌一起拍张照</h3>
   <p>按 <kbd>I</kbd> 或点「校牌」随时举牌、收起。举牌时可换边和拉近，按 <kbd>P</kbd> 或点「合影」就能存一张带校牌的校园照片。照片上会显示你填的昵称、班级和头像。发给别人前请看一下内容。</p>
-  <p>打开「操作」里的「修改个人信息」可随时更新纪念校牌和人物。校牌只保存在本机当前浏览器，清除本地数据会丢失。证件照只在本机裁剪，原图不会上传。</p>
+  <p>在手机「设置 → 人物与校牌」中可以更新校牌和形象。原界面请点「操作 → 修改个人信息」。校牌只保存在本机当前浏览器，清除本地数据会丢失。证件照只在本机裁剪，原图不会上传。</p>
   <h3>跟着照片和航拍回到校园</h3>
   <p>点「影像视点」或按 <kbd>J</kbd>，选取画面即可回到模型里的相近位置。地面视点能接着走。标注会自动收起，按 <kbd>L</kbd> 即可恢复。</p>
   <h3>回到百年校庆</h3>
@@ -358,9 +457,10 @@
 <div id="loading" role="status" aria-live="polite">
  <svg class="badge" aria-hidden="true"><use href="#badge"/></svg><h1><em class="schoolInk">江西省大余中学</em></h1><span id="loadText">正在打开校园</span>
  <div class="progress"><b></b></div>
+ <button type="button" id="retryCampus" hidden>重新加载</button>
 </div>
-<noscript><style>#loading #loadText,#loading .progress{visibility:hidden}</style>请在启用 JavaScript 的浏览器中打开这份地图。</noscript>
 <!-- /*LICENSE*/ -->
+<noscript><style>#loading #loadText,#loading .progress{visibility:hidden}</style>请在启用 JavaScript 的浏览器中打开这份地图。</noscript>
 <script id="dayu-campus">/*APP*/</script>
 </body>
 </html>

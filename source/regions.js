@@ -33,7 +33,7 @@ export function regions(scene){
   visits++
   for(let def of rooms.values()){
    let n=0,o=def.entry.o
-   if(p.ground)for(let copy of def.entry.copies){
+   if(p.ground||p.airborne)for(let copy of def.entry.copies){
     let q=copy.p,dy=Math.abs(p.y-q[1]-1.77)
     if(dy>10||(q[0]-p.x)**2+(q[2]-p.z)**2+dy*dy*10>1580)continue
     const item=def.pool[n++]||spawn(def)

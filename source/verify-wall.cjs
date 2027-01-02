@@ -21,6 +21,17 @@ run(async({page:p,call,click,wait,ready})=>{
   near(pose.x,gate.vx);near(pose.z,gate.vz);a.ok(!pose.travel)
   a.ok(await p.evaluate(()=>!art.session().viewer.inStory&&!art.session().story))
  }
+ const checkGate=async distance=>{
+  const angles=await p.evaluate(distance=>{
+   const {w,viewer,camera}=art.session()
+   const {origin:[x,,z]}=w.fortGate
+   viewer.context.fortDoor({...camera(),ground:true,x,z:z+distance})
+   return viewer.scene.getObjectByName('水城古城墙 · 灰铁门').children.map(m=>m.rotation.y)
+  },distance)
+  near(angles[0],distance>4?0:-Math.PI/2)
+  near(angles[1],-angles[0])
+ }
+ await checkGate(6);await checkGate(1.2);await checkGate(6)
  await call('position','wallview');await snap()
  a.equal(await p.locator('#wallLayer button:visible').count(),5)
  await click('wallToggle');a.ok(await p.isHidden('#wallLayer'));await press('l');await show('#wallLayer')

@@ -1,6 +1,7 @@
 import {W,at,loc,block,box,ell,cyl,beam,face,sign,seg,mark,pad,shadow,wall,zone} from './world.js'
-import {PI} from './data.js'
+import {PI,eastTablet} from './data.js'
 import {glass} from './architecture.js'
+import {noticeStand} from './bulletin/stand.js'
 import {nameWall} from './gateDetails.js'
 
 // 老校区影集 563uzcws 的正面照、百年校庆相册 4wzeleq9 的门前和塔下照片。
@@ -81,11 +82,90 @@ function checkpoints(){
  block(6.905,2.277,.464,.424,1.028)
 }
 
+// 金球全景转向城上路，校内南侧墙脚随路缘折向门塔。青瓦、漏孔和嵌石
+// 按画面比例推算，碑面只表示行列。校庆外侧的临时横匾仍由 centenary 单独绘制。
+function innerWall(){
+ W.part='东门内 · 青瓦墙'
+ // 棚后转向楼前，沿凸窗下方留窄缝，西端短折段嵌入山墙角。
+ const corners=[[189,-2.62],[185,.22],[184.16,5.92],[179.43,5.92],[175.8,5.49],[163.3,4.36],[159.4,3.91],[148.52,2.96],[148.42,4.12]]
+ for(let i=1;i<corners.length;i++)seg(corners[i-1],corners[i],w=>{
+  const n=Math.max(1,Math.round(w/3.8))
+  wall(0,0,w+.055,.384,2.17,'#aba79b','stone')
+  box(0,.295,0,w+.097,.42,.57,'#9e9081','stone')
+  box(0,1.037,.206,w,1.019,.066,'#34383c','stone')
+  for(const y of [.534,1.57,2.096])box(0,y,.189,w,.091,.172,'#9a9991','stone')
+  for(let j=0;j<n;j++){
+   const x=w*((j+.5)/n-.5)
+   box(x,1.332,.241,Math.min(w*.51,.794),.059,.012,'#c8ad76')
+   for(let k=0;k<7;k++)for(let r=0;r<4;r++){
+    box(x+(k-3)*w/n*.126,1.157-r*.139,.241,Math.min(w/n*.1,.263-.027*((k+r+j)%4)),.023,.012,'#ac9369')
+   }
+  }
+  for(let j=0,count=Math.ceil(w/.237);j<count;j++){
+   const x=w*((j+.5)/count-.5)
+   if(j%2)box(x,1.921,.201,.193,.148,.023,'#3c3936')
+   beam([x,2.344,-.253],[x,2.155,.431],.065,j%3?'#616566':'#777775','stone',6)
+  }
+  box(0,2.231,.057,w+.088,.139,.709,'#555a59','slate')
+  box(0,2.38,-.264,w+.091,.124,.126,'#61615b','stone')
+  if(i>1){
+   box(-w/2,1.064,0,.214,2.125,.526,'#96958a','stone')
+   box(-w/2,2.277,.041,.293,.281,.846,'#515559','slate')
+  }
+  mark(0,0,w,.57,'#71675b',4)
+ })
+}
+// 从“校园校训”回望传达室，北侧碑墙分两段，开口可见车棚。
+// 依门卫室、棚檐和树列估计高度和折点。孔洞留空，未辨明的碑文只表示排版。
+function northWall(){
+ W.part='东门内 · 车棚前碑墙'
+ const runs=[[[151.3,-26.54],[162.6,-19.7]],[[162.6,-19.7],[168.62,-19.48]],[[171.26,-19.48],[186.43,-19.48]]]
+ for(const [a,b] of runs)seg(a,b,w=>{
+  const bays=Math.round(w/5.4),span=w/bays
+  wall(0,0,w+.05,.32,1.91,'#92988e','stone')
+  box(0,.272,0,w+.08,.353,.453,'#837b72','stone')
+  for(let j=0;j<bays;j++){
+   const x=(j+.5)*span-w/2
+   box(x,1.102,.166,span-.68,1.057,.052,'#33383a','stone')
+   if(j===bays-1&&a[0]!==162.6)continue
+   box(x,1.441,.197,.84,.043,.014,'#c6a373')
+   for(let row=0;row<4;row++)for(let k=-2;k<=2;k++)
+    box(x+k*span*.15,1.278-row*.138,.197,span*(.103+.009*((k+row+2)%4)),.021,.012,'#ab926b')
+  }
+  for(const y of [.483,1.789,2.116])box(0,y,0,w+.061,.084,.403,'#adb0a5','stone')
+  const n=Math.ceil(w/.264)
+  for(let j=0;j<n;j++){
+   const x=w*((j+.5)/n-.5)
+   box(x,1.983,0,.113,.195,.293,'#898e84','stone')
+   beam([x,2.33,-.241],[x,2.153,.371],.066,'#535959','slate',6)
+  }
+  box(0,2.202,.059,w+.08,.103,.664,'#535a59','slate')
+  box(0,2.366,-.25,w+.11,.091,.122,'#6c6f68','stone')
+  mark(0,0,w,.42,'#767775',4)
+ })
+ // 门房旁检查棚有封闭侧板和一块斜靠的导览板。
+ wall(178.22,-15.18,.094,4.72,2.95,'#65717b','metal')
+ for(let j=-3;j<=3;j++)box(178.163,1.542,-15.18+j*.622,.02,2.711,.022,'#515e66','metal')
+ noticeStand('old')
+ // 箭头与排水箅在北侧行车带，箭头向西并有右转支线。
+ pad(171,-11.39,2.28,.117,.135,'#f2efdf','line')
+ face([[169.04,.139,-11.39],[170.08,.139,-11.65],[170.08,.139,-11.13]],'#f2efdf','paint')
+ pad(171.46,-11.79,.113,.83,.135,'#f2efdf','line')
+ face([[171.46,.139,-12.82],[171.19,.139,-12.07],[171.73,.139,-12.07]],'#f2efdf','paint')
+ for(const x of [164.63,174.02]){
+  pad(x,-13.31,.62,.38,.139,'#807d74','metal')
+  for(let j=-3;j<=3;j++)pad(x+j*.074,-13.31,.037,.285,.146,'#414547','metal')
+ }
+}
 export function eastGate(){
+ northWall()
+ innerWall()
  at(190,-9,PI/2,()=>{
   const c='#9d3d36',brick='#853735'
   W.part='东大门'
   zone('east',0,0,24,4,13)
+  block(eastTablet.x,eastTablet.z+.13,eastTablet.width+.36,.94,3)
+  mark(eastTablet.x,eastTablet.z,eastTablet.width,.94,'#877968',4)
   forecourt()
   nameWall()
   wall(-6.38,0,2.17,2.21,10.91,c,'brick')

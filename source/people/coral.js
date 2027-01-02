@@ -1,8 +1,10 @@
 import * as T from 'three'
 import {sculpt,contact} from './sculpt.js'
 import {roseSkirt} from './roseSkirt.js'
+import {features} from './features.js'
+import {appearance,colors} from './profile.js'
 
-const hair='#292433',lock='#393244',ink='#241e2a',skin='#f8c6a4',cheek='#f09b89'
+const hair=colors.hair,lock='#2c2a30',skin=colors.skin[1]
 const silk='#fff1d8',trim='#e0c6a4',wine='#a0293b',gold='#cf9342',pearl='#fff9ef'
 
 // 眼镜靠镜框下沿和两条收拢的镜腿支在桌上。两侧铰链一前一后折叠。
@@ -91,19 +93,7 @@ export function coral(){
  up.crossVectors(forward,right).normalize()
  head.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(right,up,forward))
  const base=head.quaternion.clone()
- shape(head,skin,[[-.154,.014,.032,.036],[-.145,.058,.076,.03],[-.118,.098,.099,.027],[-.079,.131,.134,.01],
-  [-.029,.147,.147,.002],[.039,.146,.145],[.101,.123,.115],[.146,.076,.081],[.157,.004,.003]],48)
- for(const s of [-1,1]){
-  ball(head,skin,s*.144,-.011,.004,.021,.039,.023)
-  ball(head,cheek,s*.149,-.011,.018,.013,.022,.01)
-  const eye=joint(head,s*.058,-.037,.135);eye.rotation.y=s*.405
-  curve(eye,ink,.0037,[[-.027,.004,0],[-.016,-.002,.005],[0,-.006,.006],[.017,-.003,.003],[.029,.004,0]])
-  curve(eye,ink,.0026,[[s*.019,-.001,.004],[s*.033,.004,0],[s*.036,.009,0]],6)
-  curve(eye,lock,.0032,[[-.023,.032,.001],[0,.042,.008],[.023,.037,0]])
-  ball(eye,cheek,s*.011,-.023,-.002,.023,.008,.003)
- }
- ball(head,skin,0,-.058,.139,.012,.013,.012)
- curve(head,'#a64749',.0023,[[-.016,-.091,.134],[-.004,-.092,.136],[.011,-.09,.134]])
+ features(parts,head,appearance({style:1,skin:1,shape:1,brow:2,eyes:1,mouth:1,chin:42}),true)
  // 后脑与前额分开塑形，几束碎发顺着脸侧垂到袖口。
  ball(head,hair,0,.024,-.052,.162,.172,.143,0,0,0,36)
  ball(head,hair,0,.102,.006,.158,.096,.149,0,0,0,36)

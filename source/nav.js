@@ -1,3 +1,5 @@
+import {crossZ,yardTurn} from './fitnessPlan.js'
+import {foodTurn,westEnd} from './newPlan.js'
 import {clamp,len,inside} from './data.js'
 // 步行半径比导航略小，沿网格转角时仍给玩家保留一点余量。
 // 模拟走窄过道时稍侧身。保留寻路余量，不改变人的眼高和台阶高度。
@@ -167,7 +169,9 @@ export class Navigator{
 // 对自动讲解路线保留有辨识度的穿行段，普通点选步行按当前位置规划。
 const stops={
  old:{sculpt:[[184,-9]],mei:[[154,-1.4],[135,.6]],tree:[[-42,-24],[-41,-31]],south:[[-42,23],[-42,41],[-42,82]],li:[[-42,83],[-42,23]],dining:[[-42,-24],[-42,-41],[-5,-41]],court:[[-39,-41],[-79,-41]],track:[[-81,-122]]},
- new:{rock:[[0,10]],office:[[9,-25],[9,-66]],westclass:[[-44,-72]],sports:[[-134,-64],[-142,-51]],court:[[-141,-69],[-141,-143]],academy:[[-140,-151],[-126,-134],[-53,-134]],food:[[-53,-189],[-53,-175],[-98,-176],[-108,-225],[-88,-259]],res:[[-52,-271],[20,-264],[50,-283]]}
+ new:{rock:[[0,10]],office:[[9,-25],[9,-66]],westclass:[[-44,-72]],sports:[[-136.34,-34],[-144,-34]],court:[[-136,-69],[-134,-92],[-132,-157]],academy:[[-132,-157],[-132,crossZ],[-53,crossZ]],
+  food:[[-53,-193.75],[-30,-193.75],[-16,-200],[-10,-214],[-10,-225],[-17,-244],[-9,-254],[3,-248],[16,-258],yardTurn,[-17,-279],westEnd,foodTurn],
+  res:[foodTurn,westEnd,[-17,-279],yardTurn]}
 }
 export function guidePath(w,a,p){
  let nav=w.nav??=new Navigator(w),nodes=stops[w.data.id][p.id]||[],path=[a]

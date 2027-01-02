@@ -35,6 +35,8 @@
 #makeID .idField{display:grid;gap:7px;min-width:0}
 #makeID #buildWrap small{color:var(--dim);font-size:12px;white-space:nowrap}
 #makeID .idGroup>div>button,.idPair>*{min-width:0;flex:1}
+#makeID #kitSet button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;padding:7px 2px;white-space:nowrap;line-height:1.2}
+#makeID #kitSet small{font-size:max(11px,.88em);font-weight:400}
 #makeID .infoFields .idField:first-child{flex:1.4}
 #makeID .infoFields .idField:last-child{flex:.96}
 #makeID .infoFields input{font-size:16px}

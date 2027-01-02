@@ -31,26 +31,27 @@ async function check(){
  for(let site of ['old','new']){
   let expected=site==='old'?125:26
   if(site==='new') await c('viewNew')
-  let ids=await p.locator('[data-view]').evaluateAll(bs=>bs.map(b=>b.dataset.view))
+  let ids=await p.locator('#thumbnails [data-view]').evaluateAll(bs=>bs.map(b=>b.dataset.view))
   assert.equal(ids.length,expected)
   assert(!ids.some(id=>id==='coral'||id==='orange'),'彩蛋不应出现在影像视点')
   // 沿相册逐屏滑过，确保启用懒加载的缩略图实际进入可见区域后再检查解码。
-  await p.locator('#thumbnails img').evaluateAll(async imgs=>{
-   let bottom=-Infinity
-   for(const img of imgs){
-    const y=img.getBoundingClientRect().top
-    if(y<=bottom)continue
-    img.scrollIntoView({block:'center',behavior:'instant'})
-    bottom=img.getBoundingClientRect().top+Math.max(1,img.height*.5)
+  assert.equal(await p.locator('#thumbnails .picture').count(),expected)
+  await p.locator('#thumbnails .picture').evaluateAll(async cells=>{
+   for(const frame of cells){
+    if(frame.querySelector('img'))continue
+    frame.scrollIntoView({block:'center',behavior:'instant'})
     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
    }
-   imgs[0]?.scrollIntoView({block:'center',behavior:'instant'})
+   cells[0].scrollIntoView({block:'center',behavior:'instant'})
   })
-  await p.waitForFunction(()=>Array.from(document.querySelectorAll('#thumbnails img')).every(i=>i.naturalWidth>=250))
+  await p.waitForFunction(n=>{
+   const loaded=document.querySelectorAll('#thumbnails img')
+   return loaded.length===n&&Array.from(loaded).every(i=>i.naturalWidth>=250)
+  },expected)
   assert.equal(await p.locator('#thumbnails img').count(),expected)
   assert.equal(await p.locator('#thumbnails a[href],#thumbnails .photoCredit:not([href])').count(),expected)
   for(let id of ids){
-    await menu('[data-view="'+id+'"]')
+    await menu('#thumbnails [data-view="'+id+'"]')
     await wait(p)
     await p.waitForTimeout(284)
     assert.equal(await p.getAttribute('#'+site,'aria-pressed'),'true')
@@ -151,14 +152,14 @@ async function check(){
    if(width===393||width===694)await m.screenshot({path:'test-images/gallery_'+width+'.jpg',quality:90})
  }
  await m.setViewportSize({width:375,height:812})
- await tap('viewNew');await m.tap('[data-view="tent"]')
+ await tap('viewNew');await m.tap('#thumbnails [data-view="tent"]')
  await m.waitForFunction(()=>document.querySelector('#new').getAttribute('aria-pressed')==='true')
  await wait(m)
  await tap('floors')
- await m.tap('[data-block="emeiN"]');await m.tap('[data-level="5"]');await m.tap('[data-unit="505"]')
+ await m.tap('[data-block="emeiN"]');await m.tap('[data-level="5"]');await m.tap('[data-unit="503"]')
  await m.screenshot({path:'test-images/new_selection.jpg',quality:89})
  await tap('visitNow');await m.waitForTimeout(749)
- assert.equal(await m.innerText('#locationText'),'梅国楼北楼 · 五层 · 505')
+ assert.equal(await m.innerText('#locationText'),'梅国楼北楼 · 五层 · 503')
  await tap('sit')
  await m.waitForFunction(()=>document.querySelector('#sit').textContent==='起身')
  await tap('sit')

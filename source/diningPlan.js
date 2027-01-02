@@ -38,6 +38,7 @@ export function diningPose(b,f,r,x=b.x){
 export function diningCell(b,f,x,z){
  const l=b.levels[f],a=foodBay
  if(x<=a.east+.22&&z>b.hall-.79)return b.stairs[0]
+ if(!f&&x<a.east&&z> -85.51)return null
  if(!f)return z< -85?l.rooms[1]:x>37?l.rooms[2]:l.rooms[0]
  if(f===1&&x>a.shopWest&&x<a.shopEast&&z<a.shopFront)
   return {...l.rooms[0],label:z< -85.72?'仓库':'小卖部'}

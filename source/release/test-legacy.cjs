@@ -10,7 +10,7 @@ const {makeFiles,pages,checkSource,retire}=require('./legacy.cjs')
 const root=path.resolve(__dirname,'../..')
 const temp=fs.realpathSync(os.tmpdir())
 const dir=fs.mkdtempSync(path.join(temp,'dayu-move-'))
-const sha=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim()
+const sha=execFileSync('git',process.argv.includes('--staged')?['write-tree']:['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim()
 const official=require('./channel.json')
 const pub=path.join(root,'docs')
 const read=(folder,name)=>fs.readFileSync(path.join(folder,name))
@@ -19,7 +19,7 @@ const entry=(out,mode,config,source)=>makeFiles({config,mode,out:path.join(dir,o
 async function oldCache(browser){
   const base='/dayu-campus/'
   const initial='<p>cached site</p>'
-  const before=read(__dirname,'worker.js').toString().replace('/*CACHE_ID*/',JSON.stringify('dy-campus-for-test-'+sha256(initial)))
+  const before=read(__dirname,'worker.js').toString().replace('/*PARTS*/','[]').replace('/*CACHE_ID*/',JSON.stringify('dy-campus-for-test-'+sha256(initial)))
   let moved=false
   const server=http.createServer((req,res)=>{
     const script=req.url===base+'sw.js'
@@ -62,7 +62,7 @@ async function run(){
   if(!official.siteOwner){
     const backup=entry('copy','--standby',official,pub)
     assert.equal(backup.pages,10)
-    for(const name of [...pages,'sw.js','channel.json','community.json','print/play.png','film/shots.js']){
+    for(const name of [...pages,'sw.js','channel.json','community.json','community-folded.json','community-camera.json','print/play.png','film/shots.js']){
       assert.equal(sha256(read(pub,name)),sha256(read(backup.website,name)),name)
     }
     assert.throws(()=>entry('copy','--standby',official,pub),/尚不存在/)
@@ -87,12 +87,19 @@ async function run(){
     assert.throws(()=>withRedirect(config,pathName,files[name]),/重复/)
   }
   const pack=createPackage({config,privateKey,version:'3.1.1-test',notes:'本地验证',files,revision:original.revision+1})
-  stage(pack,fixture)
+  stage(pack,fixture,null,privateKey)
   const result=entry('new','--redirect',config,fixture)
   assert.equal(result.site,target)
+  for(const name of ['sitemap.xml','save/index.html','save/get/index.html']){
+    assert(fs.existsSync(path.join(pub,name)),name)
+    assert(!fs.existsSync(path.join(result.website,name)),name)
+  }
+  assert.equal(sha256(read(fixture,'robots.txt')),sha256(read(result.website,'robots.txt')))
   assert(!fs.existsSync(path.join(result.website,'fonts')))
+  for(const folder of ['resources','postcards','together','field','save','print/scenery.html'])assert(!fs.existsSync(path.join(result.website,folder)))
+  assert(!fs.readdirSync(path.join(result.website,'print')).some(file=>file.startsWith('c1.')&&file.endsWith('.webp')))
   assert.equal(checkSource(result.website,config,'--redirect').origin,original.origin)
-  for(const name of ['community.json','print/play.png','channel.json','scene.html','atlas.html','guide.html','role.html'])
+  for(const name of ['community.json','community-folded.json','community-camera.json','print/play.png','channel.json','scene.html','atlas.html','guide.html','role.html'])
     assert.equal(sha256(read(fixture,name)),sha256(read(result.website,name)))
   for(const rel of ['personal/README.md','organization/profile/README.md']){
     const manual=read(path.join(dir,'new'),rel).toString()
@@ -101,6 +108,7 @@ async function run(){
     assert(manual.includes('https://github.com/Campus-Example-Test/dayu-campus/blob/main/AGENTS.md'))
     assert(manual.includes('https://github.com/Campus-Example-Test/dayu-campus/tree/main/source/'))
     assert(manual.includes(target+'cooperate.html'))
+    for(const folder of ['resources','postcards','together','field','save'])assert(manual.includes(target+folder+'/'))
     assert(manual.includes('JelsonWang/JelsonWang.github.io'))
     assert(!manual.includes('https://github.com/DayuCampus/dayu-campus/'))
     assert(manual.includes('1513808898'))

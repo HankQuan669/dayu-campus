@@ -1,0 +1,79 @@
+#meetRoom{width:min(478px,calc(100vw - 20px));max-height:min(91dvh,850px);padding:0;border:0;border-radius:23px;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;color:var(--ink);background:#fffef8;box-shadow:0 18px 64px #16352c50}
+#meetRoom::backdrop{background:#0e201f66}
+#meetRoom header,#meetRoom .meetBar,#meetRoom .meetField,#meetRoster>div{display:flex;align-items:center;justify-content:space-between;gap:9px}
+#meetRoom header{padding:20px 23px 14px;border-bottom:1px solid #e1e7dd}
+#meetRoom header small{font-size:11px;font-weight:600;letter-spacing:.16em;color:#62766a}
+#meetRoom h2{font:700 27px/1.2 "STZhongsong","Songti SC",serif;letter-spacing:.06em;margin:5px 0 0}
+#meetRoom h3{font-size:16px;margin:0}
+#meetRoom h3+p{margin-top:5px}
+#meetRoom hr{height:1px;border:0;background:#d7e2d7;margin:19px 0}
+#meetLook{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 8px;align-items:center;margin:11px 0 5px;border-block:1px solid #dce5de;padding:11px 0}
+#meetLook b,#meetLook small{display:block;line-height:1.48;overflow-wrap:anywhere}
+#meetLook b{font-size:13px}
+#meetLook small{font-size:12px;color:#526a60;margin-top:3px}
+#meetRoom #meetDress{font-size:14px;padding:9px 12px;white-space:nowrap}
+#meetRoom #meetUndoLook{grid-column:1/-1;justify-self:start;min-height:28px;padding:0 3px 0 0;text-decoration:underline;text-underline-offset:3px}
+#meetRoom p,#meetRoom li{font-size:13px;color:#4f675f;line-height:1.7;margin:9px 0 13px}
+#meetBody{padding:16px 23px 21px}
+#meetRoom .meetField{font-size:14px;font-weight:650}
+#meetRoom :is(select,textarea,input){background:white;font:15px/1.35 var(--ui);letter-spacing:0;border:1px solid #c2d1c9;border-radius:10px;color:var(--ink);padding:9px 10px}
+#meetRoom input{flex:1;min-width:100px;max-width:70%}
+#meetRoom textarea{font-size:13px;resize:none;user-select:text;-webkit-user-select:text;display:block;width:100%;overflow-wrap:anywhere;word-break:break-all;min-height:50px;max-height:104px;margin:10px 0}
+#meetRoom button{color:var(--green);background:#e7efe6;border-radius:11px;padding:9px 13px;min-height:39px;font-size:14px}
+#meetRoom #meetClose{width:39px;padding:0;font-size:24px;border-radius:100%;font-weight:400}
+#meetRoom .mPrimary{background:var(--green);color:white;box-shadow:0 2px 4px #00393214}
+#meetRoom .mDanger{color:#9b3d28;background:#f9ede6}
+#meetRoom .mText{background:none;padding:6px 0 0;font-size:13px;min-height:33px}
+#meetRoom .meetButtons{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+#meetRoom .meetButtons button{flex:1 1 auto;white-space:normal}
+#meetAccess{background:#edf4ec;border:1px solid #d7e3d4;border-radius:15px;padding:16px;margin:12px 0}
+#meetAccess details{margin-bottom:16px}
+#meetAccess code{user-select:text;-webkit-user-select:text;overflow-wrap:anywhere;font:600 12px/1.6 monospace}
+#meetAccess a{display:inline-block;font-size:14px;font-weight:600;color:var(--green);text-underline-offset:4px;padding-block:5px}
+#meetRoom #meetSafety{margin:14px 0 10px;color:#607169;font-size:12px}
+#meetRoom details{border-top:1px solid #dce6dc;color:var(--green);padding-top:12px}
+#meetRoom summary{font-size:13px;font-weight:bold;cursor:pointer}
+#meetRoom ol{margin:10px 0;padding-left:20px}
+#meetRoom #meetNote{background:#fcf0dc;color:#734c0d;padding:9px 14px;border-radius:10px;font-size:14px;font-weight:550}
+#meetRoom #meetBack{margin-top:9px;width:100%}
+#meetRoom #meetCard,#meetRoom #meetInput,#meetRoom #meetOptions{margin:9px 0}
+#meetRoom .meetPaper{display:grid;grid-template-columns:min(36vw,160px) minmax(0,1fr);align-items:center;gap:13px}
+#meetRoom #meetQR{width:100%;border:1px solid #d8e0d6;border-radius:10px}
+#meetRoom.largeQR .meetPaper{grid-template-columns:1fr}
+#meetRoom #meetCode{font:12px/1.4 monospace;margin:0;background:#f4f6f1}
+#meetRoom #meetLarge{padding:2px 0;min-height:25px}
+#meetRoom .meetPaper button{padding-inline:7px;font-size:13px}
+#meetRoom .meetPaper .meetButtons{margin:7px 0 3px}
+#meetRoom #meetInput:not([hidden]){margin-top:16px}
+#meetRoster>div{padding:9px 0;border-bottom:1px solid #e3e8e1}
+#meetRoster strong{flex:1;word-break:break-all;unicode-bidi:plaintext;font-size:14px}
+#meetRoster small{font-size:12px;color:#516d61}
+#meetRoom #meetRoster button{font-size:13px;padding:5px 9px;min-height:32px}
+#meetLive .meetButtons,#meetRoom #meetExtend{margin:14px 0}
+#meetRoom #meetExtend{margin-bottom:1px}
+#meetRoom.meetSharing #meetLive{padding-top:14px;border-top:1px solid #d6e2da;margin-top:16px}
+#meetRoom.meetSharing #meetBack,#meetRoom.meetSharing #meetClub{display:none}
+#ui #friendsBtn.meetOn{position:relative;color:#046454;background:#dcf1dc}
+#friendsBtn.meetOn:after{content:attr(data-count);position:absolute;right:-5px;top:-6px;background:#0b775d;color:white;font:600 11px/18px var(--ui);border:1px solid white;width:18px;border-radius:50%}
+body.meetFraming #aim,body.meetFraming #ui,body.meetFraming #pins,body.meetFraming #showui{visibility:hidden!important;pointer-events:none!important}
+@media(max-width:505px){
+ #meetRoom header{padding:15px 16px 11px}
+ #meetBody{padding:13px 16px 17px}
+ #meetRoom h2{font-size:23px}
+ #meetRoom .meetButtons button{font-size:13px;padding:8px}
+ #meetRoom #meetLarge{font-size:12px}
+ #meetRoom textarea,#meetRoom input{font-size:16px}
+ #meetRoom #meetCode{font-size:12px}
+ #meetRoster>div{gap:5px}
+}
+@media(max-width:359px){
+ #meetRoom .meetPaper{gap:8px}
+}
+@media(max-height:520px){
+ #meetRoom{max-height:96dvh}
+ #meetRoom header{padding-block:10px}
+ #meetRoom header small{display:none}
+ #meetRoom h2{font-size:22px}
+}
+#meetRoom #meetRoster>div{flex-wrap:wrap;row-gap:7px}
+#meetRoom #meetRoster strong{min-width:56px}

@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {paper} from './materials.js'
-import {PI,TAU} from './data.js'
+import {PI,TAU,fieldBank} from './data.js'
 import {fieldZ as Z,stageX,archX,ceremonySeats,ceremonyTitle} from './ceremonyPlan.js'
 
 // 运动会横幅和成人礼布置只显示一种。离线建筑模型保留平日的看台。
@@ -43,20 +43,21 @@ function factory(group){
 export function sportsMeet(){
  const g=new T.Group();g.name='第六十二届田径运动会'
  const {rod,shape,box,flush}=factory(g)
- box(-258.638,6.796,Z,.07,1.425,30.751,'#c53125')
- picture(g,-258.58,6.8,Z,30.73,1.42,normal,1920,90,(p,w,h)=>{
+ box(-250.838,6.796,Z,.07,1.425,30.751,'#c53125')
+ picture(g,-250.78,6.8,Z,30.73,1.42,normal,1920,90,(p,w,h)=>{
   p.fillStyle='#ffc957';p.font='bold 62px "Microsoft YaHei",sans-serif'
   const text='江西省大余中学第六十二届田径运动会'
   Array.from(text).forEach((c,i)=>p.fillText(c,74+i*(w-148)/(text.length-1),h*.525))
  })
  for(let s of [-1,1])for(let i=0;i<6;i++){
    const z=Z-s*(22.553+5.236*i)
-   rod(-249.4,4.282,z,.03,2.811,'#c3c8bd')
+   rod(-241.6,4.282,z,.03,2.811,'#c3c8bd')
    const geo=new T.BufferGeometry()
    geo.setAttribute('position',new T.Float32BufferAttribute([0,0,0,.18,-.592,-1.992,.125,-.759,-.556,0,0,0,.125,-.759,-.556,0,-.63,0],3))
-   geo.computeVertexNormals();shape(geo,-249.4,5.633,z,['#e1cc35','#dc5637','#53a096','#ca588a','#d98541','#658eca'][i])
+   geo.computeVertexNormals();shape(geo,-241.6,5.633,z,['#e1cc35','#dc5637','#53a096','#ca588a','#d98541','#658eca'][i])
  }
  flush()
+ g.position.y=-fieldBank.drop
  return g
 }
 
@@ -148,7 +149,7 @@ function seating({box,flush}){
     if(!desk)box(a+.161,h+.57,u,.034,.257,.029,edge)
    }
   }
-  if(row.x< -225||desk)flush()
+  if(row.x< -217.2||desk)flush()
  }
  flush()
 }
@@ -173,18 +174,18 @@ export function ceremony(title=ceremonyTitle()){
   const step=19.7/title.length
   for(let i=0;i<title.length;i++){
    const z=Z+s*21.05+(i-(title.length-1)/2)*step
-   box(-154.91,.966,z,.096,1.687,step-.075,'#f7f2e9')
-   box(-154.64,.584,z,.061,1.096,.07,'#968370')
-   box(-154.81,.135,z,.683,.121,.162,'#897968')
+   box(-147.11,.966,z,.096,1.687,step-.075,'#f7f2e9')
+   box(-146.84,.584,z,.061,1.096,.07,'#968370')
+   box(-147.01,.135,z,.683,.121,.162,'#897968')
   }
-  picture(group,-154.98,.96,Z+s*21.05,19.7,1.671,-normal,1800,154,(g,w,h)=>{
+  picture(group,-147.18,.96,Z+s*21.05,19.7,1.671,-normal,1800,154,(g,w,h)=>{
    g.fillStyle='#962329';g.font='bold 125px "Microsoft YaHei",sans-serif'
    for(let i=0;i<title.length;i++)g.fillText(title[i],(i+.5)*w/title.length,h*.517,w/title.length*.875)
   })
   for(let j=0;j<9;j++){
    const z=Z+s*(10.45+4.2*j)
-   rod(-238.4,1.828,z,.034,3.54,'#c4b7a7')
-   box(-238.4,.186,z,.35,.167,.35,'#775044')
+   rod(-230.6,1.828,z,.034,3.54,'#c4b7a7')
+   box(-230.6,.186,z,.35,.167,.35,'#775044')
    const cloth=[]
    for(let i=0;i<10;i++){
     const a=i/10,b=a+.1,pt=(v,y)=>[.183*Math.sin(9*v+y*1.56),y-v*(y===3.51?1.34:.22),v*(y===3.51?.632:1.107)]
@@ -192,9 +193,10 @@ export function ceremony(title=ceremonyTitle()){
    }
    const geo=new T.BufferGeometry()
    geo.setAttribute('position',new T.Float32BufferAttribute(cloth,3));geo.computeVertexNormals()
-   shape(geo,-238.4,0,z,'#df211f')
+   shape(geo,-230.6,0,z,'#df211f')
   }
  }
  flush()
+ group.position.y=-fieldBank.drop
  return group
 }

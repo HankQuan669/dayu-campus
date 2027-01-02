@@ -21,7 +21,7 @@ export function nameTag(name){
  sprite.renderOrder=9
  const world=new T.Vector3()
  function update(view,d,visible){
-  sprite.visible=!!visible&&d<tagRadius
+  sprite.visible=!!visible&&d<tagRadius&&!document.body.classList.contains('photoOnly')
   if(!sprite.visible)return
   // 显示范围看玩家离角色多远，字号则按实际镜头距离换算。
   const eye=view.follow

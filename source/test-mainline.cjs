@@ -47,6 +47,14 @@ try {
   git(a,'push','origin','main:refs/heads/Second')
   const b = clone('laptop'), c = clone('friend')
   const first = run(a,'First','--new','library')
+  const advice = '/blob/'+remoteHead()+'/README.md#agent-changes'
+  assert(messages.some(s=>s.endsWith(advice)))
+  const intro = fs.readFileSync(path.join(__dirname,'../README.md'),'utf8')
+  assert(intro.includes('<a name="agent-changes"></a>'))
+  const part = intro.split('<a name="agent-changes"></a>')[1].split('<a name="agent-pr"></a>')[0]
+  for(const [,script] of part.matchAll(/npm run ([\w:-]+)/g))assert(Object.hasOwn(require('./package.json').scripts,script),script)
+  for(const [,file] of part.matchAll(/\]\((source\/[^#)]+)(?:#[^)]*)?\)/g))assert(fs.existsSync(path.resolve(__dirname,'..',file)),file)
+  console.log('OK contributor links, checks, latest mainline reminder')
   const second = run(c,'Second','--new','library')
   assert.notEqual(first.branch,second.branch)
   assert.equal(head(first.dir),base)

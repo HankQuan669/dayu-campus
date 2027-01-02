@@ -1,9 +1,11 @@
 import * as T from 'three'
 import {sculpt,contact} from './sculpt.js'
+import {poloCollar,navy} from './polo.js'
 import {smooth} from '../data.js'
 
 // 轮廓从足端往上量。肚子、肩和头连成一体，眼口随头部转向廊外。
 const twist=.175
+const uniform='#e4eaf3',pants='#27384d'
 function body(){
  const profile=[
   [.429,.006,.01,.019],[.432,.132,.136,.021],[.452,.226,.212,.028],
@@ -16,7 +18,8 @@ function body(){
  const path=new T.CatmullRomCurve3(profile.map(([y,w,d])=>new T.Vector3(w,y,d)))
  const axis=new T.CatmullRomCurve3(profile.map(([y,,,z])=>new T.Vector3(0,y,z)))
  const g=new T.BufferGeometry(),v=[],colors=[],ix=[]
- const yellow=new T.Color('#ffda25'),gold=new T.Color('#ed8713'),cream=new T.Color('#fff1dd'),apricot=new T.Color('#ed9954')
+ const yellow=new T.Color('#ffda25'),gold=new T.Color('#ed8713'),apricot=new T.Color('#ed9954')
+ const trousers=new T.Color(pants),shirt=new T.Color(uniform)
  const n=96,steps=110
  for(let j=0;j<=steps;j++){
   const {x:w,y,z:d}=path.getPoint(j/steps),center=axis.getPoint(j/steps).z
@@ -26,8 +29,8 @@ function body(){
    const x=w*Math.sin(a),z=d*Math.cos(a)+center
    v.push(x*Math.cos(tilt)+z*Math.sin(tilt),y,z*Math.cos(tilt)-x*Math.sin(tilt))
    const color=gold.clone().lerp(yellow,smooth((y-.48)/.7))
-   const bib=(phi/1.235)**2+((y-.903)/.255)**2
-   color.lerp(cream,smooth((1.18-bib)/.36))
+   if(y<.652)color.copy(trousers)
+   else if(y<1.283-.074*Math.max(0,Math.cos(phi))**4)color.copy(shirt)
    color.lerp(apricot,.87*smooth(1-((y-1.467)/.083)**2-((Math.abs(phi)-.85)/.52)**2))
    colors.push(color.r,color.g,color.b)
    if(j<steps){
@@ -45,15 +48,27 @@ function body(){
 }
 
 export function milkFrog(){
- const {root,joint,ball,curve,sweep,finish}=sculpt()
+ const {root,joint,mesh,shape,ball,curve,sweep,finish}=sculpt()
  const pear=joint(root),face=joint(pear),eyes=[]
  face.rotation.y=twist
  const hand='#695239',foot='#a36b3b',yellow='#ffc423'
+ // 短袖顺着抱肚子的姿势裁，领尖和半开襟则贴合圆弧形的前胸。
+ shape(pear,uniform,[[.629,.369,.348,.037],[.637,.376,.354,.037],[.673,.381,.365,.04],[.68,.376,.358,.04]],56)
+ poloCollar(pear,mesh,1,[[.009,1.234,.239],[.102,1.262,.215],[.183,1.299,.154],[.221,1.319,.025],
+  [.198,1.318,-.073],[.116,1.316,-.148],[0,1.314,-.175]],
+  [[.117,1.131,.27],[.208,1.177,.215],[.276,1.213,.132],[.3,1.222,.007],
+   [.262,1.217,-.123],[.151,1.209,-.204],[0,1.207,-.232]])
+ shape(pear,navy,[[.969,.029,.01,.374],[1.03,.029,.011,.332],[1.093,.029,.011,.291],[1.155,.029,.011,.259],[1.236,.029,.011,.226]],24)
+ for(const [y,z] of [[1.206,.254],[1.105,.3],[1.009,.361]])ball(pear,uniform,0,y,z,.012,.012,.007)
  for(const s of [-1,1]){
   // 从肩头自然搭到肚子上，双手相对。
   sweep(pear,yellow,[[s*.231,1.164,.003],[s*.334,1.071,.025],[s*.401,.951,.117],
    [s*.389,.879,.206],[s*.32,.866,.311],[s*.185,.861,.379]],
    [.08,.093,.086,.08,.072,.054],30,18)
+  sweep(pear,uniform,[[s*.211,1.16,.003],[s*.309,1.106,.019],[s*.38,1.014,.071],[s*.403,.95,.12]],
+   [.09,.11,.105,.101],20,24)
+  sweep(pear,'#d8e0eb',[[s*.399,.963,.109],[s*.403,.948,.121],[s*.403,.944,.124]],
+   [.103,.104,.08],6,24)
   ball(pear,hand,s*.172,.86,.39,.068,.056,.031,0,s*.49,0)
   for(let j=0;j<3;j++){
    const y=.902-.039*j,x=.089+Math.abs(j-1)*.012
@@ -61,8 +76,17 @@ export function milkFrog(){
    ball(pear,hand,s*x,y-.006,.417,.014,.014,.014)
   }
   ball(pear,hand,s*.186,.916,.371,.017,.04,.02,.04,s*.32,s*.46)
-  sweep(root,'#f4a019',[[s*.179,.538,.003],[s*.192,.421,-.003],[s*.208,.276,.013],[s*.234,.138,.005],[s*.243,.056,.015]],
-   [.116,.117,.081,.052,.032],22,20)
+  const leg=[[s*.169,.538,.003],[s*.187,.421,-.003],[s*.208,.276,.013],[s*.234,.138,.005],[s*.243,.063,.015]]
+  const widths=[.124,.119,.104,.081,.074]
+  sweep(root,pants,leg,widths,24,28)
+  const axis=new T.CatmullRomCurve3(leg.map(v=>new T.Vector3(...v)))
+  for(const k of [-1,1]){
+   const piping=widths.map((r,i)=>{
+    const u=i/(widths.length-1),offset=new T.Vector3(s,0,k*.134).projectOnPlane(axis.getTangentAt(u)).normalize()
+    return axis.getPointAt(u).addScaledVector(offset,r).toArray()
+   })
+   curve(root,'#f9fbf5',.0047,piping)
+  }
   ball(root,foot,s*.25,.036,.038,.061,.036,.082,0,s*.49,0)
   for(let j=-1;j<=1;j++){
    const a=.637+j*.328

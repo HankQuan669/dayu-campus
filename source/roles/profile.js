@@ -55,14 +55,16 @@ export function hints(input){
  if(b&&!v&&floor&&slot&&(site==='old'||/北楼|南楼|北栋|南栋/.test(loc)))v=byCode(b.code+floor+slot[1].padStart(2,'0'))
  let desc=q('外形'),hair=q('发型')+' '+desc,style=match(desc,[/男/,/女/],/马尾|丸子|披肩/.test(hair)?1:0)
  const look=appearance({
-  style,build:/瘦|纤细|苗条/.test(desc)?24:/胖|壮|圆润/.test(desc)?80:50,
-  hair:match(hair,[/碎发|短碎/,/偏分|中分|侧分|三七/,/寸|极短|平头/,/齐耳|波波头/,/马尾/,/丸子|盘发/,/长发|披肩/],style?4:0),
-  glasses:match(q('眼镜')+' '+desc,[/不戴|无眼镜|没戴/,/黑框|方框|方形/,/圆框|圆形/,/半框/,/金丝|浅色|椭圆|透明框/],q('眼镜')?1:0),
-  kit:match(q('衣着'),[/新|青绿|薄荷|浅绿/,/老|旧|藏青|白衣|白色/],site==='new'?0:1),
-  skin:match(desc,[/白皙|白净/,/自然/,/小麦|偏黑/,/深肤/],1),
+  style,build:/瘦|纤细|苗条/.test(desc)?24:/胖|壮|结实/.test(desc)?80:50,
+  hair:/低马尾/.test(hair)?8:match(hair,[/碎发|短碎/,/偏分|侧分|三七|中分(?!长发)/,/寸|极短/,/齐耳|波波头/,/马尾/,/丸子|盘发/,/齐肩/,/长发|披肩/,/低马尾/,/平头/],style?4:0),
+  ...Object.fromEntries(['shape','brow','eyes','nose','mouth'].map(k=>[k,Math.max(0,choices[k].findIndex(v=>desc.includes(v)))])),
+  glasses:/玫瑰金/.test(q('眼镜')||desc)?5:match(q('眼镜')+' '+desc,[/不戴|无眼镜|没戴/,/黑框|方框|方形/,/圆框|圆形/,/半框/,/金丝|浅色|椭圆|透明框/],q('眼镜')?1:0),
+  kit:/中间[款宽]|中期|红白.*领|条纹领|插肩|(?:藏青|深蓝|蓝|海军蓝)色?短?袖/.test(q('衣着'))?2:
+   match(q('衣着'),[/新|青绿|薄荷|浅绿|^青色/,/老|旧|藏青|白衣|白色/],site==='new'?0:1),
+  skin:match(desc,[/白皙|白净/,/自然/,/日晒/,/小麦|偏黑|深肤/],1),
   bag:match(q('随身物品'),[/没带|不背|无包/,/双肩|书包|背包/,/斜挎|单肩/])
  })
- let acts=[/站|发呆|不动|静止/,/书|看报|阅读/,/球|运球/,/挥|摆手/,/点头|鞠躬/,/招手|招呼/]
+ let acts=[/站|发呆|不动|静止/,/书|看报|阅读/,/球|运球/,/挥|摆手/,/点头|鞠躬/,/招手|招呼/,/眺望|远望|看天空/,/伸懒腰|伸展/]
  const idle=match(q('平时动作'),acts,0),greet=match(q('靠近动作'),acts,-1)+1
  const point=v?.building.point||pt?.id||items[0].id
  const spot=v?.building.wing?match(loc,[/楼下|楼前|楼外/,/走廊|外廊|门口|门边|穿堂/,/后排|座位/,/讲台|黑板/],v.slot?2:1):0
@@ -81,8 +83,8 @@ export function normalize(incoming,strict=false){
  let out={schema:'dayu.role.1',id,name,when:usable(a.when,32),
   look:appearance(a.look&&typeof a.look==='object'?a.look:{}),
   place:{site,point:f.id,room:room?.id||'',spot,face:numeric(q.face,0,4),detail:usable(q.detail,150)},
-  idle:numeric(a.idle,0,5),greet:numeric(a.greet,0,6),words:Array.isArray(b)?b.slice(0,2).map(w=>usable(w,65)).filter(Boolean):[]}
- if(strict&&(!a.look||![0,1].includes(a.look.kit)))throw Error('请选择新校服或老校服。')
+  idle:numeric(a.idle,0,choices.action.length-1),greet:numeric(a.greet,0,behavior.length-1),words:Array.isArray(b)?b.slice(0,2).map(w=>usable(w,65)).filter(Boolean):[]}
+ if(strict&&(!Number.isInteger(a.look?.kit)||!choices.kit[a.look.kit]))throw Error('请选择一种校服款式。')
  return out
 }
 export function key(){
@@ -97,8 +99,10 @@ export async function readRole(file){
  if(file.size>15500000)throw Error('角色包过大')
  let s
  if(/\.zip$/i.test(file.name)){
-  let count=0
+  let count=0,entries=0,total=0
   const data=unzipSync(new Uint8Array(await file.arrayBuffer()),{filter:entry=>{
+   if(++entries>32||entry.name.length>256||!Number.isSafeInteger(entry.originalSize)||entry.originalSize<0||
+      (total+=entry.originalSize)>24*1024**2)throw Error('角色包里的文件过多或过大，请重新导出角色卡。')
    if(entry.name!=='角色.json')return false
    if(++count!==1||entry.originalSize>70000||entry.size>70000)throw Error('角色文件不符合格式')
    return true

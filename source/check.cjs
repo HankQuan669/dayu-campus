@@ -1,6 +1,7 @@
 const esbuild=require('esbuild'),fs=require('node:fs')
-const src=`import {campuses,len,ground} from './data.js'
-import {courtRoad,academyRoad} from './academyRoad.js'
+const src=`import {campuses,len,ground,pingSite} from './data.js'
+import {lanes} from './newPlan.js'
+import {courtRoad,academyRoad,roadSection} from './academyRoad.js'
 import {use} from './world.js'
 import {Navigator,guidePath,BODY} from './nav.js'
 import {route3} from './storey.js'
@@ -36,13 +37,54 @@ for(let id of ['old','new']){
  check(Object.values(w.faces).every(f=>ok(f.p)&&ok(f.u)),id,'faces')
  check(w.plan.every(t=>!t.x||ok([...t.x,t.w,t.d,t.r])&&t.w>0&&t.d>0),id,'plan')
  if(id==='new'){
-  const level=(x,z)=>ground(x,z,id)
-  for(const [x,z] of [[-187,-207],[-199,-62],[91,-189],[-117,-320],[-14,-303],[-115,-532],[30,-290],[-53,-269],[-29,-269],[-22,-262.22],[-16,-259.22],[42,-220]]){
-   check(level(x,z)===0,'山脚外场地应与球场同高',x,z)
+  for(const p of [[-191.2,-62],[-191.2,-152],[-191.2,28],[-239.2,-62],[-142,-62]])
+   check(w.height(...p)===-.5,'操场与看台底标高',p)
+  for(const z of [-98,-34,-75]){
+   check(w.clear([-141.2,z],[-135,z],BODY),'台阶、塑胶坡和草坡通行',z)
+   for(let i=0;i<=16;i++)check(Math.abs(w.height(-140.94+1.5*i/16,z)-(-.5+i/32))<.08,'东侧坡面高度',z,i)
   }
-  for(const x of [-76,-53,-30]){
+  for(const s of [-1,1]){
+   check(w.solid(-191.2+3.66,-62+s*49.6)&&!w.solid(-191.2+3.66,-62+s*52),'球门内收',s)
+  }
+  check(w.solid(-191.2,-4)&&w.clear([-195.2,-7],[-187.2,-7],BODY),'南侧器材室与球网间通道')
+  for(const s of [-1,1]){
+   const from=[-191.2+s*23.6,-117.95],to=[-191.2+s*10,-120]
+   check(w.plan.some(p=>p.round>0&&p.w===2*p.round&&p.d===p.w&&len(p.x,from)<.01),'铅球圆形水泥地',s)
+   check(w.clear(from,to,BODY)&&w.height(...from)===w.height(...to),'北侧铅球平台与沙地齐平',s)
+  }
+  const {x,z,a,d,ramp,h}=pingSite
+  const local=(u,v)=>[x+u*Math.cos(a)+v*Math.sin(a),z-u*Math.sin(a)+v*Math.cos(a)]
+  const tables=w.plan.filter(p=>p.w===2.74&&p.d===1.525)
+  check(tables.length===6&&tables.every(p=>w.solid(...p.x)),'六张乒乓球桌')
+  for(const u of [-4.2,4.2])for(const v of [-5.3,0,5.3])check(w.solid(...local(u,v)),"球桌中心",local(u,v))
+  for(let i=0;i<=80;i++){
+   const v=(2*i/80-1)*(d/2+ramp+2),p=local(0,v)
+   check(w.walk(...p)&&Math.abs(w.height(...p)-Math.max(ground(...p,id),h*Math.min(1,1-(Math.abs(v)-d/2)/ramp)))<.001,'乒乓区草坡',p)
+  }
+  check(w.plan.filter(p=>p.w===7.8&&p.d===17).length===2,'网球场数量')
+  // 按当前蓝线核对，包含泳馆、食堂与各排宿舍。
+  for(const road of lanes){
+   for(let i=1;i<road.length;i++)check(w.clear(road[i-1],road[i],BODY),'蓝线道路',road[i])
+  }
+  const apron=w.plan.find(p=>p.w===18.64)
+  check(apron&&Math.abs(apron.x[1]+apron.d/2+170.55)<1e-6&&w.solid(-223,-169.36)&&w.walk(-223,-166.1),'球场南沿齐平')
+  for(const z of [-212.5,-182.5])check(w.solid(-222.92,z)&&w.walk(-222.92,z+2)&&w.walk(-222.92,z-2),'网球网',z)
+  const level=(x,z)=>ground(x,z,id)
+  for(const [x,z] of [[-187,-207],[91,-189],[-117,-320],[-14,-303],[-115,-532],[30,-290],[-66,-282],[-29,-280],[-17,-279],[16,-258],[42,-220]]){
+   check(level(x,z)===0,'山脚外场地应与篮球场同高',x,z)
+  }
+  // 原先的平地现在位于两条道路之间，全段应有坡度。
+  for(const x of [-66,-29,-22,-16])check(level(x,-266)>level(x,-270)&&level(x,-270)>0&&level(x,-276)===0,'北侧外坡未接到路边',x)
+  check(level(-53,-269)>0&&level(-53,-276)<level(-53,-269),"北梯折返处填土收坡")
+  for(const x of [-76,-65,-53,-36,-30]){
    check(level(x,-245)>7,'书院北墙下方缺土',x)
-   for(let d=245;d<265;d++)check(level(x,-d)+.02>=level(x,-d-1),'书院北坡反坡',x,d)
+   for(let d=245;d<(x===-53?262:265);d++){
+    // 南北采样线斜穿弯道时沿路有纵坡，路内单独核对路面标高。
+    const a=roadSection(x,-d,1),b=roadSection(x,-d-1,1)
+    if(a.distance<=3.6&&b.distance<=3.6){
+     check(Math.abs(level(x,-d)-a.h)<.025&&Math.abs(level(x,-d-1)-b.h)<.025,'书院弯道路面',x,d)
+    }else check(level(x,-d)+.02>=level(x,-d-1),'书院北坡反坡',x,d)
+   }
   }
   for(const d of [165,190,215]){
    for(let x=-126;x<-78;x++)check(level(x,-d)<=level(x+1,-d)+.01,'环路西侧凹陷',x,d)

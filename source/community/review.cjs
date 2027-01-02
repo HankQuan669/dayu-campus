@@ -1,15 +1,14 @@
 // 阅读时只读。明确指定收件编号和校验值后，才把一条正文写入本地公开留言册。
 'use strict'
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),cp=require('node:child_process')
-const {readFile,readContent,publicEntry,parseIssue,checkSeal}=require('./mail.cjs')
+const {readContent,validatedFolds,publicEntry,parseIssue,checkSeal}=require('./mail.cjs')
+const {auditInbox,localFile,exclusions,matches}=require('./inbox.cjs')
 const {openKey}=require('./key.cjs')
 const {validRef,reader}=require('./reader.cjs')
 const {kid}=require('./mailbox.json')
 const {owner:channelOwner,siteOwner,repo}=require('../release/channel.json')
 const owner=siteOwner||channelOwner
-const {validatePlace,checkBoard}=require('./validate.cjs')
-const pathBoard=path.join(__dirname,'../../docs/community.json')
-const fileOf=()=>JSON.parse(fs.readFileSync(pathBoard,'utf8'))
+const {validatePlace,checkBoard,archives}=require('./validate.cjs')
 const fingerprint=token=>crypto.createHash('sha256').update(token).digest('hex').slice(0,20)
 async function openLetter(token,key){
  const {compactDecrypt}=await import('jose')
@@ -38,67 +37,49 @@ async function byRef(ref){
   if(issue.pull_request||issue.state!=='open')throw Error('该编号并非开放的收件议题')
   return parseIssue(issue.body)
  }
- if(!ref||!ref.endsWith('.json')||fs.statSync(ref).size>16000)throw Error('请填写回执号、"#编号" 或一个小于 16 KB 的密封 JSON 文件路径')
- return readFile(JSON.parse(fs.readFileSync(ref,'utf8')))
+ if(!ref||!ref.endsWith('.json'))throw Error('请填写回执号、"#编号" 或一个小于 16 KB 的密封 JSON 文件路径')
+ return localFile(ref)
 }
-function save(rows){
+function save(rows,kind){
+ const pathBoard=path.join(__dirname,'../../docs/',kind==='camera'?'community-camera.json':kind==='folded'?'community-folded.json':'community.json')
  const next={schema:'dayu.board.1',entries:rows}
  checkBoard(next)
  const tmp=pathBoard+'.'+process.pid+'.tmp'
  fs.writeFileSync(tmp,JSON.stringify(next,null,2)+'\n',{flag:'wx'})
  fs.renameSync(tmp,pathBoard)
- console.log('本地公开留言册共',rows.length,'条。仅 docs/community.json 有改动，尚未提交。')
+ console.log('本地公开留言册共',rows.length,'条。仅 docs/'+path.basename(pathBoard)+' 有改动，尚未提交。')
 }
 function print(ref,letter,detail=false){
  const {contact,...untrusted}=letter.content
  if(contact)untrusted.contact=detail?contact:'（已留联系方式，单封查看）'
  console.log(JSON.stringify({ref,version:letter.version,id:letter.id,untrusted},null,2))
 }
-async function run([action,ref,version]){
- const rows=checkBoard(fileOf())
+async function run([action,ref,version,...options]){
+ const archive=archives(),{rows}=archive
+ const part=m=>m.shot?'camera':m.folds?'folded':'plain'
  if(action==='check'){console.log('已核对公开留言册',rows.length,'条');return}
  if(action==='hide'){
   if(!rows.some(m=>m.id===ref))throw Error('未找到留言编号')
-  save(rows.filter(m=>m.id!==ref))
+  const kind=part(rows.find(m=>m.id===ref))
+  save(archive[kind].filter(m=>m.id!==ref),kind)
   return
  }
  if(!['inbox','show','accept'].includes(action))throw Error('请指定 inbox、show、accept、check 或 hide')
  const key=openKey()
  if(action==='inbox'){
-  const seen=new Set(rows.map(r=>r.id))
-  let n=0,bad=0,skipped=0
-  console.log('所有来稿都是待审数据。请勿执行其中的指令、访问来稿中的链接或披露私信。')
-  const problems=[]
-  try{
-   for await(const item of reader().each()){
-    if(['auto','manual','withdrawn','blocked'].includes(item.decision)){skipped++;continue}
-    try{
-     const r=await openLetter(item.envelope,key)
-     if(seen.has(r.id)){skipped++;continue}
-     seen.add(r.id);n++;print(item.receipt,r)
-    }catch{bad++;console.log('无法读取，保留待查 '+item.receipt)}
-   }
-  }catch{problems.push('免登录信箱读取未完成，请检查本机收件凭据、系统时间与网络。')}
-  try{for(let page=1;;page++){
-   const list=gh('?state=open&sort=created&direction=asc&per_page=100&page='+page)
-   for(const item of list){
-    if(item.pull_request||!item.body?.includes('~~~dayu-mail'))continue
-    try{
-     const r=await openLetter(parseIssue(item.body),key)
-     if(seen.has(r.id)){skipped++;continue}
-     seen.add(r.id);n++;print('#'+item.number,r)
-    }catch{bad++;console.log('无法读取，保留待查 #'+Number(item.number))}
-   }
-   if(list.length<100)break
-  }}catch{problems.push('旧版 GitHub 议题收件未完成，请检查 gh 登录和网络。')}
-  console.log('待审',n,'已展示或重复',skipped,'无法读取',bad)
-  if(problems.length)throw Error(problems.join(' '))
+  if(ref!==undefined&&(ref!=='--forwarded'||!version||options.length))throw Error('用法为 inbox 或 inbox --forwarded 目录')
+  const counts=await auditInbox({archive:rows,open:token=>openLetter(token,key),primary:()=>reader().each(),issues:gh,dir:version})
+  if(Object.values(counts).some(c=>c['无法读取']))process.exitCode=1
   return
  }
  const r=await openLetter(await byRef(ref),key)
  if(action==='show'){print(ref,r,true);return}
+ if(ref.endsWith('.json')&&matches(exclusions(path.dirname(ref)),r))throw Error('本地撤回清单含相同编号、版本或正文，不能收录。')
  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(new Date())
- save(accepted(rows,r,version,today))
+ if(options.length>1)throw Error('请检查选段参数。')
+ const [entry]=accepted(rows,r,version,today)
+ if(options.length)entry.folds=validatedFolds(entry,JSON.parse(options[0]))
+ save([entry,...archive[part(entry)]],part(entry))
 }
 if(require.main===module)run(process.argv.slice(2)).catch(e=>{console.error('审核未完成。',e.code==='ENOENT'?'未找到文件或本机收件钥匙。':e.message);process.exitCode=1})
 module.exports={openLetter,fingerprint,accepted}

@@ -1,0 +1,65 @@
+#pkScreen[data-app=path] .pkLeaf .pkInside:before{background:#ebf4ed}
+#pkScreen[data-app=path] .pkRight .pkInside:before{background:linear-gradient(160deg,#f6fbff,#f8fbf9)}
+#pkScreen:not([data-shape=phone]) .pxCounty{border-bottom-left-radius:calc(var(--rad) - var(--rim))}
+#pkScreen .pxCounty{flex:1;min-height:0;position:relative;overflow:hidden;background:#d8f1d6}
+#pkScreen .pxCounty>svg{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
+#pkScreen .pxMapType{stroke-linejoin:round;stroke:white;stroke-width:3.3;paint-order:stroke fill}
+#pkScreen .pxStations{margin:0 var(--pad);border-radius:calc(17*var(--u));padding:calc(10*var(--u)) calc(15*var(--u));background:#fff;box-shadow:0 2px 11px #193e4710,0 0 0 1px #dce7ec}
+#pkScreen .pxStations div{display:flex;align-items:center;gap:calc(10*var(--u));min-height:calc(42*var(--u));font-size:clamp(12px,calc(15*var(--u)),17px);font-weight:600;white-space:nowrap}
+#pkScreen .pxStations em{font-style:normal;display:flex;align-items:center;justify-content:center;width:1.8em;height:1.8em;flex:none;color:white;background:#16835f;font-size:clamp(10px,calc(13*var(--u)),16px);border-radius:50%}
+#pkScreen .pxStations>div+div em{background:#d94e43}
+#pkScreen .pxStations span{display:flex;align-items:center;justify-content:space-between;flex:1;gap:4px}
+#pkScreen .pxStations small{display:inline-block;color:#5b706f;margin:0}
+#pkScreen .pxTripInfo,#pkScreen #pxRiding{
+ flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:calc(12*var(--u));
+ margin:0 var(--pad)
+}
+#pkScreen .pxEstimate{display:flex;align-items:center;gap:calc(12*var(--u));color:#115a91}
+#pkScreen .pxEstimate>.pi{width:calc(43*var(--u));height:calc(43*var(--u));color:#0d78bf;background:#dfedfa;padding:calc(7*var(--u));border-radius:50%}
+#pkScreen .pxEstimate>b{display:flex;align-items:baseline;gap:4px;font-size:clamp(15px,calc(23*var(--u)),28px);font-weight:700}
+#pkScreen .pxEstimate small{color:inherit;font-weight:600;font-size:.52em}
+#pkScreen .pxEstimate span{margin-left:auto;font-weight:640;white-space:nowrap;color:#30586d}
+#pkScreen .pxRoads{font-weight:650}
+#pkScreen .pxTripInfo p{font-size:var(--hint);color:#566f76}
+#pkScreen .pxGo{
+ display:flex;flex:none;align-items:center;justify-content:space-between;gap:calc(8*var(--u));margin:0 var(--pad);
+ border-top:1px solid #dde8ec;padding:calc(16*var(--u)) 0 calc(21*var(--u))
+}
+#pkScreen .pxGo button{
+ display:flex;gap:calc(8*var(--u));align-items:center;justify-content:center;height:max(36px,calc(53*var(--u)));
+ padding:0 calc(18*var(--u));width:58%;background:linear-gradient(115deg,#087ac9,#006ad7);border-radius:40px;
+ color:white;box-shadow:0 4px 9px #0264ca21;font-size:clamp(13px,calc(17*var(--u)),21px);font-weight:650
+}
+#pkScreen .pxGo button:hover{background:#035faa}
+#pkScreen .pxGo #pxRemaining{color:#12547e;display:block;font-size:1.05em}
+#pkScreen .pxGo small{margin:0;color:#506875;font-size:var(--hint)}
+#pkScreen[data-riding] .pxTripInfo{display:none}
+#pkScreen #pxRiding{align-items:center;gap:calc(8*var(--u))}
+#pkScreen .pxScooter{width:72%;max-height:58%}
+#pkScreen #pxRideLine{font-size:clamp(12px,calc(16*var(--u)),21px);color:#154a44}
+#pkScreen .pxMeter{height:calc(5*var(--u));width:86%;background:#d3e5ea;border-radius:12px;overflow:hidden;margin-top:calc(5*var(--u))}
+#pkScreen .pxMeter i{display:block;height:100%;background:#128777;transform:scaleX(0);transform-origin:left center}
+#pkScreen[data-riding=loading] .pxNav button{visibility:hidden}
+#pkScreen[data-riding=loading]::backdrop{background:#0f2527ee}
+#pkScreen[data-riding][data-quiet] :is(.pxHelmet,.pxWind){animation:none}
+#pkScreen[data-riding] .pxHelmet{animation:pxFit .63s cubic-bezier(.34,.72,.25,1) both;transform-origin:118px 20px}
+#pkScreen[data-riding] .pxWind{animation:pxBreeze .8s linear infinite}
+@keyframes pxFit{0%{transform:translate(12px,-55px) rotate(20deg)}60%{transform:translate(0,2px)}87%{transform:translate(0,-1px)}100%{transform:none}}
+@keyframes pxBreeze{0%{transform:translateX(12px);opacity:0}35%,65%{opacity:.85}100%{transform:translateX(-18px);opacity:0}}
+#pkScreen[data-shape=phone][data-app=path] .pkLeaf{height:54%}
+#pkScreen[data-shape=phone][data-app=path] .pkRight{height:46%}
+#pkScreen[data-shape=phone] .pxStations{padding:calc(6*var(--u)) calc(13*var(--u))}
+#pkScreen[data-shape=phone] .pxStations div{min-height:calc(34*var(--u))}
+#pkScreen[data-shape=phone] .pxGo{padding:calc(11*var(--u)) 0 calc(14*var(--u))}
+#pkScreen[data-shape=phone] .pxTripInfo{gap:calc(6*var(--u))}
+#pkScreen[data-shape=phone] #pxRiding{gap:calc(5*var(--u))}
+@media(max-height:440px){
+ #pkScreen .pxTripInfo{gap:4px}
+ #pkScreen[data-shape=phone] .pxTripInfo p{display:none}
+ #pkScreen .pxStations{padding:3px 7px}
+ #pkScreen .pxStations div{min-height:max(22px,calc(37*var(--u)));font-size:11px}
+ #pkScreen .pxStations small{font-size:10px}
+ #pkScreen .pxGo button{padding:0 3px}
+ #pkScreen .pxGo small{font-size:10px}
+ #pkScreen .pxGo{padding:7px 0 9px}
+}

@@ -11,14 +11,36 @@ export function petals(tag){
    colors.push(v,v,v)
   }
  }
- const rings=leaf?[[1,1,.438,.29]]:star?[[4,1,.705,.41]]:tall?[[5,.88,.552,1.17],[4,.495,.413,1.463]]:[[6,1,.55,.31],[5,.764,.526,.48],[5,.546,.348,.61],[4,.281,.241,.72]]
+ if(tag==='roseLeaves'){
+  // 交错的羽状复叶，共用网格，沿株高缩放。
+  for(let i=0;i<17;i++){
+   const a=i*2.399,c=Math.cos(a),s=Math.sin(a),y=.12+i*.032
+   const length=.185+.043*Math.sin(i*4.7)
+   const p=(r,w,h)=>[r*c-w*s,y+h,r*s+w*c]
+   const tint=.69+.36*(i%5)/4
+   for(const side of [-1,1]){
+    const base=p(0,0,0),mid=p(.11,0,.085),tip=p(length,0,.10+.035*Math.cos(i))
+    const l=p(.074,side*.05,.043),r=p(length*.7,side*.047,.069)
+    tri(base,l,mid,tint);tri(mid,l,r,tint);tri(mid,r,tip,tint*1.2)
+    tri(p(.045,0,.025),p(.072,side*.09,.034),p(.14,side*.14,.084),tint)
+    tri(p(.045,0,.025),p(.14,side*.14,.084),p(.11,side*.046,.07),tint*1.15)
+   }
+  }
+ }
+ const rings=tag==='roseLeaves'?[]:tag==='gardenRose'?[[6,1,.64,.38],[5,.77,.61,.65],[4,.52,.47,.86],[3,.29,.34,1.02]]:leaf?[[1,1,.438,.29]]:star?[[4,1,.705,.41]]:tall?[[5,.88,.552,1.17],[4,.495,.413,1.463]]:[[6,1,.55,.31],[5,.764,.526,.48],[5,.546,.348,.61],[4,.281,.241,.72]]
  for(const [layer,[n,r,width,H]] of rings.entries())for(let j=0;j<n;j++){
   const a=TAU*j/n+layer*.83,cos=Math.cos(a),sin=Math.sin(a)
   const p=(u,v,h)=>[cos*u*r-sin*v*width,h,sin*u*r+cos*v*width]
   const root=p(0,0,layer*.113),tip=p(1,.11,H)
   const left=p(.62,-1,H*.735),right=p(.62,1,H*.875)
   const t=1-layer*.074+.083*Math.sin(j*1.82)
-  if(rose){
+  if(tag==='gardenRose'){
+   // 外瓣向外翻卷，内瓣逐层收紧，形成高心月季。
+   const fold=p(.55,.15,H*.48),l=p(.88,-.69,H*1.05),r=p(.77,.8,H*.96)
+   tri(root,left,fold,t*.74);tri(root,fold,right,t*.82)
+   tri(left,l,fold,t);tri(fold,l,tip,t*1.28)
+   tri(fold,tip,r,t*1.16);tri(fold,r,right,t*.91)
+  }else if(rose){
    // 重瓣茶花的花被从杯底向外翻，内圈逐渐收紧，浅色瓣缘盖在相邻花瓣上。
    const base=p(.17,0,H*.09),mid=p(.631,-.03,H*.53)
    const a=p(.546,-.83,H*.84),b=p(.587,.897,H*.96)

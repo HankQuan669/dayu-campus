@@ -1,0 +1,441 @@
+/* 随身手机。场景内的附近提示、摇杆、跳跃和正在进行的故事沿用原来的层级。 */
+body:is([data-pk=full],[data-pk=quick]):not(.no3d,.detail) :is(#brand,#switcher,#moments,#utilities,#rail,#mini,#bar,#hint){display:none!important}
+#pkInfo,#pkTools,#pkDock{display:none}
+body[data-pk=quick]:not(.no3d) :is(#pkInfo,#pkTools,#pkDock):not([hidden]),
+body[data-pk=full]:not(.no3d) #pkDock:not([hidden]){display:flex}
+body[data-pk=full] #pkDock button:not(#pkPhone),body:is(.holding,.detail,.meetFraming,.photoOnly) :is(#pkInfo,#pkTools,#pkDock),body.travelling :is(#pkTools,#pkDock){display:none!important}
+:is(#pkInfo,#pkTools,#pkDock,#pkScreen) .pi{display:block;width:20px;height:20px;flex:none}
+#pkDock,#pkInfo,#pkTools{align-items:center;background:#fffffff2;color:#153e3d;border:1px solid #fff9;box-shadow:0 4px 16px #041f1b21,0 1px 3px #071a1221;pointer-events:auto}
+#pkDock{padding:5px;gap:2px;border-radius:40px;white-space:nowrap}
+#pkDock button,#pkInfo button,#pkTools button{display:flex}
+#pkDock button,#pkInfo button,#pkTools button{align-items:center;justify-content:center;gap:8px;margin:0;min-height:44px;padding:0 17px;border-radius:26px;font-size:15px;line-height:1.3;white-space:nowrap}
+#pkDock #pkPhone{background:linear-gradient(155deg,#118478,#075852);color:white;box-shadow:0 1px 3px #0e413839}
+#pkPhone{position:relative}
+#pkPhone[data-count]:before,#pkScreen #pkApps [data-run=meet][data-count]:after{
+ content:attr(data-count);position:absolute;right:0;top:-3px;display:grid;place-items:center;
+ height:19px;min-width:19px;padding:0 3px;border-radius:15px;background:#08745b;border:2px solid white;
+ box-shadow:0 2px 5px #12362f30;color:white;font:700 12px/1 system-ui;font-variant-numeric:tabular-nums
+}
+#pkScreen #pkApps [data-run=meet][data-count]:after{top:2%;right:8%}
+#pkInfo kbd,#pkTools kbd,#pkDock kbd,#pkScreen .pkFoot kbd{border:1px solid #32545244;padding:0 4px;border-radius:5px;background:#fff7;color:#395855;font:normal 11px/16px system-ui;box-shadow:none}
+#pkScreen .pkGrid button[data-key]:before{
+ content:attr(data-key);position:absolute;z-index:1;right:6%;top:max(0px,calc(50% - 49*var(--u)));
+ background:#fffffff0;color:#365558;border:1px solid #36555836;border-radius:5px;padding:0 2px;min-width:16px;
+ text-align:center;font:600 11px/16px system-ui;box-shadow:0 1px 3px #09262019;pointer-events:none
+}
+#pkDock #pkPhone kbd{border:1px solid #fff8;padding:0 4px;border-radius:5px;background:#fff1;font:normal 12px/17px system-ui;color:inherit;box-shadow:none}
+.onTouch :is(#pkInfo,#pkTools,#pkDock,#pkScreen) kbd,#pkScreen:not([data-shape=fold]) .pkGrid button[data-key]:before,.onTouch #pkScreen .pkGrid button[data-key]:before{display:none}
+/* 小地图和地点各有自己的触控区。楼层操作在窄屏收进同一张卡片的下一行。 */
+#pkInfo{top:var(--top);left:var(--left);border-radius:20px;padding:4px;max-width:calc(100vw - var(--left) - var(--right) - var(--tools-space,330px))}
+#pkInfo .pkLocation{display:flex;align-items:stretch;min-width:0;gap:3px}
+#pkInfo #pkOpenMap{position:relative;flex:none;overflow:hidden;padding:0;border-radius:15px;box-shadow:inset 0 0 0 1px #1c5e411a;background:#eef0e8}
+#pkMap{display:block;width:92px;height:66px}
+#pkOpenMap>span{position:absolute;bottom:2px;display:flex;align-items:center;gap:3px;background:#fffffff0;padding:1px 5px;border-radius:8px;font-size:10px;font-weight:600;line-height:15px}
+#pkInfo #pkOpenMap:hover>span{background:#fff}
+#pkOpenMap .pi,#pkInfo .pkFast .pi{width:14px;height:14px}
+#pkInfo #pkWalk{flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:5px;padding:5px 10px;border-radius:13px;text-align:left}
+#pkInfo b{display:block;max-width:min(100%,268px);overflow:hidden;text-overflow:ellipsis;font-size:15px}
+#pkInfo small,#pkInfo .pkFast{display:flex;align-items:center;gap:4px;font:500 12px/1.25 var(--ui);color:#385a55}
+#pkInfo .pkFast{color:#126254;font-weight:650;margin-left:4px;padding-left:6px;border-left:1px solid #c8d9d3}
+#pkInfo .pkSeal{width:18px;height:18px}
+#pkInfo kbd{font-size:10px;line-height:14px;padding:0 3px}
+#pkInfo #localFloor{position:static;transform:none;max-width:none;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:none;border-radius:0;flex:none;gap:2px;padding:0 0 0 4px;border-left:1px solid #dbe4df}
+#pkInfo #locationText{display:none}
+#pkInfo #localFloor button{min-width:36px;padding:0 9px;font-size:13px;min-height:40px}
+#pkInfo #localFloor #sit{min-width:51px}
+#pkInfo #localFloor :is(#upOne,#downOne){gap:3px}
+#pkInfo #localFloor :is(#upOne,#downOne)::after{content:attr(aria-label);font-size:12px}
+#pkInfo #localFloor:not(.ascent,.bench):has(#upOne:disabled):has(#downOne:disabled):has(#sit[hidden]){display:none}
+@media(max-width:1020px),(max-height:510px){
+ #pkInfo{flex-direction:column;align-items:stretch;border-radius:16px;padding:3px;--tools-space:252px}
+ #pkInfo #localFloor{margin:2px 4px 0;border-left:none;border-top:1px solid #dbe4df;padding:3px 0 0}
+ #pkInfo #localFloor button{flex:1;min-width:33px;padding:0 5px;font-size:12px;min-height:36px}
+ #pkInfo #localFloor #sit{min-width:44px}
+ #pkInfo #localFloor :is(#upOne,#downOne){gap:1px;padding:0 2px}
+ #pkInfo #localFloor :is(#upOne,#downOne)::after{font-size:11px}
+ #pkInfo #pkOpenMap{border-radius:13px}
+ #pkMap{width:65px;height:49px}
+ #pkOpenMap>span{font-size:9px;gap:2px;padding:0 4px;line-height:13px}
+ #pkInfo #pkWalk{padding:4px 8px;gap:3px}
+ #pkInfo b{font-size:13px}
+ #pkInfo small,#pkInfo .pkFast{font-size:11px;gap:3px}
+ #pkInfo .pkSeal{width:15px;height:15px}
+ #pkInfo kbd{display:none}
+}
+@media(max-width:530px){
+ #pkInfo{--tools-space:161px}
+ #pkMap{width:48px;height:46px}
+ #pkInfo #pkOpenMap>span{bottom:0;right:0;padding:1px 3px}
+ #pkOpenMap>span>span,#pkInfo .pkSeal,#pkInfo .pkFast .pi,#pkTools #pkMode span{display:none}
+ #pkInfo #pkOpenMap .pi{width:13px;height:13px}
+ #pkInfo #pkWalk{padding:3px 5px;gap:4px}
+ #pkInfo b{font-size:12px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;word-spacing:-2px;text-wrap:balance;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25}
+ #pkInfo small,#pkInfo .pkFast{font-size:10px;gap:1px}
+ #pkInfo .pkFast{padding-left:4px;margin-left:3px}
+ #pkTools #pkMode .pi{display:block}
+ #pkTools button{padding:0 6px}
+ #pkTools #pkFull,#pkTools #pkMode{width:39px}
+}
+@media(max-width:405px){
+ #pkTools #pkTimeIcon{display:none}
+ #pkInfo #pkWalk{padding-inline:3px}
+}
+@media(max-width:334px){
+ #pkMap{width:41px}
+ #pkInfo #localFloor:has(#sit:not([hidden])) :is(#upOne,#downOne)::after{display:none}
+ #pkInfo #pkSite{display:none}
+ #pkInfo .pkFast{border:none;margin-left:0;padding-left:0}
+}
+#pkTools{top:var(--top);right:var(--right);border-radius:30px;padding:3px}
+#pkTools button{padding:0 13px}
+#pkTools #pkFull[aria-pressed=true]{background:#e4f0eb}
+@media(max-width:1020px),(max-height:510px){
+ #pkTools #pkFull{width:42px;padding:0}
+ #pkFull span,#pkFull kbd{display:none}
+}
+#pkTools>i{height:18px;width:1px;background:#2a4b452e}
+#pkTimeIcon{display:flex;width:30px;flex-shrink:0}
+#pkTimeIcon svg{width:100%}
+#pkClock{font-weight:600;letter-spacing:.015em;font-variant-numeric:tabular-nums}
+#pkSync{font-size:11px;color:#42665f}
+#pkTools #pkTime[aria-expanded=true]{background:#dfede9}
+#ui #pkHints{
+ display:none;position:absolute;bottom:max(10px,calc(var(--bottom) - 8px));left:50%;transform:translateX(-50%);
+ padding:1px 0;gap:clamp(9px,1.05vw,19px);min-height:0;align-items:center;white-space:nowrap;
+ border:0;background:none;box-shadow:none;color:#f1f3f3;opacity:.86;font:500 12px/1.45 var(--ui);
+ text-shadow:0 1px 3px #121a1c,0 0 5px #111b1f85;transition:opacity .18s
+}
+#pkHints span{display:inline-flex;align-items:center;gap:5px}
+#pkHints kbd{box-sizing:border-box;min-width:19px;padding:0 4px;border:1px solid #f7fafae0;border-radius:4px;color:inherit;font:600 11px/17px var(--ui);text-align:center;background:none;box-shadow:0 1px 3px #151f243b,inset 0 0 2px #09141940}
+#ui #pkHints:is(:focus-visible,:hover){opacity:1;color:white}
+@media(min-width:635px) and (min-height:420px){
+ body[data-pk=quick]:not(.onTouch,.no3d,.holding,.travelling,.detail,.meetFraming,.photoOnly,.skyOpen,.pkInHand) #ui #pkHints:not([hidden]){display:flex}
+ body[data-pk=quick]:not(.onTouch,.no3d,.holding,.travelling,.detail,.meetFraming,.photoOnly,.skyOpen,.pkInHand) #ui:has(#pkHints:not([hidden])) #dock{bottom:calc(var(--bottom) + 23px)}
+}
+@media(max-width:874px){#pkHints span:nth-child(n+6):not(:last-child){display:none}}
+@media(max-width:740px) and (orientation:portrait){
+ body:is([data-pk=quick],[data-pk=full]) #ui #npcLine{bottom:calc(var(--bottom) + 63px)}
+}
+#pkInfo,#pkTools,#pkDock,#pkScreen{font-family:var(--ui)}
+body[data-pk=full] #localFloor{top:var(--top)}
+@media(hover:hover){
+ #pkDock button:hover,#pkInfo button:hover,#pkTools button:hover{background:#e4f0eb}
+ #pkDock #pkPhone:hover{background:#1a7360}
+}
+@media(max-width:720px),(max-height:510px){
+ #pkTools button{font-size:13px;padding:0 9px;gap:5px}
+ #pkTools{padding:0}
+ #pkTools #pkTimeIcon{width:24px}
+ #pkTools kbd,#pkTools #pkSync,#pkDock kbd{display:none}
+ #pkDock{padding:4px}
+ #pkDock button{min-height:43px;padding:0 15px;font-size:14px;gap:6px}
+}
+@media(max-width:379px){
+ #pkTools button{padding:0 7px}
+ #pkDock button{padding:0 11px}
+}
+@media(max-height:470px) and (min-width:515px){
+ #pkDock button{padding:0 10px;font-size:13px}
+}
+#pkScreen{
+ --pw:min(886px,91vw,143vh);--pw:min(886px,91vw,143dvh);
+ --ph:calc(var(--pw)*.632);--u:calc(var(--pw)/800);
+ --rad:calc(var(--u)*35);--rim:max(4px,calc(var(--u)*8));
+ --pkPaper:#f4f8fa;--pkInk:#193646;--pkDim:#49626d;
+ position:fixed;inset:0;width:var(--pw);height:var(--ph);margin:auto;max-width:none;max-height:none;
+ background:none;padding:0;border:0;box-shadow:none;border-radius:0;color:var(--pkInk);animation:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+ overflow:visible;outline:none;text-align:left;line-height:1.33;perspective:calc(var(--pw)*3.45);
+ user-select:none;-webkit-user-select:none;overscroll-behavior:contain;touch-action:manipulation
+}
+#pkScreen::backdrop{background:#0b201f66;backdrop-filter:none;-webkit-backdrop-filter:none}
+#pkScreen :is(button,h2,small,em,b){margin:0;letter-spacing:normal}
+#pkScreen button{padding:0;border:0;box-shadow:none;outline-offset:-2px;border-radius:calc(var(--u)*16);background:transparent;text-align:center;min-width:0;min-height:0;color:inherit;font-family:inherit;font-size:clamp(12px,calc(var(--u)*15),18px);font-weight:600;display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*6);line-height:1.28;cursor:pointer;touch-action:manipulation}
+#pkScreen button[disabled]{opacity:.55;cursor:default}
+#pkScreen :is([hidden],button[hidden]){display:none!important}
+#pkScreen .pi{width:calc(var(--u)*21);height:calc(var(--u)*21)}
+#pkScreen .pkLift,#pkScreen .pkHinge{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+#pkScreen .pkLift{transform-origin:55% 85%}
+body.pkInHand #ui,body.pkInHand #pins{visibility:hidden}
+body.pkInHand #pkDock{pointer-events:none}
+#pkScreen .pkHinge,#pkScreen .pkLift,#pkScreen .pkHinge:before{pointer-events:none}
+#pkScreen .pkInside,#pkScreen .pkBack{pointer-events:auto}
+.onTouch #pkScreen button:focus:not(:focus-visible),.onTouch #pkScreen:not(.pkKeyboard) button:focus{outline:none}
+#pkScreen .pkLeaf,#pkScreen .pkRight{
+ position:absolute;top:0;bottom:0;width:50%;margin:0;transform-style:preserve-3d;
+ --metal:linear-gradient(112deg,#d6e5e0 0%,#3c5258 11%,#869995 18%,#344548 29%,#233138 60%,#697b7b 83%,#deebe4 93%,#334043 99%);
+ --glass:inset 0 0 0 1px #ffffff60,inset 0 0 0 calc(2.5*var(--u)) #1c282c,inset 0 0 0 calc(6.8*var(--u)) #10181b;
+}
+#pkScreen .pkLeaf{left:0;transform-origin:right center;--shape:var(--rad) 0 0 var(--rad);--frame:var(--rim) 0 var(--rim) var(--rim)}
+#pkScreen .pkRight{right:0;--shape:0 var(--rad) var(--rad) 0;--frame:var(--rim) var(--rim) var(--rim) 0}
+#pkScreen :is(.pkInside,.pkBack){
+ position:absolute;inset:0;border-radius:var(--shape);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+ background:var(--metal);box-shadow:var(--glass);
+ display:flex;flex-direction:column;padding:var(--frame);border:0
+}
+#pkScreen .pkInside{transform:translateZ(.1px)}
+#pkScreen .pkRight .pkInside:before,#pkScreen .pkLeaf .pkInside:before{
+ content:"";position:absolute;inset:var(--frame);z-index:-1;
+ background:radial-gradient(ellipse farthest-side at 110% 10%,#c5e5ff,transparent 99%),radial-gradient(ellipse farthest-side at -4% 65%,#ffedd3,transparent 90%),linear-gradient(145deg,#e3f4f5,#f6fbff 45%,#cfebe5);border-radius:inherit
+}
+#pkScreen .pkLeaf .pkInside:before{background:#ecf1e8}
+#pkScreen .pkInside:after{
+ content:"";position:absolute;top:var(--rim);bottom:var(--rim);width:calc(19*var(--u));z-index:5;pointer-events:none;
+ background:linear-gradient(90deg,#23393324,#25343609 36%,#fff2 72%,transparent)
+}
+#pkScreen .pkRight .pkInside:after{left:0}
+#pkScreen[data-shape=phone] .pkLeaf .pkInside:before{border-radius:calc(var(--rad) - var(--rim)) calc(var(--rad) - var(--rim)) 0 0}
+#pkScreen[data-shape=phone] .pkRight .pkInside:before{border-radius:0 0 calc(var(--rad) - var(--rim)) calc(var(--rad) - var(--rim))}
+#pkScreen:not([data-shape=phone]) .pkLeaf .pkInside:before{border-radius:calc(var(--rad) - var(--rim)) 0 0 calc(var(--rad) - var(--rim))}
+#pkScreen:not([data-shape=phone]) .pkRight .pkInside:before{border-radius:0 calc(var(--rad) - var(--rim)) calc(var(--rad) - var(--rim)) 0}
+#pkScreen .pkLeaf .pkInside:after{right:0;transform:scaleX(-1)}
+#pkScreen .pkHinge:before{
+ content:"";position:absolute;inset:2% .8% -.5%;transform:translateZ(-6px);z-index:-1;border-radius:var(--rad);
+ box-shadow:0 23px 47px #02121265,0 5px 13px #001b1b4a
+}
+#pkScreen .pkRight:before,#pkScreen .pkRight:after{
+ content:"";display:block;position:absolute;right:calc(var(--u)*-3);top:27%;width:calc(var(--u)*4);
+ height:18%;background:linear-gradient(90deg,#213538,#adbcb3,#405152);border-radius:3px
+}
+#pkScreen .pkRight:after{top:48%;height:8%}
+#pkScreen .pkBack{
+ transform:rotateY(180deg) translateZ(calc(var(--u)*5));border-radius:var(--rad);padding:calc(var(--u)*13);
+ justify-content:space-between;align-items:center;
+ box-shadow:inset 0 0 0 1px #acb9b7,inset 0 0 0 3px #294744,inset 0 0 0 4px #829b94,0 16px 45px #02161177;
+ background:linear-gradient(146deg,#78978a,#94aea5 21%,#709287 47%,#abc2ba 65%,#517468 100%)
+}
+#pkScreen .pkLens{
+ display:flex;align-items:center;justify-content:space-around;gap:calc(8*var(--u));height:19.6%;width:89%;
+ padding:0 calc(17*var(--u));border-radius:calc(55*var(--u));background:linear-gradient(170deg,#122322,#263331 62%,#0f1918);
+ box-shadow:0 1px 1px #fff8,0 3px 5px #09151360,inset 0 0 0 2px #101d1c
+}
+#pkScreen .pkLens i{width:22%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 59% 41%,#a6ececa1 0 2%,transparent 9%),radial-gradient(circle at 45% 57%,#233f43,#04121b 23%,#293341 31%,#0a141b 43%,#1b2525 60%,#a2b3ae 64%,#232f2e 70%)}
+#pkScreen .pkLens em{display:block;width:8%;aspect-ratio:1;border-radius:50%;background:#ffebca;box-shadow:0 0 0 3px #2f3935}
+#pkScreen .pkArt{
+ position:relative;background-size:cover;background-repeat:no-repeat;background-position:42% 50%;background-color:#cad9cf;
+ color:#173f3b;isolation:isolate;overflow:hidden
+}
+#pkScreen .pkArt:before{content:"";position:absolute;inset:0;background:linear-gradient(178deg,#fff9ebec,#fff9ed71 44%,transparent 70%);z-index:-1;pointer-events:none}
+#pkScreen .pkOuter{width:100%;aspect-ratio:1;border-radius:calc(28*var(--u));box-shadow:0 0 0 4px #151f20;display:flex;flex-direction:column;align-items:center;padding-top:8%}
+#pkScreen .pkOuter .pkSeal{width:11%;height:auto;aspect-ratio:1}
+#pkScreen .pkPicture{flex:1 1 0;background-size:auto 84%;background-position:43% bottom;background-color:#faf9f1;border-radius:calc(var(--rad) - var(--rim)) 0 0 calc(var(--rad) - var(--rim));position:relative}
+#pkScreen .pkPicture:before{
+ background:linear-gradient(180deg,#f4f8f5 3%,#f9f8ef 16%,#faf8edcb 31%,#fffbee23 47%,transparent 62%,#081d2a59 70%,#0c2734bf 84%,#092238bf 100%)
+}
+#pkScreen .pkWord{display:flex;align-items:center;justify-content:flex-start;gap:calc(8*var(--u));margin:calc(29*var(--u)) 0 0 calc(29*var(--u))}
+#pkScreen .pkWord .schoolInk{width:calc(153*var(--u))}
+#pkScreen .pkWord .pkSeal{width:calc(28*var(--u));height:calc(28*var(--u))}
+#pkScreen .pkPicture [data-run=time]{
+ display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;align-items:center;
+ justify-items:start;margin:calc(12*var(--u)) calc(17*var(--u)) 0;width:calc(100% - 34*var(--u));row-gap:calc(3*var(--u));
+ padding:calc(4*var(--u)) calc(11*var(--u)) calc(7*var(--u));color:#182f38;font-size:calc(16*var(--u))
+}
+#pkScreen .pkWhen{
+ font:400 calc(68*var(--u))/1.02 "Segoe UI Variable Display","Segoe UI","Helvetica Neue",Arial,sans-serif;
+ font-variant-numeric:tabular-nums;letter-spacing:-.05em;text-shadow:0 1px 9px #ffffff86
+}
+#pkScreen .pkPicture .pkWhen{margin-left:-.055em}
+#pkScreen .pkDate{grid-row:2;font-size:clamp(11px,calc(16*var(--u)),19px);font-weight:500}
+#pkScreen #pkSky{grid-area:1/2;display:block;width:calc(87*var(--u));justify-self:center}
+#pkScreen #pkSky svg{display:block;width:100%;height:auto;stroke:none;filter:drop-shadow(0 3px 4px #3454742b)}
+#pkScreen #pkWeather{grid-area:2/2;justify-self:center;white-space:nowrap;font-weight:500;font-size:clamp(11px,calc(15*var(--u)),18px)}
+#pkScreen .pkPicture [data-run=places]{
+ position:absolute;left:calc(18*var(--u));bottom:calc(80*var(--u));color:#fff;text-shadow:0 1px 4px #10273688;
+ gap:calc(6*var(--u));padding:calc(9*var(--u)) calc(8*var(--u));max-width:91%;font-size:clamp(12px,calc(16*var(--u)),19px);font-weight:550
+}
+#pkHere{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pkScreen .pkPicture [data-run=places] .pi{width:1.12em;height:1.12em}
+#pkScreen .pkShort{
+ position:absolute;display:flex;align-items:center;justify-content:space-between;
+ inset:auto calc(22*var(--u)) calc(var(--rim) + 22*var(--u)) calc(var(--rim) + 22*var(--u));gap:calc(12*var(--u))
+}
+#pkScreen .pkShort button{
+ flex:1;height:calc(47*var(--u));border-radius:30px;box-shadow:inset 0 1px 1px #fffe,0 3px 10px #09202420;
+ background:#fffffff0;color:#0d4747;gap:calc(9*var(--u))
+}
+#pkScreen .pkShort [data-run=across]>.pi:last-child{width:1em;opacity:.72}
+#pkScreen .pkShort [data-run=views]{flex:none;padding:0 calc(17*var(--u));color:#fff;background:#0d283267;box-shadow:inset 0 0 0 1px #ffffff70}
+#pkScreen .pkHead{display:flex;align-items:center;gap:calc(var(--u)*9);height:calc(77*var(--u));padding:calc(var(--u)*5) calc(var(--u)*23) 0 calc(var(--u)*29)}
+#pkScreen h2{font-size:clamp(16px,calc(var(--u)*23),30px);font-weight:650;color:var(--pkInk);line-height:1.35}
+#pkScreen #pkClose,#pkScreen #pkBack{background:#ffffffa6;border-radius:50%;width:calc(39*var(--u));height:calc(39*var(--u))}
+#pkScreen #pkShelf{
+ margin-left:auto;padding:0 calc(12*var(--u));height:max(34px,calc(38*var(--u)));gap:5px;
+ background:#ffffffad;color:#204452;border-radius:24px;font-weight:500;font-size:clamp(11px,calc(14*var(--u)),18px)
+}
+#pkScreen #pkShelf .pi{width:1.14em;height:1.14em}
+:is(#pkPhone,#pkShelf,#pkApps [data-run=help]).pkNewer:after{content:"";width:7px;height:7px;border-radius:50%;background:#e45134;border:1px solid #fff}
+#pkScreen #pkApps [data-run=help].pkNewer:after{position:absolute;top:10%;left:15%}
+#pkScreen .pkGrid{min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));flex:1;padding:0 calc(15*var(--u))}
+#pkScreen .pkGrid button{flex-direction:column;position:relative;gap:calc(var(--u)*7);font-size:clamp(12px,calc(15*var(--u)),18px);font-weight:500;min-width:0;min-height:0;color:#152f40}
+#pkScreen .pkGrid button span{white-space:nowrap}
+#pkScreen #pkApps svg{width:calc(60*var(--u));height:calc(60*var(--u));flex:none;max-height:66%;filter:drop-shadow(0 calc(2.5*var(--u)) calc(3*var(--u)) #132b4724)}
+#pkScreen #pkApps button[aria-pressed=true]:after{content:"";position:absolute;left:10%;top:11%;width:calc(11*var(--u));height:calc(11*var(--u));border-radius:50%;background:#f9c84c;border:2px solid white}
+#pkScreen #pkViews .pi{width:calc(48*var(--u));height:calc(48*var(--u));padding:calc(11*var(--u));border-radius:calc(17*var(--u));background:#ffffffc9;color:#21546a}
+#pkScreen #pkLayouts{flex:1;display:flex;flex-direction:column;justify-content:center;gap:calc(12*var(--u));padding:0 calc(23*var(--u))}
+#pkScreen #pkLayouts button{padding:calc(17*var(--u));text-align:left;justify-content:space-between;background:#e4ede6}
+#pkScreen #pkLayouts small{display:block;margin-top:4px;font-weight:500;font-size:clamp(11px,calc(13*var(--u)),17px)}
+#pkScreen #pkLayouts [aria-pressed=true]{background:#165849;color:white}
+#pkScreen .pkFoot{
+ display:flex;align-items:center;justify-content:center;margin:calc(13*var(--u)) calc(24*var(--u)) calc(20*var(--u));
+ padding:calc(4*var(--u));height:calc(52*var(--u));background:#ffffffbf;border-radius:30px;
+ box-shadow:inset 0 1px 1px #fff,0 3px 12px #0e52600b
+}
+#pkScreen .pkFoot button{flex:1;height:100%;font-weight:550;border-radius:28px;gap:.55em}
+#pkScreen .pkFoot button .pi{width:1.28em;height:1.28em;color:#226673}
+#pkScreen .pkFoot i{width:1px;height:46%;background:#c9dce0}
+#pkScreen .pkFoot:has(button[hidden]) i{display:none}
+@media(hover:hover){
+ #pkScreen :is(.pkHead,.pkFoot) button:not(:disabled):hover{background:#faffff}
+ #pkScreen .pkPicture [data-run=time]:hover{background:#fff5}
+ #pkScreen .pkPicture [data-run=places]:hover,#pkScreen .pkShort [data-run=views]:hover{background:#062531a1}
+ #pkScreen .pkShort [data-run=across]:hover{background:white}
+ #pkScreen .pkGrid button:hover svg{transform:translateY(-2px) scale(1.045)}
+}
+#pkScreen .pkGrid button:active svg{transform:scale(.93);opacity:.86}
+@media(prefers-reduced-motion:no-preference){#pkScreen .pkGrid button svg{transition:transform .15s ease}}
+#pkScreen[data-shape=phone]{
+ --pw:min(430px,calc(100vw - 20px),calc(54vh - 9px));--pw:min(430px,calc(100vw - 20px),calc(54dvh - 9px));
+ --ph:min(calc(var(--pw)*2.085),calc(100vh - 20px));--ph:min(calc(var(--pw)*2.085),calc(100dvh - 20px));
+ --u:calc(var(--pw)/390);--rim:max(4px,calc(6*var(--u)));--rad:calc(36*var(--u));perspective:calc(var(--ph)*2.2)
+}
+#pkScreen[data-shape=phone] .pkHinge{display:flex;flex-direction:column;justify-content:flex-start}
+#pkScreen[data-shape=phone] :is(.pkBack,.pkInside:after,.pkRight:before,.pkRight:after){display:none}
+#pkScreen[data-shape=phone] :is(.pkLeaf,.pkRight){position:relative;inset:auto;width:100%;transform-style:flat}
+#pkScreen[data-shape=phone] .pkInside{--metal:linear-gradient(90deg,#899fa5,#21292d 2% 98%,#93a5a6)}
+#pkScreen[data-shape=phone] .pkLeaf{order:-1;height:45%;--shape:var(--rad) var(--rad) 0 0;--frame:var(--rim) var(--rim) 0 var(--rim)}
+#pkScreen[data-shape=phone] .pkRight{height:55%;--shape:0 0 var(--rad) var(--rad);--frame:0 var(--rim) var(--rim) var(--rim)}
+#pkScreen[data-shape=phone] .pkPicture{border-radius:calc(var(--rad) - var(--rim)) calc(var(--rad) - var(--rim)) 0 0;background-size:cover;background-position:43% 50%}
+#pkScreen[data-shape=phone] .pkPicture:before{background:linear-gradient(180deg,#fffdf3f2,#fffdf3cb 30%,#fffdf303 50%,#0b1e2921 61%,#0b2134ba 82%,#0b2438bf)}
+#pkScreen[data-shape=phone] .pkWord{margin:calc(18*var(--u)) 0 0 calc(23*var(--u))}
+#pkScreen[data-shape=phone] .pkWord .schoolInk{width:calc(143*var(--u))}
+#pkScreen[data-shape=phone] .pkWord .pkSeal{width:calc(24*var(--u));height:calc(24*var(--u))}
+#pkScreen[data-shape=phone] .pkPicture [data-run=time]{margin:calc(4*var(--u)) calc(12*var(--u)) 0;width:calc(100% - 24*var(--u));row-gap:calc(2*var(--u))}
+#pkScreen[data-shape=phone] .pkWhen{font-size:calc(54*var(--u))}
+#pkScreen[data-shape=phone] #pkSky{width:calc(70*var(--u))}
+#pkScreen[data-shape=phone] .pkPicture [data-run=places]{bottom:max(42px,calc(62*var(--u)));left:calc(14*var(--u))}
+#pkScreen[data-shape=phone] .pkShort{inset:auto calc(23*var(--u)) calc(14*var(--u))}
+#pkScreen[data-shape=phone] .pkShort button{height:calc(42*var(--u));min-height:35px}
+#pkScreen[data-shape=phone] .pkHead{height:calc(56*var(--u));padding:calc(5*var(--u)) calc(18*var(--u)) 0 calc(24*var(--u))}
+#pkScreen[data-shape=phone] h2{font-size:calc(20*var(--u))}
+#pkScreen[data-shape=phone] .pkHead #pkClose,#pkScreen[data-shape=phone] .pkHead #pkBack{width:calc(43*var(--u));height:calc(43*var(--u))}
+#pkScreen[data-shape=phone] .pkGrid{padding:0 calc(12*var(--u))}
+#pkScreen[data-shape=phone] .pkGrid button{gap:calc(6*var(--u))}
+#pkScreen[data-shape=phone] #pkApps svg{width:calc(55*var(--u));height:calc(55*var(--u))}
+#pkScreen[data-shape=phone] .pkFoot{margin:calc(6*var(--u)) calc(19*var(--u)) calc(14*var(--u));height:calc(49*var(--u))}
+#pkScreen[data-shape=wide] .pkBack{display:none}
+/* 低矮的分屏与小折叠外屏留出手指宽度，避免用可用高度等比缩窄按钮。 */
+@media(max-height:560px){
+ #pkScreen[data-shape=phone]{
+  --pw:min(340px,calc(100vw - 14px),calc(69vh - 10px));--pw:min(340px,calc(100vw - 14px),calc(69dvh - 10px));
+  --u:min(calc(var(--pw)/390),calc((54vh - 9px)/390));--u:min(calc(var(--pw)/390),calc((54dvh - 9px)/390))
+ }
+ #pkScreen[data-shape=phone] .pkHead{height:max(37px,calc(56*var(--u)))}
+ #pkScreen[data-shape=phone] h2{font-size:max(13px,calc(20*var(--u)))}
+ #pkScreen[data-shape=phone] .pkHead :is(#pkClose,#pkBack){min-width:32px;min-height:32px}
+ #pkScreen[data-shape=phone] .pkFoot{min-height:32px}
+ #pkScreen[data-shape=phone] .pkShort{bottom:7px}
+}
+@media(max-height:415px){
+ #pkScreen:not([data-shape=phone]){--pw:min(94vw,150vh);--pw:min(94vw,150dvh)}
+ #pkScreen .pkGrid button{gap:1px}
+ #pkScreen .pkGrid button,#pkScreen button{font-size:clamp(10px,calc(16.5*var(--u)),13px)}
+ #pkScreen .pkShort{gap:5px}
+ #pkScreen .pkShort button{height:calc(51*var(--u))}
+ #pkScreen #pkClose,#pkScreen #pkBack{width:calc(55*var(--u));height:calc(55*var(--u))}
+ #pkScreen .pkGrid button span{max-width:100%;white-space:normal;line-height:1.1}
+ #pkScreen .pkFoot{height:calc(56*var(--u))}
+}
+@keyframes pkTakeIn{
+ 0%{transform:translate3d(28vw,calc(54vh + 62%),-160px) rotateX(37deg) rotateY(-43deg) rotateZ(-19deg) scale(.69)}
+ 20%{transform:translate3d(-8%,32%,-101px) rotateX(25deg) rotateY(-34deg) rotateZ(-13deg) scale(.81)}
+ 35%{transform:translate3d(-21%,4%,-72px) rotateX(16deg) rotateY(-31deg) rotateZ(-7deg) scale(.9)}
+ 46%{transform:translate3d(-22%,0,-50px) rotateX(10deg) rotateY(-24deg) rotateZ(-4deg) scale(.93)}
+ 60%{transform:translate3d(-18%,4%,-90px) rotateX(7deg) rotateY(-19deg) rotateZ(-2deg) scale(.845)}
+ 71%{transform:translate3d(-7%,2%,-72px) rotateX(7deg) rotateY(-12deg) rotateZ(-1deg) scale(.89)}
+ 88%{transform:translate3d(.2%,0,-5px) rotateX(2deg) rotateY(-1deg) scale(1.005)}
+ 100%{transform:none}
+}
+@keyframes pkFoldIn{0%,36%{transform:rotateY(180deg)}47%{transform:rotateY(168deg)}55%{transform:rotateY(138deg)}68%{transform:rotateY(66deg)}80%{transform:rotateY(17deg)}93%,100%{transform:rotateY(0)}}
+@keyframes pkTakeOut{
+ 0%{transform:none}
+ 31%{transform:translate3d(-9%,4%,-76px) rotateX(7deg) rotateY(-14deg) rotateZ(-2deg) scale(.85)}
+ 50%{transform:translate3d(-16%,1%,-40px) rotateX(11deg) rotateY(-23deg) rotateZ(-4deg) scale(.89)}
+ 69%{transform:translate3d(-18%,7%,-65px) rotateX(18deg) rotateY(-33deg) rotateZ(-9deg) scale(.86)}
+ 100%{transform:translate3d(27vw,calc(63vh + 72%),-130px) rotateX(31deg) rotateY(-38deg) rotateZ(-16deg) scale(.7)}
+}
+@keyframes pkFoldOut{0%{transform:rotateY(0)}58%,100%{transform:rotateY(180deg)}}
+@keyframes pkCornerIn{
+ 0%,50%{border-radius:var(--rad)}
+ 72%,100%{border-radius:var(--shape)}
+}
+@keyframes pkCornerOut{
+ 0%,25%{border-radius:var(--shape)}
+ 55%,100%{border-radius:var(--rad)}
+}
+#pkScreen[data-shape=fold][data-phase=in] .pkRight .pkInside{animation:pkCornerIn 605ms linear both}
+#pkScreen[data-shape=fold][data-phase=out] .pkRight .pkInside{animation:pkCornerOut 302ms linear both}
+@keyframes pkShadeIn{0%,38%{opacity:.32}65%{opacity:.12}92%,100%{opacity:0}}
+@keyframes pkShadeOut{0%{opacity:0}60%,100%{opacity:.32}}
+@keyframes pkPhoneIn{
+ 0%{transform:translate3d(38vw,calc(58vh + 60%),-90px) rotateX(31deg) rotateY(-38deg) rotateZ(-18deg) scale(.78)}
+ 46%{transform:translate3d(4%,9%,-38px) rotateX(17deg) rotateY(-25deg) rotateZ(-5deg) scale(.88)}
+ 81%{transform:translate3d(-.4%,-.6%,0) rotateX(1deg) rotateY(-1deg) rotateZ(.4deg) scale(1.003)}
+ 100%{transform:none}
+}
+@keyframes pkPhoneOut{from{transform:none}to{transform:translate3d(38vw,calc(58vh + 60%),-70px) rotateX(24deg) rotateY(-33deg) rotateZ(-15deg) scale(.81)}}
+@keyframes pkVeilIn{0%{background:#0b201f00}100%{background:#0b201f66}}
+@keyframes pkVeilOut{0%{background:#0b201f66}100%{background:#0b201f00}}
+#pkScreen[data-phase=in]::backdrop{animation:pkVeilIn 194ms ease both}
+#pkScreen[data-phase=out]::backdrop{animation:pkVeilOut 180ms ease both}
+#pkScreen[data-phase=in] .pkLift{animation:pkPhoneIn 345ms cubic-bezier(.24,.49,.32,.98) both}
+#pkScreen[data-phase=out] .pkLift{animation:pkPhoneOut 178ms ease-in both}
+#pkScreen[data-shape=fold][data-phase=in] .pkLift{animation:pkTakeIn 605ms cubic-bezier(.27,.57,.52,1) both}
+#pkScreen[data-shape=fold][data-phase=in] .pkLeaf{animation:pkFoldIn 605ms linear both}
+#pkScreen[data-shape=fold][data-phase=out] .pkLift{animation:pkTakeOut 302ms ease-in-out both}
+#pkScreen[data-shape=fold][data-phase=out] .pkLeaf{animation:pkFoldOut 302ms ease-in-out both}
+#pkScreen[data-shape=fold][data-phase] .pkRight:after{display:block;box-shadow:none;position:absolute;content:"";inset:0;width:100%;height:100%;background:#001d1c;transform:translateZ(.3px);pointer-events:none;border-radius:var(--shape)}
+#pkScreen[data-shape=fold][data-phase=in] .pkRight:after{animation:pkShadeIn 605ms linear both,pkCornerIn 605ms linear both}
+#pkScreen[data-shape=fold][data-phase=out] .pkRight:after{animation:pkShadeOut 302ms linear both,pkCornerOut 302ms linear both}
+#pkScreen #pkMotionOffer{padding:0 .8em;min-height:32px;white-space:nowrap;border-radius:20px;color:#075d50;background:#d5ede5;font-size:clamp(11px,calc(13*var(--u)),16px)}
+@media(max-width:779px),(max-height:475px){#pkScreen #pkMotionOffer{display:none}}
+#pkScreen[data-shape=phone] #pkMotionOffer{display:none}
+@media(prefers-reduced-motion:reduce){body:not([data-pk-motion=on]) #pkScreen *,body:not([data-pk-motion=on]) #pkScreen::backdrop{animation:none!important}}
+
+/* 手持时留出走动空间。整部手机一起缩放，屏上的按钮和滚动区域仍是真实控件。 */
+#pkScreen.pkPalm[data-shape=phone]{
+ --pw:366px;--ph:calc(var(--pw)*2.085);
+ inset:var(--grip-y) auto auto var(--grip-x);margin:0;z-index:65;
+ transform:translate(-50%,-50%) rotate(var(--grip-tilt)) scale(var(--grip-size));
+ transform-origin:center;pointer-events:none
+}
+#pkScreen.pkPalm .pkLift{border-radius:var(--rad);box-shadow:0 8px 24px #16132170}
+#pkScreen.pkPalm .pkHinge{pointer-events:auto}
+body.pkHolding :is(#pkDock,#pkHints,#dock,#aim,#pins,#npcToggle){visibility:hidden}
+
+/* 从手里的手机继续读信、选楼层、看同学录，沿用原窗口的输入、草稿与返回路径。 */
+body.pkHolding dialog:is(#postOffice,#levels,#club,#about,#atlas,#photoAlbum,#meetRoom,#pnDesk)[open]{
+ position:fixed;inset:var(--grip-y) auto auto var(--grip-x);margin:0;
+ width:366px;height:763px;box-sizing:border-box;max-width:none;max-height:none;
+ transform:translate(-50%,-50%) rotate(var(--grip-tilt)) scale(var(--grip-size));
+ transform-origin:center;animation:none;transition:none;overscroll-behavior:contain;
+ border:6px solid #141d21;border-radius:34px;box-shadow:0 0 0 2px #86969a,0 8px 24px #16132170;
+ scrollbar-width:thin
+}
+body.pkHolding dialog:is(#postOffice,#levels,#club,#about,#atlas,#photoAlbum,#meetRoom,#pnDesk)::backdrop{background:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.pkHolding #postOffice .deskHead{padding:9px 8px;gap:3px}
+body.pkHolding #postOffice .deskHead nav{gap:2px;flex:1}
+body.pkHolding #postOffice .deskHead nav button{font-size:13px;white-space:nowrap;padding:6px 5px;letter-spacing:0}
+body.pkHolding #postOffice .deskHead nav svg{display:none}
+body.pkHolding #postOffice #letterSheet{padding:0 15px 14px}
+body.pkHolding #levels #levelBody{padding:0 12px 12px}
+body.pkHolding #levels #levelFooter{flex-direction:column;align-items:stretch;padding:14px 16px}
+body.pkHolding #levels :is(#wings,#floorList){gap:3px}
+body.pkHolding #levels #floorList button{flex:1;padding:0;font-size:12px}
+body.pkHolding #levels .planBox{padding:11px 8px 12px}
+body.pkHolding #atlas .split{display:flex;flex-direction:column}
+body.pkHolding #atlas #planArea{height:42%;flex:none}
+body.pkHolding #atlas #directory{flex:1;padding:10px 12px 12px}
+body.pkHolding #atlas .windowTop{padding:11px 15px}
+body.pkHolding :is(#levels,#atlas,#club) .windowTop h2{font-size:19px}
+body.pkHolding.pkSeated #stick{visibility:hidden}
+body.pkHolding.onTouch.walking #stick{bottom:var(--bottom);left:var(--left)}
+body.pkHolding #jumpBtn{visibility:hidden}

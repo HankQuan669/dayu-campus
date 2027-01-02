@@ -91,7 +91,8 @@ function workspace(root = ROOT, { allowed = official, account = githubLogin, log
     if (!remote) throw Error('主线未核实。未找到指向 ' + repo + ' 的 upstream 或 origin。')
     const tracking = name => 'refs/remotes/' + remote + '/' + name
     function fetch(name) {
-      git('fetch','--no-tags','--no-recurse-submodules',remote,local(name) + ':' + tracking(name))
+      // 查主线时只抓取引用，避免本地大素材的自动打包占满联网超时。常规 Git 操作仍按用户配置维护。
+      git('fetch','--no-auto-gc','--no-tags','--no-recurse-submodules',remote,local(name) + ':' + tracking(name))
       return git('rev-parse','--verify',tracking(name) + '^{commit}')
     }
     function exists(name) {
@@ -106,6 +107,10 @@ function workspace(root = ROOT, { allowed = official, account = githubLogin, log
     log('GitHub ' + remote + '/main · ' + tip(head))
     log(dirty ? '工作区有本地改动或 Git 操作，请保留。' : '工作区干净。')
     const sync = mode === '--sync' || mode === '--login'
+    if (sync || task) {
+      log('开工先看 · 在最新主线 README 查关联模块、旧存档和验证方法。影响后续协作时请同步更新该节。')
+      log('https://github.com/' + repo + '/blob/' + head + '/README.md#agent-changes')
+    }
     const prefix = 'work/' + user + '/'
     if (sync && branch === 'main') {
       const ready = advance(root, 'main', head)

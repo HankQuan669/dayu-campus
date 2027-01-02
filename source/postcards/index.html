@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>余中画笺 · 《回家》大余中学数字计划</title>
+<meta name="description" content="翻看两座校园的取景插画，印一张明信片，或把喜欢的画排成可放进三维校园的夹绳相纸。">
+<meta name="theme-color" content="#f8f6ef">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header class="frame head">
+ <a href="https://dayucampus.github.io/dayu-campus/" class="back"><span aria-hidden="true">←</span> 回到校园</a>
+ <div>大余中学数字计划</div>
+ <a href="https://dayucampus.github.io/dayu-campus/resources/">开放素材 <span aria-hidden="true">↗</span></a>
+</header>
+<main class="frame">
+ <section class="intro" aria-labelledby="title">
+  <div class="introText">
+   <p class="folio">《回家》<i></i> 校园插画集</p>
+   <h1 id="title">余中画笺</h1>
+   <p class="lede">把那年放学路上的光，寄给还记得它的人。</p>
+   <p class="help">选一张做明信片，两张或四张夹在棉线上，三张放进信箱托架。画稿取自数字校园的 256 个取景点，景物和室内细节还在等校友补拍。</p>
+   <div class="row heroTools"><a class="solid" href="#drawings">挑一张画 <span>↓</span></a><a id="readLeaves" href="#read">读等候小笺</a><a id="printSet" href="cards.pdf">十二景印刷版 <small>PDF</small></a></div>
+  </div>
+  <div class="tabletop">
+   <button id="second" class="artPaper"><img alt="校道的灯" src="art/N108.jpg"><span>庾岭大道　·　灯亮起来的时候</span></button>
+   <button id="first" class="artPaper"><img alt="放学后的篮球场" src="art/O118.jpg"><span>建桂街　·　最后一球</span></button>
+   <img class="pen" src="notes/letter.png" alt="">
+  </div>
+ </section>
+ <section id="drawings" aria-labelledby="collection">
+  <div class="row bar"><h2 id="collection">翻画稿</h2>
+   <div class="row finders">
+    <select aria-label="校区" id="campus"><option value="">两座校园</option><option value="O">老校区</option><option value="N">新校区</option></select>
+    <label class="search"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+     <input type="search" id="query" placeholder="搜点号、楼名或景物" aria-label="搜索画稿">
+    </label>
+   </div>
+  </div>
+  <div class="row bar sub">
+   <nav id="themes" class="row" aria-label="画稿分类"></nav>
+   <div id="count" role="status"></div>
+  </div>
+  <div id="prints" aria-label="取景插画"></div>
+  <nav id="paging" class="row" aria-label="翻页"><button id="before">上一页</button><span id="position"></span><button id="after">下一页</button></nav>
+ </section>
+ <section class="more" aria-labelledby="packtitle">
+  <div>
+   <p class="folio">收藏与再创作</p>
+   <h2 id="packtitle">把画留在手边</h2>
+   <p>画稿按《回家》两册的点位编号编排。O 是建桂街，N 是庾岭大道。每张图的说明里都留着册页和取景依据。请把画当作寻路和创作的线索，建筑方位与房间布局以实地为准。</p>
+   <p>点画，翻到背面可以写字。选好画后点「排一排」，就能把留言和画面一起印出来。印刷版用 A4 纸横向、原大、双面短边翻转。沿短线裁开，每张约 14 × 9.6 厘米。背面给你留了写字的地方。</p>
+  </div>
+  <div class="downloads">
+   <a href="cards.pdf" download>十二景双面明信片 <small>PDF · 3 张纸 ↓</small></a>
+   <a href="https://github.com/DayuCampus/dayu-campus/releases/latest/download/dayu-postcards.zip">全套取景画和插页 <small>ZIP · 288 幅 ↓</small></a>
+   <a href="https://github.com/DayuCampus/dayu-campus/releases/latest/download/dayu-card-models.zip">每幅画的独立模型 <small>ZIP · 256 张 ↓</small></a>
+   <a href="catalog.json" download>点号、册页与画稿版本 <small>JSON ↓</small></a>
+   <a href="https://github.com/DayuCampus/dayu-campus/tree/main/source/postcards">更换画稿与制作说明 <small>GitHub ↗</small></a>
+  </div>
+ </section>
+</main>
+<footer class="frame"><span>大余中学 · 双校区漫游<br>JelsonWang、HankQuan669、Simuluv 及项目贡献者</span>
+ <a href="https://github.com/DayuCampus/dayu-campus/blob/main/LICENSE-ASSETS.md">原创素材 CC BY 4.0　·　署名与例外 ↗</a>
+</footer>
+<aside id="basket" hidden aria-label="已选画稿">
+ <div id="rail"></div><span id="basketCount"></span>
+ <button id="clear">清空</button><button id="toStudio" class="solid">排一排</button>
+</aside>
+<p id="notice" role="status" hidden></p>
+<dialog id="detail" aria-labelledby="name">
+ <div class="strip row"><span id="code"></span><button class="close" aria-label="关闭画稿">×</button></div>
+ <div class="inner">
+  <button type="button" id="paper" aria-label="翻看明信片背面"></button>
+  <div class="row bar caption"><h2 id="name"></h2><button id="flip">看背面</button></div>
+  <p id="origin"></p><p id="reason"></p>
+  <section id="writer" aria-label="明信片文字" hidden>
+   <div class="row bar"><label for="words">给想念的人写几行</label><button type="button" id="borrow">用画里的那句话</button></div>
+   <textarea id="words" rows="2" maxlength="100" placeholder="写在这里，或者留白，等印出来亲手写。" spellcheck="false"></textarea>
+   <p id="inkLimit" role="status"></p>
+  </section>
+  <div class="row end">
+   <a id="save" download>原画 ↓</a>
+   <button id="saveFace" hidden>存背面</button>
+   <button id="plus">加入排版</button>
+   <button id="single" class="solid">印卡与建模</button>
+  </div>
+ </div>
+</dialog>
+<dialog id="studio" aria-labelledby="studioTitle">
+ <div class="strip row"><h2 id="studioTitle">明信片</h2><button class="close" aria-label="关闭排版">×</button></div>
+ <div class="inner">
+  <div class="viewer">
+   <div id="stage"></div><span id="waiting" role="status">正在装上画心…</span>
+   <div id="turnRow" class="row" hidden><button id="rotate">看背面</button><button id="restore">回正</button></div>
+  </div>
+  <div id="arrange"></div>
+  <div class="row bar worknote">
+   <p id="toolHint"></p><label class="file">本机换画<input id="local" type="file" accept="image/jpeg,image/png" multiple></label>
+  </div>
+  <p id="fileHelp" hidden>画稿文件夹在本机。选取下载包内的 art 文件夹，可离线装入原画。</p>
+  <label class="file" id="folder" hidden>打开本机画稿文件夹<input type="file" id="localFolder" accept="image/jpeg" webkitdirectory multiple></label>
+  <p id="customHelp" hidden>所选原图及其元数据会嵌入下载的模型。图片只在本机处理，分享前请留意照片里的个人信息。</p>
+  <div class="row end tools">
+   <button id="resume">继续选画</button><button id="toPrint">打印正反面</button>
+   <button class="solid" id="model">下载模型 <small>GLB ↓</small></button>
+  </div>
+  <p class="status" role="status" id="studioMsg"></p>
+ </div>
+</dialog>
+<div id="sheets"></div>
+<script type="application/json" id="leaves">{{PAGES}}</script>
+<script type="application/json" id="catalog">{{DATA}}</script>
+<script>/*SCRIPT*/</script>
+</body></html>

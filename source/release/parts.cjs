@@ -6,7 +6,8 @@ const options={target:['es2020'],minify:true,charset:'utf8',legalComments:'none'
 // 两个入口复用同一份 Three.js。先让办卡界面使用它，校园模型单独初始化。
 // 输出保留为普通内联脚本，离线双击打开时无需模块服务器。
 function createParts(){
- const result=esbuild.buildSync({...options,absWorkingDir:source,entryPoints:['app.js','people/studio.js'],
+ const result=esbuild.buildSync({...options,loader:{'.svg':'text'},absWorkingDir:source,
+  define:{__CAMPUS_BOARD__:JSON.stringify(require('../bulletin/content.cjs')())},entryPoints:['app.js','people/studio.js'],
   write:false,bundle:true,metafile:true,format:'esm',splitting:true,outdir:'parts'})
  const outputs=Object.entries(result.metafile.outputs)
  const common=outputs.filter(([,info])=>!info.entryPoint)

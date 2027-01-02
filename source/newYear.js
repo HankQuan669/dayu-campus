@@ -62,7 +62,7 @@ export {notify} from './people/storyMode.js'
 
 export function newYear(viewer,w){
  const sound=fireSounds(),group=new T.Group()
- const savedTime=viewer.time,party=!!viewer.festival?.visible
+ const savedTime=viewer.illumination,party=!!viewer.festival?.visible
  const veil=$('nightScreen'),subtitle=$('nightLine')
  const school=schoolmates(w,group)
  viewer.inStory=true

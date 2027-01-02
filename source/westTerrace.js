@@ -1,5 +1,6 @@
 import {at,box,face,zone,shadow} from './world.js'
 import {barrier} from './storey.js'
+import {bearSpot} from './decks.js'
 import {PI} from './data.js'
 
 const steel='#a3a59d',tile='#e5ded0',wall='#f0efea'
@@ -30,6 +31,7 @@ export function westTerrace(b,f){
  box(x,y-.263,front,w+.09,.36,.172,wall)
  for(const u of [l,r])box(u,y-.246,z,.16,.409,d,wall)
  if(f>t.last)return
+ if(f===t.viewFloor)barrier(b,f,bearSpot.x,bearSpot.z,.82,.89)
  box(x,y+.512,front,w,1.028,.185,tile,'cream')
  box(x,y+1.038,front,w+.043,.055,.234,'#d3c9b7','stone')
  barrier(b,f,x,front,w,.206)

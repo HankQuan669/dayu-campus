@@ -108,7 +108,7 @@ function viaHost(cmd,value){
 }
 export function receivePersonal(event,from,receipt){
  const p=event.ports[0]
- if(!p||!from||event.source!==from||event.data?.type!=='dy:personal')return
+ if(!p||!from||event.origin!=='null'||event.source!==from||event.data?.type!=='dy:personal')return
  access(event.data.cmd,event.data.value).then(async output=>{
   if(event.data.cmd==='read'&&receipt){
    const draft=await receipt()

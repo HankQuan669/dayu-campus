@@ -1,8 +1,9 @@
 import {studyDesk,modernFront,boardLabels} from './classFurniture.js'
-import {W,at,box,cyl,beam,ell,face,sign,block,shadow,loc,item} from './world.js'
+import {W,at,box,glassPanel,cyl,beam,ell,face,sign,block,shadow,loc,item,dial} from './world.js'
 import {PI,TAU,rng,mix} from './data.js'
 import {deskRows} from './decks.js'
 import {barrier} from './storey.js'
+import {arrangeBooks} from './bookList.js'
 const ivory='#faf8ef',iron='#555e64',slate='#375952',oak='#b88651',rust='#bc3433'
 const pages=['#cee0e1','#eae5cf','#b6cce2','#dfd2c4','#eee7dc','#dddba8','#b86a52','#5a8a8b','#f4c978','#6b97b3']
 // 成套桌椅以共享网格引用，室内物件跟随其楼层。独立 GLB 也复用同一份几何。
@@ -29,9 +30,9 @@ export function lampRow(x,y,z,w=1.29){
  const metal='#afb2aa'
  for(let k of [-1,1])box(x+k*w*.369,y-.108,z,.013,.22,.013,metal)
  box(x,y-.245,z,w,.087,.176,'#dbdbd0')
- for(let k of [-1,1])box(x,y-.304,z+k*.045,w-.04,.038,.043,'#fffcdf','light')
+ box(x,y-.304,z,w-.04,.041,.148,'#fffef9','tube')
 }
-function desk(x,z,modern,seed,k,withBooks){
+export function desk(x,z,modern,seed,k,withBooks){
  let rng=seed
  if(modern)studyDesk(x,z)
  else{
@@ -57,20 +58,8 @@ function desk(x,z,modern,seed,k,withBooks){
   box(lx+.184,.721,z,.033,.043,.406,leg,'metal')
  }
  if(withBooks>0){
-  let n=1+Math.floor(rng()*(modern?10:4))
-  for(let i=0;i<n;i++){
-   let a=(rng()-.5)*.241,u=x-.026+rng()*.04
-   box(u,.817+i*.034,z+.131,.281,.031,.206,'#f8f4df','flat',a)
-   box(u,.834+i*.034,z+.131,.29,.006,.214,pages[Math.floor(rng()*pages.length)],'flat',a)
-  }
- }
- if(withBooks>1){
-  let n=4+Math.floor(rng()*5)
-  for(let i=0;i<n;i++){
-   let h=.225+rng()*.094,a=x-.092+rng()*.02
-   box(a,.796+h*.5,z-.245+i*.027,.186,h,.025,pages[Math.floor(rng()*pages.length)])
-   box(a+.007,.797+h*.5,z-.245+i*.027,.174,h-.01,.021,'#f2edda')
-  }
+  const layout=W.repeats[W.asset].books??=[]
+  arrangeBooks((id,u,y,v,a,up)=>layout.push({id,at:loc(u,y,v),a:W.a+a,up}),x,z,modern,rng,withBooks)
  }else if(withBooks===0&&rng()>.52)box(x+.089,.801,z-.145,.118,.012,.017,'#493e38','flat',rng()*.45)
 }
 function boardAndLight(b,r,variant,seed){
@@ -98,8 +87,7 @@ function boardAndLight(b,r,variant,seed){
  let ax=L+.196
  for(let [x,rr,cc] of [[ax,.238,'#777c74'],[ax+.031,.211,'#faf9f2']])item('cyl24_1','flat',cc,loc(x,2.963,0),[rr,.05,rr],0,[1,0,0])
  for(let j=0;j<12;j++)box(ax+.065,2.963+Math.sin(j*PI/6)*.172,.172*Math.cos(j*PI/6),.017,.02,.021,'#535351')
- beam([ax+.08,2.963,0],[ax+.08,3.06,.067],.012,iron)
- beam([ax+.08,2.963,0],[ax+.08,2.95,.158],.009,iron)
+ dial(ax+.079,2.963,0,.19,PI/2)
  for(let k of [-1,1]){
   box(L+.173,3.05,k*3.04,.15,.21,.32,'#454640')
   box(L+.198,3.211,k*1.95,.047,.36,1.63,rust)
@@ -137,20 +125,64 @@ function boardAndLight(b,r,variant,seed){
 function lozenge(x,y,z){
  item('box','flat','#b92e2e',loc(x,y,z),[.029,.257,.257],0,[0,Math.SQRT1_2,Math.SQRT1_2])
 }
+// 旧教室改作的办公室保留讲台。靠窗与靠走廊各放一组并桌，门线和中间过道贯通。
+export function office(b,r,f,front){
+ const x=r.x,y=b.y(f),z=r.cz,d=front-(r.round?b.F:b.N)
+ const compact=d<6.4,span=compact?1.46:2.19
+ // 圆窗一侧进深只有约 3.5 米，工位沿窗单排布置，门前留通道。
+ const desks=r.round?[-1.84,1.84]:r.w>8.65?[-1.07,1.21]:[.18]
+ at(x,z,0,()=>{
+  if(!compact)boardAndLight({...b,front},r,0,rng(781))
+  else{
+   const L=-r.w/2
+   box(L+.65,.08,0,1.2,.16,2.62,'#a49079','wood')
+   box(L+.94,.526,0,.63,.742,1.16,'#906640','wood')
+   box(L+.94,.932,0,.718,.072,1.28,'#b78958','wood')
+   box(L+.148,1.756,0,.105,1.419,2.867,'#876543','wood')
+   box(L+.213,1.756,0,.055,1.315,2.742,'#32574f','board')
+   for(const k of [-1,1])lampRow(k*r.w*.264,b.H-.249,0)
+  }
+  for(const u of desks)for(const side of (r.round?[1]:[-1,1])){
+   const v=side*(r.round?1.13:span*.836)
+   at(u,v,side>0?PI:0,()=>{
+    for(let j of [-1,1]){
+     const a=j*.675
+     box(a,.756,0,1.331,.069,.766,'#c49869','wood')
+     box(a+j*.466,.372,0,.331,.712,.677,'#ae8357','wood')
+     for(const h of [.25,.47,.655])box(a+j*.466,h,.349,.126,.025,.026,iron,'metal')
+     box(a-j*.568,.36,0,.055,.703,.662,iron,'metal')
+     box(a,.453,.532,.465,.079,.458,'#6f7977')
+     box(a,.71,.74,.47,.472,.067,'#606d6e')
+     cyl(a,.246,.533,.038,.436,iron,'metal')
+     box(a,.038,.532,.438,.06,.348,iron,'metal')
+     box(a,.959,-.19,.062,.333,.079,iron)
+     box(a,1.127,-.21,.562,.35,.048,'#3f4949')
+     box(a,1.129,-.18,.515,.299,.012,'#58696d')
+     box(a,.807,.104,.423,.026,.168,iron)
+     for(let k=0;k<4;k++)box(a+j*(.397+.05*k),.933,-.127,.047,.292,.247,pages[k])
+    }
+   })
+   if(!b.modern)barrier(b,f,x+u,z+v-side*.198,2.684,1.193)
+  }
+ },y)
+ // 首层 block 使用当前局部坐标，在退出办公室变换后登记全局工位。
+ if(b.modern)for(const u of desks)for(const side of [-1,1])barrier(b,f,x+u,z+side*(span*.836-.198),2.684,1.193)
+ barrier(b,f,r.l+(compact?.96:1.28),z,.67,compact?1.17:1.52)
+}
 export function classroom(b,r,f){
- let x=r.x,z=r.cz,y=b.y(f),L=r.l,R=r.r,modern=b.modern
+ let x=r.x,z=r.cz,y=b.y(f),modern=b.modern
  // 留出一间毕业影像中清桌后的教室。其余班级保留书堆、笔和黑板上的练习。
  let variant=(b.id==='guang'&&r.index===2&&f===2||b.id==='ying'&&f===5)?3:(r.index+f*2)%3
- const {n,columns,first,last,taken}=deskRows(b,r)
+ const {n,columns,first,last,reserved,occupied}=deskRows(b,r)
  const angle=r.axis<0?PI:0
- repeat((modern?'新校区':b.id)+'-课桌-'+r.w.toFixed(3)+'-'+variant+'-'+r.axis+(taken?'-'+r.unit:''),x,y,z,()=>at(0,0,angle,()=>{
+ repeat((modern?'新校区':b.id)+'-课桌-'+r.w.toFixed(3)+'-'+variant+'-'+r.axis+(reserved.length?'-'+r.unit:''),x,y,z,()=>at(0,0,angle,()=>{
    let seed=rng(248+variant*13+b.id.length)
    boardAndLight(b,r,variant,seed)
    for(let row=0;row<n;row++){
     let px=mix(first,last,row/(n-1))
     for(let k=0;k<8;k++){
       let v=seed(),how=v>(variant===1?.46:.76)?2:v>.27?1:0
-      const clear=variant===3||modern&&variant===2||row===taken?.row&&k===taken.col
+      const clear=variant===3||modern&&variant===2||occupied(row,k)
       desk(px,columns[k],modern,seed,k+row,clear?-1:how)
     }
    }
@@ -161,9 +193,10 @@ export function classroom(b,r,f){
   barrier(b,f,x+r.axis*((first+last)*.5+.166),z+r.axis*z0,last-first+.894,1.344)
  }
  barrier(b,f,x+r.axis*(1.264-r.w/2),z+.12*r.axis,.74,1.6)
- if(modern)barrier(b,f,L+.462,z+3.634,.56,.66)
+ if(modern)barrier(b,f,x+r.axis*(.462-r.w/2),z+r.axis*3.634,.56,.66)
  at(x,z,angle,()=>{
  const L=-r.w/2,R=r.w/2,z=0
+ const firstPrint=W.signs.length
  if(modern){
   boardLabels(L,y,variant===2)
  }else{
@@ -191,6 +224,20 @@ export function classroom(b,r,f){
  }
  if(b.H>=3.76)sign('五星红旗',L+.224,y+3.408,0,.637,.425,'','',PI/2,'flag')
  }
+ // 逐间登记，避开共享桌椅原型和电子屏。原有板书在编辑时按原来的图集和位置取出。
+ if(W.render)for(const side of modern?[1,-1]:[0]){
+  const cz=side*2.175,width=modern?1.556:5.545,height=modern?1.659:1.591
+  const yc=y+(modern?1.88:1.74),a=W.a+PI/2,p=loc(L+(modern?.277:.308),yc,cz)
+  const prints=[]
+  for(let i=firstPrint;i<W.signs.length;i++){
+   const s=W.signs[i],dx=s.p[0]-p[0],dz=s.p[2]-p[2],dy=p[1]-s.p[1]
+   const x=dx*Math.cos(a)-dz*Math.sin(a)
+   if(Math.abs(x)<width*.5&&Math.abs(dy)<height*.5&&Math.abs(dx*Math.sin(a)+dz*Math.cos(a))<.02)
+    prints.push({s,x:(width*.5+x-s.w*.5)/width,y:(height*.5+dy-s.h*.5)/height})
+  }
+  W.writing.push({key:[W.data.id,b.id,r.unit,side>0?'left':side<0?'right':'front'].join('/'),
+    name:b.name+' · '+r.unit+' '+r.label,side,p,a,width,height,prints,depth:r.w-.52,span:(b.front-b.N)*.5-.08})
+ }
  sign('学习园地',R-.248,y+2.463,z,1.65,.241,'#fbf5dd','',-PI/2,'sans')
  if(!modern)sign('高考倒计时',L+.198,y+2.374,z-3.38,.62,.102,'#f7ecd5','',PI/2,'sans')
  })
@@ -199,16 +246,20 @@ export function classroom(b,r,f){
    let xx=x+k*(r.w/2-.31),zz=b.front-.74
    const walnut=b.id==='guang'&&!f
    let color=modern?'#454f52':walnut?'#523a32':'#386e61'
-   box(xx,y+1.173,zz,.074,2.337,1.225,color,modern?'metal':'wood')
+   const lo=modern?1.409:1.36,hi=modern?2.217:1.982,span=modern?1.043:.953
+   const edge=(1.225-span)/2,mat=modern?'metal':'wood'
+   box(xx,y+lo/2,zz,.074,lo,1.225,color,mat)
+   box(xx,y+(hi+2.342)/2,zz,.074,2.342-hi,1.225,color,mat)
+   for(const s of [-1,1])box(xx,y+(lo+hi)/2,zz+s*(span+edge)/2,.074,hi-lo,edge,color,mat)
+   glassPanel(xx,y+(lo+hi)/2,zz,span,hi-lo,{side:true})
    box(xx-k*.04,y+.666,zz,.042,.964,1.048,modern?'#4b5658':walnut?'#684737':'#43786b','wood')
    if(modern){
-    box(xx-k*.044,y+1.813,zz,.029,.808,1.043,'#70848a','glass')
     for(let i=-2;i<=2;i++){
      const p=zz+i*.16
      for(let v of [-1,1])beam([xx-k*.067,y+1.429,p-v*.147],[xx-k*.067,y+2.192,p+v*.147],.011,color,'metal',5)
     }
-   }else for(let j=0;j<4;j++)box(xx-k*.044,y+1.671,zz+(j-1.5)*.253,.031,.621,.194,'#86a0a5','glass')
-   if(!modern){
+   }else{
+    for(let j=-1;j<=1;j++)box(xx,y+1.671,zz+j*.253,.074,hi-lo,.059,color,mat)
     let pt=a=>[xx-k*.056,y+2.037+.221*Math.sin(a),zz+.471*Math.cos(a)]
     for(let j=0;j<14;j++){
      let a=PI*j/14,d=a+PI/14
@@ -229,19 +280,22 @@ export function classroom(b,r,f){
  }
 }
 // 保留靠窗和书架两端的通道。模型、椅背和书架的阻挡用相同中心线。
-export const readingLayout={row:2.132,shelf:4.14,shelfLength:5.18}
+export const readingLayout={row:2.132,shelf:3.97,shelfLength:5.18,shelfWidth:.828,desk:2.79}
 export function stacks(b,r,f){
- const {row,shelf,shelfLength}=readingLayout
- let x=r.x,z=r.cz,y=b.y(f)
+ const {row,shelfLength,shelfWidth,shelf,desk}=readingLayout
+ // 窗柱固定在开间分界。每张桌子收短 17 厘米，柱边与书架两侧都留出可通行的净宽。
+ const mid=desk/2+.157
+ // 阅览室六跨共用一套实例。将桌、架和碰撞一起向室内退，给东梯间的墙体留出厚度。
+ const x=Math.min(r.x,r.r-.21-shelfWidth/2-shelf),z=r.cz,y=b.y(f)
  repeat(b.id+'-阅览桌',x,y,z,()=>{
    const random=rng(485)
    for(let j of [-1,1]){
     const d=j*row
     for(let s of [-1,1]){
-     box(s*1.637,.761,d,2.96,.076,1.52,'#e1c091','wood')
-     for(let k of [-1,1])box(s*1.637+k*1.24,.36,d,.12,.731,1.357,'#dbd8cb')
+     box(s*mid,.761,d,desk,.076,1.52,'#f1e4c5','wood')
+     for(let k of [-1,1])box(s*mid+k*1.24,.36,d,.12,.731,1.357,'#dbd8cb')
      for(let k of [-1,1])for(let i of [-.793,.0,.793]){
-      let u=s*1.637+i
+      let u=s*mid+i
       box(u,.468,d+k*1.002,.508,.099,.535,'#578ca9')
       box(u,.691,d+k*1.253,.508,.485,.074,'#6996ab')
       for(let a of [-1,1])box(u+.202*a,.253,d+k*.99,.04,.5,.431,iron)
@@ -251,13 +305,13 @@ export function stacks(b,r,f){
     for(let i=0;i<5;i++)box(-2.3+i*1.145,.83,d+random()*.43,.329,.077,.26,pages[i])
    }
    const u=shelf
-   box(u,1.15,0,.45,2.299,shelfLength-.132,'#af794c','wood')
+   box(u,1.15,0,.45,2.299,shelfLength-.132,'#c8a377','wood')
    for(let k=0;k<5;k++){
-    box(u,.14+.42*k,0,.8,.073,shelfLength,'#d4b082','wood')
+    box(u,.14+.42*k,0,.8,.073,shelfLength,'#e4c99a','wood')
     for(let s of [-1,1])for(let i=0;i<38;i++)box(u+s*.29,.33+k*.42,(i-18.5)*shelfLength/38,.209,.219+random()*.127,.125,pages[Math.floor(random()*pages.length)])
     for(let z of [-2.54,-1.27,0,1.27,2.54])box(u,.339+.42*k,z,.811,.429,.066,'#c18e61','wood')
    }
  })
- for(let j of [-1,1])barrier(b,f,x,z+j*row,6.246,2.598)
- barrier(b,f,x+shelf,z,.828,shelfLength)
+ for(let j of [-1,1])barrier(b,f,x,z+j*row,2*mid+desk+.012,2.598)
+ barrier(b,f,x+shelf,z,shelfWidth,shelfLength)
 }

@@ -1,4 +1,4 @@
-import {W,at,box,block,beam,sign,pad,shadow,mark} from './world.js'
+import {W,at,box,block,beam,sign,pad,shadow,mark,loc,cyl} from './world.js'
 import {PI} from './data.js'
 import {southCourt} from './dimensions.js'
 
@@ -28,6 +28,17 @@ export function brushDesk(){
    const u=(j-2.5)*span
    box(u,top-.067,d*.5,span-.006,.118,d,'#a69b8d','stone')
    box(u,top-.012,d*.5,span-.004,.024,d,'#d4cec4','stone')
+   // 一板一盏，笔搁、水盂靠后，留出正中的书写面。
+   const q=u-span*.5+.093
+   cyl(q,top+.032,.127,.069,.064,'#627c78','stone',.055,16)
+   cyl(q,top+.066,.127,.062,.008,'#b7c5b4','stone',.063,16)
+   cyl(q,top+.071,.127,.054,.003,'#799b9b','flat',.054,16)
+   for(const h of [.289,.416])box(q,top+.009,h,.062,.018,.021,'#745744','wood')
+   beam([q,top+.026,.221],[q,top+.026,.472],.009,'#b67d41','wood',8)
+   beam([q,top+.026,.472],[q,top+.026,.504],.011,'#38281e','flat',8)
+   beam([q,top+.026,.504],[q,top+.023,.551],.012,'#3b3226','flat',8,.001)
+   if(W.render)W.writing.push({key:'old/library/stone/'+(j+1),name:'图书馆 · 第 '+(j+1)+' 块石板',
+    p:loc(u+.085,top+.003,d/2+.004),a:W.a,width:span-.216,height:d-.057,water:true,side:0,number:j+1})
    beam([u-span*.5,top-.028,d],[u+span*.5,top-.028,d],.025,'#c9c1b5','stone',8)
   }
   for(let j=0;j<=6;j++){

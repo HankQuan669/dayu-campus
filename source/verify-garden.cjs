@@ -6,27 +6,59 @@ import {oldSite} from './old.js'
 import {yardRoofs,shelterTrees} from './cycleShelters.js'
 import {newSite} from './new.js'
 import {groundBase} from './landscape.js'
+import {shoeFloor} from './people/footing.js'
 import {BODY,GUARD,Navigator} from './nav.js'
-import {shots} from './viewpoints.js'
+import {shots,reviewShots} from './viewpoints.js'
+import {meiInk} from './art/meiInk.js'
 import {tallMagnolia} from './flowerBeds.js'
 import {homeRooms} from './rooms/homerooms.js'
 import {ceremonySeats,fieldZ} from './ceremonyPlan.js'
 import {use,envelopes} from './world.js'
-import {campuses,flagCourt,flagTrees,flagPoint,trackRoad,courtEast,oldCourt,sportsFlag,ground,trackSite,diningRoad,oldEdge,inside} from './data.js'
-import {brickHouse,oldHalls,diningWestZ} from './dimensions.js'
+import {campuses,flagCourt,flagTrees,flagPoint,trackRoad,courtEast,oldCourt,sportsFlag,ground,trackSite,diningRoad,eastReturn,parkingGate,oldEdge,inside} from './data.js'
+import {brickHouse,oldHalls,labWalkEdge,labWalkWidth,diningWestZ,diningFront,gateHouse,dimensions} from './dimensions.js'
+import {labWallLine} from './wallRelics.js'
 import {fortLine,bankLine,parapet} from './historicWall.js'
 import {fortPoint,fortSurface,atSummit,flight,stairBase,summit} from './fortPlan.js'
-import {frames} from './exerciseYard.js'
+import {frames,southFrames} from './exerciseYard.js'
 import {desk} from './brushDesk.js'
 import {riverDeck,historicBank} from './riverWalls.js'
 import {arrive,groupNames} from './rooms/doors.js'
 import {byCode} from './rooms/catalog.js'
 import {recollections} from './rooms/memories.js'
-import {stepY,floorY,route3,stairFlight} from './storey.js'
-import {yardLevel,yardRoads,yardXY,roadAxes,lot,outsideParking} from './fitnessPlan.js'
-import {homeY,roomPose} from './decks.js'
+import {stepY,floorY,route3,stairFlight,inspectFloor,roomRay} from './storey.js'
+import {dormRows,dormRoads} from './newPlan.js'
+import {avenueZ,junctionX,yardLocal,stairShift,yardLevel,yardRoads,yardXY,roadAxes,lot,splitRoadBanks,roadX} from './fitnessPlan.js'
+import {roomFront,officeDoor} from './libraryPlan.js'
+import {homeY,roomPose,bearSpot} from './decks.js'
 let failures=[]
 const check=(v,...message)=>{if(!v)failures.push(message)}
+function verifyMeiStone(w){
+ // 景石近看仍应有断笔和露石，槽底与石面分别核算，避免红漆变成盖在原石上的第二层。
+ const surface=w.faces.crag
+ const area=p=>Math.abs(p.reduce((s,[x,y],i)=>{
+  const [u,v]=p[(i+1)%p.length]
+  return s+x*v-y*u
+ },0))/2
+ const expected=meiInk.reduce((a,[edge,...holes])=>a+area(edge)-holes.reduce((b,q)=>b+area(q),0),0)/1e6
+ assert.equal(meiInk.length,6)
+ assert.equal(meiInk.flat().length,8)
+ assert(expected>.52&&expected<.57,'石面保留四团红漆的轮廓及孔隙')
+ const faces={stone:0,paint:0}
+ for(let j=0;j<surface.i.length;j+=3){
+  const color=surface.co[surface.i[j]]
+  if(color!=='#aca798'&&color!=='#bd2323')continue
+  const red=color==='#bd2323'
+  const points=surface.i.slice(j,j+3).map(i=>{
+   const x=surface.p[3*i]-129.47,z=surface.p[3*i+2]+22.72
+   const depth=x*Math.sin(1.335)+z*Math.cos(1.335)
+   assert(Math.abs(depth-(red?.727:.733))<1e-6)
+   return [x*Math.cos(1.335)-z*Math.sin(1.335),surface.p[3*i+1]]
+  })
+  faces[red?'paint':'stone']+=area(points)
+ }
+ assert(Math.abs(faces.paint-expected)<1e-7,'全部残漆入槽')
+ assert(Math.abs(faces.stone+faces.paint-7.15797703)<1e-6,'刻面不能留缝或重叠')
+}
 function test(id){
  const w=use(campuses[id]);groundBase(w.data)
  if(id==='old')oldSite();else newSite()
@@ -47,7 +79,8 @@ function test(id){
  }
  console.log(id,'plant bounds tested',tested,'adjusted',w.trimCount,'overlaps',overlaps)
  check(!overlaps,'trees',id,overlaps)
- const views=shots.filter(s=>s.site===id)
+ const views=[...shots,...reviewShots].filter(s=>s.site===id)
+ assert.equal(new Set(views.map(q=>q.id)).size,views.length,'检查机位不可与正式相册重名')
  for(const q of views){
   w.celebration=!!(q.ceremony||q.party)
   for(const [x,z] of [q.walk,q.portrait].filter(Boolean)){
@@ -60,9 +93,19 @@ function test(id){
  if(id==='new'){
   const {u0,u1,u2,u3,v0,v1,v2,v3,depth}=lot,mid=(u1+u2)/2
   const at=(u,v)=>w.height(...yardXY(u,v))
-  for(const [k,p] of Object.entries(yardRoads)){
+  for(const dx of [-8,0,8]){
+   const approach=[-125,-80,0,16,40,56,avenueZ].map(z=>[roadX(z)+dx,z])
+   traverse(approach,'荣兴路南端平交 '+dx,.03)
+   assert(Math.abs(w.height(junctionX+dx,56)+3.6)<1e-6)
+  }
+  assert(!w.walk(163.72,-138.13,GUARD),'荣兴路西侧民居的外角不可穿入')
+  traverse([[0,avenueZ],[390,avenueZ]],'庾岭大道东段',.03)
+  assert(w.nav.route([0,45],[roadX(-90),-90])?.length>1,'校门经东口可达荣兴路')
+  for(const p of dormRoads.eastDorm)assert(Math.abs(yardLocal(...p)[0])<1e-6,'宿舍东路与活动场地双向车道共线')
+  for(const [x,z,w] of dormRows)assert(yardLocal(x+w/2,z-6.928)[0]< -5,'宿舍端墙应在车道外留足一米')
+  for(const [k,p] of Object.entries({...yardRoads,...dormRoads})){
    const axes=roadAxes(p)
-   for(const r of [-2.25,0,2.25]){
+   for(const r of k==='eastDorm'?[-3.5,-2.25,0,2.25,3.5]:[-2.25,0,2.25]){
     const lane=p.map(([x,z],j)=>[x+r*axes[j][0],z+r*axes[j][1]])
     traverse(lane,'生活区道路 '+k+' '+r,.032)
    }
@@ -73,7 +116,7 @@ function test(id){
    for(const [a,b] of [[v0,v1],[v3,v2]])for(let j=0;j<=10;j++)
     assert(Math.abs(at(u,a+(b-a)*j/10)-(yardLevel-depth*j/10))<1e-5,'车道坡面须与行走高度一致')
   }
-  traverse([[-34,7],[-12,7],[-12,38],[-34,27],[-34,7]].map(p=>yardXY(...p)),'健身操场')
+  traverse([[-34,7],[-12,7],[-12,38],[-34,27],[-34,7]].map(p=>yardXY(...p)),'上层空地')
   for(let v=v0+.1;v<v3;v+=.51){
    assert(!w.walk(...yardXY(u0-.24,v),BODY),'不能穿过护栏')
    assert(w.walk(...yardXY(u0-1.28,v),GUARD),'护栏内侧应能通行')
@@ -82,18 +125,32 @@ function test(id){
   assert(Math.abs(at(mid,0)-at(0,0)+depth)<1e-6)
   const area=p=>Math.abs(p.reduce((s,[x,z],i)=>{const [u,v]=p[(i+1)%p.length];return s+x*v-z*u},0)/2)
   const tile=[[28,-370],[28,-246],[125,-246],[125,-370]]
-  const kept=outsideParking(tile).reduce((s,p)=>s+area(p),0)
+  const kept=splitRoadBanks(tile).reduce((s,p)=>s+area(p),0)
   assert(Math.abs(area(tile)-kept-(u3-u0)*(v3-v0))<1e-6,'停车场上方不能残留草地')
   assert(w.nav.route(yardXY(0,0),yardXY(mid,0))?.length>2,'步行导航应绕过护栏')
-  assert.equal(homeRooms.length,96)
-  assert.equal(new Set(homeRooms.map(r=>r.room)).size,96)
-  assert.equal(new Set(homeRooms.map(r=>r.label)).size,96)
-  assert.equal(homeRooms.find(r=>r.room==='XA305').label,'高二（8）班')
+  // 大台阶西移，从顶部横路经三十级水泥梯走到五米下方的荣兴路。
+  const z=-410,x=roadX(z)-18-stairShift,a=Math.atan((roadX(z+1)-roadX(z-1))/2),c=Math.cos(a),s=Math.sin(a)
+  const point=(u,v)=>[x+c*u+s*v,z-s*u+c*v]
+  for(const v of [-11,0,11]){
+   const path=[point(-10,v),point(-6*c,v),point(6*c,v),point((18+stairShift)*c,v)]
+   traverse(path,'荣兴路大台阶 '+v,.055)
+   assert(Math.abs(w.height(...path[0])-w.height(...path.at(-1))-5)<1e-6)
+  }
+  for(const b of w.buildings.filter(b=>b.modern))for(const l of b.levels){
+   const row=l.cells.map(r=>r.unit?.slice(-1)||r.label)
+   if(b.x>0)row.reverse()
+   assert.deepEqual(row,['女厕','无障碍卫生间','男厕',b.x<0?'西梯':'东梯','3','2','1','办公室',b.x<0?'东梯':'西梯'])
+   assert(Math.abs(l.cells.at(-1).r-b.right)<1e-6)
+  }
+  assert.equal(homeRooms.length,90)
+  assert.equal(new Set(homeRooms.map(r=>r.room)).size,90)
+  assert.equal(new Set(homeRooms.map(r=>r.label)).size,90)
+  assert.equal(homeRooms.find(r=>r.room==='XA302').label,'高二（8）班')
   for(const item of homeRooms)assert(byCode(item.room)?.building.site==='new',item.room)
   const total=desk=>ceremonySeats.filter(q=>q.desk===desk).reduce((n,t)=>n+t.rows*t.cols,0)
   assert.deepEqual([total(false),total(true)],[3426,16])
   w.celebration=true
-  for(let i=0;i<1760;i++)check(w.walk(-236.79+i*.05,fieldZ,GUARD),'central aisle',i)
+  for(let i=0;i<1760;i++)check(w.walk(-228.99+i*.05,fieldZ,GUARD),'central aisle',i)
   for(const s of ceremonySeats)check(!w.walk(s.x,s.z,BODY),'seating block',s.x,s.z)
   w.celebration=false
   for(const s of ceremonySeats)check(w.walk(s.x,s.z,BODY),'stale seating block',s.x,s.z)
@@ -103,6 +160,47 @@ function test(id){
   check(w.trees.filter(([x,z])=>Math.hypot(x-a,z-b)<.01).length===1,'plan tree',a,b)
   check(!w.walk(a,b,BODY),'tree collision',a,b)
  }
+ // 第一实验楼的首层外廊隔着铁杆可以望见街道，玻璃只在内侧房间。
+ const lab=w.buildings.find(q=>q.id==='lab1')
+ // 前坪、树池、门廊和两段楼一起升高，东西道路和旗台留在原标高。
+ const soles=shoeFloor(w)
+ for(const [x,z] of [[54.1,29],[54.1,57.2],[78,34],[105,18],[111.5,39]]){
+  assert.equal(w.height(x,z),.3)
+  assert(Math.abs(soles(x,z,.3)-.418)<.001)
+ }
+ for(const [x,z] of [[53.95,29],[53.95,57.2],[55,58.8],[113,19],[115.6,43],[116,11],[57,15.68]])
+  assert.equal(w.height(x,z),0)
+ for(const [x,z]of [[60,51],[69,40],[79,35],[87,41],[97,46],[108,19],[82,48]]){
+  assert(w.trees.some(([u,v])=>Math.hypot(u-x,v-z)<.01))
+  assert(Math.abs(soles(x,z,.3)-.434)<.001,'树池露出砖面')
+ }
+ assert.equal(lab.y(0),.473)
+ assert(Math.abs(lab.y(3)-11.993)<.001)
+ assert(Math.abs(w.zones.find(o=>o.id==='lab1').p[1]-2*lab.H-.3)<.001)
+ assert(!w.walk(103.65,14.69,BODY),'花坛移到一实验楼后')
+ const angle=Math.atan((labWalkEdge(40)-labWalkEdge(10))/30)
+ assert(Math.abs((labWalkEdge(27,1)-labWalkEdge(27))*Math.cos(angle)-2.16)<.001)
+ for(const fraction of [.14,.5,.86]){
+  traverse([[labWalkEdge(1,fraction),1],[labWalkEdge(46,fraction),46]],'旗台西侧小路直通主干道')
+  for(let z=5.1;z<44;z+=.19){
+   const x=labWalkEdge(z,fraction)
+   assert.equal(w.height(x,z),0)
+   assert(Math.abs(soles(x,z,0)-.092)<.001,'步道中间不应有断口或草皮 '+x+','+z)
+  }
+ }
+ const walk=w.plan.find(o=>o.w===labWalkWidth&&o.pts?.[0]?.[1]===4.92)
+ assert(walk&&walk.pts[1][1]>46,'步道与两条横路在地图上相连')
+ traverse([[53,lab.hall],[55,lab.hall]],'西侧小门踏步',.27)
+ traverse([[53,30],[56,30]],'西侧齐山墙的台沿',.301)
+ traverse([[90,55],[90,45]],'南侧台沿',.301)
+ traverse([[114,31],[110,31]],'东侧树池支路',.301)
+ const frontage=(z,d=0.2)=>([[x,y,t]])=>x>lab.left&&x<77.1&&y>1.14&&y<3.76&&Math.abs(t-z)<d
+ const panels=[...w.batches['box:glass'],...w.batches['box:lampglass']]
+ assert.equal(panels.filter(frontage(lab.F,.52)).length,0)
+ assert.equal(panels.filter(frontage(lab.front)).length,5)
+ const outerBay=frontage(lab.F)
+ const bars=w.batches['box:metal'].filter(row=>outerBay(row)&&row[1][1]>2.4)
+ assert(bars.length>120&&bars.every(([,size])=>size[0]<.04))
  assert.equal(w.batches['magnolia:petal'].length,1375)
  const tender=w.batches['glossLeaf:petal'].filter(([[x,y,z]])=>Math.hypot(x-tallMagnolia[0],z-tallMagnolia[1])<5.5&&y>4.7)
  assert(tender.length>50&&tender.length<220)
@@ -217,7 +315,12 @@ function test(id){
 
  check(!w.steps.some(({p:[x,z]})=>x>b.x&&x<b.x+20&&Math.abs(z-b.z-4)<2.8),'no stair at bastion')
  check(!w.steps.some(({p:[x,z]})=>Math.hypot(x+118.24,z+191.24)<9),'stage without stairs')
- traverse([...riverDeck.slice(1),[126,-60],[140,-56.7],[165,-51],[192,-45]],'river wall and ramp',.1)
+ // v3.2.18 常设校史墙覆盖原终点。绕过北端，沿现有路面走到城上路。
+ assert(!w.walk(192,-45,BODY),'校史墙北端不可穿行')
+ traverse([...riverDeck.slice(1),[126,-60],[140,-56.7],[165,-51],[189,-49],[195,-49],[199,-48],[201,-42]],'river wall and ramp',.1)
+ // 东门纪念墙常设，从临河的一端绕到墙前，旧终点落在墙体里面。
+ assert(w.solid(192,-45,BODY),'纪念墙日常也有碰撞')
+ traverse([...riverDeck.slice(1),[126,-60],[140,-56.7],[165,-51],[189,-48.2],[194,-48.2],[194,-45]],'river wall and ramp',.1)
  assert.equal(w.height(...riverDeck[3])-w.height(trackSite.x,trackSite.z),3)
  check(w.obs.some(o=>Math.abs(o.h-1.51)<.001&&Math.abs(o.x-historicBank[0][0])<5),'historic riverside wall')
  traverse([[-16,-57.32],[-16,-80]],'dorm gate')
@@ -226,19 +329,88 @@ function test(id){
  assert(Math.abs(L.z-K.z-21.3)<.1&&Math.abs(K.z-M.z-15.7)<.1)
  const lastDoor=M.z+1.9
  for(const x of [dormAxis,dormAxis-.74,dormAxis+.74])traverse([[x,96],[x,lastDoor]],'south gate to last dorm')
- traverse([[-34,-79.9],[-24,-79.9]],'east partition arch')
+ for(const z of [-85.6,-83.84,-81,-79.9,-77.8])traverse([[-36,z],[-24,z]],'open dorm courtyard')
+ const end=dimensions.li.z-dimensions.li.depth/2
+ const lane=w.batches['box:asphalt'].find(([[x,,z],[width,,depth],,angle])=>
+  !angle&&x===dormAxis&&width>=7&&z-depth/2<=diningFront+.001&&z+depth/2>=end-.001)
+ assert(lane,'宿舍院门至丽泽楼须连续铺设沥青')
+ assert(Math.abs(dormFront+.245/2-diningFront)<.001)
  traverse([[-68,-99.8],[-35,-99.8]],'riverside dorm gap')
  traverse([[-73,-57.32],[8,-57.32]],'outside dorm wall')
- traverse([[-16.64,-57.32],[-16.64,-61.12],[-10,-61.12],[-4,-62.31]],'gate house side door')
- traverse([[-16.64,-63.6],[-13,-79],[-6,diningWestZ],[6,diningWestZ],[6,-86.62],[41.98,-86.62]],'courtyard to dining west door and north aisle')
- check(!w.walk(2.18,-86.95,BODY),'former west entrance closed by window')
+ const side=diningFront-gateHouse.depth/2
+ traverse([[-16.64,-57.32],[-16.64,side+.76],[-10,side+.76],[-4,side]],'gate house side door')
+ traverse([[-16.64,-63.6],[-13,-79],[-6,diningWestZ],[8.13,diningWestZ],[8.13,-86.62],[41.98,-86.62]],'courtyard to dining west door and north aisle')
+ const eat=w.buildings.find(q=>q.dining),outdoor=stairFlight(eat,eat.stairs[0],0)
+ const byYard=[[-2,-70.2],[5.39,-70.2],...outdoor]
+ traverse(byYard,'从宿舍院直上食堂二楼')
+ traverse(byYard.slice().reverse(),'室外梯下到宿舍院')
+ assert(w.walk(2.18,-71.32,BODY)&&!w.walk(6.55,-71.32,BODY),'西门外敞开、楼梯内墙封闭')
+ check(!w.walk(2.18,-86.95,BODY),'former west entrance closed by facade')
+ for(const s of [-1,1])assert(!w.walk(.05,diningWestZ+s*3.147,BODY),'食堂西门圆柱')
  for(const dz of [-1.45,0,1.45])traverse([[-4,diningWestZ+dz],[7,diningWestZ+dz]],'west entrance clearance')
  for(let x=-19.8;x<=-13.04;x+=.2)check(w.clear([x,-58],[x,-64.6],BODY),'open beside gate house',x)
  for(let x=-12.5;x<=2.2;x+=.1)check(!w.clear([x,-58],[x,-64.6],BODY),'gap beside gate house',x)
- check(!w.walk(-12.52,-62.67,BODY),'west window of gate house')
- traverse([[-71,-61.43],[-30,-61.43]],'inside dorm wall')
+ check(!w.walk(-12.52,side-.79,BODY),'west window of gate house')
+ traverse([[-71,dormFront-1.22],[-30,dormFront-1.22]],'inside dorm wall')
  check(!w.walk(-33,dormFront,BODY)&&!w.walk(-52,dormFront,BODY),'solid dorm walls')
  check(!w.walk(-76,-90,BODY)&&!w.walk(-24,dormFront,BODY),'dorm perimeter')
+ assert(w.trees.some(([x,z])=>Math.hypot(x+15,z+82.9)<.1),'宿舍圆池中心保留树干')
+ assert(!w.walk(-14,-82.9,BODY),'树池不穿行')
+ for(const [x,z] of [[185,.22],[184.16,5.92],[175.8,5.49],[163.3,4.36],[159.4,3.91],[148.52,2.96]])
+  assert(!w.walk(x,z,BODY),'东门折墙需连实 '+x)
+ for(let z=3;z<5;z+=.08)assert(!w.walk(148.47,z,BODY),'青瓦墙接到楼角')
+ for(let x=148.5;x<183.4;x+=.2)assert(!w.walk(x,10,BODY),'西端与主楼一体')
+ assert(w.walk(169,3.49,BODY)&&w.walk(151,1.77,BODY),'青瓦墙前通行')
+ for(const {x,z,id} of southFrames){
+  const u=id==='monkey'?2.05:id==='parallel'?.86:id==='pair'?1.78:.87,v=id==='monkey'?.551:id==='parallel'?.3:0
+  assert(!w.walk(x+u*Math.cos(.204)+v*Math.sin(.204),z-u*Math.sin(.204)+v*Math.cos(.204),BODY),'榕树下器材立柱')
+ }
+ traverse([[74,65.1],[112,57.69]],'榕树下沿墙走')
+ traverse([[74,55.63],[112,46.61]],'器材外原柏油路')
+ for(const part of ['第二实验楼 · 水城古城墙遗段','水城古城墙 · 烽火台砖阶'])
+  assert.equal(w.signs.filter(q=>q.t==='水城古城墙'&&q.part===part).length,1,part)
+ assert(!w.walk(-85.68,63.56,BODY)&&!w.walk(-85.75,62.11,BODY),'实验楼遗段及碑座')
+ const [[sx,sz],[ex,ez]]=labWallLine
+ assert(ez>86&&inside(oldEdge,ex,ez-.01)&&!inside(oldEdge,ex,ez+.01),'古城墙南端接到校界')
+ for(let z=64.58;z<=ez;z+=.12){
+  const x=sx+(ex-sx)*(z-sz)/(ez-sz)
+  assert(!w.walk(x,z,BODY)&&!w.walk(x+.59,z,BODY)&&!w.walk(x-.59,z,BODY),'城墙连续 '+z)
+ }
+ traverse([[-88.44,64],[-87.4,65.8],[-86.7,70],[-86.47,79.1],[-86.47,84.21]],'沿古城墙西侧走到南校界')
+ const bend=Array.from({length:13},(_,j)=>[-71.6-7.4*Math.cos(j*Math.PI/24),54+7.4*Math.sin(j*Math.PI/24)])
+ traverse([[-79,42],...bend,[-53,61.4]],'第二实验楼东侧弯道')
+ traverse([[-86,53],[-79,54],...bend.slice(1),[-52,61.4]],'第二实验楼南侧转弯')
+ traverse([[-88.44,54],[-88.44,64],[-87.4,65.8]],'遗段和车棚之间')
+ assert(!w.walk(-71.93,14.37,BODY),'卵石步道旁的景石')
+ const carving=w.signs.filter(s=>s.part==='图书馆西北 · 武漢大學题石').sort((a,b)=>b.p[1]-a.p[1])
+ assert.equal(carving.map(s=>s.t).join(''),'武漢大學')
+ assert(carving.every(s=>Math.sin(s.a)<0&&Math.cos(s.a)<0),'刻面朝向光华楼东侧的路口')
+ for(const [x,z] of [[166,-19.58],[176,-19.48],[185,-19.48],[190,6.2],[191,-27]])check(!w.walk(x,z,BODY),'east walls',x,z)
+ traverse([[169.92,-15.1],[169.92,-21.2]],'north wall passage')
+ for(const s of [-1,1])check(!w.walk(dormAxis+s*11.45,89.41,BODY),'south wing',s)
+ pass(-75.29,6,20,'景石与路边之间')
+ traverse([[158,-5],[172,-6],[186,-9]],'东门青瓦墙前通道')
+ for(let j=1;j<eastReturn.length;j++)if(j!==3){
+  const [x,z]=eastReturn[j-1],[u,v]=eastReturn[j]
+  for(let i=0;i<=50;i++)assert(!w.walk(x+(u-x)*i/50,z+(v-z)*i/50,BODY),'东门临街折墙接缝')
+ }
+ assert(w.walk(191.8,12.7,BODY)&&w.walk(194.15,13.45,BODY),'折角两侧净空')
+ assert(!w.walk(170,12,BODY)&&!w.walk(195.57,2.52,BODY),'凸窗楼及石球')
+ traverse([[198,-9],[198,15],[198,23],[198,37]],'城上路石球外侧')
+ for(const off of [-2,0,2]){
+  const z=parkingGate.z+off,path=[[201,z],[190,z],[153,z],[142,z]]
+  traverse(path,'城上路进车门净宽')
+  traverse(path.reverse(),'停车院出街')
+  check(route3(w,path[0],path.at(-1))&&route3(w,path.at(-1),path[0]),'停车院双向寻路')
+ }
+ for(const s of [-1,1])assert(!w.walk(parkingGate.x,parkingGate.z+s*parkingGate.span/2,BODY),'车门门柱')
+ assert(!w.walk(162,38,BODY)&&!w.walk(177,38,BODY),'南排楼两段均有实体')
+ traverse([[195.64,-8],[198,-8],[203,-9]],'东门正面通行')
+ for(const [x,z] of [[-53,11.8],[-34,10.5]])assert(w.trees.some(([a,b])=>Math.hypot(a-x,b-z)<.01),'树池内保留原有香樟')
+ for(const s of [-1,1]){
+  pass(dormAxis+s*4.62,5.7,20,'图书馆北门绿篱内侧')
+  assert(!w.walk(dormAxis+s*8.4,10.4,BODY),'北侧花坛碰撞')
+ }
  check(!w.plan.some(p=>p.paint==='#fcfbef'&&p.pts?.some(([x,z])=>x> -73&&x< -15&&z< -112&&z> -130)),'unverified dorm back road')
  let count=0
  for(let b of w.buildings)for(let s of b.stairs)if(s.rear){
@@ -246,13 +418,23 @@ function test(id){
    for(let k of [-.22,0,.22]){
     const x=s.x-s.dir*1.06+k
     const stop=b.id==='guang'?b.hall:b.F+1
-    pass(x,b.N-4,stop,b.id+' rear')
-    pass(x,stop,b.N-4,b.id+' return')
+    if(b.lab)traverse([[x,b.N-4],[x,b.N],[x,stop]],'第一实验楼后阶与雨棚',.21)
+    else{
+     pass(x,b.N-4,stop,b.id+' rear')
+     pass(x,stop,b.N-4,b.id+' return')
+    }
    }
-   for(const d of [-1,0,1])pass(s.x+d,b.N-1,b.T-.36,b.id+' full opening')
-   const under=b.T-.7
+   if(b.lab){
+    assert.equal(s.dir,1,'从花坛朝南看，首跑贴左墙')
+    for(const u of [s.x,s.x+.62,s.x+1.42]){
+     assert.equal(stepY(w,u,s.store.front+.24,b.y(0),.25),null,'锁门和实墙挡住杂物间')
+     assert.equal(w.walk(u,b.T-.36,.25),false,'地面导航不可横穿储物间')
+    }
+   }
+   const under=s.store?s.store.front-.55:b.T-.7
+   for(const d of [-1,0,1])traverse([[s.x+d,b.N-1],[s.x+d,s.store?under:b.T-.36]],b.id+' full opening',.249)
    traverse([[s.x-1.06,under],[s.x+1.06,under]],b.id+' under the landing')
-   check(stepY(w,s.x+s.dir,b.T+.49,homeY,BODY)==null,b.id,'low stair soffit')
+   check(stepY(w,s.x+s.dir,b.T+.49,b.y(0),BODY)==null,b.id,'low stair soffit')
  }
  assert.equal(count,7)
  let li=w.buildings.find(b=>b.id==='li')
@@ -262,36 +444,96 @@ function test(id){
  const {porch,merge}=li.lobby,roundY=li.y(0)+merge
  assert(porch.front-li.F>3.5&&porch.front<-5.6,'南穿堂伸出外廊，止于主路边线以内')
  for(let d of [0,-2.694,2.694])pass(li.x+d,li.N-2,porch.front+1,'B103')
- traverse([[li.x-10.61,li.F+.98],[li.x+10.61,li.F+.98]],'三拱门后侧横穿')
+ assert(Math.abs(li.lobby.aisle-li.lobby.width/2-li.F)<1e-8&&li.lobby.top===li.F,'首跑北侧和四级顶端都与走廊南沿重合')
+ for(const z of [li.hall,li.F-.49]){
+  const line=[[li.left+.9,z],[li.right-.9,z]]
+  traverse(line,'一层外廊直通东端')
+  traverse(line.reverse(),'一层外廊直通西端')
+ }
  traverse([[li.x-4.65,porch.front-.9],[li.x+4.65,porch.front-.9]],'平口内侧横穿')
  for(const side of [-1,1])for(const offset of [1.71,4.36])assert.equal(stepY(w,li.x+side*offset,porch.front-porch.recess,homeY,BODY),null,'穿堂拱柱阻挡')
- traverse([[li.x-5.19,porch.front-1,roundY],[li.x+5.19,porch.front-1,roundY]],'圆窗下整座平台')
- assert.equal(stepY(w,li.x,porch.front-.433,roundY,BODY),null,'圆窗前止步')
- assert.equal(stepY(w,li.x,porch.front-1,li.y(1),BODY),null,'圆窗后无悬空二楼')
+ assert.equal(li.lobby.office,li.front,'丽泽二楼两间办公室之间与外廊等宽')
+ assert(Math.abs(li.lobby.width-1.937)<.001,'丽泽两侧梯段加宽到约 1.94 米')
+ for(const offset of [-.64,0,.64]){
+  const z=li.hall+offset,y=li.y(1)
+  traverse([[li.x-8.4,z,y],[li.x+8.4,z,y]],'丽泽二层穿过办公室之间的等宽走廊')
+ }
+ const round=li.roundOffice,insideOffice=[li.x,round.cz,li.y(1)]
+ let offices=0
+ for(const b of w.buildings)for(const l of b.levels)for(const r of l.rooms){
+  if(r.kind!=='O')continue
+  offices++
+  const z=r.round?b.F:b===li&&l.f===1&&r.index===2?li.lobby.office:b.front
+  const dir=r.round?1:-1,name=b.name+(l.f+1)+'层'+r.label
+  assert.equal(stepY(w,r.x,z,l.y,BODY),null,name+'两门间为窗墙')
+  for(const side of [-1,1]){
+   const x=r.x+side*r.door,point=[x,z+dir*.77,l.y]
+   traverse([[x,b.hall,l.y],point],name+(side<0?'前门':'后门'))
+   const p=roomPose(b,l.f,r)
+   check(route3(w,point,[p.vx,p.vz,l.y]),name+'门内到工位',side)
+  }
+ }
+ assert.equal(offices,12)
+ assert.equal(stepY(w,li.x,porch.front-.433,li.y(1),BODY),null,'圆窗前止步')
+ assert.equal(stepY(w,li.x,porch.front-1,roundY,BODY),null,'撤去圆窗前的半层平台')
  for(const side of [-1,1])assert.equal(stepY(w,li.x+side*(porch.half-.14),li.F+1.92,homeY,BODY),null,'门厅侧墙封闭')
- for(const z of [li.N+.75,li.N+2.56,li.lobby.back-.55]){
+ for(const z of [li.N+.75,li.N+2.56,li.B-.55]){
   traverse([[li.x-6.84,z],[li.x+6.84,z]],'open B103 rear hall')
  }
  for(const k of [-1,1]){
-  for(const dz of [.78,1.73,4.47])traverse([[li.x+k*2.7,li.N+dz],[li.x+k*4.35,li.N+dz+.79]],'no partition in B103')
+  for(const dz of [.78,1.73,li.B-li.N-1.28])traverse([[li.x+k*2.7,li.N+dz],[li.x+k*4.35,li.N+dz+.79]],'no partition in B103')
  }
  for(const s of li.stairs){
   check(!w.clear([s.x,porch.front+1],[s.x,li.hall],BODY),'solid wall in front of stair',s.x)
   const first=stairFlight(li,s,0),upper=stairFlight(li,s,1)
   assert.equal(first.filter((p,i)=>i&&p[2]>first[i-1][2]).length,3)
   const {aisle,exit,join}=li.lobby
-  assert(Math.abs(first[1][0]-li.x)>Math.abs(s.x-li.x),'outer first')
-  assert(Math.abs(first[5][0]-li.x)<Math.abs(s.x-li.x),'inner return')
-  assert(first[2][1]<first[1][1]&&first[6][1]>first[5][1],'turn at rear')
+  // 实际平台在半层，二层的窗前要整个留空，金属栏杆只沿走廊收边。
+  const {turn,end,cut}=s.entry,mid=(aisle+li.lobby.frontRun)/2,level=li.y(1)
+  const coversTurn=([[u,h,v],[a,t,c]])=>Math.abs(u-turn)<a/2&&Math.abs(v-mid)<c/2&&t<.3
+  const decks=[...w.batches['box:flat'],...w.batches['box:floor']].filter(coversTurn)
+  assert(decks.some(([[,h],[,t]])=>Math.abs(h+t/2-homeY-li.lobby.rise)<.001),'半层转台')
+  assert(!decks.some(([[,h],[,t]])=>Math.abs(h+t/2-level)<.01),'二层梯井不得有重叠平台')
+  const posts=w.batches['box:metal'].filter(([[u,h,v],[,height]])=>
+   height>.95&&Math.abs(h-level-.5)<.05&&Math.abs(u-s.entry.wall)<porch.half-li.lobby.officeHalf&&
+   (u-s.entry.wall)*-s.dir>0&&v>=li.F-.01&&v<porch.front-.3)
+  assert(posts.some(([[u,,v]])=>Math.abs(u-(end+cut)/2)<.18&&Math.abs(v-li.F)<.01),'二层走廊留栏杆')
+  assert(!posts.some(([[,,v]])=>v>li.F+.08),'两侧楼梯井都不悬挂栏杆')
+  assert.equal(stepY(w,turn,mid,level,BODY),null,'窗前无隐形二层地面')
+  assert((first[2][0]-first[1][0])*s.dir<0&&first[1][1]===aisle,'穿堂临一楼走廊，向外上楼')
+  assert((first[6][0]-first[5][0])*s.dir>0&&first[6][1]>aisle,'靠门一跑折回')
   assert(upper[1][0]===upper[2][0]&&upper[2][1]<upper[1][1])
-  assert.equal(first[8][0],li.x)
+  assert.equal(li.lobby.finish,4)
+  const runWidth=s.w/2-.213
+  for(const span of [li.lobby.width,s.entry.end-s.entry.wall,s.entry.far-s.entry.knee])
+   assert(Math.abs(Math.abs(span)-runWidth)<1e-6,'首层各跑、平台、末四级与标准层等宽')
+  assert.equal(first[9][2],li.y(1))
   assert.equal(first[8][1],join)
-  assert.deepEqual(first.slice(8),stairFlight(li,li.stairs[1-s.index],0).slice(8))
-  traverse([[s.l,aisle],[s.r,aisle]],'clear outside stair')
-  traverse([[li.x,porch.front+2],[li.x,aisle],...first,...upper],'both levels')
-  traverse([[s.entry.pass,li.N-2],[s.entry.pass,aisle],[li.x,aisle],[li.x,porch.front+2]],'through side door')
-  traverse([...first.slice(0,8),[s.entry.inner,porch.front-1,roundY],[li.x,porch.front-1,roundY],...first.slice(8)],'转台走到圆窗前再上楼')
-  traverse([[li.x,exit,li.y(1)],[s.x-s.dir*.98,exit,li.y(1)],[s.x-s.dir*.98,li.hall,li.y(1)]],'second floor cross aisle')
+  assert(first[9][1]<first[8][1]&&first[9][0]===first[8][0],'四级朝北平接横廊')
+  const other=stairFlight(li,li.stairs[1-s.index],0)
+  first.forEach(([x,z,y],i)=>assert(Math.abs(x+other[i][0]-li.x*2)<1e-6&&z===other[i][1]&&y===other[i][2],'两侧镜像'))
+  traverse([[s.l,li.hall],[s.r,li.hall]],'clear outside stair')
+  traverse([[li.x,porch.front+2],[li.x,li.hall],[s.entry.approach,li.hall],...first],'两跑与四级短梯')
+  traverse(first.slice().reverse(),'四级短梯反向下楼')
+  for(const i of [1,3,5,7,8]){
+   const pivot=first[i].map((a,j)=>(a+first[i+1][j])/2)
+   for(const dest of [first[0],first.at(-1)]){
+    const path=route3(w,pivot,dest)
+    assert(path,'两侧楼梯中途续走')
+    traverse(path,'转台与踏步中途改向')
+   }
+  }
+  traverse([[s.entry.pass,li.N-2],[s.entry.pass,li.B-.72],[li.x,li.B-.72],[li.x,aisle],[li.x,porch.front+2]],'through side door')
+  check(route3(w,first.at(-1),insideOffice),'从梯口走进圆窗办公室')
+  traverse([[li.x,exit,li.y(1)],[s.x,exit,li.y(1)],[s.x-s.dir*.98,exit,li.y(1)]],'second floor cross aisle')
+  const x=s.x-s.dir*.98,y=li.y(1),z=li.B-1.85
+  assert(w.batches['box:floor'].some(([[u,h,v],[a,t,c]])=>Math.abs(h+t/2-y)<.001&&Math.abs(u-s.x)<.01&&a>=s.w-.001&&v-c/2<=li.N+.001&&v+c/2>=li.B),'二楼两侧楼板要从后窗连续铺到梯口')
+  traverse([[x,exit,y],[x,z,y],[x,exit,y]],'二层回梯下的平地')
+  assert.equal(inspectFloor(w,x,z,y)?.under,true)
+  assert.equal(stepY(w,x,li.T+.12,y,BODY),null,'不能钻入低矮的转台')
+  const hit=roomRay(w,{x,y:y+1.6,z},{x:0,y:-1,z:0},y)
+  assert(hit&&Math.abs(hit[2]-y)<.001,'二楼梯下点地落在二楼')
+  traverse(route3(w,[x,z,y],[li.x,exit,y]),'从回梯下自动走回走廊')
  }
  for(const k of [-1,1]){
   const end=k<0?li.left:li.right
@@ -306,13 +548,65 @@ function test(id){
    assert.equal(Math.sign(pose.tx-pose.vx),dir)
   }
  }
+ const plaques=w.signs.filter(s=>s.part==='丽泽楼 · 南穿堂与圆窗办公室'&&s.font==='lizeInk').sort((a,b)=>a.p[0]-b.p[0])
+ assert.equal(plaques.map(s=>s.t).join(''),'麗澤樓','丽泽楼正面三块繁体字牌')
+ for(let i=1;i<3;i++)assert(Math.abs(plaques[i].p[0]-plaques[i-1].p[0]-3.3)<1e-5,'字牌中心距与圆窗一致')
  const yingBlock=w.buildings.find(b=>b.id==='ying')
+ {
+  // 从实际网格取样，门板背后的实心衬板也算遮挡。
+  const {p,i}=w.faces.clearPane
+  const panels=[]
+  for(let j=0;j<i.length;j+=3){
+   const tri=i.slice(j,j+3).map(n=>p.slice(3*n,3*n+3))
+   panels.push([0,1,2].map(k=>[Math.min(...tri.map(t=>t[k])),Math.max(...tri.map(t=>t[k]))]))
+  }
+  const solid=Object.entries(w.batches).filter(([key])=>key.startsWith('box:')&&key!=='box:clearPane').flatMap(([,items])=>items)
+  function transparent(x,y,z,name){
+   assert(panels.some(range=>[x,y,z].every((v,k)=>v>=range[k][0]-.001&&v<=range[k][1]+.001)),name+'缺少真玻璃')
+   assert(!solid.some(([[a,b,c],[d,h,t],,r])=>{
+    if(Math.abs(y-b)>=h/2||Math.abs(x-a)+Math.abs(z-c)>d+t+.3)return false
+    const u=x-a,v=z-c
+    return Math.abs(u*Math.cos(r)-v*Math.sin(r))<d/2+.022&&Math.abs(u*Math.sin(r)+v*Math.cos(r))<t/2+.022
+   }),name+'被实体板遮住')
+  }
+  const {x,F,stairs,n}=yingBlock
+  const s=stairs[1].x
+  for(let f=1;f<n;f++){
+   transparent(s,yingBlock.y(f)+.68,F+1.12,'萤竹楼'+(f+1)+'层小平台')
+   assert.equal(stepY(w,s,F+1.12,yingBlock.y(f),BODY),null,'透明护栏仍要阻挡')
+  }
+  for(const j of [-1,1])for(const k of [-1,1]){
+   const u=x+j*2.149
+   transparent(u+k*.82,1.71,F-.42,'阅览室敞开的玻璃门')
+   transparent(u+k*1.044,1.71,F,'阅览室门旁固定玻璃')
+   transparent(u+k*.54,yingBlock.y(0)+2.97,F,'阅览室门楣玻璃')
+  }
+ }
+ {
+  const title='@ying-阅览桌',proto=w.repeats[title],boxes=[]
+  for(const key in w.batches)if(key.startsWith('box:')){
+   for(const item of w.batches[key])if(item[5]===title)boxes.push(item)
+  }
+  assert.equal(proto.copies.length,6)
+  assert(boxes.length>300,'实际书本和隔板均参与检查')
+  const [west,east]=yingBlock.stairs
+  for(const {p} of proto.copies)for(const [[x],[width]] of boxes){
+   const center=x-proto.o[0]+p[0]
+   assert(center-width/2>west.r+.12&&center+width/2<east.l-.12,'书桌、书架及书本不得进入梯间墙体')
+  }
+  const stacks=w.decks.find(q=>q.b===yingBlock).levels[0].obs.filter(o=>o.d===5.18/2)
+  assert.equal(stacks.length,6)
+  assert(stacks.every(o=>o.x+o.w<east.l-.12&&o.x-o.w>west.r+.12),'书架碰撞不穿墙')
+ }
  {
   const {terrace:t}=yingBlock,x=(t.left+t.right)/2
   for(let f=t.first;f<=t.last;f++){
    const h=yingBlock.y(f)
-   for(const u of [t.left+.65,t.left+1.55,x,t.right-1.23,t.right-.58])
-    traverse([[u,yingBlock.hall,h],[u,t.front-1,h],[x,t.front-1,h]],'萤竹楼西端外廊 '+(f+1)+' 层')
+   assert.equal(stepY(w,bearSpot.x,bearSpot.z,h,BODY),f===t.viewFloor?null:h,'小熊虫只占合影那一层')
+   for(const u of [t.left+.65,t.left+1.55,x,t.right-1.23,t.right-.58]){
+    const pass=f===t.viewFloor&&u<x?t.front-1.86:t.front-1
+    traverse([[u,yingBlock.hall,h],[u,pass,h],[x,pass,h],[x,t.front-1,h]],'萤竹楼西端外廊 '+(f+1)+' 层')
+   }
    for(const [u,v] of [[x,t.front-.12],[t.left+.1,t.front-1],[t.right-.1,t.front-1],[t.right,t.back]])
     assert.equal(stepY(w,u,v,h,BODY),null,'外廊栏杆和端柱')
    // 低于腰线的装饰横条不参加寻路，另查开口的实体几何。
@@ -337,11 +631,30 @@ function test(id){
    check(stepY(w,x,z,floorY(w,x,z),BODY)!=null,'library cross aisle',x,z)
   }
  }
+ // 小亭前不设石桌，西边老樟树下仍有一桌四凳。模型与碰撞要一同变化。
+ for(const [x,z,open] of [[-28.9,54.1,true],[-55.5,56.9,false]]){
+  const table=Object.entries(w.batches).some(([key,items])=>key.startsWith('box:')&&
+   items.some(([[u,y,v],[width]])=>Math.hypot(u-x,v-z)<.05&&y>.8&&y<1.02&&width>1.4))
+  assert.equal(table,!open,'图书馆前石桌位置 '+x)
+  assert.equal(!!w.walk(x,z,BODY),open,'石桌碰撞 '+x)
+  for(let i=0;i<4;i++){
+   const a=.36+i*1.57
+   assert.equal(!!w.walk(x+1.26*Math.cos(a),z+1.26*Math.sin(a),BODY),open,'石凳碰撞 '+[x,i])
+  }
+ }
+ traverse([[-30.9,54.1],[-26.9,54.1]],'校园平面图与小亭前的横向通道')
  const lib=w.buildings.find(b=>b.id==='library')
  for(const x of [dormAxis-9,dormAxis-15]){
   pass(x,30.7,34.77,'library interior')
   assert.equal(stepY(w,x,lib.F-.125,homeY,BODY),null,'no exterior doors')
-  traverse([[x,lib.z,lib.y(1)],[x,lib.z+3.51,lib.y(1)]],'团委内廊')
+  if(x===dormAxis-15){
+   const y=lib.y(1)
+   assert.equal(stepY(w,x,lib.z+roomFront,y,BODY),null,'团委办公室中间窗墙')
+   for(const k of [-1,1]){
+    const door=x+k*officeDoor
+    traverse([[door,lib.z,y],[door,lib.z+3,y],[x,lib.z+3,y]],'团委办公室前后门')
+   }
+  }else traverse([[x,lib.z,lib.y(1)],[x,lib.z+3.51,lib.y(1)]],'团委内廊')
  }
  for(const key of ['F104','F105','F204','F205']){
   const q=arrive(w,byCode(key))
@@ -360,6 +673,8 @@ function test(id){
  for(const s of stalls)check(s.p[0]>40&&Math.sin(s.a)<-.99,'east counter',s.t,s.p,s.a)
  // 正门直通餐厅中轴，西门对着宿舍，东门在两排侧窗的院子一端。南面两旁原来的门已复原为窗。
  pass(24.5,-54.1,-89.5,'main dining entrance')
+ for(const x of [23.54,25.46])pass(x,-59.6,-64,'食堂南门两扇玻璃门之间')
+ for(const x of [20.1,27.54,32.72])assert(!w.walk(x,-61.79,BODY),'长槽与落地外机')
  for(const z of [-57.2,-56.5,-54.1])check(w.clear([0,z],[76,z],BODY),'road in front of dining hall',z)
  for(const [x,n] of yardRoofs)if(x<=47)check(n+59.66>=6,'canopy clearance',x,n)
  for(const x of [10.9,38.1])check(!w.walk(x,-62.244,BODY),'south window open',x)
@@ -389,9 +704,23 @@ function test(id){
   check(gap>1.8&&gap<2.5,'rear clearance',x,gap)
  }
  check(!w.walk(122.06,-33.34,BODY),'stones at bend')
+ verifyMeiStone(w)
+ assert(!w.walk(129.47,-22.72,BODY)&&!w.walk(128.47,-16.16,BODY),'梅国楼端景石和花带')
+ assert(w.trees.some(([x,z])=>x>125&&x<130&&z< -24&&z> -29),'景石后高树')
+ traverse([[132.04,-24.5],[132.04,-20.62],[142,-20.34]],'景石前沿绕至食堂路口')
  assert.equal(yardRoofs.length,18)
  const roofs=w.plan.filter(p=>p.layer===3.25&&p.w)
- assert.equal(roofs.length,26)
+ assert.equal(roofs.length,25)
+  const cars=w.plan.filter(p=>p.layer===3.26&&p.w)
+  assert.equal(cars.length,2)
+  for(const {x:[x,z],w:width,d,r} of cars){
+   const c=Math.cos(r),s=Math.sin(r)
+   for(const u of [-width/2,width/2])for(const v of [-d/2,d/2])
+    check(inside(oldEdge,x+c*u+s*v,z-s*u+c*v),'car roof outside wall',x,z)
+   const front=u=>[x+u*c-(d/2+.44)*s,z-u*s-(d/2+.44)*c]
+   traverse([front(-width/2),front(width/2)],'车位前通行 '+x)
+   check(!w.walk(x-width/2+1.26,z,BODY),'棚下汽车碰撞',x)
+  }
  for(const {x:[x,z],r,w:width,d} of roofs){
   const c=Math.cos(r),s=Math.sin(r)
   const local=(u,v)=>[x+c*u+s*v,z-s*u+c*v]
@@ -427,7 +756,7 @@ function test(id){
  assert.equal(w.flags.filter(f=>f[4]==='school').length,2)
  assert.equal(w.flags.filter(f=>f[4]==='national').length,2)
  // 踩点核对两张圈注，保留中间斜穿的沥青路。裁过边的砖仍按米铺贴，转角不断纹。
- for(const [key,spots]of [['labStone',[[64,46],[84,37],[103,42],[108,18],[111,38]]],['ringTile',[[116,11],[123,6],[125,30.1],[121,39],[138,30]]]]){
+ for(const [key,spots]of [['labStone',[[64,46],[84,37],[103,42],[108,18],[111,38],[116,11],[123,6],[131,16]]],['ringTile',[[125,30.1],[121,39],[138,30]]]]){
   const {p,i,u}=w.faces[key],tris=[]
   for(let j=0;j<i.length;j+=3)tris.push(i.slice(j,j+3).map(k=>[p[k*3],p[k*3+2]]))
   for(let j=0;j<p.length/3;j++){
@@ -435,7 +764,7 @@ function test(id){
    assert(Math.abs(u[j*2+1]+p[j*3+2]-25.91)<1e-5)
   }
   for(const [x,z]of spots)assert(tris.some(q=>inside(q,x,z)),key+' 缺砖 '+x+','+z)
-  for(const [x,z]of [[112,20],[114,31],[115,40],[122,1],[100,50]])assert(!tris.some(q=>inside(q,x,z)),key+' 压住路面 '+x+','+z)
+  for(const [x,z]of [[112,20],[113.5,31],[114.46,40],[122,1],[100,50]])assert(!tris.some(q=>inside(q,x,z)),key+' 压住路面 '+x+','+z)
  }
  const stage=w.zones.find(s=>s.id==='flags')
  assert(Math.abs(stage.a+.884)<.012)
@@ -450,11 +779,16 @@ function test(id){
   assert(poles.some(([p,,,,kind])=>Math.hypot(p[0]-x,p[2]-z)<.01&&kind===(j?'school':'national')))
  }
  for(const [x,z]of flagTrees)assert(w.trees.some(([u,v])=>Math.hypot(u-x,v-z)<.03))
+ const [bx,bz]=flagTrees[1]
+ assert(w.trees.some(([x,z,r])=>Math.hypot(x-bx,z-bz)<.01&&r>7),'旗台右侧大榕树')
+ assert(w.obs.some(o=>Math.hypot(o.x-bx,o.z-bz)<.01&&o.w===o.d&&o.w>1.8),'方花坛与树干共心')
  for(const d of [-2.45,2.4])traverse([flagPoint(-4.35,d),flagPoint(4.35,d)],'旗台两侧')
  traverse([[117,0],[126,-1.1],[141,.8],[155,-1.5]],'旗台主路')
  traverse([[138.75,.4],[142,12],[142,22]],'旗台南侧支路')
  assert(w.walk(124.6,11.05,BODY))
  const ft=sportsFlag
+ assert(Math.abs(ft.z+65.3)<.001&&Math.abs(ft.x-courtEast(ft.z)-2.23)<.001,'球场旗台沿阶南移')
+ assert.equal(flagCourt.z,9.26,'第一实验楼前的三杆旗台保持原位')
  assert(w.flags.some(([p,,,,kind])=>kind==='national'&&Math.hypot(p[0]-ft.x,p[2]-ft.z)<.05))
  assert(Math.abs(w.height(ft.x+1,ft.z)-.514)<.02)
  assert(w.trees.some(([x,z])=>Math.hypot(x+49.193,z+36.317)<.02))
@@ -463,6 +797,6 @@ function test(id){
 }
 test('old');test('new')
 if(failures.length){console.log(failures.slice(0,28));throw Error(failures.length+' failures')}
-console.log('PASS rear, steps, ramp, bastion, river, dorm, arch, library, flags, trees, desks, memories, balconies, fitness yard and parking')
+console.log('PASS rear, steps, ramp, bastion, river, dorm, arch, library, flags, trees, desks, memories, balconies, Rongxing Road, stairs and parking')
 `
 eval(esbuild.buildSync({stdin:{contents:src,resolveDir:process.cwd()},bundle:true,write:false,format:'iife',platform:'node'}).outputFiles[0].text)

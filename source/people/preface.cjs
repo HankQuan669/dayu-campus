@@ -9,7 +9,7 @@ function preface(){
  const front=art.replace(/<section id="arrival" hidden/,'<section id="arrival"')
  if(!front.includes('signMail')||!front.includes('returnMail')||!front.includes('noticePaper'))throw Error('签收桌模板与首屏不一致')
  const vars=read('../style.css').split('\n').filter(line=>/^(:root|\*|svg|i|button|\[hidden\]|h1,h2,h3,p)\{/.test(line)).join('\n').replace(':root{',':host{')
- const css=vars+'\n:host{font:14px var(--ui)}#issue b{font-weight:600}#issue{outline:0}\n'+read('mail.css')+read('album.css')
+ const css=vars+'\n:host{font:14px var(--ui)}#issue b{font-weight:600}#issue{outline:0}\n'+read('mail.css')+read('leaf.css')+read('album.css')
  const badge='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="badge" viewBox="0 0 280 280"><image width="280" height="280" href="__SCHOOL_EMBLEM__"/></symbol></defs></svg>'
  const init=require('esbuild').buildSync({absWorkingDir:__dirname,entryPoints:['prelude.js'],bundle:true,minify:true,legalComments:'none',charset:'utf8',write:false,format:'iife',target:['es2020']}).outputFiles[0].text
  return `<div id="firstDesk" hidden style="position:fixed;inset:0;z-index:2147483646;background:#e2dac6">

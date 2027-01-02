@@ -85,9 +85,14 @@ body:has(#postOffice[open]) #boxTap{display:none}
 #letterSheet #findLetter{padding:9px 13px;margin-bottom:12px;border:1px solid var(--line);border-radius:9px;background:#fffef7;font-size:15px}
 #letterSheet #findLetter:focus{border-color:#397568}
 #letterIndex{border-top:1px solid var(--line)}
-#letterSheet #letterIndex button{display:grid;width:100%;min-width:0;text-align:left;justify-content:stretch;
+#letterSheet #letterIndex button:not(.nameMask),#letterIndex .namedLeaf{display:grid;width:100%;min-width:0;text-align:left;justify-content:stretch;
  white-space:normal;overflow-wrap:anywhere;gap:7px;font-weight:400;border-bottom:1px solid var(--line);padding:16px 8px;border-radius:0;line-height:1.45}
-#letterIndex button div{display:flex;justify-content:space-between;gap:12px;align-items:center}
+#letterIndex .namedLeaf{position:relative}
+#letterIndex .namedLeaf strong{min-width:0}
+#letterIndex .namedLeaf .nameMask{position:relative;z-index:1}
+#letterSheet #letterIndex .namedLeaf button.openLeaf{padding:0;border:0;background:none}
+#letterIndex .openLeaf::after{content:"";position:absolute;inset:0}
+#letterIndex button div,#letterIndex .namedLeaf>div{display:flex;justify-content:space-between;gap:12px;align-items:center}
 #letterIndex time,#letterIndex small{font-size:12px;color:var(--soft)}
 #letterIndex time{white-space:nowrap;font-family:Georgia,serif;letter-spacing:.06em}
 #letterIndex button span{display:-webkit-box;color:#31443c;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2}

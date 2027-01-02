@@ -1,4 +1,5 @@
 // 只存本项目的静态校园分段。缓存、主站和同一仓库的备用副本都按本页清单校验。
+import {roomFor} from '../storage.js'
 const raw='https://raw.githubusercontent.com/DayuCampus/dayu-campus/main/docs/mobile/'
 const home='https://dayucampus.github.io/dayu-campus/'
 let store
@@ -56,15 +57,23 @@ export async function readPart(file,bytes,hash,control,attempt,report,priority='
   let result
   if(!key.startsWith(home)||navigator.onLine===false)result=await primary
   else{
-   const other=()=>mirror??=source(raw+file,alternate)
    result=await new Promise((resolve,reject)=>{
     let failed=0
     const miss=e=>{if(++failed===2||signal.aborted)reject(e)}
-    const start=()=>other().then(resolve,miss)
-    delayed=setTimeout(()=>{
-     if(!largest||attempt)start()
-     else delayed=setTimeout(()=>{if(largest<Math.min(65536,bytes))start()},3900)
-    },attempt?650:3500)
+    function start(){
+     if(mirror||signal.aborted)return
+     mirror=source(raw+file,alternate)
+     mirror.then(resolve,miss)
+    }
+    function check(){
+     const at=largest
+     if(!at||attempt){start();return}
+     delayed=setTimeout(()=>{
+      if(largest===at)start()
+      else check()
+     },3900)
+    }
+    delayed=setTimeout(check,attempt?650:3500)
     primary.then(resolve,error=>{
      if(signal.aborted||!attempt&&!mirror){reject(error);return}
      if(!mirror)start()
@@ -73,7 +82,7 @@ export async function readPart(file,bytes,hash,control,attempt,report,priority='
    })
   }
   // 每个文件名只保存最近校验成功的一个版本，不累积历史版本。
-  if(store&&!signal.aborted)store.then(cache=>cache.put(key,new Response(result,{headers:{'X-Dayu-Hash':hash}}))).catch(()=>{})
+  if(store&&!signal.aborted)store.then(async cache=>await roomFor(bytes)&&cache.put(key,new Response(result,{headers:{'X-Dayu-Hash':hash}}))).catch(()=>{})
   return result
  }finally{
   clearTimeout(timeout);clearTimeout(delayed)

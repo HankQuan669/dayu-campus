@@ -1,0 +1,74 @@
+{
+  "schema": "dayu.postcards.1",
+  "units": "m",
+  "front": "+Z",
+  "up": "+Y",
+  "source": "https://dayucampus.github.io/dayu-campus/postcards/",
+  "medium": "校园漫游插画，非实拍。场景细节待核。",
+  "printSize": {
+    "width": 0.14,
+    "height": 0.096,
+    "paper": 0.0006,
+    "imageWidth": 0.13,
+    "imageHeight": 0.081
+  },
+  "holder": {
+    "y": 0.432,
+    "z": 0.269,
+    "width": 0.51,
+    "height": 0.192,
+    "depth": 0.107,
+    "pitch": -0.19
+  },
+  "slots": {
+    "postcard.glb": 1,
+    "photopair.glb": 2,
+    "photoline.glb": 4,
+    "rack-old.glb": 3,
+    "rack-new.glb": 3
+  },
+  "locations": [
+    {
+      "site": "old",
+      "gate": "east",
+      "x": 187.643402,
+      "y": 0.558,
+      "z": -13.282652,
+      "yaw": -0.49,
+      "model": "rack-old.glb",
+      "art": [
+        "O01",
+        "O115",
+        "O118"
+      ]
+    },
+    {
+      "site": "old",
+      "gate": "south",
+      "x": -36.252138,
+      "y": 0.572,
+      "z": 87.794512,
+      "yaw": -0.43,
+      "model": "rack-old.glb",
+      "art": [
+        "O01",
+        "O115",
+        "O118"
+      ]
+    },
+    {
+      "site": "new",
+      "gate": "main",
+      "x": 9.107729,
+      "y": 0.537,
+      "z": 4.978801,
+      "yaw": -0.39,
+      "model": "rack-new.glb",
+      "art": [
+        "N105",
+        "N110",
+        "N108"
+      ]
+    }
+  ]
+}

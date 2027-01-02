@@ -63,6 +63,32 @@ async function check(still){
    assert.equal(end.x,name==='axis'?-42:52)
    assert.equal(end.z,name==='axis'?-105.75:-77)
   }
+  if(!still){
+   // 连续上、下楼，在平台转弯时比较每一步的实际位移和眼睛朝向。
+   for(const [from,to,dt] of [[1,4,.04],[4,1,1/60]]){
+    const result=await page.evaluate(([from,to,dt])=>{
+     art.jump('li',from,2)
+     const {foot,routeTo,roomPose,buildings,tickTrip}=art.session()
+     const b=buildings.find(b=>b.id==='li'),floor=b.levels[to-1]
+     const dest=roomPose(b,to-1,floor.rooms.find(r=>r.index===1))
+     routeTo(null,dest)
+     let drift=0,climb=0,turns=0,steps=0
+     for(;steps<300/dt&&art.session().guide;steps++){
+      const {x,z,yaw,level}=foot
+      tickTrip(dt,1e7+steps*dt*1000)
+      const dist=Math.hypot(x-foot.x,z-foot.z)
+      if(dist>.0001){
+       const error=foot.yaw-Math.atan2(x-foot.x,z-foot.z)
+       drift=Math.max(drift,Math.abs(Math.atan2(Math.sin(error),Math.cos(error))))
+       climb+=Math.abs(foot.level-level)
+      }else if(Math.abs(foot.yaw-yaw)>.002)turns++
+     }
+     return {steps,drift:drift*180/Math.PI,climb,turns,arrived:Math.hypot(foot.x-dest.vx,foot.z-dest.vz)<.04&&!art.session().guide}
+    },[from,to,dt])
+    console.log('丽泽楼',from,to,result)
+    assert(result.arrived&&result.turns>0&&result.climb>8&&result.drift<10.1)
+   }
+  }
   assert.deepEqual(issues,[])
   console.log('PASS 两段八站',still?'移动端定点看景':'自动步行')
  },{hash:(still?'?still=1':'')+'#old/walk/axis',...(still?{width:375,height:760,settings:{hasTouch:true,isMobile:true}}:{})})

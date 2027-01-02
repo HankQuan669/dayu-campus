@@ -180,9 +180,10 @@ async function run(browser,mobile){
   assert.equal(await find('#returnName').textContent(),'小溪同学')
   await tap('#continueMail');await show('#nightPrompt')
   assert(!await find('#holding').isVisible());assert.deepEqual(await read(false),saved)
-  await tap('#help');await tap('#reopenLetter');await show('#signMail')
+  await tap('#pkPhone');await tap('#pkApps [data-run=help]')
+  await tap('#pkScreen [data-run=replay]');await show('#signMail')
   assert.equal(await p.inputValue('#mailName'),'小溪')
-  await tap('#closeMail');await tap('#closeHelp');await show('#nightPrompt')
+  await tap('#closeMail');await show('#pkScreen[open][data-app=help]');await tap('#pkScreen .pxClose:visible');await show('#nightPrompt')
   await p.goto(target+'?mail=1&walk=1#old/ying/5/east',{timeout:81000,waitUntil:'domcontentloaded'})
   await show('#signMail');await tap('#closeMail');await show('#nightPrompt')
   assert.deepEqual(await read(false),saved)
@@ -193,7 +194,61 @@ async function run(browser,mobile){
   throw e
  }finally{await ctx.close()}
 }
+async function lowSpace(browser){
+ const ctx=await browser.newContext({viewport:{width:360,height:740},hasTouch:true,isMobile:true,offline:true,reducedMotion:'reduce'})
+ const p=await ctx.newPage()
+ try{
+  p.setDefaultTimeout(30000)
+  await p.addInitScript(()=>{
+   for(const method of ['add','put']){
+    const original=IDBObjectStore.prototype[method]
+    IDBObjectStore.prototype[method]=function(value,key){
+     if(this.transaction.db.name==='dayu-personal'&&key==='student'&&window.refuseSave)
+      throw new DOMException('空间不足','QuotaExceededError')
+     return original.apply(this,arguments)
+    }
+   }
+  })
+  const sign=async name=>{
+   await require('./people/sign.cjs')(p,name,2020,true)
+   await p.tap('#idNext');await p.fill('[name=group]','2');await p.tap('#idNext')
+   await p.evaluate(()=>{window.refuseSave=true})
+   await p.tap('#idNext');await p.waitForSelector('#idTemporary')
+   assert.match(await p.innerText('#idError'),/重试/)
+   assert(await p.locator('#idNext').isEnabled())
+  }
+  const again=()=>p.reload({waitUntil:'domcontentloaded'})
+  await p.goto(target,{waitUntil:'domcontentloaded'})
+  await sign('临时访客')
+  await p.tap('#idTemporary');await p.tap('#putAway')
+  await p.tap('#pkPhone');await p.waitForSelector('#pkScreen[open]')
+  await again()
+  await sign('原校牌')
+  await p.evaluate(()=>{window.refuseSave=false})
+  await p.tap('#idNext');await p.tap('#putAway');await p.waitForSelector('#pkPhone')
+  await again()
+  await p.tap('#modifyMail');await sign('仅本次')
+  await p.tap('#idTemporary')
+  await p.tap('#putAway');await p.waitForSelector('#pkPhone');await again()
+  await p.waitForSelector('#continueMail')
+  assert.match(await p.innerText('#returnName'),/原校牌/)
+  const {outputFiles}=buildSync({entryPoints:['storage.js'],bundle:true,write:false,format:'iife',globalName:'checkSpace'})
+  await p.addScriptTag({content:outputFiles[0].text})
+  const result=await p.evaluate(async()=>{
+   const mb=1024*1024,store=navigator.storage
+   Object.defineProperty(store,'estimate',{configurable:true,value:async()=>({quota:256*mb,usage:248*mb})})
+   const limits=[await checkSpace.roomFor(mb),await checkSpace.roomFor(mb,true),await checkSpace.roomFor(9*mb,true)]
+   Object.defineProperty(store,'estimate',{configurable:true,value:async()=>{throw Error('unavailable')}})
+   return [...limits,await checkSpace.roomFor(mb)]
+  })
+  assert.deepEqual(result,[false,true,false,true])
+  console.log('PASS 校牌保存失败可临时入校、重试写入、临时编辑保留原校牌，空间有限时优先留给个人作品')
+ }finally{await ctx.close()}
+}
 ;(async()=>{
  const b=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome',headless:true})
- try{for(const mobile of [false,true])await run(b,mobile)}finally{await b.close()}
+ try{
+  if(target.startsWith('file:'))await lowSpace(b)
+  for(const mobile of [false,true])await run(b,mobile)
+ }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

@@ -1,0 +1,90 @@
+#inkTap{position:absolute;z-index:17;left:50%;top:67%;transform:translate(-50%,-50%);border-radius:30px;display:flex;gap:9px;align-items:center;padding:9px 16px;color:white;background:#164c43f0;box-shadow:0 3px 13px #122c2352;border:1px solid #d5e4d4aa;white-space:nowrap;font-weight:650;font-size:14px}
+#inkTap kbd{border-radius:5px;border:1px solid #eefff7a8;padding:0 5px;font:600 13px/19px system-ui}
+@media(pointer:coarse){#inkTap kbd{display:none}#inkTap{min-height:41px;top:56%}}
+#boardDesk{width:min(calc(100% - 24px),1160px);max-width:100%;max-height:calc(100dvh - 22px);overflow:auto;padding:clamp(13px,2vw,26px);margin:auto;border:1px solid #bbb59b;border-radius:21px;background:#faf8ed;color:#203c35;user-select:none;box-shadow:0 12px 55px #001b2180}
+#boardDesk::backdrop{background:#122723b3;backdrop-filter:blur(5px)}
+#boardDesk.squareBoard{width:min(calc(100% - 24px),840px)}
+#boardDesk .writingTop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+#boardDesk h2{font:bold clamp(18px,2.1vw,26px)/1.4 STSong,"Songti SC",SimSun,serif;margin:2px 0 0;letter-spacing:.03em;color:#123e36}
+#boardDesk small{font-size:13px;color:#586c60}
+#boardDesk :is(.writingTools,.writingTabs,.writingGroup,.writingText){display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#boardDesk .writingGroup{padding:3px;background:#ebece2;border-radius:23px;gap:2px}
+#boardDesk button{display:inline-grid;place-items:center;white-space:nowrap;color:#1a443c;font-weight:600;font-size:14px;background:none;border:0;min-height:38px;padding:5px 13px;border-radius:24px}
+#boardDesk button:hover{background:#fff}
+#boardDesk button[aria-pressed=true],#boardDesk button[data-action=leave],#boardDesk button[data-action=center]{background:#165c50;color:#fff}
+#boardDesk button:focus-visible{outline:3px solid #ad6938;outline-offset:2px}
+#boardDesk button:disabled{opacity:.44;cursor:default}
+#boardDesk [data-action=leave]{min-width:68px}
+#boardDesk .writingTabs{margin:-2px 0 11px}
+#boardDesk .writingTabs button{min-height:34px}
+#boardDesk .writingScroll{max-width:100%;max-height:62dvh;overflow:auto;overscroll-behavior:contain;scrollbar-color:#646f61 #dfded1;margin:0 auto}
+#boardDesk .writingFrame{position:relative;isolation:isolate;display:block;box-sizing:content-box;border:6px solid #82674e;border-top-color:#927960;border-bottom-color:#b59470;box-shadow:0 1px 0 #503817,inset 0 1px 3px #27221073;border-radius:4px;aspect-ratio:var(--ratio);width:min(calc(100% - 14px),calc(var(--ratio)*max(198px,52dvh)));margin:0 auto 2px;overflow:hidden}
+#boardDesk[data-kind=water] .writingFrame{border-color:#91897c;border-bottom-color:#918272;border-top-color:#b0a799;border-width:4px}
+#boardDesk .writingFrame canvas{position:absolute;display:block;width:100%;height:100%;inset:0;touch-action:none;max-width:none;max-height:none;background:none;box-shadow:none;border:none;padding:0;margin:0}
+#boardDesk .writingBase{pointer-events:none}
+#boardDesk .writingCursor{border-radius:50%;border:1px solid white;box-shadow:0 0 0 1px #20241d91;pointer-events:none;transform:translate(-50%,-50%);position:absolute;aspect-ratio:1;min-height:5px}
+#boardDesk[data-kind=water] .writingCursor{background:#43332375;border-color:#48412ce8}
+#boardDesk[data-kind=water] .writingCursor::after{content:"";position:absolute;left:43%;bottom:50%;width:clamp(8px,1.1vw,16px);height:clamp(62px,10vw,135px);transform-origin:50% bottom;transform:translateX(-50%) rotate(34deg);clip-path:polygon(8% 0,92% 0,87% 76%,99% 80%,91% 89%,50% 100%,12% 90%,1% 81%,13% 76%);background:linear-gradient(90deg,#1e1b1266,transparent 44%,#1a0d026b),linear-gradient(#39382f 4%,#d1a253 4% 65%,#442619 65% 68%,#a74934 68% 70%,#29241b 70% 77%,#e3d5b5 77%,#56463a 90%,#221d17)}
+#boardDesk[aria-busy=true] .writingTools{opacity:.65}
+#boardDesk .writingTools{margin:14px 0 9px;gap:10px}
+#boardDesk .writingSize button{width:38px;padding:0}
+#boardDesk .writingSize i{display:block;background:currentColor;border-radius:50%;width:5px;height:5px}
+#boardDesk [data-size="1"] i{width:10px;height:10px}
+#boardDesk [data-size="2"] i{width:16px;height:16px}
+#boardDesk [data-action=picture],#boardDesk details button{border:1px solid #87a59b;background:#fffdf7}
+#boardDesk .writingText{padding-top:10px;flex-wrap:nowrap}
+#boardDesk textarea{white-space:pre-wrap;user-select:text;touch-action:auto;resize:vertical;box-sizing:border-box;flex:1;min-width:0;padding:10px 13px;border:1px solid #9ba998;border-radius:9px;font:16px/1.4 system-ui,sans-serif;color:#152d25;background:#fffefa}
+#boardDesk .writingFoot{display:flex;align-items:flex-start;gap:6px 15px;flex-wrap:wrap;justify-content:space-between;font:14px/1.6 system-ui,sans-serif;color:#465d54}
+#boardDesk summary{font-weight:650;cursor:pointer}
+#boardDesk details[open]{width:100%;padding:12px;border-radius:9px;background:#f3eddf}
+#boardDesk details p{margin:6px 0 12px}
+#boardDesk.zoomBoard .writingFrame{width:max(135%,min(1580px,calc(75dvh * var(--ratio))))}
+#boardDesk.zoomBoard .writingScroll{padding:16px;background:#d8d9c9;border-radius:5px}
+@media(max-width:800px),(max-height:540px){
+ #boardDesk{width:calc(100% - 10px);padding:12px;max-height:calc(100dvh - 10px);border-radius:14px}
+ #boardDesk .writingTools,#boardDesk .writingTabs{gap:6px;margin-bottom:8px}
+ #boardDesk .writingTabs button{padding:4px 9px}
+ #boardDesk .writingTools button{padding:5px 10px}
+ #boardDesk small{font-size:12px}
+ #boardDesk .writingFoot{font-size:13px}
+ #boardDesk.squareBoard .writingFrame{max-width:calc((100dvh - 222px)*1.01)}
+ #boardDesk.squareBoard.zoomBoard .writingFrame{max-width:none}
+}
+@media(max-height:490px){
+ #boardDesk .writingTop{margin-bottom:6px}
+ #boardDesk .writingTop>div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+ #boardDesk .writingTabs{position:absolute;right:95px;top:14px}
+ #boardDesk .writingTabs button{padding:4px 7px;font-size:13px}
+ #boardDesk button{font-size:13px;min-height:32px}
+ #boardDesk .writingTools{gap:5px;margin-top:5px}
+ #boardDesk .writingTools button{padding:4px 8px}
+ #boardDesk .writingFoot{font-size:12px}
+ #boardDesk .writingSize button{width:32px}
+ #boardDesk small{display:none}
+}
+@media(max-height:490px) and (max-width:690px){#boardDesk .writingTabs{position:static}}
+
+#boardDesk .writingHands{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#boardDesk .writingHands span{position:absolute;max-width:44%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:hsl(var(--swatch),43%,30%);color:white;font:600 12px/1.6 system-ui;padding:1px 7px;transform:translate(var(--x),var(--y));border:1px solid #ffffffe3;box-shadow:0 1px 4px #15382b40;border-radius:10px}
+#boardDesk.sharedBoard .writingTop small{color:#09634c;font-weight:650}
+
+#inkShelf{box-sizing:border-box;width:min(780px,96vw);max-width:96vw;max-height:94dvh;margin:auto;padding:clamp(14px,3vw,28px);border:1px solid #d6c7aa;border-radius:22px;box-shadow:0 18px 70px #061f2344;background:#fbf9f0;color:#184039;overscroll-behavior:contain;overflow:auto}
+#inkShelf::backdrop{background:#102f2bc4}
+#inkShelf header,#inkShelf footer{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+#inkShelf header{justify-content:space-between}
+#inkShelf h2{margin:0;font:bold clamp(20px,4vw,25px)/1.35 STSong,SimSun,serif}
+#inkShelf p{margin:12px 0;font:15px/1.65 system-ui,sans-serif}
+#inkShelf :is(button,select){box-sizing:border-box;background:#fffef8;border:1px solid #b1c5b9;padding:8px 13px;border-radius:18px;min-height:40px;min-width:0;font:600 14px/1.4 system-ui,sans-serif;color:#15463f}
+#inkShelf button:disabled{opacity:.5;cursor:default}
+#inkShelf [data-files=merge]{background:#145c50;color:white;border-color:#145c50}
+#inkShelf [data-files=drop]{background:none;border-color:transparent;color:#942b1b}
+#inkShelf [data-reason],#inkShelf [role=status]{color:#874422}
+#inkShelf .albumSelectors,#inkShelf .albumPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+#inkShelf .albumSelectors{margin:16px 0 6px}
+#inkShelf select{width:100%;border-radius:10px}
+#inkShelf select[hidden]+select{grid-column:1/-1}
+#inkShelf figure{margin:0;text-align:center}
+#inkShelf figcaption{margin:7px auto;font:600 14px/1.4 system-ui,sans-serif}
+#inkShelf canvas{background:none;display:block;margin:0 auto;position:static;width:auto;height:auto;max-width:100%;max-height:28dvh;border:3px solid #90745c;box-sizing:border-box}
+#inkShelf footer{margin:18px 0 6px}
+@media(max-width:630px){#inkShelf .albumSelectors{grid-template-columns:1fr;gap:6px}#inkShelf :is(button,select){padding:8px 10px}}

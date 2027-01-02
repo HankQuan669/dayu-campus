@@ -2,6 +2,36 @@ import {indoor} from './bounce.js'
 import * as T from 'three'
 import {clamp,rng,TAU,flagCourt} from './data.js'
 const keys=new Set(['cream','worn','block','brick','paving','asphalt','grass','ground','sport','stone','flat','trim','wood','floor','water','glass','lampglass','canopy','hedge','metal','stainless','paint','bark','pebble','board','brass'])
+// 动态人物的衣物、头发和皮肤共用一盏室内补光。只在人物创建时挂接一次，
+// 切校区时沿用同一个强度值，不在材质上保留旧校区的纹理或着色器。
+const actors=new WeakMap()
+function lampOn(root){
+ let light=actors.get(root)
+ if(light)return light
+ light={value:0}
+ actors.set(root,light)
+ const seen=new Set()
+ root.traverse(({material:m})=>{
+  if(!m?.isMeshStandardMaterial||seen.has(m))return
+  seen.add(m)
+  const on=m.onBeforeCompile,key=m.customProgramCacheKey()
+  m.onBeforeCompile=function(shader,r){
+   on.call(this,shader,r)
+   shader.uniforms.roomLamp=light
+   shader.fragmentShader='uniform float roomLamp;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+    if(roomLamp>0.){
+     vec3 upNormal=inverseTransformDirection(normal,viewMatrix);
+     float softLight=.73+.27*dot(upNormal,normalize(vec3(.22,1.,-.15)));
+     outgoingLight+=diffuseColor.rgb*vec3(.58,.528,.456)*roomLamp*softLight;
+    }
+    #include <opaque_fragment>`)
+  }
+  m.customProgramCacheKey=()=>key+'_roomLamp'
+  m.needsUpdate=true
+ })
+ return light
+}
+
 // 把静态物体附近的遮蔽、路灯照明和草地色差合在一张俯视纹理中，切换光照无需重新生成模型。
 export function lightfield(w){
  const cv=document.createElement('canvas'),n=1536,width=812,x0=-406,z0=w.data.id==='new'?-663:-486
@@ -46,8 +76,12 @@ export function lightfield(w){
  const walker={value:new T.Vector4(0,0,0,0)}
  function shade(m){
   let k=m.userData.key
-  if(!keys.has(k))return
-  let on=m.onBeforeCompile,prev=m.customProgramCacheKey
+  // 新校区教室与外廊共用水磨石，夜间按所在楼层采样灯光和桌椅阴影。
+  const tile=k==='terrazzo'&&w.data.id==='new'
+  // 课本图集和转动扇叶有自己的材质，保留它们的白天配色、纹理和转轴。
+  const nightOnly=tile||['books','blade','galleryTile','yingTile','strips'].includes(k)
+  if(!nightOnly&&!keys.has(k))return
+  let on=m.onBeforeCompile,prev=m.customProgramCacheKey()
   const lawn=k==='grass'||k==='canopy'||k==='hedge',ground=['floor','paving','asphalt','grass','stone','sport','ground'].includes(k),window=k==='glass'||k==='lampglass'
   const atGrade=ground&&!['floor','stone'].includes(k)
   const interior=!lawn&&!['water','sport','asphalt','ground','paving','bark','pebble'].includes(k)
@@ -65,6 +99,7 @@ export function lightfield(w){
      'vField=(modelMatrix*tmpFI).xyz;'
     ].join('\n'))
     shader.fragmentShader='uniform sampler2D lightfield;uniform sampler2D deskMap;uniform float nightFactor;uniform float fairNight;uniform vec4 walker;varying vec3 vField;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',[
+      nightOnly?'vec3 originalDay=outgoingLight;':'',
       'vec2 mUv=(vField.xz-vec2('+x0+'.0,'+z0+'.0))/'+width+'.0;',
       'vec3 bounce=texture2D(lightfield,mUv).rgb;',
       'float heightFactor=1.-smoothstep(.5,7.,vField.y);',
@@ -73,7 +108,9 @@ export function lightfield(w){
       lawn?'outgoingLight*=mix(vec3(.78,.84,.85),vec3(1.21,1.12,.98),smoothstep(.341,.87,bounce.b));':'',
       k==='water'?'outgoingLight*=.88+.25*bounce.b;':'',
       window?'':'outgoingLight+=diffuseColor.rgb*vec3(.67,.401,.164)*nightFactor*bounce.g*(.2+.8*groundFactor);',
+      tile?'vec3 lampColor=vec3(.60,.56,.51);':'vec3 lampColor=vec3(.475,.39,.282);',
       interior?rooms.terms:'',
+      nightOnly?'outgoingLight=mix(originalDay,outgoingLight,nightFactor);':'',
       ground?`if(walker.w>0.){
         vec3 offset=vField-walker.xyz;
         offset.y*=1.8;
@@ -94,8 +131,11 @@ export function lightfield(w){
       '#include <opaque_fragment>'
     ].join('\n'))
   }
-  const variant=[prev(),'field',w.data.id,+atGrade,+ground,+lawn,+(k==='water'),+window,+interior].join('_')
+  const variant=[prev,'field',w.data.id,+atGrade,+ground,+lawn,+(k==='water'),+window,+interior,+tile,+nightOnly].join('_')
   m.customProgramCacheKey=()=>variant
  }
- return {shade,map,dark,party,rooms,walker}
+ function actor(root){
+  lampOn(root).value=dark.value*rooms.strength(root.position)
+ }
+ return {shade,map,dark,party,rooms,walker,actor}
 }

@@ -76,7 +76,10 @@ async function paper(){
   const pdfDir=process.argv.includes('pdf')?'../tmp/pdfs':dir
   fs.mkdirSync(pdfDir,{recursive:true})
   for(let [name,range] of [['大余中学·双校区逐楼编号图.pdf',undefined],['老校区·逐楼编号图.pdf','1-14'],['新校区·逐楼编号图.pdf','15-33']]){
-   const data=await page.pdf({path:path.join(pdfDir,name),pageRanges:range,preferCSSPageSize:true,printBackground:true,tagged:false})
+   const bytes=await page.pdf({pageRanges:range,preferCSSPageSize:true,printBackground:true,tagged:false})
+   const old=path.resolve('../../docs/print',range==='1-14'?'old.pdf':range?'new.pdf':'campuses.pdf')
+   const data=require('../art/paper.cjs')(old,bytes)
+   fs.writeFileSync(path.join(pdfDir,name),data)
    console.log(name,data.length)
    if(data.length>35*1024*1024)throw Error('PDF 过大')
   }
@@ -92,11 +95,12 @@ async function paper(){
  }finally{await browser.close()}
 }
 function website(){
- let body=read('site.html').replace('/*STYLE*/',()=>css+read('site.css')).replace('/*SCRIPT*/',()=>pack('app.js',{minify:true}).replace(/<\/script/gi,'<\\/script'))
+ let body=read('site.html').replace('/*STYLE*/',()=>css+read('site.css')+read('../art/choices.css')).replace('/*SCRIPT*/',()=>pack('app.js',{minify:true}).replace(/<\/script/gi,'<\\/script'))
  fs.writeFileSync(path.join(OUT,'大余中学·房间回忆标注.html'),body)
- fs.writeFileSync(path.join(OUT,'新校区·点房间填名称.html'),body.replace('<html lang="zh-CN">','<html lang="zh-CN" data-default="XA">').replace('大余中学 · 教室回忆地图','大余中学 · 新校区房间标注').replace('例如 A303','例如 XA303').replace('你还记得这间教室吗？','新校区，哪一间是你们班？'))
+ fs.writeFileSync(path.join(OUT,'新校区·点房间填名称.html'),body.replace('<html lang="zh-CN">','<html lang="zh-CN" data-default="XA">').replace('class="mark" href="#A"','class="mark" href="#XA"').replace('大余中学 · 教室回忆地图','大余中学 · 新校区房间标注').replace('例如 A303','例如 XA303').replace('你还记得这间教室吗？','新校区，哪一间是你们班？'))
 }
 function archive(){
+ const options={level:5,mtime:new Date(2026,11,30,8,0)}
  const add=(f,k)=>{f[k.replaceAll('\\','/')]=fs.readFileSync(path.join(dir,k))}
  const files={}
  shareText()
@@ -105,11 +109,11 @@ function archive(){
 
  for(const b of sections)add(files,path.join('单栋大图',plateName(b)))
  files['大余中学·房间回忆标注.html']=fs.readFileSync(path.join(OUT,'大余中学·房间回忆标注.html'))
- fs.writeFileSync(path.join(OUT,'大余中学·房间编号和标注.zip'),zipSync(files,{level:5}))
+ fs.writeFileSync(path.join(OUT,'大余中学·房间编号和标注.zip'),zipSync(files,options))
  const newer=Object.fromEntries(Object.entries(files).filter(([k])=>/^0[4-9]-|^单栋大图\/X|^新校区/.test(k)))
  const n='新校区·点房间填名称.html'
  newer[n]=fs.readFileSync(path.join(OUT,n))
- fs.writeFileSync(path.join(OUT,'大余中学·新校区房间标注.zip'),zipSync(newer,{level:5}))
+ fs.writeFileSync(path.join(OUT,'大余中学·新校区房间标注.zip'),zipSync(newer,options))
 }
 async function main(){
  verify()

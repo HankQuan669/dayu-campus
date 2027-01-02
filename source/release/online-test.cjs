@@ -2,7 +2,7 @@
 'use strict'
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path')
 const {chromium}=require('playwright-core')
-const root=path.resolve(__dirname,'../../docs')
+const root=path.resolve(__dirname,process.env.DAYU_TEST_DOCS||'../../docs')
 const site='https://dayucampus.github.io/dayu-campus/'
 async function check(b,slow){
  const ctx=await b.newContext({hasTouch:true,isMobile:true,viewport:{width:390,height:844},reducedMotion:'reduce',serviceWorkers:'block'})
@@ -62,19 +62,25 @@ async function check(b,slow){
    return
   }
   await key('Enter');await key('Tab');await key('Enter');await key('Tab');await key('Tab');await key('Enter')
-  async function photo(id,caption,shot){
-   await page.waitForFunction(title=>window.receiptUnderTest?.querySelector('#waitAlbum figcaption b')?.textContent===title,caption)
-   const image=await page.evaluate(()=>{
-    const img=window.receiptUnderTest.querySelector('#waitAlbum img')
-    return img.complete&&img.naturalWidth>0&&img.currentSrc
-   })
+  const labels={...Object.fromEntries(Object.entries(require('../postcards/subjects.json').atlas).filter(([id])=>id.startsWith('O')).map(([id,v])=>[id,v[5]||v[1]])),...Object.fromEntries(require('../postcards/edition.json').filter(row=>row.id.startsWith('O')).map(row=>[row.id,row.title])),eastfront:'城上路 · 东门',rosewalk:'校道边的茶花',libraryfront:'图书馆',magnolia:'白玉兰',reunion:'校庆之夜'}
+  async function photo(previous,shot){
+   const handle=await page.waitForFunction(prev=>{
+    const album=window.receiptUnderTest?.querySelector('#waitAlbum'),img=album?.querySelector('.snapImage img')
+    if(!img?.naturalWidth||!img.complete||prev===img.currentSrc)return false
+    return [img.currentSrc,album.querySelector('figcaption b').textContent,album.querySelector('.snapTip').textContent]
+   },previous)
+   const [image,caption,tip]=await handle.jsonValue()
+   const id=image.split('/').pop().replace(/\.webp$/,'')
+   assert.equal(labels[id],caption)
+   assert(tip)
    assert.equal(image,site+'mobile/album/'+id+'.webp')
    assert(fs.readFileSync(path.join(root,'mobile/album',id+'.webp')).equals(fs.readFileSync(path.join(__dirname,'../art/album',id+'.webp'))))
    await snap(shot)
+   return image
   }
-  await photo('eastfront','城上路 · 东门','before')
+  const first=await photo(null,'before')
   await pick.waitFor()
-  await photo('rosewalk','校道边的茶花','after')
+  await photo(first,'after')
   assert.equal(await pick.textContent(),'切换轻量版')
   assert.equal(hits.get('play.html'),undefined)
   await pick.tap()
@@ -91,10 +97,16 @@ async function check(b,slow){
   assert(!await pick.isVisible())
   const canvas=await $('canvas').first().elementHandle()
   finish()
-  await pick.waitFor()
-  assert.equal(await pick.textContent(),'启用标准版')
-  await pick.tap()
-  await page.locator('#bar').waitFor()
+  await page.waitForFunction(()=>window.dayuLoading.enabled)
+  if(await $('#pkPhone').isVisible()){
+   await page.locator('body.phoneCampus').waitFor()
+   assert(!await page.locator('#bar').isVisible())
+   await $('#pkPhone').tap()
+   await $('#pkApps [data-run=places]').tap()
+   await $('#pxFavorite').tap()
+   await $('#pxStart').waitFor()
+   await $('#pkScreen .pxClose:visible').tap()
+  }else await page.locator('#bar').waitFor()
   assert(await canvas.evaluate(c=>c.isConnected))
   assert.equal(await page.locator('#frame-scene').count(),1)
   assert.deepEqual(errors,[])

@@ -1,0 +1,6317 @@
+{
+  "schema": "dayu.light.1",
+  "palettes": [
+    {
+      "id": "amber",
+      "name": "桂花金",
+      "top": "#4c86ba",
+      "rim": "#ffca7a",
+      "lit": "#ffda85",
+      "beam": "#ffb55a",
+      "stretch": 1.45,
+      "cover": 0.36
+    },
+    {
+      "id": "persimmon",
+      "name": "橘子汽水",
+      "top": "#465990",
+      "rim": "#ff8647",
+      "lit": "#ffab59",
+      "beam": "#ff9140",
+      "stretch": 2.52,
+      "cover": 0.48
+    },
+    {
+      "id": "peach",
+      "name": "水蜜桃",
+      "top": "#82a4d5",
+      "rim": "#ffbeab",
+      "lit": "#ffb6be",
+      "beam": "#ffad87",
+      "stretch": 1.18,
+      "cover": 0.44
+    },
+    {
+      "id": "fire",
+      "name": "火烧云",
+      "top": "#423862",
+      "rim": "#ff6132",
+      "lit": "#ff4820",
+      "beam": "#ff7136",
+      "stretch": 1.88,
+      "cover": 0.66
+    },
+    {
+      "id": "rose",
+      "name": "蔷薇红",
+      "top": "#524887",
+      "rim": "#ff8892",
+      "lit": "#ff6087",
+      "beam": "#ff8880",
+      "stretch": 3.05,
+      "cover": 0.55
+    },
+    {
+      "id": "wisteria",
+      "name": "紫藤花",
+      "top": "#534388",
+      "rim": "#e7a0c8",
+      "lit": "#f98fde",
+      "beam": "#f796ae",
+      "stretch": 1.32,
+      "cover": 0.53
+    },
+    {
+      "id": "jade",
+      "name": "青橙",
+      "top": "#236a83",
+      "rim": "#ffb986",
+      "lit": "#ffb072",
+      "beam": "#ffb774",
+      "stretch": 2.12,
+      "cover": 0.29
+    },
+    {
+      "id": "blue",
+      "name": "蓝调时刻",
+      "top": "#243e83",
+      "rim": "#8cabef",
+      "lit": "#e4a1c8",
+      "beam": "#ffb7a9",
+      "stretch": 3.78,
+      "cover": 0.4
+    }
+  ],
+  "zones": {
+    "old": [
+      {
+        "name": "教学楼与主干道",
+        "x": -8,
+        "z": -8,
+        "radiusX": 198,
+        "radiusZ": 59,
+        "brightness": 0.91
+      },
+      {
+        "name": "实验楼与图书馆",
+        "x": -16,
+        "z": 33,
+        "radiusX": 165,
+        "radiusZ": 45,
+        "brightness": 0.76
+      },
+      {
+        "name": "东大门",
+        "x": 182,
+        "z": -9,
+        "radiusX": 62,
+        "radiusZ": 51,
+        "brightness": 1
+      },
+      {
+        "name": "南大门",
+        "x": -44,
+        "z": 87,
+        "radiusX": 64,
+        "radiusZ": 36,
+        "brightness": 0.93
+      },
+      {
+        "name": "食堂",
+        "x": 24,
+        "z": -78,
+        "radiusX": 74,
+        "radiusZ": 54,
+        "brightness": 0.89
+      },
+      {
+        "name": "宿舍",
+        "x": -50,
+        "z": -80,
+        "radiusX": 58,
+        "radiusZ": 49,
+        "brightness": 0.62
+      },
+      {
+        "name": "篮球场",
+        "x": -119,
+        "z": -85,
+        "radiusX": 57,
+        "radiusZ": 60,
+        "brightness": 0.42
+      },
+      {
+        "name": "古城墙",
+        "x": -84,
+        "z": -142,
+        "radiusX": 80,
+        "radiusZ": 36,
+        "brightness": 0.24
+      },
+      {
+        "name": "车棚",
+        "x": -116,
+        "z": 69,
+        "radiusX": 55,
+        "radiusZ": 34,
+        "brightness": 0.32
+      },
+      {
+        "name": "田径场",
+        "x": -78,
+        "z": -217,
+        "radiusX": 55,
+        "radiusZ": 75,
+        "brightness": 0.02
+      },
+      {
+        "name": "章水河畔",
+        "x": 0,
+        "z": -182,
+        "radiusX": 53,
+        "radiusZ": 48,
+        "brightness": 0.06
+      }
+    ],
+    "new": [
+      {
+        "name": "校门广场",
+        "x": 0,
+        "z": -22,
+        "radiusX": 96,
+        "radiusZ": 91,
+        "brightness": 1
+      },
+      {
+        "name": "办公楼",
+        "x": 0,
+        "z": -117,
+        "radiusX": 75,
+        "radiusZ": 101,
+        "brightness": 0.88
+      },
+      {
+        "name": "西侧教学楼",
+        "x": -97,
+        "z": -65,
+        "radiusX": 73,
+        "radiusZ": 125,
+        "brightness": 0.9
+      },
+      {
+        "name": "东侧教学楼",
+        "x": 94,
+        "z": -85,
+        "radiusX": 73,
+        "radiusZ": 136,
+        "brightness": 0.91
+      },
+      {
+        "name": "梅国楼",
+        "x": 91,
+        "z": -189,
+        "radiusX": 68,
+        "radiusZ": 64,
+        "brightness": 0.8
+      },
+      {
+        "name": "道源书院",
+        "x": -53,
+        "z": -226,
+        "radiusX": 76,
+        "radiusZ": 70,
+        "brightness": 0.72
+      },
+      {
+        "name": "篮球场",
+        "x": -190,
+        "z": -209,
+        "radiusX": 69,
+        "radiusZ": 73,
+        "brightness": 0.48
+      },
+      {
+        "name": "食堂",
+        "x": -132,
+        "z": -313,
+        "radiusX": 69,
+        "radiusZ": 54,
+        "brightness": 0.9
+      },
+      {
+        "name": "宿舍",
+        "x": -8,
+        "z": -321,
+        "radiusX": 114,
+        "radiusZ": 68,
+        "brightness": 0.6
+      },
+      {
+        "name": "看台",
+        "x": -242.2,
+        "z": -62,
+        "radiusX": 33,
+        "radiusZ": 95,
+        "brightness": 0.24
+      },
+      {
+        "name": "田径场",
+        "x": -191.2,
+        "z": -62,
+        "radiusX": 57,
+        "radiusZ": 97,
+        "brightness": 0.01
+      },
+      {
+        "name": "山坡",
+        "x": -38,
+        "z": -419,
+        "radiusX": 137,
+        "radiusZ": 72,
+        "brightness": 0.04
+      }
+    ]
+  },
+  "seasons": [
+    {
+      "day": 80,
+      "leafTint": [
+        1.334376,
+        1.179643,
+        0.856584
+      ]
+    },
+    {
+      "day": 172,
+      "leafTint": [
+        0.968029,
+        1.057836,
+        0.866242
+      ]
+    },
+    {
+      "day": 266,
+      "leafTint": [
+        1.567501,
+        0.951016,
+        0.64239
+      ]
+    },
+    {
+      "day": 355,
+      "leafTint": [
+        1.079957,
+        0.922222,
+        0.982247
+      ]
+    }
+  ],
+  "keys": [
+    {
+      "hour": 0,
+      "sky": "#080f2b",
+      "fog": "#344265",
+      "hemi": "#8ca8e4",
+      "base": "#6d7492",
+      "light": "#b7ccff",
+      "halo": "#253763",
+      "amb": 0.58,
+      "key": 0.37,
+      "cloud": 0.041,
+      "day": 0,
+      "far": 940
+    },
+    {
+      "hour": 4.6,
+      "sky": "#111c42",
+      "fog": "#4d6288",
+      "hemi": "#91afe7",
+      "base": "#757c9c",
+      "light": "#c1d5ff",
+      "halo": "#354466",
+      "amb": 0.72,
+      "key": 0.34,
+      "cloud": 0.067,
+      "day": 0.05,
+      "far": 930
+    },
+    {
+      "hour": 5.35,
+      "sky": "#293d71",
+      "fog": "#bc91a1",
+      "hemi": "#b1b5df",
+      "base": "#9888a3",
+      "light": "#ffb791",
+      "halo": "#ff9c7e",
+      "amb": 0.99,
+      "key": 0.19,
+      "cloud": 0.34,
+      "day": 0.22,
+      "far": 860
+    },
+    {
+      "hour": 6,
+      "sky": "#657fba",
+      "fog": "#ffbb91",
+      "hemi": "#cfcef1",
+      "base": "#f0ab89",
+      "light": "#ffa05a",
+      "halo": "#ff9852",
+      "amb": 1.34,
+      "key": 1.58,
+      "cloud": 0.66,
+      "day": 0.54,
+      "far": 825
+    },
+    {
+      "hour": 6.85,
+      "sky": "#749dd4",
+      "fog": "#ffdfbd",
+      "hemi": "#ffe5ce",
+      "base": "#f2d2b1",
+      "light": "#ffcb87",
+      "halo": "#ffc685",
+      "amb": 1.58,
+      "key": 2.56,
+      "cloud": 0.96,
+      "day": 0.92,
+      "far": 955
+    },
+    {
+      "hour": 8.8,
+      "sky": "#599dda",
+      "fog": "#e0edf2",
+      "hemi": "#e2eeff",
+      "base": "#f3e5cd",
+      "light": "#ffebc4",
+      "halo": "#ffdfaa",
+      "amb": 1.72,
+      "key": 2.4,
+      "cloud": 1,
+      "day": 1,
+      "far": 1150
+    },
+    {
+      "hour": 12,
+      "sky": "#519ace",
+      "fog": "#d5e6ed",
+      "hemi": "#e1edfc",
+      "base": "#f1e9dc",
+      "light": "#fff5e1",
+      "halo": "#ffe2ac",
+      "amb": 1.795,
+      "key": 2.27,
+      "cloud": 1,
+      "day": 1,
+      "far": 1250
+    },
+    {
+      "hour": 15.5,
+      "sky": "#5597cf",
+      "fog": "#f4e6d0",
+      "hemi": "#e2eaff",
+      "base": "#ffe0c4",
+      "light": "#ffdfaa",
+      "halo": "#ffdc93",
+      "amb": 1.72,
+      "key": 2.48,
+      "cloud": 1,
+      "day": 1,
+      "far": 1200
+    },
+    {
+      "hour": 17.3,
+      "sky": "#587fb6",
+      "fog": "#ffca92",
+      "hemi": "#b9c8ed",
+      "base": "#efbb99",
+      "light": "#ffb765",
+      "halo": "#ffbd75",
+      "amb": 1.67,
+      "key": 2.78,
+      "cloud": 0.88,
+      "day": 0.67,
+      "far": 1020
+    },
+    {
+      "hour": 18,
+      "sky": "#475a94",
+      "fog": "#ff9982",
+      "hemi": "#c5b1da",
+      "base": "#ee9f85",
+      "light": "#ff8348",
+      "halo": "#ff794b",
+      "amb": 1.32,
+      "key": 1.63,
+      "cloud": 0.62,
+      "day": 0.4,
+      "far": 910
+    },
+    {
+      "hour": 18.6,
+      "sky": "#293869",
+      "fog": "#bc7793",
+      "hemi": "#b4ace2",
+      "base": "#987893",
+      "light": "#ff986d",
+      "halo": "#fe8070",
+      "amb": 0.99,
+      "key": 0.17,
+      "cloud": 0.29,
+      "day": 0.16,
+      "far": 905
+    },
+    {
+      "hour": 19.4,
+      "sky": "#132659",
+      "fog": "#556894",
+      "hemi": "#9ab7f0",
+      "base": "#727da1",
+      "light": "#c4ddff",
+      "halo": "#6c79b1",
+      "amb": 0.8,
+      "key": 0.36,
+      "cloud": 0.112,
+      "day": 0.08,
+      "far": 965
+    },
+    {
+      "hour": 21,
+      "sky": "#0b1c43",
+      "fog": "#425477",
+      "hemi": "#8ab4f1",
+      "base": "#727b94",
+      "light": "#c2d7ff",
+      "halo": "#455784",
+      "amb": 0.69,
+      "key": 0.41,
+      "cloud": 0.057,
+      "day": 0.035,
+      "far": 1030
+    },
+    {
+      "hour": 24,
+      "sky": "#080f2b",
+      "fog": "#344265",
+      "hemi": "#8ca8e4",
+      "base": "#6d7492",
+      "light": "#b7ccff",
+      "halo": "#253763",
+      "amb": 0.58,
+      "key": 0.37,
+      "cloud": 0.041,
+      "day": 0,
+      "far": 940
+    }
+  ],
+  "samples": [
+    {
+      "site": "old",
+      "day": 80,
+      "hours": [
+        {
+          "minute": 0,
+          "dayOfYear": 80,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#080f2b",
+          "fog": "#344265",
+          "hemi": "#8ca8e4",
+          "base": "#6d7492",
+          "light": "#b7ccff",
+          "halo": "#253763",
+          "amb": 0.58,
+          "key": 0.37,
+          "cloud": 0.041,
+          "day": 0,
+          "far": 940,
+          "sun": [
+            0.022388,
+            -0.898387,
+            -0.438634
+          ],
+          "direction": [
+            -0.022388,
+            0.898387,
+            0.438634
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 60,
+          "dayOfYear": 80,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#09102d",
+          "fog": "#374569",
+          "hemi": "#8da9e4",
+          "base": "#6e7593",
+          "light": "#b8cdff",
+          "halo": "#273863",
+          "amb": 0.595075,
+          "key": 0.36677,
+          "cloud": 0.0438,
+          "day": 0.005384,
+          "far": 938.923219,
+          "sun": [
+            0.271515,
+            -0.892214,
+            -0.36088
+          ],
+          "direction": [
+            -0.271515,
+            0.892214,
+            0.36088
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 120,
+          "dayOfYear": 80,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#0b1433",
+          "fog": "#3d4e72",
+          "hemi": "#8eabe5",
+          "base": "#707796",
+          "light": "#bbcfff",
+          "halo": "#2b3c64",
+          "amb": 0.630819,
+          "key": 0.35911,
+          "cloud": 0.050438,
+          "day": 0.01815,
+          "far": 936.370096,
+          "sun": [
+            0.502139,
+            -0.825238,
+            -0.258532
+          ],
+          "direction": [
+            -0.502139,
+            0.825238,
+            0.258532
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 180,
+          "dayOfYear": 80,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#0e183a",
+          "fog": "#45577c",
+          "hemi": "#8fade6",
+          "base": "#727999",
+          "light": "#bed2ff",
+          "halo": "#304065",
+          "amb": 0.67301,
+          "key": 0.350069,
+          "cloud": 0.058273,
+          "day": 0.033218,
+          "far": 933.356463,
+          "sun": [
+            0.698543,
+            -0.702023,
+            -0.138566
+          ],
+          "direction": [
+            -0.698543,
+            0.702023,
+            0.138566
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 240,
+          "dayOfYear": 80,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#101b40",
+          "fog": "#4b5f85",
+          "hemi": "#91aee7",
+          "base": "#747b9b",
+          "light": "#c0d4ff",
+          "halo": "#344366",
+          "amb": 0.707426,
+          "key": 0.342694,
+          "cloud": 0.064665,
+          "day": 0.045509,
+          "far": 930.898152,
+          "sun": [
+            0.847343,
+            -0.530967,
+            -0.009156
+          ],
+          "direction": [
+            -0.847343,
+            0.530967,
+            0.009156
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 300,
+          "dayOfYear": 80,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#121d44",
+          "fog": "#516489",
+          "hemi": "#92afe7",
+          "base": "#767c9c",
+          "light": "#c3d4fb",
+          "halo": "#3d4767",
+          "amb": 0.730168,
+          "key": 0.334351,
+          "cloud": 0.07728,
+          "day": 0.056402,
+          "far": 927.363981,
+          "sun": [
+            0.938398,
+            -0.323726,
+            0.120877
+          ],
+          "direction": [
+            -0.938398,
+            0.323726,
+            -0.120877
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 360,
+          "dayOfYear": 80,
+          "name": "破晓",
+          "phase": 1,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#40568d",
+          "fog": "#d6a19b",
+          "hemi": "#bdbfe6",
+          "base": "#ba9599",
+          "light": "#ffae7c",
+          "halo": "#ff9a6d",
+          "amb": 1.124934,
+          "key": 0.022939,
+          "cloud": 0.463368,
+          "day": 0.343368,
+          "far": 846.5066,
+          "sun": [
+            0.965502,
+            -0.094424,
+            0.242673
+          ],
+          "direction": [
+            -0.965502,
+            0.145,
+            -0.242673
+          ],
+          "stars": 0.158352
+        },
+        {
+          "minute": 420,
+          "dayOfYear": 80,
+          "name": "清晨",
+          "phase": 1,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#7197cf",
+          "fog": "#ffd7b4",
+          "hemi": "#f5e0d5",
+          "base": "#f2caa9",
+          "light": "#ffc27e",
+          "halo": "#ffbc7a",
+          "amb": 1.529929,
+          "key": 2.355542,
+          "cloud": 0.897411,
+          "day": 0.840721,
+          "far": 927.878079,
+          "sun": [
+            0.926809,
+            0.141313,
+            0.347931
+          ],
+          "direction": [
+            0.926809,
+            0.145,
+            0.347931
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 480,
+          "dayOfYear": 80,
+          "name": "上午",
+          "phase": 0,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#6b9dd6",
+          "fog": "#f5e4ce",
+          "hemi": "#f5e8de",
+          "base": "#f2d8ba",
+          "light": "#ffd69b",
+          "halo": "#ffce91",
+          "amb": 1.626199,
+          "key": 2.507201,
+          "cloud": 0.9732,
+          "day": 0.9464,
+          "far": 1019.349112,
+          "sun": [
+            0.824955,
+            0.36742,
+            0.429478
+          ],
+          "direction": [
+            0.824955,
+            0.36742,
+            0.429478
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 540,
+          "dayOfYear": 80,
+          "name": "上午",
+          "phase": 0,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#5a9dda",
+          "fog": "#e1edf0",
+          "hemi": "#e3eefe",
+          "base": "#f3e4cc",
+          "light": "#ffeac2",
+          "halo": "#ffdea9",
+          "amb": 1.715884,
+          "key": 2.404704,
+          "cloud": 0.998824,
+          "day": 0.997648,
+          "far": 1144.26693,
+          "sun": [
+            0.666883,
+            0.568487,
+            0.481757
+          ],
+          "direction": [
+            0.666883,
+            0.568487,
+            0.481757
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 600,
+          "dayOfYear": 80,
+          "name": "上午",
+          "phase": 0,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#589dd8",
+          "fog": "#deecf1",
+          "hemi": "#e2eeff",
+          "base": "#f3e6cf",
+          "light": "#ffedc9",
+          "halo": "#ffdfaa",
+          "amb": 1.731719,
+          "key": 2.379688,
+          "cloud": 1,
+          "day": 1,
+          "far": 1165.625,
+          "sun": [
+            0.463363,
+            0.730814,
+            0.501205
+          ],
+          "direction": [
+            0.463363,
+            0.730814,
+            0.501205
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 660,
+          "dayOfYear": 80,
+          "name": "晴日",
+          "phase": 0,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#549bd3",
+          "fog": "#d9e9ef",
+          "hemi": "#e1edfd",
+          "base": "#f2e7d6",
+          "light": "#fff1d5",
+          "halo": "#ffe1ab",
+          "amb": 1.764495,
+          "key": 2.322876,
+          "cloud": 1,
+          "day": 1,
+          "far": 1209.326172,
+          "sun": [
+            0.228266,
+            0.843336,
+            0.486497
+          ],
+          "direction": [
+            0.228266,
+            0.843336,
+            0.486497
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 720,
+          "dayOfYear": 80,
+          "name": "晴日",
+          "phase": 0,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#519acf",
+          "fog": "#d5e6ed",
+          "hemi": "#e1edfc",
+          "base": "#f1e9db",
+          "light": "#fff5e0",
+          "halo": "#ffe2ac",
+          "amb": 1.791777,
+          "key": 2.275586,
+          "cloud": 1,
+          "day": 1,
+          "far": 1245.703125,
+          "sun": [
+            -0.022388,
+            0.898387,
+            0.438634
+          ],
+          "direction": [
+            -0.022388,
+            0.898387,
+            0.438634
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 780,
+          "dayOfYear": 80,
+          "name": "晴日",
+          "phase": 0,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#519ace",
+          "fog": "#d7e6eb",
+          "hemi": "#e1edfc",
+          "base": "#f2e8da",
+          "light": "#fff3dd",
+          "halo": "#ffe2aa",
+          "amb": 1.789143,
+          "key": 2.286398,
+          "cloud": 1,
+          "day": 1,
+          "far": 1246.095627,
+          "sun": [
+            -0.271515,
+            0.892214,
+            0.36088
+          ],
+          "direction": [
+            -0.271515,
+            0.892214,
+            0.36088
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 840,
+          "dayOfYear": 80,
+          "name": "晴日",
+          "phase": 0,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#5399ce",
+          "fog": "#e3e6e0",
+          "hemi": "#e1ecfd",
+          "base": "#f7e5d2",
+          "light": "#ffebc9",
+          "halo": "#ffdfa1",
+          "amb": 1.76231,
+          "key": 2.361533,
+          "cloud": 1,
+          "day": 1,
+          "far": 1228.206414,
+          "sun": [
+            -0.502139,
+            0.825238,
+            0.258532
+          ],
+          "direction": [
+            -0.502139,
+            0.825238,
+            0.258532
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 900,
+          "dayOfYear": 80,
+          "name": "午后",
+          "phase": 0,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#5497cf",
+          "fog": "#efe6d5",
+          "hemi": "#e2eaff",
+          "base": "#fde1c8",
+          "light": "#ffe3b3",
+          "halo": "#ffdd97",
+          "amb": 1.732327,
+          "key": 2.445484,
+          "cloud": 1,
+          "day": 1,
+          "far": 1208.218076,
+          "sun": [
+            -0.698543,
+            0.702023,
+            0.138566
+          ],
+          "direction": [
+            -0.698543,
+            0.702023,
+            0.138566
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 960,
+          "dayOfYear": 80,
+          "name": "午后",
+          "phase": 0,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#5597cf",
+          "fog": "#f4e6cf",
+          "hemi": "#e2eaff",
+          "base": "#ffe0c4",
+          "light": "#ffdfa9",
+          "halo": "#ffdc93",
+          "amb": 1.719554,
+          "key": 2.482675,
+          "cloud": 0.99893,
+          "day": 0.997058,
+          "far": 1198.395062,
+          "sun": [
+            -0.847343,
+            0.530967,
+            0.009156
+          ],
+          "direction": [
+            -0.847343,
+            0.530967,
+            0.009156
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 1020,
+          "dayOfYear": 80,
+          "name": "午后",
+          "phase": 0,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#5787be",
+          "fog": "#fbd3a7",
+          "hemi": "#c7d3f3",
+          "base": "#f4c7a7",
+          "light": "#ffc47c",
+          "halo": "#ffc77f",
+          "amb": 1.686804,
+          "key": 2.679177,
+          "cloud": 0.920329,
+          "day": 0.780905,
+          "far": 1080.493827,
+          "sun": [
+            -0.938398,
+            0.323726,
+            -0.120877
+          ],
+          "direction": [
+            -0.938398,
+            0.323726,
+            -0.120877
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 1080,
+          "dayOfYear": 80,
+          "name": "黄昏",
+          "phase": 1,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#5170a9",
+          "fog": "#ffb78c",
+          "hemi": "#bebfe6",
+          "base": "#efb091",
+          "light": "#ffa35a",
+          "halo": "#ffa264",
+          "amb": 1.532245,
+          "key": 2.327376,
+          "cloud": 0.777668,
+          "day": 0.563732,
+          "far": 976.705539,
+          "sun": [
+            -0.965502,
+            0.094424,
+            -0.242673
+          ],
+          "direction": [
+            -0.965502,
+            0.145,
+            -0.242673
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 1140,
+          "dayOfYear": 80,
+          "name": "晚霞",
+          "phase": 1,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#293869",
+          "fog": "#bb7793",
+          "hemi": "#b4ace2",
+          "base": "#987893",
+          "light": "#ff996e",
+          "halo": "#fd8071",
+          "amb": 0.988423,
+          "key": 0.062887,
+          "cloud": 0.288522,
+          "day": 0.159336,
+          "far": 905.498132,
+          "sun": [
+            -0.926809,
+            -0.141313,
+            -0.347931
+          ],
+          "direction": [
+            0.926809,
+            0.145,
+            0.347931
+          ],
+          "stars": 0.374039
+        },
+        {
+          "minute": 1200,
+          "dayOfYear": 80,
+          "name": "入夜",
+          "phase": 2,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#122557",
+          "fog": "#536691",
+          "hemi": "#98b7f0",
+          "base": "#727da0",
+          "light": "#c4dcff",
+          "halo": "#6876ac",
+          "amb": 0.788935,
+          "key": 0.36503,
+          "cloud": 0.106467,
+          "day": 0.075473,
+          "far": 971.538641,
+          "sun": [
+            -0.824955,
+            -0.36742,
+            -0.429478
+          ],
+          "direction": [
+            0.824955,
+            0.36742,
+            0.429478
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 1260,
+          "dayOfYear": 80,
+          "name": "入夜",
+          "phase": 2,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#0b1c44",
+          "fog": "#435578",
+          "hemi": "#8bb4f1",
+          "base": "#727b95",
+          "light": "#c2d7ff",
+          "halo": "#475986",
+          "amb": 0.695391,
+          "key": 0.40755,
+          "cloud": 0.059695,
+          "day": 0.037205,
+          "far": 1026.814605,
+          "sun": [
+            -0.666883,
+            -0.568487,
+            -0.481757
+          ],
+          "direction": [
+            0.666883,
+            0.568487,
+            0.481757
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 1320,
+          "dayOfYear": 80,
+          "name": "入夜",
+          "phase": 2,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#0a193e",
+          "fog": "#3f5073",
+          "hemi": "#8ab2ee",
+          "base": "#717a94",
+          "light": "#c0d5ff",
+          "halo": "#3f517d",
+          "amb": 0.668192,
+          "key": 0.40207,
+          "cloud": 0.053828,
+          "day": 0.028061,
+          "far": 1012.157434,
+          "sun": [
+            -0.463363,
+            -0.730814,
+            -0.501205
+          ],
+          "direction": [
+            0.463363,
+            0.730814,
+            0.501205
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 1380,
+          "dayOfYear": 80,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#091332",
+          "fog": "#38476a",
+          "hemi": "#8babe8",
+          "base": "#6e7693",
+          "light": "#bacfff",
+          "halo": "#2e406d",
+          "amb": 0.61207,
+          "key": 0.381662,
+          "cloud": 0.045665,
+          "day": 0.010204,
+          "far": 966.239067,
+          "sun": [
+            -0.228266,
+            -0.843336,
+            -0.486497
+          ],
+          "direction": [
+            0.228266,
+            0.843336,
+            0.486497
+          ],
+          "stars": 1
+        }
+      ]
+    },
+    {
+      "site": "old",
+      "day": 172,
+      "hours": [
+        {
+          "minute": 0,
+          "dayOfYear": 172,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#080f2b",
+          "fog": "#344265",
+          "hemi": "#8ca8e4",
+          "base": "#6d7492",
+          "light": "#b7ccff",
+          "halo": "#253763",
+          "amb": 0.58,
+          "key": 0.37,
+          "cloud": 0.041,
+          "day": 0,
+          "far": 940,
+          "sun": [
+            0.123732,
+            -0.653645,
+            -0.746618
+          ],
+          "direction": [
+            -0.123732,
+            0.653645,
+            0.746618
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 60,
+          "dayOfYear": 172,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#09112e",
+          "fog": "#37466a",
+          "hemi": "#8da9e4",
+          "base": "#6e7593",
+          "light": "#b8cdff",
+          "halo": "#273963",
+          "amb": 0.599197,
+          "key": 0.365886,
+          "cloud": 0.044565,
+          "day": 0.006856,
+          "far": 938.628753,
+          "sun": [
+            0.352304,
+            -0.647982,
+            -0.675279
+          ],
+          "direction": [
+            -0.352304,
+            0.647982,
+            0.675279
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 120,
+          "dayOfYear": 172,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#0c1535",
+          "fog": "#3f5075",
+          "hemi": "#8eabe5",
+          "base": "#717896",
+          "light": "#bbd0ff",
+          "halo": "#2c3d64",
+          "amb": 0.642698,
+          "key": 0.356565,
+          "cloud": 0.052644,
+          "day": 0.022392,
+          "far": 935.521573,
+          "sun": [
+            0.563899,
+            -0.586532,
+            -0.581376
+          ],
+          "direction": [
+            -0.563899,
+            0.586532,
+            0.581376
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 180,
+          "dayOfYear": 172,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#0f193d",
+          "fog": "#485b80",
+          "hemi": "#90ade6",
+          "base": "#737a9a",
+          "light": "#bfd3ff",
+          "halo": "#314165",
+          "amb": 0.689364,
+          "key": 0.346565,
+          "cloud": 0.06131,
+          "day": 0.039058,
+          "far": 932.188307,
+          "sun": [
+            0.744098,
+            -0.473484,
+            -0.471308
+          ],
+          "direction": [
+            -0.744098,
+            0.473484,
+            0.471308
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 240,
+          "dayOfYear": 172,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#111c42",
+          "fog": "#4d6288",
+          "hemi": "#91afe7",
+          "base": "#757c9c",
+          "light": "#c1d5ff",
+          "halo": "#354466",
+          "amb": 0.718057,
+          "key": 0.340416,
+          "cloud": 0.066639,
+          "day": 0.049306,
+          "far": 930.138798,
+          "sun": [
+            0.88062,
+            -0.316542,
+            -0.352576
+          ],
+          "direction": [
+            -0.88062,
+            0.316542,
+            0.352576
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 300,
+          "dayOfYear": 172,
+          "name": "破晓",
+          "phase": 1,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#293d71",
+          "fog": "#bc91a1",
+          "hemi": "#b1b5df",
+          "base": "#9888a3",
+          "light": "#ffb791",
+          "halo": "#ff9c7e",
+          "amb": 0.99,
+          "key": 0.049402,
+          "cloud": 0.34,
+          "day": 0.22,
+          "far": 860.000101,
+          "sun": [
+            0.964161,
+            -0.126401,
+            -0.233272
+          ],
+          "direction": [
+            -0.964161,
+            0.145,
+            0.233272
+          ],
+          "stars": 0.305445
+        },
+        {
+          "minute": 360,
+          "dayOfYear": 172,
+          "name": "清晨",
+          "phase": 1,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#6a8ac3",
+          "fog": "#ffc8a1",
+          "hemi": "#e0d6e4",
+          "base": "#f1b998",
+          "light": "#ffb06a",
+          "halo": "#ffa964",
+          "amb": 1.427037,
+          "key": 1.935403,
+          "cloud": 0.768797,
+          "day": 0.677809,
+          "far": 872.145263,
+          "sun": [
+            0.989029,
+            0.083981,
+            -0.121526
+          ],
+          "direction": [
+            0.989029,
+            0.145,
+            -0.121526
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 420,
+          "dayOfYear": 172,
+          "name": "清晨",
+          "phase": 1,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#719dd5",
+          "fog": "#fce0c2",
+          "hemi": "#fce6d3",
+          "base": "#f2d4b4",
+          "light": "#ffce8d",
+          "halo": "#ffc889",
+          "amb": 1.593855,
+          "key": 2.544166,
+          "cloud": 0.963959,
+          "day": 0.927917,
+          "far": 974.297876,
+          "sun": [
+            0.953529,
+            0.300267,
+            -0.024953
+          ],
+          "direction": [
+            0.953529,
+            0.300267,
+            -0.024953
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 480,
+          "dayOfYear": 172,
+          "name": "上午",
+          "phase": 0,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#619dd8",
+          "fog": "#e9e9e3",
+          "hemi": "#eaebf1",
+          "base": "#f3e0c5",
+          "light": "#ffe2b3",
+          "halo": "#ffd89f",
+          "amb": 1.680119,
+          "key": 2.445578,
+          "cloud": 0.988606,
+          "day": 0.977211,
+          "far": 1094.451976,
+          "sun": [
+            0.860079,
+            0.507717,
+            0.049866
+          ],
+          "direction": [
+            0.860079,
+            0.507717,
+            0.049866
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 540,
+          "dayOfYear": 172,
+          "name": "上午",
+          "phase": 0,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#599dda",
+          "fog": "#e0edf2",
+          "hemi": "#e2eeff",
+          "base": "#f3e5cd",
+          "light": "#ffebc4",
+          "halo": "#ffdfaa",
+          "amb": 1.720813,
+          "key": 2.39859,
+          "cloud": 1,
+          "day": 1,
+          "far": 1151.084439,
+          "sun": [
+            0.715049,
+            0.692195,
+            0.097831
+          ],
+          "direction": [
+            0.715049,
+            0.692195,
+            0.097831
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 600,
+          "dayOfYear": 172,
+          "name": "上午",
+          "phase": 0,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#579cd7",
+          "fog": "#ddebf1",
+          "hemi": "#e2eefe",
+          "base": "#f2e6d1",
+          "light": "#ffeecc",
+          "halo": "#ffe0ab",
+          "amb": 1.739858,
+          "key": 2.36558,
+          "cloud": 1,
+          "day": 1,
+          "far": 1176.476985,
+          "sun": [
+            0.528322,
+            0.841127,
+            0.115674
+          ],
+          "direction": [
+            0.528322,
+            0.841127,
+            0.115674
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 660,
+          "dayOfYear": 172,
+          "name": "晴日",
+          "phase": 0,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#549bd2",
+          "fog": "#d9e8ef",
+          "hemi": "#e1edfd",
+          "base": "#f2e8d7",
+          "light": "#fff2d7",
+          "halo": "#ffe1ab",
+          "amb": 1.770051,
+          "key": 2.313245,
+          "cloud": 1,
+          "day": 1,
+          "far": 1216.734654,
+          "sun": [
+            0.312623,
+            0.944365,
+            0.102179
+          ],
+          "direction": [
+            0.312623,
+            0.944365,
+            0.102179
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 720,
+          "dayOfYear": 172,
+          "name": "晴日",
+          "phase": 0,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#519ace",
+          "fog": "#d5e6ed",
+          "hemi": "#e1edfc",
+          "base": "#f1e9db",
+          "light": "#fff5e0",
+          "halo": "#ffe2ac",
+          "amb": 1.792458,
+          "key": 2.274405,
+          "cloud": 1,
+          "day": 1,
+          "far": 1246.611229,
+          "sun": [
+            0.082652,
+            0.994874,
+            0.058266
+          ],
+          "direction": [
+            0.082652,
+            0.994874,
+            0.058266
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 780,
+          "dayOfYear": 172,
+          "name": "晴日",
+          "phase": 0,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#519ace",
+          "fog": "#d7e6eb",
+          "hemi": "#e1edfc",
+          "base": "#f2e8db",
+          "light": "#fff4de",
+          "halo": "#ffe2aa",
+          "amb": 1.790361,
+          "key": 2.28299,
+          "cloud": 1,
+          "day": 1,
+          "far": 1246.907235,
+          "sun": [
+            -0.14592,
+            0.98921,
+            -0.013073
+          ],
+          "direction": [
+            -0.14592,
+            0.98921,
+            -0.013073
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 840,
+          "dayOfYear": 172,
+          "name": "晴日",
+          "phase": 0,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#5299ce",
+          "fog": "#e0e6e3",
+          "hemi": "#e1ecfd",
+          "base": "#f6e6d3",
+          "light": "#ffedcd",
+          "halo": "#ffe0a3",
+          "amb": 1.768185,
+          "key": 2.345082,
+          "cloud": 1,
+          "day": 1,
+          "far": 1232.123244,
+          "sun": [
+            -0.357515,
+            0.92776,
+            -0.106975
+          ],
+          "direction": [
+            -0.357515,
+            0.92776,
+            -0.106975
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 900,
+          "dayOfYear": 172,
+          "name": "午后",
+          "phase": 0,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#5498cf",
+          "fog": "#ece6d8",
+          "hemi": "#e2ebfe",
+          "base": "#fbe2cb",
+          "light": "#ffe5b9",
+          "halo": "#ffde9a",
+          "amb": 1.740495,
+          "key": 2.422613,
+          "cloud": 1,
+          "day": 1,
+          "far": 1213.663641,
+          "sun": [
+            -0.537713,
+            0.814713,
+            -0.217043
+          ],
+          "direction": [
+            -0.537713,
+            0.814713,
+            -0.217043
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 960,
+          "dayOfYear": 172,
+          "name": "午后",
+          "phase": 0,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#5597cf",
+          "fog": "#f3e6d1",
+          "hemi": "#e2eaff",
+          "base": "#ffe0c5",
+          "light": "#ffe0ab",
+          "halo": "#ffdc94",
+          "amb": 1.721764,
+          "key": 2.475061,
+          "cloud": 1,
+          "day": 1,
+          "far": 1201.175867,
+          "sun": [
+            -0.674235,
+            0.65777,
+            -0.335775
+          ],
+          "direction": [
+            -0.674235,
+            0.65777,
+            -0.335775
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 1020,
+          "dayOfYear": 172,
+          "name": "午后",
+          "phase": 0,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#5691c9",
+          "fog": "#f7dfc2",
+          "hemi": "#d8e2fb",
+          "base": "#fbd7ba",
+          "light": "#ffd69a",
+          "halo": "#ffd58c",
+          "amb": 1.708363,
+          "key": 2.54982,
+          "cloud": 0.972072,
+          "day": 0.923198,
+          "far": 1158.107805,
+          "sun": [
+            -0.757777,
+            0.467629,
+            -0.455079
+          ],
+          "direction": [
+            -0.757777,
+            0.467629,
+            -0.455079
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 1080,
+          "dayOfYear": 172,
+          "name": "黄昏",
+          "phase": 1,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#5881b9",
+          "fog": "#fecd98",
+          "hemi": "#bdcbef",
+          "base": "#f1bf9d",
+          "light": "#ffbb6c",
+          "halo": "#ffc078",
+          "amb": 1.675014,
+          "key": 2.749914,
+          "cloud": 0.892034,
+          "day": 0.703095,
+          "far": 1038.051713,
+          "sun": [
+            -0.782645,
+            0.257247,
+            -0.566825
+          ],
+          "direction": [
+            -0.782645,
+            0.257247,
+            -0.566825
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 1140,
+          "dayOfYear": 172,
+          "name": "黄昏",
+          "phase": 1,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#4a5f99",
+          "fog": "#ffa084",
+          "hemi": "#c3b4dd",
+          "base": "#eea388",
+          "light": "#ff8b4c",
+          "halo": "#ff8351",
+          "amb": 1.371677,
+          "key": 1.683598,
+          "cloud": 0.658389,
+          "day": 0.439865,
+          "far": 926.241409,
+          "sun": [
+            -0.747144,
+            0.040961,
+            -0.663398
+          ],
+          "direction": [
+            -0.747144,
+            0.145,
+            -0.663398
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 1200,
+          "dayOfYear": 172,
+          "name": "入夜",
+          "phase": 2,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#1e2f61",
+          "fog": "#876f94",
+          "hemi": "#a7b2e9",
+          "base": "#847b9a",
+          "light": "#e1bcb8",
+          "halo": "#b37c92",
+          "amb": 0.892028,
+          "key": 0.146407,
+          "cloud": 0.198216,
+          "day": 0.118749,
+          "far": 935.938418,
+          "sun": [
+            -0.653695,
+            -0.166489,
+            -0.738217
+          ],
+          "direction": [
+            0.653695,
+            0.166489,
+            0.738217
+          ],
+          "stars": 0.48985
+        },
+        {
+          "minute": 1260,
+          "dayOfYear": 172,
+          "name": "入夜",
+          "phase": 2,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#0f204d",
+          "fog": "#4a5d84",
+          "hemi": "#91b5f1",
+          "base": "#727c9a",
+          "light": "#c3daff",
+          "halo": "#566698",
+          "amb": 0.739208,
+          "key": 0.387633,
+          "cloud": 0.081604,
+          "day": 0.055131,
+          "far": 1000.922512,
+          "sun": [
+            -0.508665,
+            -0.350966,
+            -0.786182
+          ],
+          "direction": [
+            0.508665,
+            0.350966,
+            0.786182
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 1320,
+          "dayOfYear": 172,
+          "name": "入夜",
+          "phase": 2,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#0b1b41",
+          "fog": "#415376",
+          "hemi": "#8ab3f0",
+          "base": "#727a94",
+          "light": "#c1d6ff",
+          "halo": "#435582",
+          "amb": 0.681724,
+          "key": 0.406991,
+          "cloud": 0.055796,
+          "day": 0.032367,
+          "far": 1023.228702,
+          "sun": [
+            -0.321938,
+            -0.499899,
+            -0.804025
+          ],
+          "direction": [
+            0.321938,
+            0.499899,
+            0.804025
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 1380,
+          "dayOfYear": 172,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#091434",
+          "fog": "#39496c",
+          "hemi": "#8bade9",
+          "base": "#6f7793",
+          "light": "#bbd0ff",
+          "halo": "#31436f",
+          "amb": 0.621266,
+          "key": 0.385006,
+          "cloud": 0.047002,
+          "day": 0.01313,
+          "far": 973.76294,
+          "sun": [
+            -0.106239,
+            -0.603137,
+            -0.790531
+          ],
+          "direction": [
+            0.106239,
+            0.603137,
+            0.790531
+          ],
+          "stars": 1
+        }
+      ]
+    },
+    {
+      "site": "old",
+      "day": 266,
+      "hours": [
+        {
+          "minute": 0,
+          "dayOfYear": 266,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#080f2b",
+          "fog": "#344265",
+          "hemi": "#8ca8e4",
+          "base": "#6d7492",
+          "light": "#b7ccff",
+          "halo": "#253763",
+          "amb": 0.58,
+          "key": 0.37,
+          "cloud": 0.041,
+          "day": 0,
+          "far": 940,
+          "sun": [
+            0.016216,
+            -0.908327,
+            -0.417947
+          ],
+          "direction": [
+            -0.016216,
+            0.908327,
+            0.417947
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 60,
+          "dayOfYear": 266,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#09102d",
+          "fog": "#374569",
+          "hemi": "#8da9e4",
+          "base": "#6e7593",
+          "light": "#b8cdff",
+          "halo": "#273863",
+          "amb": 0.59489,
+          "key": 0.366809,
+          "cloud": 0.043765,
+          "day": 0.005318,
+          "far": 938.936464,
+          "sun": [
+            0.265273,
+            -0.902155,
+            -0.340215
+          ],
+          "direction": [
+            -0.265273,
+            0.902155,
+            0.340215
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 120,
+          "dayOfYear": 266,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#0b1433",
+          "fog": "#3d4d72",
+          "hemi": "#8eabe5",
+          "base": "#707796",
+          "light": "#bbcfff",
+          "halo": "#2b3c64",
+          "amb": 0.630266,
+          "key": 0.359229,
+          "cloud": 0.050335,
+          "day": 0.017952,
+          "far": 936.409572,
+          "sun": [
+            0.495832,
+            -0.835198,
+            -0.237896
+          ],
+          "direction": [
+            -0.495832,
+            0.835198,
+            0.237896
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 180,
+          "dayOfYear": 266,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#0e183a",
+          "fog": "#44577c",
+          "hemi": "#8fade6",
+          "base": "#727999",
+          "light": "#bed2ff",
+          "halo": "#304065",
+          "amb": 0.672191,
+          "key": 0.350245,
+          "cloud": 0.058121,
+          "day": 0.032926,
+          "far": 933.414899,
+          "sun": [
+            0.692181,
+            -0.712019,
+            -0.117963
+          ],
+          "direction": [
+            -0.692181,
+            0.712019,
+            0.117963
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 240,
+          "dayOfYear": 266,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#101b40",
+          "fog": "#4b5f85",
+          "hemi": "#91aee7",
+          "base": "#747b9b",
+          "light": "#c0d4ff",
+          "halo": "#334366",
+          "amb": 0.706728,
+          "key": 0.342844,
+          "cloud": 0.064535,
+          "day": 0.04526,
+          "far": 930.948018,
+          "sun": [
+            0.840938,
+            -0.541011,
+            0.01141
+          ],
+          "direction": [
+            -0.840938,
+            0.541011,
+            -0.01141
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 300,
+          "dayOfYear": 266,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#111d43",
+          "fog": "#4f6388",
+          "hemi": "#92afe7",
+          "base": "#767c9c",
+          "light": "#c2d5fd",
+          "halo": "#384566",
+          "amb": 0.724311,
+          "key": 0.337605,
+          "cloud": 0.071359,
+          "day": 0.052714,
+          "far": 928.882396,
+          "sun": [
+            0.931967,
+            -0.333829,
+            0.141406
+          ],
+          "direction": [
+            -0.931967,
+            0.333829,
+            -0.141406
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 360,
+          "dayOfYear": 266,
+          "name": "破晓",
+          "phase": 1,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#3b5187",
+          "fog": "#d09e9c",
+          "hemi": "#babde4",
+          "base": "#b3939b",
+          "light": "#ffb080",
+          "halo": "#ff9b71",
+          "amb": 1.095928,
+          "key": 0.063648,
+          "cloud": 0.436849,
+          "day": 0.316849,
+          "far": 849.407164,
+          "sun": [
+            0.959064,
+            -0.104591,
+            0.263168
+          ],
+          "direction": [
+            -0.959064,
+            0.145,
+            -0.263168
+          ],
+          "stars": 0.20512
+        },
+        {
+          "minute": 420,
+          "dayOfYear": 266,
+          "name": "清晨",
+          "phase": 1,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#7095cd",
+          "fog": "#ffd5b1",
+          "hemi": "#f2dfd7",
+          "base": "#f1c8a6",
+          "light": "#ffbf7b",
+          "halo": "#ffba77",
+          "amb": 1.515601,
+          "key": 2.297039,
+          "cloud": 0.879502,
+          "day": 0.818035,
+          "far": 920.117401,
+          "sun": [
+            0.920382,
+            0.131079,
+            0.368396
+          ],
+          "direction": [
+            0.920382,
+            0.145,
+            0.368396
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 480,
+          "dayOfYear": 266,
+          "name": "上午",
+          "phase": 0,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#6c9dd6",
+          "fog": "#f5e3cd",
+          "hemi": "#f6e8dd",
+          "base": "#f2d8ba",
+          "light": "#ffd59a",
+          "halo": "#ffce90",
+          "amb": 1.622979,
+          "key": 2.510881,
+          "cloud": 0.97228,
+          "day": 0.94456,
+          "far": 1014.864089,
+          "sun": [
+            0.818557,
+            0.357122,
+            0.44992
+          ],
+          "direction": [
+            0.818557,
+            0.357122,
+            0.44992
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 540,
+          "dayOfYear": 266,
+          "name": "上午",
+          "phase": 0,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#5a9dda",
+          "fog": "#e1ecf0",
+          "hemi": "#e3eefd",
+          "base": "#f3e4cc",
+          "light": "#ffeac2",
+          "halo": "#ffdea9",
+          "amb": 1.714856,
+          "key": 2.405879,
+          "cloud": 0.99853,
+          "day": 0.99706,
+          "far": 1142.834549,
+          "sun": [
+            0.660529,
+            0.558133,
+            0.502184
+          ],
+          "direction": [
+            0.660529,
+            0.558133,
+            0.502184
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 600,
+          "dayOfYear": 266,
+          "name": "上午",
+          "phase": 0,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#589dd8",
+          "fog": "#deecf1",
+          "hemi": "#e2eeff",
+          "base": "#f3e6cf",
+          "light": "#ffedc8",
+          "halo": "#ffdfaa",
+          "amb": 1.731264,
+          "key": 2.380476,
+          "cloud": 1,
+          "day": 1,
+          "far": 1165.018739,
+          "sun": [
+            0.457067,
+            0.720414,
+            0.521627
+          ],
+          "direction": [
+            0.457067,
+            0.720414,
+            0.521627
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 660,
+          "dayOfYear": 266,
+          "name": "晴日",
+          "phase": 0,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#549bd3",
+          "fog": "#dae9ef",
+          "hemi": "#e1edfd",
+          "base": "#f2e7d6",
+          "light": "#fff1d5",
+          "halo": "#ffe1ab",
+          "amb": 1.764144,
+          "key": 2.323484,
+          "cloud": 1,
+          "day": 1,
+          "far": 1208.858225,
+          "sun": [
+            0.222036,
+            0.832904,
+            0.506923
+          ],
+          "direction": [
+            0.222036,
+            0.832904,
+            0.506923
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 720,
+          "dayOfYear": 266,
+          "name": "晴日",
+          "phase": 0,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#519acf",
+          "fog": "#d5e6ed",
+          "hemi": "#e1edfc",
+          "base": "#f1e9db",
+          "light": "#fff5e0",
+          "halo": "#ffe2ac",
+          "amb": 1.791733,
+          "key": 2.275663,
+          "cloud": 1,
+          "day": 1,
+          "far": 1245.643566,
+          "sun": [
+            -0.028547,
+            0.887939,
+            0.459074
+          ],
+          "direction": [
+            -0.028547,
+            0.887939,
+            0.459074
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 780,
+          "dayOfYear": 266,
+          "name": "晴日",
+          "phase": 0,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#519ace",
+          "fog": "#d7e6eb",
+          "hemi": "#e1edfc",
+          "base": "#f2e8da",
+          "light": "#fff3dd",
+          "halo": "#ffe2aa",
+          "amb": 1.789064,
+          "key": 2.286621,
+          "cloud": 1,
+          "day": 1,
+          "far": 1246.042601,
+          "sun": [
+            -0.277604,
+            0.881768,
+            0.381341
+          ],
+          "direction": [
+            -0.277604,
+            0.881768,
+            0.381341
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 840,
+          "dayOfYear": 266,
+          "name": "晴日",
+          "phase": 0,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#5399ce",
+          "fog": "#e3e6e0",
+          "hemi": "#e1ecfd",
+          "base": "#f7e5d1",
+          "light": "#ffebc9",
+          "halo": "#ffdfa1",
+          "amb": 1.76194,
+          "key": 2.362568,
+          "cloud": 1,
+          "day": 1,
+          "far": 1227.959937,
+          "sun": [
+            -0.508163,
+            0.814811,
+            0.279022
+          ],
+          "direction": [
+            -0.508163,
+            0.814811,
+            0.279022
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 900,
+          "dayOfYear": 266,
+          "name": "午后",
+          "phase": 0,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#5497cf",
+          "fog": "#efe6d5",
+          "hemi": "#e2eaff",
+          "base": "#fde1c8",
+          "light": "#ffe2b3",
+          "halo": "#ffdd97",
+          "amb": 1.731868,
+          "key": 2.446769,
+          "cloud": 1,
+          "day": 1,
+          "far": 1207.912071,
+          "sun": [
+            -0.704511,
+            0.691631,
+            0.15909
+          ],
+          "direction": [
+            -0.704511,
+            0.691631,
+            0.15909
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 960,
+          "dayOfYear": 266,
+          "name": "午后",
+          "phase": 0,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#5597cf",
+          "fog": "#f4e6cf",
+          "hemi": "#e1eaff",
+          "base": "#ffdfc3",
+          "light": "#ffdea9",
+          "halo": "#ffdc93",
+          "amb": 1.719299,
+          "key": 2.484208,
+          "cloud": 0.998317,
+          "day": 0.995371,
+          "far": 1197.475249,
+          "sun": [
+            -0.853269,
+            0.520624,
+            0.029717
+          ],
+          "direction": [
+            -0.853269,
+            0.520624,
+            0.029717
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 1020,
+          "dayOfYear": 266,
+          "name": "午后",
+          "phase": 0,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#5786be",
+          "fog": "#fcd3a5",
+          "hemi": "#c6d3f3",
+          "base": "#f4c6a6",
+          "light": "#ffc37a",
+          "halo": "#ffc77e",
+          "amb": 1.685497,
+          "key": 2.687017,
+          "cloud": 0.917193,
+          "day": 0.772281,
+          "far": 1075.789517,
+          "sun": [
+            -0.944298,
+            0.313441,
+            -0.10028
+          ],
+          "direction": [
+            -0.944298,
+            0.313441,
+            -0.10028
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 1080,
+          "dayOfYear": 266,
+          "name": "黄昏",
+          "phase": 1,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#506da6",
+          "fog": "#ffb28a",
+          "hemi": "#bfbde4",
+          "base": "#efae8f",
+          "light": "#ff9e57",
+          "halo": "#ff9c61",
+          "amb": 1.502098,
+          "key": 2.228323,
+          "cloud": 0.755273,
+          "day": 0.540476,
+          "far": 967.230899,
+          "sun": [
+            -0.971395,
+            0.084204,
+            -0.222041
+          ],
+          "direction": [
+            -0.971395,
+            0.145,
+            -0.222041
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 1140,
+          "dayOfYear": 266,
+          "name": "晚霞",
+          "phase": 1,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#283769",
+          "fog": "#b97793",
+          "hemi": "#b3ace2",
+          "base": "#977893",
+          "light": "#fd9a71",
+          "halo": "#fa8072",
+          "amb": 0.984184,
+          "key": 0.077191,
+          "cloud": 0.284551,
+          "day": 0.157551,
+          "far": 906.836654,
+          "sun": [
+            -0.932713,
+            -0.151466,
+            -0.327269
+          ],
+          "direction": [
+            0.932713,
+            0.151466,
+            0.327269
+          ],
+          "stars": 0.420746
+        },
+        {
+          "minute": 1200,
+          "dayOfYear": 266,
+          "name": "入夜",
+          "phase": 2,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#122556",
+          "fog": "#536690",
+          "hemi": "#98b7f0",
+          "base": "#727d9f",
+          "light": "#c4dcff",
+          "halo": "#6775ac",
+          "amb": 0.786721,
+          "key": 0.366036,
+          "cloud": 0.10536,
+          "day": 0.074567,
+          "far": 972.846971,
+          "sun": [
+            -0.830888,
+            -0.377509,
+            -0.408793
+          ],
+          "direction": [
+            0.830888,
+            0.377509,
+            0.408793
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 1260,
+          "dayOfYear": 266,
+          "name": "入夜",
+          "phase": 2,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#0b1c44",
+          "fog": "#435578",
+          "hemi": "#8bb4f1",
+          "base": "#727b95",
+          "light": "#c2d7ff",
+          "halo": "#475886",
+          "amb": 0.694273,
+          "key": 0.408058,
+          "cloud": 0.059137,
+          "day": 0.036748,
+          "far": 1027.474851,
+          "sun": [
+            -0.67286,
+            -0.57852,
+            -0.461058
+          ],
+          "direction": [
+            0.67286,
+            0.57852,
+            0.461058
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 1320,
+          "dayOfYear": 266,
+          "name": "入夜",
+          "phase": 2,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#0a193e",
+          "fog": "#3f5073",
+          "hemi": "#8ab2ee",
+          "base": "#717a94",
+          "light": "#c0d5ff",
+          "halo": "#3e507d",
+          "amb": 0.667453,
+          "key": 0.401801,
+          "cloud": 0.05372,
+          "day": 0.027826,
+          "far": 1011.552576,
+          "sun": [
+            -0.469397,
+            -0.740801,
+            -0.4805
+          ],
+          "direction": [
+            0.469397,
+            0.740801,
+            0.4805
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 1380,
+          "dayOfYear": 266,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#091332",
+          "fog": "#38476a",
+          "hemi": "#8babe8",
+          "base": "#6e7693",
+          "light": "#bacfff",
+          "halo": "#2e406c",
+          "amb": 0.611657,
+          "key": 0.381512,
+          "cloud": 0.045605,
+          "day": 0.010073,
+          "far": 965.901334,
+          "sun": [
+            -0.234367,
+            -0.853292,
+            -0.465796
+          ],
+          "direction": [
+            0.234367,
+            0.853292,
+            0.465796
+          ],
+          "stars": 1
+        }
+      ]
+    },
+    {
+      "site": "old",
+      "day": 355,
+      "hours": [
+        {
+          "minute": 0,
+          "dayOfYear": 355,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#080f2b",
+          "fog": "#344265",
+          "hemi": "#8ca8e4",
+          "base": "#6d7492",
+          "light": "#b7ccff",
+          "halo": "#253763",
+          "amb": 0.58,
+          "key": 0.37,
+          "cloud": 0.041,
+          "day": 0,
+          "far": 940,
+          "sun": [
+            -0.082642,
+            -0.994872,
+            -0.058305
+          ],
+          "direction": [
+            0.082642,
+            0.994872,
+            0.058305
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 60,
+          "dayOfYear": 355,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#09102d",
+          "fog": "#364568",
+          "hemi": "#8ca9e4",
+          "base": "#6e7593",
+          "light": "#b8cdff",
+          "halo": "#263863",
+          "amb": 0.592145,
+          "key": 0.367398,
+          "cloud": 0.043255,
+          "day": 0.004337,
+          "far": 939.132527,
+          "sun": [
+            0.145934,
+            -0.989209,
+            0.013035
+          ],
+          "direction": [
+            -0.145934,
+            0.989209,
+            -0.013035
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 120,
+          "dayOfYear": 355,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#0b1332",
+          "fog": "#3b4c6f",
+          "hemi": "#8daae5",
+          "base": "#6f7695",
+          "light": "#bacfff",
+          "halo": "#2a3b64",
+          "amb": 0.621897,
+          "key": 0.361022,
+          "cloud": 0.048781,
+          "day": 0.014963,
+          "far": 937.007353,
+          "sun": [
+            0.357532,
+            -0.927758,
+            0.106939
+          ],
+          "direction": [
+            -0.357532,
+            0.927758,
+            -0.106939
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 180,
+          "dayOfYear": 355,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#0d1638",
+          "fog": "#425479",
+          "hemi": "#8face6",
+          "base": "#727998",
+          "light": "#bdd1ff",
+          "halo": "#2e3e65",
+          "amb": 0.659235,
+          "key": 0.353021,
+          "cloud": 0.055715,
+          "day": 0.028298,
+          "far": 934.340346,
+          "sun": [
+            0.537734,
+            -0.814708,
+            0.217009
+          ],
+          "direction": [
+            -0.537734,
+            0.814708,
+            -0.217009
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 240,
+          "dayOfYear": 355,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#0f1a3e",
+          "fog": "#485c82",
+          "hemi": "#90aee6",
+          "base": "#747b9a",
+          "light": "#bfd3ff",
+          "halo": "#324265",
+          "amb": 0.694137,
+          "key": 0.345542,
+          "cloud": 0.062197,
+          "day": 0.040763,
+          "far": 931.847373,
+          "sun": [
+            0.674258,
+            -0.657763,
+            0.335743
+          ],
+          "direction": [
+            -0.674258,
+            0.657763,
+            -0.335743
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 300,
+          "dayOfYear": 355,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#111c41",
+          "fog": "#4c6187",
+          "hemi": "#91afe7",
+          "base": "#757c9c",
+          "light": "#c1d5ff",
+          "halo": "#354466",
+          "amb": 0.71658,
+          "key": 0.340733,
+          "cloud": 0.066365,
+          "day": 0.048778,
+          "far": 930.244301,
+          "sun": [
+            0.757802,
+            -0.467619,
+            0.455049
+          ],
+          "direction": [
+            -0.757802,
+            0.467619,
+            -0.455049
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 360,
+          "dayOfYear": 355,
+          "name": "破晓",
+          "phase": 2,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#1e2f5c",
+          "fog": "#8b7c96",
+          "hemi": "#a3b2e3",
+          "base": "#8983a0",
+          "light": "#e4c4c1",
+          "halo": "#a67573",
+          "amb": 0.871508,
+          "key": 0.255829,
+          "cloud": 0.220192,
+          "day": 0.145394,
+          "far": 890.720068,
+          "sun": [
+            0.78267,
+            -0.257233,
+            0.566797
+          ],
+          "direction": [
+            -0.78267,
+            0.257233,
+            -0.566797
+          ],
+          "stars": 0.907272
+        },
+        {
+          "minute": 420,
+          "dayOfYear": 355,
+          "name": "破晓",
+          "phase": 1,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#5c75af",
+          "fog": "#f5b593",
+          "hemi": "#cacaee",
+          "base": "#e3a68d",
+          "light": "#ffa362",
+          "halo": "#ff9959",
+          "amb": 1.286767,
+          "key": 0.479561,
+          "cloud": 0.611329,
+          "day": 0.491329,
+          "far": 830.323347,
+          "sun": [
+            0.747169,
+            -0.040943,
+            0.663372
+          ],
+          "direction": [
+            0.747169,
+            0.145,
+            0.663372
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 480,
+          "dayOfYear": 355,
+          "name": "清晨",
+          "phase": 1,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#749dd4",
+          "fog": "#ffdfbd",
+          "hemi": "#ffe5ce",
+          "base": "#f2d2b1",
+          "light": "#ffcb87",
+          "halo": "#ffc685",
+          "amb": 1.580704,
+          "key": 2.559195,
+          "cloud": 0.960201,
+          "day": 0.920402,
+          "far": 955.981045,
+          "sun": [
+            0.653718,
+            0.166511,
+            0.738192
+          ],
+          "direction": [
+            0.653718,
+            0.166511,
+            0.738192
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 540,
+          "dayOfYear": 355,
+          "name": "上午",
+          "phase": 0,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#619dd8",
+          "fog": "#e9e9e2",
+          "hemi": "#ebebf0",
+          "base": "#f3dfc4",
+          "light": "#ffe1b1",
+          "halo": "#ffd79f",
+          "amb": 1.677139,
+          "key": 2.448984,
+          "cloud": 0.987754,
+          "day": 0.975508,
+          "far": 1090.301319,
+          "sun": [
+            0.508685,
+            0.350991,
+            0.786158
+          ],
+          "direction": [
+            0.508685,
+            0.350991,
+            0.786158
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 600,
+          "dayOfYear": 355,
+          "name": "上午",
+          "phase": 0,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#599dd9",
+          "fog": "#dfedf2",
+          "hemi": "#e2eeff",
+          "base": "#f3e5ce",
+          "light": "#ffecc5",
+          "halo": "#ffdfaa",
+          "amb": 1.723782,
+          "key": 2.393444,
+          "cloud": 1,
+          "day": 1,
+          "far": 1155.043111,
+          "sun": [
+            0.321955,
+            0.499927,
+            0.804002
+          ],
+          "direction": [
+            0.321955,
+            0.499927,
+            0.804002
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 660,
+          "dayOfYear": 355,
+          "name": "晴日",
+          "phase": 0,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#559cd4",
+          "fog": "#dbeaf0",
+          "hemi": "#e2eefe",
+          "base": "#f2e7d4",
+          "light": "#fff0d2",
+          "halo": "#ffe0ab",
+          "amb": 1.757048,
+          "key": 2.335784,
+          "cloud": 1,
+          "day": 1,
+          "far": 1199.396788,
+          "sun": [
+            0.106252,
+            0.603167,
+            0.790507
+          ],
+          "direction": [
+            0.106252,
+            0.603167,
+            0.790507
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 720,
+          "dayOfYear": 355,
+          "name": "晴日",
+          "phase": 0,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#519acf",
+          "fog": "#d6e6ed",
+          "hemi": "#e1edfc",
+          "base": "#f1e9db",
+          "light": "#fff4df",
+          "halo": "#ffe2ac",
+          "amb": 1.790782,
+          "key": 2.277311,
+          "cloud": 1,
+          "day": 1,
+          "far": 1244.375943,
+          "sun": [
+            -0.123723,
+            0.653676,
+            0.746593
+          ],
+          "direction": [
+            -0.123723,
+            0.653676,
+            0.746593
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 780,
+          "dayOfYear": 355,
+          "name": "晴日",
+          "phase": 0,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#519ace",
+          "fog": "#d8e6ea",
+          "hemi": "#e1edfc",
+          "base": "#f2e8da",
+          "light": "#fff3db",
+          "halo": "#ffe1a9",
+          "amb": 1.78738,
+          "key": 2.291337,
+          "cloud": 1,
+          "day": 1,
+          "far": 1244.919715,
+          "sun": [
+            -0.352299,
+            0.648012,
+            0.675253
+          ],
+          "direction": [
+            -0.352299,
+            0.648012,
+            0.675253
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 840,
+          "dayOfYear": 355,
+          "name": "晴日",
+          "phase": 0,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#5398cf",
+          "fog": "#e6e6dd",
+          "hemi": "#e2ebfe",
+          "base": "#f9e4cf",
+          "light": "#ffe9c3",
+          "halo": "#ffdf9f",
+          "amb": 1.754505,
+          "key": 2.383387,
+          "cloud": 1,
+          "day": 1,
+          "far": 1223.003065,
+          "sun": [
+            -0.563898,
+            0.586561,
+            0.581348
+          ],
+          "direction": [
+            -0.563898,
+            0.586561,
+            0.581348
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 900,
+          "dayOfYear": 355,
+          "name": "午后",
+          "phase": 0,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#5597cf",
+          "fog": "#f2e6d2",
+          "hemi": "#e2eaff",
+          "base": "#fee1c5",
+          "light": "#ffe0ad",
+          "halo": "#ffdc94",
+          "amb": 1.724228,
+          "key": 2.468161,
+          "cloud": 1,
+          "day": 1,
+          "far": 1202.818908,
+          "sun": [
+            -0.744099,
+            0.473511,
+            0.471278
+          ],
+          "direction": [
+            -0.744099,
+            0.473511,
+            0.471278
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 960,
+          "dayOfYear": 355,
+          "name": "午后",
+          "phase": 0,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#5690c8",
+          "fog": "#f7debe",
+          "hemi": "#d6e0fa",
+          "base": "#fad5b7",
+          "light": "#ffd396",
+          "halo": "#ffd38a",
+          "amb": 1.70525,
+          "key": 2.568503,
+          "cloud": 0.964599,
+          "day": 0.902647,
+          "far": 1146.898279,
+          "sun": [
+            -0.880624,
+            0.316567,
+            0.352545
+          ],
+          "direction": [
+            -0.880624,
+            0.316567,
+            0.352545
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 1020,
+          "dayOfYear": 355,
+          "name": "黄昏",
+          "phase": 1,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#587fb6",
+          "fog": "#ffca92",
+          "hemi": "#b9c8ed",
+          "base": "#efbb99",
+          "light": "#ffb765",
+          "halo": "#ffbd75",
+          "amb": 1.67,
+          "key": 2.78,
+          "cloud": 0.88,
+          "day": 0.67,
+          "far": 1020.000055,
+          "sun": [
+            -0.964167,
+            0.126422,
+            0.233238
+          ],
+          "direction": [
+            -0.964167,
+            0.145,
+            0.233238
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 1080,
+          "dayOfYear": 355,
+          "name": "晚霞",
+          "phase": 1,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#334377",
+          "fog": "#d2828d",
+          "hemi": "#baaedf",
+          "base": "#b5858e",
+          "light": "#ff9161",
+          "halo": "#fe7e64",
+          "amb": 1.099969,
+          "key": 0.028308,
+          "cloud": 0.399969,
+          "day": 0.239977,
+          "far": 906.666194,
+          "sun": [
+            -0.989035,
+            -0.083964,
+            0.12149
+          ],
+          "direction": [
+            -0.989035,
+            0.145,
+            0.12149
+          ],
+          "stars": 0.110232
+        },
+        {
+          "minute": 1140,
+          "dayOfYear": 355,
+          "name": "入夜",
+          "phase": 2,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#14275a",
+          "fog": "#596994",
+          "hemi": "#9bb7ef",
+          "base": "#737da0",
+          "light": "#c6daf9",
+          "halo": "#7279af",
+          "amb": 0.807172,
+          "key": 0.352828,
+          "cloud": 0.118719,
+          "day": 0.08302,
+          "far": 962.735219,
+          "sun": [
+            -0.953534,
+            -0.300253,
+            0.024915
+          ],
+          "direction": [
+            0.953534,
+            0.300253,
+            -0.024915
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 1200,
+          "dayOfYear": 355,
+          "name": "入夜",
+          "phase": 2,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#0f214d",
+          "fog": "#4b5d84",
+          "hemi": "#91b5f1",
+          "base": "#727c9a",
+          "light": "#c3daff",
+          "halo": "#576799",
+          "amb": 0.740339,
+          "key": 0.387118,
+          "cloud": 0.08217,
+          "day": 0.055593,
+          "far": 1000.253954,
+          "sun": [
+            -0.860083,
+            -0.507707,
+            -0.049905
+          ],
+          "direction": [
+            0.860083,
+            0.507707,
+            0.049905
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 1260,
+          "dayOfYear": 355,
+          "name": "入夜",
+          "phase": 2,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#0b1c43",
+          "fog": "#425477",
+          "hemi": "#8ab4f1",
+          "base": "#727b94",
+          "light": "#c2d7ff",
+          "halo": "#455784",
+          "amb": 0.68881,
+          "key": 0.409567,
+          "cloud": 0.056827,
+          "day": 0.034621,
+          "far": 1029.026565,
+          "sun": [
+            -0.71505,
+            -0.692188,
+            -0.097871
+          ],
+          "direction": [
+            0.71505,
+            0.692188,
+            0.097871
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 1320,
+          "dayOfYear": 355,
+          "name": "入夜",
+          "phase": 2,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#0a183b",
+          "fog": "#3e4e71",
+          "hemi": "#8bb0ed",
+          "base": "#707993",
+          "light": "#bfd4ff",
+          "halo": "#3b4d7a",
+          "amb": 0.655318,
+          "key": 0.397388,
+          "cloud": 0.051955,
+          "day": 0.023965,
+          "far": 1001.623773,
+          "sun": [
+            -0.52832,
+            -0.841123,
+            -0.115714
+          ],
+          "direction": [
+            0.52832,
+            0.841123,
+            0.115714
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 1380,
+          "dayOfYear": 355,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#091231",
+          "fog": "#374669",
+          "hemi": "#8cabe7",
+          "base": "#6e7692",
+          "light": "#bacfff",
+          "halo": "#2c3e6b",
+          "amb": 0.605569,
+          "key": 0.379298,
+          "cloud": 0.044719,
+          "day": 0.008136,
+          "far": 960.920046,
+          "sun": [
+            -0.312617,
+            -0.944363,
+            -0.102219
+          ],
+          "direction": [
+            0.312617,
+            0.944363,
+            0.102219
+          ],
+          "stars": 1
+        }
+      ]
+    },
+    {
+      "site": "new",
+      "day": 80,
+      "hours": [
+        {
+          "minute": 0,
+          "dayOfYear": 80,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#080f2b",
+          "fog": "#344265",
+          "hemi": "#8ca8e4",
+          "base": "#6d7492",
+          "light": "#b7ccff",
+          "halo": "#253763",
+          "amb": 0.58,
+          "key": 0.37,
+          "cloud": 0.041,
+          "day": 0,
+          "far": 940,
+          "sun": [
+            0.130109,
+            -0.898387,
+            -0.419491
+          ],
+          "direction": [
+            -0.130109,
+            0.898387,
+            0.419491
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 60,
+          "dayOfYear": 80,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#09102d",
+          "fog": "#374569",
+          "hemi": "#8da9e4",
+          "base": "#6e7593",
+          "light": "#b8cdff",
+          "halo": "#273863",
+          "amb": 0.595075,
+          "key": 0.36677,
+          "cloud": 0.0438,
+          "day": 0.005384,
+          "far": 938.923219,
+          "sun": [
+            0.352289,
+            -0.892214,
+            -0.282573
+          ],
+          "direction": [
+            -0.352289,
+            0.892214,
+            0.282573
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 120,
+          "dayOfYear": 80,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#0b1433",
+          "fog": "#3d4e72",
+          "hemi": "#8eabe5",
+          "base": "#707796",
+          "light": "#bbcfff",
+          "halo": "#2b3c64",
+          "amb": 0.630819,
+          "key": 0.35911,
+          "cloud": 0.050438,
+          "day": 0.01815,
+          "far": 936.370096,
+          "sun": [
+            0.55046,
+            -0.825238,
+            -0.126398
+          ],
+          "direction": [
+            -0.55046,
+            0.825238,
+            0.126398
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 180,
+          "dayOfYear": 80,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#0e183a",
+          "fog": "#45577c",
+          "hemi": "#8fade6",
+          "base": "#727999",
+          "light": "#bed2ff",
+          "halo": "#304065",
+          "amb": 0.67301,
+          "key": 0.350069,
+          "cloud": 0.058273,
+          "day": 0.033218,
+          "far": 933.356463,
+          "sun": [
+            0.711118,
+            -0.702023,
+            0.038391
+          ],
+          "direction": [
+            -0.711118,
+            0.702023,
+            -0.038391
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 240,
+          "dayOfYear": 80,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#101b40",
+          "fog": "#4b5f85",
+          "hemi": "#91aee7",
+          "base": "#747b9b",
+          "light": "#c0d4ff",
+          "halo": "#344366",
+          "amb": 0.707426,
+          "key": 0.342694,
+          "cloud": 0.064665,
+          "day": 0.045509,
+          "far": 930.898152,
+          "sun": [
+            0.823315,
+            -0.530967,
+            0.200564
+          ],
+          "direction": [
+            -0.823315,
+            0.530967,
+            -0.200564
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 300,
+          "dayOfYear": 80,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#121d44",
+          "fog": "#516489",
+          "hemi": "#92afe7",
+          "base": "#767c9c",
+          "light": "#c3d4fb",
+          "halo": "#3d4767",
+          "amb": 0.730168,
+          "key": 0.334351,
+          "cloud": 0.07728,
+          "day": 0.056402,
+          "far": 927.363981,
+          "sun": [
+            0.879405,
+            -0.323726,
+            0.349069
+          ],
+          "direction": [
+            -0.879405,
+            0.323726,
+            -0.349069
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 360,
+          "dayOfYear": 80,
+          "name": "破晓",
+          "phase": 1,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#40568d",
+          "fog": "#d6a19b",
+          "hemi": "#bdbfe6",
+          "base": "#ba9599",
+          "light": "#ffae7c",
+          "halo": "#ff9a6d",
+          "amb": 1.124934,
+          "key": 0.022939,
+          "cloud": 0.463368,
+          "day": 0.343368,
+          "far": 846.5066,
+          "sun": [
+            0.875564,
+            -0.094424,
+            0.473785
+          ],
+          "direction": [
+            -0.875564,
+            0.145,
+            -0.473785
+          ],
+          "stars": 0.158352
+        },
+        {
+          "minute": 420,
+          "dayOfYear": 80,
+          "name": "清晨",
+          "phase": 1,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#7197cf",
+          "fog": "#ffd7b4",
+          "hemi": "#f5e0d5",
+          "base": "#f2caa9",
+          "light": "#ffc27e",
+          "halo": "#ffbc7a",
+          "amb": 1.529929,
+          "key": 2.355542,
+          "cloud": 0.897411,
+          "day": 0.840721,
+          "far": 927.878079,
+          "sun": [
+            0.812055,
+            0.141313,
+            0.566213
+          ],
+          "direction": [
+            0.812055,
+            0.145,
+            0.566213
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 480,
+          "dayOfYear": 80,
+          "name": "上午",
+          "phase": 0,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#6b9dd6",
+          "fog": "#f5e4ce",
+          "hemi": "#f5e8de",
+          "base": "#f2d8ba",
+          "light": "#ffd69b",
+          "halo": "#ffce91",
+          "amb": 1.626199,
+          "key": 2.507201,
+          "cloud": 0.9732,
+          "day": 0.9464,
+          "far": 1019.349112,
+          "sun": [
+            0.693206,
+            0.36742,
+            0.620055
+          ],
+          "direction": [
+            0.693206,
+            0.36742,
+            0.620055
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 540,
+          "dayOfYear": 80,
+          "name": "上午",
+          "phase": 0,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#5a9dda",
+          "fog": "#e1edf0",
+          "hemi": "#e3eefe",
+          "base": "#f3e4cc",
+          "light": "#ffeac2",
+          "halo": "#ffdea9",
+          "amb": 1.715884,
+          "key": 2.404704,
+          "cloud": 0.998824,
+          "day": 0.997648,
+          "far": 1144.26693,
+          "sun": [
+            0.527116,
+            0.568487,
+            0.631641
+          ],
+          "direction": [
+            0.527116,
+            0.568487,
+            0.631641
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 600,
+          "dayOfYear": 80,
+          "name": "上午",
+          "phase": 0,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#589dd8",
+          "fog": "#deecf1",
+          "hemi": "#e2eeff",
+          "base": "#f3e6cf",
+          "light": "#ffedc9",
+          "halo": "#ffdfaa",
+          "amb": 1.731719,
+          "key": 2.379688,
+          "cloud": 1,
+          "day": 1,
+          "far": 1165.625,
+          "sun": [
+            0.325104,
+            0.730814,
+            0.600182
+          ],
+          "direction": [
+            0.325104,
+            0.730814,
+            0.600182
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 660,
+          "dayOfYear": 80,
+          "name": "晴日",
+          "phase": 0,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#549bd3",
+          "fog": "#d9e9ef",
+          "hemi": "#e1edfd",
+          "base": "#f2e7d6",
+          "light": "#fff1d5",
+          "halo": "#ffe1ab",
+          "amb": 1.764495,
+          "key": 2.322876,
+          "cloud": 1,
+          "day": 1,
+          "far": 1209.326172,
+          "sun": [
+            0.100937,
+            0.843336,
+            0.527822
+          ],
+          "direction": [
+            0.100937,
+            0.843336,
+            0.527822
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 720,
+          "dayOfYear": 80,
+          "name": "晴日",
+          "phase": 0,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#519acf",
+          "fog": "#d5e6ed",
+          "hemi": "#e1edfc",
+          "base": "#f1e9db",
+          "light": "#fff5e0",
+          "halo": "#ffe2ac",
+          "amb": 1.791777,
+          "key": 2.275586,
+          "cloud": 1,
+          "day": 1,
+          "far": 1245.703125,
+          "sun": [
+            -0.130109,
+            0.898387,
+            0.419491
+          ],
+          "direction": [
+            -0.130109,
+            0.898387,
+            0.419491
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 780,
+          "dayOfYear": 80,
+          "name": "晴日",
+          "phase": 0,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#519ace",
+          "fog": "#d7e6eb",
+          "hemi": "#e1edfc",
+          "base": "#f2e8da",
+          "light": "#fff3dd",
+          "halo": "#ffe2aa",
+          "amb": 1.789143,
+          "key": 2.286398,
+          "cloud": 1,
+          "day": 1,
+          "far": 1246.095627,
+          "sun": [
+            -0.352289,
+            0.892214,
+            0.282573
+          ],
+          "direction": [
+            -0.352289,
+            0.892214,
+            0.282573
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 840,
+          "dayOfYear": 80,
+          "name": "晴日",
+          "phase": 0,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#5399ce",
+          "fog": "#e3e6e0",
+          "hemi": "#e1ecfd",
+          "base": "#f7e5d2",
+          "light": "#ffebc9",
+          "halo": "#ffdfa1",
+          "amb": 1.76231,
+          "key": 2.361533,
+          "cloud": 1,
+          "day": 1,
+          "far": 1228.206414,
+          "sun": [
+            -0.55046,
+            0.825238,
+            0.126398
+          ],
+          "direction": [
+            -0.55046,
+            0.825238,
+            0.126398
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 900,
+          "dayOfYear": 80,
+          "name": "午后",
+          "phase": 0,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#5497cf",
+          "fog": "#efe6d5",
+          "hemi": "#e2eaff",
+          "base": "#fde1c8",
+          "light": "#ffe3b3",
+          "halo": "#ffdd97",
+          "amb": 1.732327,
+          "key": 2.445484,
+          "cloud": 1,
+          "day": 1,
+          "far": 1208.218076,
+          "sun": [
+            -0.711118,
+            0.702023,
+            -0.038391
+          ],
+          "direction": [
+            -0.711118,
+            0.702023,
+            -0.038391
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 960,
+          "dayOfYear": 80,
+          "name": "午后",
+          "phase": 0,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#5597cf",
+          "fog": "#f4e6cf",
+          "hemi": "#e2eaff",
+          "base": "#ffe0c4",
+          "light": "#ffdfa9",
+          "halo": "#ffdc93",
+          "amb": 1.719554,
+          "key": 2.482675,
+          "cloud": 0.99893,
+          "day": 0.997058,
+          "far": 1198.395062,
+          "sun": [
+            -0.823315,
+            0.530967,
+            -0.200564
+          ],
+          "direction": [
+            -0.823315,
+            0.530967,
+            -0.200564
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 1020,
+          "dayOfYear": 80,
+          "name": "午后",
+          "phase": 0,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#5787be",
+          "fog": "#fbd3a7",
+          "hemi": "#c7d3f3",
+          "base": "#f4c7a7",
+          "light": "#ffc47c",
+          "halo": "#ffc77f",
+          "amb": 1.686804,
+          "key": 2.679177,
+          "cloud": 0.920329,
+          "day": 0.780905,
+          "far": 1080.493827,
+          "sun": [
+            -0.879405,
+            0.323726,
+            -0.349069
+          ],
+          "direction": [
+            -0.879405,
+            0.323726,
+            -0.349069
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 1080,
+          "dayOfYear": 80,
+          "name": "黄昏",
+          "phase": 1,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#5170a9",
+          "fog": "#ffb78c",
+          "hemi": "#bebfe6",
+          "base": "#efb091",
+          "light": "#ffa35a",
+          "halo": "#ffa264",
+          "amb": 1.532245,
+          "key": 2.327376,
+          "cloud": 0.777668,
+          "day": 0.563732,
+          "far": 976.705539,
+          "sun": [
+            -0.875564,
+            0.094424,
+            -0.473785
+          ],
+          "direction": [
+            -0.875564,
+            0.145,
+            -0.473785
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 1140,
+          "dayOfYear": 80,
+          "name": "晚霞",
+          "phase": 1,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#293869",
+          "fog": "#bb7793",
+          "hemi": "#b4ace2",
+          "base": "#987893",
+          "light": "#ff996e",
+          "halo": "#fd8071",
+          "amb": 0.988423,
+          "key": 0.062887,
+          "cloud": 0.288522,
+          "day": 0.159336,
+          "far": 905.498132,
+          "sun": [
+            -0.812055,
+            -0.141313,
+            -0.566213
+          ],
+          "direction": [
+            0.812055,
+            0.145,
+            0.566213
+          ],
+          "stars": 0.374039
+        },
+        {
+          "minute": 1200,
+          "dayOfYear": 80,
+          "name": "入夜",
+          "phase": 2,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#122557",
+          "fog": "#536691",
+          "hemi": "#98b7f0",
+          "base": "#727da0",
+          "light": "#c4dcff",
+          "halo": "#6876ac",
+          "amb": 0.788935,
+          "key": 0.36503,
+          "cloud": 0.106467,
+          "day": 0.075473,
+          "far": 971.538641,
+          "sun": [
+            -0.693206,
+            -0.36742,
+            -0.620055
+          ],
+          "direction": [
+            0.693206,
+            0.36742,
+            0.620055
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 1260,
+          "dayOfYear": 80,
+          "name": "入夜",
+          "phase": 2,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#0b1c44",
+          "fog": "#435578",
+          "hemi": "#8bb4f1",
+          "base": "#727b95",
+          "light": "#c2d7ff",
+          "halo": "#475986",
+          "amb": 0.695391,
+          "key": 0.40755,
+          "cloud": 0.059695,
+          "day": 0.037205,
+          "far": 1026.814605,
+          "sun": [
+            -0.527116,
+            -0.568487,
+            -0.631641
+          ],
+          "direction": [
+            0.527116,
+            0.568487,
+            0.631641
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 1320,
+          "dayOfYear": 80,
+          "name": "入夜",
+          "phase": 2,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#0a193e",
+          "fog": "#3f5073",
+          "hemi": "#8ab2ee",
+          "base": "#717a94",
+          "light": "#c0d5ff",
+          "halo": "#3f517d",
+          "amb": 0.668192,
+          "key": 0.40207,
+          "cloud": 0.053828,
+          "day": 0.028061,
+          "far": 1012.157434,
+          "sun": [
+            -0.325104,
+            -0.730814,
+            -0.600182
+          ],
+          "direction": [
+            0.325104,
+            0.730814,
+            0.600182
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 1380,
+          "dayOfYear": 80,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 384,
+          "set": 1104,
+          "sky": "#091332",
+          "fog": "#38476a",
+          "hemi": "#8babe8",
+          "base": "#6e7693",
+          "light": "#bacfff",
+          "halo": "#2e406d",
+          "amb": 0.61207,
+          "key": 0.381662,
+          "cloud": 0.045665,
+          "day": 0.010204,
+          "far": 966.239067,
+          "sun": [
+            -0.100937,
+            -0.843336,
+            -0.527822
+          ],
+          "direction": [
+            0.100937,
+            0.843336,
+            0.527822
+          ],
+          "stars": 1
+        }
+      ]
+    },
+    {
+      "site": "new",
+      "day": 172,
+      "hours": [
+        {
+          "minute": 0,
+          "dayOfYear": 172,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#080f2b",
+          "fog": "#344265",
+          "hemi": "#8ca8e4",
+          "base": "#6d7492",
+          "light": "#b7ccff",
+          "halo": "#253763",
+          "amb": 0.58,
+          "key": 0.37,
+          "cloud": 0.041,
+          "day": 0,
+          "far": 940,
+          "sun": [
+            0.304433,
+            -0.653645,
+            -0.692869
+          ],
+          "direction": [
+            -0.304433,
+            0.653645,
+            0.692869
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 60,
+          "dayOfYear": 172,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#09112e",
+          "fog": "#37466a",
+          "hemi": "#8da9e4",
+          "base": "#6e7593",
+          "light": "#b8cdff",
+          "halo": "#273963",
+          "amb": 0.599197,
+          "key": 0.365886,
+          "cloud": 0.044565,
+          "day": 0.006856,
+          "far": 938.628753,
+          "sun": [
+            0.50828,
+            -0.647982,
+            -0.567248
+          ],
+          "direction": [
+            -0.50828,
+            0.647982,
+            0.567248
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 120,
+          "dayOfYear": 172,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#0c1535",
+          "fog": "#3f5075",
+          "hemi": "#8eabe5",
+          "base": "#717896",
+          "light": "#bbd0ff",
+          "halo": "#2c3d64",
+          "amb": 0.642698,
+          "key": 0.356565,
+          "cloud": 0.052644,
+          "day": 0.022392,
+          "far": 935.521573,
+          "sun": [
+            0.6901,
+            -0.586532,
+            -0.423959
+          ],
+          "direction": [
+            -0.6901,
+            0.586532,
+            0.423959
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 180,
+          "dayOfYear": 172,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#0f193d",
+          "fog": "#485b80",
+          "hemi": "#90ade6",
+          "base": "#737a9a",
+          "light": "#bfd3ff",
+          "halo": "#314165",
+          "amb": 0.689364,
+          "key": 0.346565,
+          "cloud": 0.06131,
+          "day": 0.039058,
+          "far": 932.188307,
+          "sun": [
+            0.837503,
+            -0.473484,
+            -0.272767
+          ],
+          "direction": [
+            -0.837503,
+            0.473484,
+            0.272767
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 240,
+          "dayOfYear": 172,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#111c42",
+          "fog": "#4d6288",
+          "hemi": "#91afe7",
+          "base": "#757c9c",
+          "light": "#c1d5ff",
+          "halo": "#354466",
+          "amb": 0.718057,
+          "key": 0.340416,
+          "cloud": 0.066639,
+          "day": 0.049306,
+          "far": 930.138798,
+          "sun": [
+            0.940442,
+            -0.316542,
+            -0.123976
+          ],
+          "direction": [
+            -0.940442,
+            0.316542,
+            0.123976
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 300,
+          "dayOfYear": 172,
+          "name": "破晓",
+          "phase": 1,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#293d71",
+          "fog": "#bc91a1",
+          "hemi": "#b1b5df",
+          "base": "#9888a3",
+          "light": "#ffb791",
+          "halo": "#ff9c7e",
+          "amb": 0.99,
+          "key": 0.049402,
+          "cloud": 0.34,
+          "day": 0.22,
+          "far": 860.000101,
+          "sun": [
+            0.991903,
+            -0.126401,
+            0.012276
+          ],
+          "direction": [
+            -0.991903,
+            0.145,
+            -0.012276
+          ],
+          "stars": 0.305445
+        },
+        {
+          "minute": 360,
+          "dayOfYear": 172,
+          "name": "清晨",
+          "phase": 1,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#6a8ac3",
+          "fog": "#ffc8a1",
+          "hemi": "#e0d6e4",
+          "base": "#f1b998",
+          "light": "#ffb06a",
+          "halo": "#ffa964",
+          "amb": 1.427037,
+          "key": 1.935403,
+          "cloud": 0.768797,
+          "day": 0.677809,
+          "far": 872.145263,
+          "sun": [
+            0.988379,
+            0.083981,
+            0.126701
+          ],
+          "direction": [
+            0.988379,
+            0.145,
+            0.126701
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 420,
+          "dayOfYear": 172,
+          "name": "清晨",
+          "phase": 1,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#719dd5",
+          "fog": "#fce0c2",
+          "hemi": "#fce6d3",
+          "base": "#f2d4b4",
+          "light": "#ffce8d",
+          "halo": "#ffc889",
+          "amb": 1.593855,
+          "key": 2.544166,
+          "cloud": 0.963959,
+          "day": 0.927917,
+          "far": 974.297876,
+          "sun": [
+            0.930111,
+            0.300267,
+            0.211503
+          ],
+          "direction": [
+            0.930111,
+            0.300267,
+            0.211503
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 480,
+          "dayOfYear": 172,
+          "name": "上午",
+          "phase": 0,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#619dd8",
+          "fog": "#e9e9e3",
+          "hemi": "#eaebf1",
+          "base": "#f3e0c5",
+          "light": "#ffe2b3",
+          "halo": "#ffd89f",
+          "amb": 1.680119,
+          "key": 2.445578,
+          "cloud": 0.988606,
+          "day": 0.977211,
+          "far": 1094.451976,
+          "sun": [
+            0.821068,
+            0.507717,
+            0.260903
+          ],
+          "direction": [
+            0.821068,
+            0.507717,
+            0.260903
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 540,
+          "dayOfYear": 172,
+          "name": "上午",
+          "phase": 0,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#599dda",
+          "fog": "#e0edf2",
+          "hemi": "#e2eeff",
+          "base": "#f3e5cd",
+          "light": "#ffebc4",
+          "halo": "#ffdfaa",
+          "amb": 1.720813,
+          "key": 2.39859,
+          "cloud": 1,
+          "day": 1,
+          "far": 1151.084439,
+          "sun": [
+            0.668683,
+            0.692195,
+            0.271533
+          ],
+          "direction": [
+            0.668683,
+            0.692195,
+            0.271533
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 600,
+          "dayOfYear": 172,
+          "name": "上午",
+          "phase": 0,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#579cd7",
+          "fog": "#ddebf1",
+          "hemi": "#e2eefe",
+          "base": "#f2e6d1",
+          "light": "#ffeecc",
+          "halo": "#ffe0ab",
+          "amb": 1.739858,
+          "key": 2.36558,
+          "cloud": 1,
+          "day": 1,
+          "far": 1176.476985,
+          "sun": [
+            0.483339,
+            0.841127,
+            0.24267
+          ],
+          "direction": [
+            0.483339,
+            0.841127,
+            0.24267
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 660,
+          "dayOfYear": 172,
+          "name": "晴日",
+          "phase": 0,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#549bd2",
+          "fog": "#d9e8ef",
+          "hemi": "#e1edfd",
+          "base": "#f2e8d7",
+          "light": "#fff2d7",
+          "halo": "#ffe1ab",
+          "amb": 1.770051,
+          "key": 2.313245,
+          "cloud": 1,
+          "day": 1,
+          "far": 1216.734654,
+          "sun": [
+            0.277668,
+            0.944365,
+            0.17628
+          ],
+          "direction": [
+            0.277668,
+            0.944365,
+            0.17628
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 720,
+          "dayOfYear": 172,
+          "name": "晴日",
+          "phase": 0,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#519ace",
+          "fog": "#d5e6ed",
+          "hemi": "#e1edfc",
+          "base": "#f1e9db",
+          "light": "#fff5e0",
+          "halo": "#ffe2ac",
+          "amb": 1.792458,
+          "key": 2.274405,
+          "cloud": 1,
+          "day": 1,
+          "far": 1246.611229,
+          "sun": [
+            0.065686,
+            0.994874,
+            0.076887
+          ],
+          "direction": [
+            0.065686,
+            0.994874,
+            0.076887
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 780,
+          "dayOfYear": 172,
+          "name": "晴日",
+          "phase": 0,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#519ace",
+          "fog": "#d7e6eb",
+          "hemi": "#e1edfc",
+          "base": "#f2e8db",
+          "light": "#fff4de",
+          "halo": "#ffe2aa",
+          "amb": 1.790361,
+          "key": 2.28299,
+          "cloud": 1,
+          "day": 1,
+          "far": 1246.907235,
+          "sun": [
+            -0.138161,
+            0.98921,
+            -0.048734
+          ],
+          "direction": [
+            -0.138161,
+            0.98921,
+            -0.048734
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 840,
+          "dayOfYear": 172,
+          "name": "晴日",
+          "phase": 0,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#5299ce",
+          "fog": "#e0e6e3",
+          "hemi": "#e1ecfd",
+          "base": "#f6e6d3",
+          "light": "#ffedcd",
+          "halo": "#ffe0a3",
+          "amb": 1.768185,
+          "key": 2.345082,
+          "cloud": 1,
+          "day": 1,
+          "far": 1232.123244,
+          "sun": [
+            -0.319981,
+            0.92776,
+            -0.192023
+          ],
+          "direction": [
+            -0.319981,
+            0.92776,
+            -0.192023
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 900,
+          "dayOfYear": 172,
+          "name": "午后",
+          "phase": 0,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#5498cf",
+          "fog": "#ece6d8",
+          "hemi": "#e2ebfe",
+          "base": "#fbe2cb",
+          "light": "#ffe5b9",
+          "halo": "#ffde9a",
+          "amb": 1.740495,
+          "key": 2.422613,
+          "cloud": 1,
+          "day": 1,
+          "far": 1213.663641,
+          "sun": [
+            -0.467383,
+            0.814713,
+            -0.343215
+          ],
+          "direction": [
+            -0.467383,
+            0.814713,
+            -0.343215
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 960,
+          "dayOfYear": 172,
+          "name": "午后",
+          "phase": 0,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#5597cf",
+          "fog": "#f3e6d1",
+          "hemi": "#e2eaff",
+          "base": "#ffe0c5",
+          "light": "#ffe0ab",
+          "halo": "#ffdc94",
+          "amb": 1.721764,
+          "key": 2.475061,
+          "cloud": 1,
+          "day": 1,
+          "far": 1201.175867,
+          "sun": [
+            -0.570323,
+            0.65777,
+            -0.492006
+          ],
+          "direction": [
+            -0.570323,
+            0.65777,
+            -0.492006
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 1020,
+          "dayOfYear": 172,
+          "name": "午后",
+          "phase": 0,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#5691c9",
+          "fog": "#f7dfc2",
+          "hemi": "#d8e2fb",
+          "base": "#fbd7ba",
+          "light": "#ffd69a",
+          "halo": "#ffd58c",
+          "amb": 1.708363,
+          "key": 2.54982,
+          "cloud": 0.972072,
+          "day": 0.923198,
+          "far": 1158.107805,
+          "sun": [
+            -0.621784,
+            0.467629,
+            -0.628257
+          ],
+          "direction": [
+            -0.621784,
+            0.467629,
+            -0.628257
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 1080,
+          "dayOfYear": 172,
+          "name": "黄昏",
+          "phase": 1,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#5881b9",
+          "fog": "#fecd98",
+          "hemi": "#bdcbef",
+          "base": "#f1bf9d",
+          "light": "#ffbb6c",
+          "halo": "#ffc078",
+          "amb": 1.675014,
+          "key": 2.749914,
+          "cloud": 0.892034,
+          "day": 0.703095,
+          "far": 1038.051713,
+          "sun": [
+            -0.61826,
+            0.257247,
+            -0.742683
+          ],
+          "direction": [
+            -0.61826,
+            0.257247,
+            -0.742683
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 1140,
+          "dayOfYear": 172,
+          "name": "黄昏",
+          "phase": 1,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#4a5f99",
+          "fog": "#ffa084",
+          "hemi": "#c3b4dd",
+          "base": "#eea388",
+          "light": "#ff8b4c",
+          "halo": "#ff8351",
+          "amb": 1.371677,
+          "key": 1.683598,
+          "cloud": 0.658389,
+          "day": 0.439865,
+          "far": 926.241409,
+          "sun": [
+            -0.559992,
+            0.040961,
+            -0.827485
+          ],
+          "direction": [
+            -0.559992,
+            0.145,
+            -0.827485
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 1200,
+          "dayOfYear": 172,
+          "name": "入夜",
+          "phase": 2,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#1e2f61",
+          "fog": "#876f94",
+          "hemi": "#a7b2e9",
+          "base": "#847b9a",
+          "light": "#e1bcb8",
+          "halo": "#b37c92",
+          "amb": 0.892028,
+          "key": 0.146407,
+          "cloud": 0.198216,
+          "day": 0.118749,
+          "far": 935.938418,
+          "sun": [
+            -0.450949,
+            -0.166489,
+            -0.876885
+          ],
+          "direction": [
+            0.450949,
+            0.166489,
+            0.876885
+          ],
+          "stars": 0.48985
+        },
+        {
+          "minute": 1260,
+          "dayOfYear": 172,
+          "name": "入夜",
+          "phase": 2,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#0f204d",
+          "fog": "#4a5d84",
+          "hemi": "#91b5f1",
+          "base": "#727c9a",
+          "light": "#c3daff",
+          "halo": "#566698",
+          "amb": 0.739208,
+          "key": 0.387633,
+          "cloud": 0.081604,
+          "day": 0.055131,
+          "far": 1000.922512,
+          "sun": [
+            -0.298563,
+            -0.350966,
+            -0.887515
+          ],
+          "direction": [
+            0.298563,
+            0.350966,
+            0.887515
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 1320,
+          "dayOfYear": 172,
+          "name": "入夜",
+          "phase": 2,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#0b1b41",
+          "fog": "#415376",
+          "hemi": "#8ab3f0",
+          "base": "#727a94",
+          "light": "#c1d6ff",
+          "halo": "#435582",
+          "amb": 0.681724,
+          "key": 0.406991,
+          "cloud": 0.055796,
+          "day": 0.032367,
+          "far": 1023.228702,
+          "sun": [
+            -0.11322,
+            -0.499899,
+            -0.858651
+          ],
+          "direction": [
+            0.11322,
+            0.499899,
+            0.858651
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 1380,
+          "dayOfYear": 172,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 336,
+          "set": 1152,
+          "sky": "#091434",
+          "fog": "#39496c",
+          "hemi": "#8bade9",
+          "base": "#6f7793",
+          "light": "#bbd0ff",
+          "halo": "#31436f",
+          "amb": 0.621266,
+          "key": 0.385006,
+          "cloud": 0.047002,
+          "day": 0.01313,
+          "far": 973.76294,
+          "sun": [
+            0.092451,
+            -0.603137,
+            -0.792262
+          ],
+          "direction": [
+            -0.092451,
+            0.603137,
+            0.792262
+          ],
+          "stars": 1
+        }
+      ]
+    },
+    {
+      "site": "new",
+      "day": 266,
+      "hours": [
+        {
+          "minute": 0,
+          "dayOfYear": 266,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#080f2b",
+          "fog": "#344265",
+          "hemi": "#8ca8e4",
+          "base": "#6d7492",
+          "light": "#b7ccff",
+          "halo": "#253763",
+          "amb": 0.58,
+          "key": 0.37,
+          "cloud": 0.041,
+          "day": 0,
+          "far": 940,
+          "sun": [
+            0.119016,
+            -0.908327,
+            -0.400971
+          ],
+          "direction": [
+            -0.119016,
+            0.908327,
+            0.400971
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 60,
+          "dayOfYear": 266,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#09102d",
+          "fog": "#374569",
+          "hemi": "#8da9e4",
+          "base": "#6e7593",
+          "light": "#b8cdff",
+          "halo": "#273863",
+          "amb": 0.59489,
+          "key": 0.366809,
+          "cloud": 0.043765,
+          "day": 0.005318,
+          "far": 938.936464,
+          "sun": [
+            0.341132,
+            -0.902155,
+            -0.264092
+          ],
+          "direction": [
+            -0.341132,
+            0.902155,
+            0.264092
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 120,
+          "dayOfYear": 266,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#0b1433",
+          "fog": "#3d4d72",
+          "hemi": "#8eabe5",
+          "base": "#707796",
+          "light": "#bbcfff",
+          "halo": "#2b3c64",
+          "amb": 0.630266,
+          "key": 0.359229,
+          "cloud": 0.050335,
+          "day": 0.017952,
+          "far": 936.409572,
+          "sun": [
+            0.539248,
+            -0.835198,
+            -0.107961
+          ],
+          "direction": [
+            -0.539248,
+            0.835198,
+            0.107961
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 180,
+          "dayOfYear": 266,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#0e183a",
+          "fog": "#44577c",
+          "hemi": "#8fade6",
+          "base": "#727999",
+          "light": "#bed2ff",
+          "halo": "#304065",
+          "amb": 0.672191,
+          "key": 0.350245,
+          "cloud": 0.058121,
+          "day": 0.032926,
+          "far": 933.414899,
+          "sun": [
+            0.699861,
+            -0.712019,
+            0.056782
+          ],
+          "direction": [
+            -0.699861,
+            0.712019,
+            -0.056782
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 240,
+          "dayOfYear": 266,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#101b40",
+          "fog": "#4b5f85",
+          "hemi": "#91aee7",
+          "base": "#747b9b",
+          "light": "#c0d4ff",
+          "halo": "#334366",
+          "amb": 0.706728,
+          "key": 0.342844,
+          "cloud": 0.064535,
+          "day": 0.04526,
+          "far": 930.948018,
+          "sun": [
+            0.812026,
+            -0.541011,
+            0.218909
+          ],
+          "direction": [
+            -0.812026,
+            0.541011,
+            -0.218909
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 300,
+          "dayOfYear": 266,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#111d43",
+          "fog": "#4f6388",
+          "hemi": "#92afe7",
+          "base": "#767c9c",
+          "light": "#c2d5fd",
+          "halo": "#384566",
+          "amb": 0.724311,
+          "key": 0.337605,
+          "cloud": 0.071359,
+          "day": 0.052714,
+          "far": 928.882396,
+          "sun": [
+            0.868099,
+            -0.333829,
+            0.367371
+          ],
+          "direction": [
+            -0.868099,
+            0.333829,
+            -0.367371
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 360,
+          "dayOfYear": 266,
+          "name": "破晓",
+          "phase": 1,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#3b5187",
+          "fog": "#d09e9c",
+          "hemi": "#babde4",
+          "base": "#b3939b",
+          "light": "#ffb080",
+          "halo": "#ff9b71",
+          "amb": 1.095928,
+          "key": 0.063648,
+          "cloud": 0.436849,
+          "day": 0.316849,
+          "far": 849.407164,
+          "sun": [
+            0.86426,
+            -0.104591,
+            0.492052
+          ],
+          "direction": [
+            -0.86426,
+            0.145,
+            -0.492052
+          ],
+          "stars": 0.20512
+        },
+        {
+          "minute": 420,
+          "dayOfYear": 266,
+          "name": "清晨",
+          "phase": 1,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#7095cd",
+          "fog": "#ffd5b1",
+          "hemi": "#f2dfd7",
+          "base": "#f1c8a6",
+          "light": "#ffbf7b",
+          "halo": "#ffba77",
+          "amb": 1.515601,
+          "key": 2.297039,
+          "cloud": 0.879502,
+          "day": 0.818035,
+          "far": 920.117401,
+          "sun": [
+            0.800769,
+            0.131079,
+            0.584455
+          ],
+          "direction": [
+            0.800769,
+            0.145,
+            0.584455
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 480,
+          "dayOfYear": 266,
+          "name": "上午",
+          "phase": 0,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#6c9dd6",
+          "fog": "#f5e3cd",
+          "hemi": "#f6e8dd",
+          "base": "#f2d8ba",
+          "light": "#ffd59a",
+          "halo": "#ffce90",
+          "amb": 1.622979,
+          "key": 2.510881,
+          "cloud": 0.97228,
+          "day": 0.94456,
+          "far": 1014.864089,
+          "sun": [
+            0.681953,
+            0.357122,
+            0.638282
+          ],
+          "direction": [
+            0.681953,
+            0.357122,
+            0.638282
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 540,
+          "dayOfYear": 266,
+          "name": "上午",
+          "phase": 0,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#5a9dda",
+          "fog": "#e1ecf0",
+          "hemi": "#e3eefd",
+          "base": "#f3e4cc",
+          "light": "#ffeac2",
+          "halo": "#ffdea9",
+          "amb": 1.714856,
+          "key": 2.405879,
+          "cloud": 0.99853,
+          "day": 0.99706,
+          "far": 1142.834549,
+          "sun": [
+            0.51591,
+            0.558133,
+            0.649864
+          ],
+          "direction": [
+            0.51591,
+            0.558133,
+            0.649864
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 600,
+          "dayOfYear": 266,
+          "name": "上午",
+          "phase": 0,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#589dd8",
+          "fog": "#deecf1",
+          "hemi": "#e2eeff",
+          "base": "#f3e6cf",
+          "light": "#ffedc8",
+          "halo": "#ffdfaa",
+          "amb": 1.731264,
+          "key": 2.380476,
+          "cloud": 1,
+          "day": 1,
+          "far": 1165.018739,
+          "sun": [
+            0.313955,
+            0.720414,
+            0.618414
+          ],
+          "direction": [
+            0.313955,
+            0.720414,
+            0.618414
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 660,
+          "dayOfYear": 266,
+          "name": "晴日",
+          "phase": 0,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#549bd3",
+          "fog": "#dae9ef",
+          "hemi": "#e1edfd",
+          "base": "#f2e7d6",
+          "light": "#fff1d5",
+          "halo": "#ffe1ab",
+          "amb": 1.764144,
+          "key": 2.323484,
+          "cloud": 1,
+          "day": 1,
+          "far": 1208.858225,
+          "sun": [
+            0.089851,
+            0.832904,
+            0.546074
+          ],
+          "direction": [
+            0.089851,
+            0.832904,
+            0.546074
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 720,
+          "dayOfYear": 266,
+          "name": "晴日",
+          "phase": 0,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#519acf",
+          "fog": "#d5e6ed",
+          "hemi": "#e1edfc",
+          "base": "#f1e9db",
+          "light": "#fff5e0",
+          "halo": "#ffe2ac",
+          "amb": 1.791733,
+          "key": 2.275663,
+          "cloud": 1,
+          "day": 1,
+          "far": 1245.643566,
+          "sun": [
+            -0.141129,
+            0.887939,
+            0.437774
+          ],
+          "direction": [
+            -0.141129,
+            0.887939,
+            0.437774
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 780,
+          "dayOfYear": 266,
+          "name": "晴日",
+          "phase": 0,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#519ace",
+          "fog": "#d7e6eb",
+          "hemi": "#e1edfc",
+          "base": "#f2e8da",
+          "light": "#fff3dd",
+          "halo": "#ffe2aa",
+          "amb": 1.789064,
+          "key": 2.286621,
+          "cloud": 1,
+          "day": 1,
+          "far": 1246.042601,
+          "sun": [
+            -0.363246,
+            0.881768,
+            0.300894
+          ],
+          "direction": [
+            -0.363246,
+            0.881768,
+            0.300894
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 840,
+          "dayOfYear": 266,
+          "name": "晴日",
+          "phase": 0,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#5399ce",
+          "fog": "#e3e6e0",
+          "hemi": "#e1ecfd",
+          "base": "#f7e5d1",
+          "light": "#ffebc9",
+          "halo": "#ffdfa1",
+          "amb": 1.76194,
+          "key": 2.362568,
+          "cloud": 1,
+          "day": 1,
+          "far": 1227.959937,
+          "sun": [
+            -0.561361,
+            0.814811,
+            0.144763
+          ],
+          "direction": [
+            -0.561361,
+            0.814811,
+            0.144763
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 900,
+          "dayOfYear": 266,
+          "name": "午后",
+          "phase": 0,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#5497cf",
+          "fog": "#efe6d5",
+          "hemi": "#e2eaff",
+          "base": "#fde1c8",
+          "light": "#ffe2b3",
+          "halo": "#ffdd97",
+          "amb": 1.731868,
+          "key": 2.446769,
+          "cloud": 1,
+          "day": 1,
+          "far": 1207.912071,
+          "sun": [
+            -0.721974,
+            0.691631,
+            -0.019979
+          ],
+          "direction": [
+            -0.721974,
+            0.691631,
+            -0.019979
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 960,
+          "dayOfYear": 266,
+          "name": "午后",
+          "phase": 0,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#5597cf",
+          "fog": "#f4e6cf",
+          "hemi": "#e1eaff",
+          "base": "#ffdfc3",
+          "light": "#ffdea9",
+          "halo": "#ffdc93",
+          "amb": 1.719299,
+          "key": 2.484208,
+          "cloud": 0.998317,
+          "day": 0.995371,
+          "far": 1197.475249,
+          "sun": [
+            -0.834139,
+            0.520624,
+            -0.182106
+          ],
+          "direction": [
+            -0.834139,
+            0.520624,
+            -0.182106
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 1020,
+          "dayOfYear": 266,
+          "name": "午后",
+          "phase": 0,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#5786be",
+          "fog": "#fcd3a5",
+          "hemi": "#c6d3f3",
+          "base": "#f4c6a6",
+          "light": "#ffc37a",
+          "halo": "#ffc77e",
+          "amb": 1.685497,
+          "key": 2.687017,
+          "cloud": 0.917193,
+          "day": 0.772281,
+          "far": 1075.789517,
+          "sun": [
+            -0.890213,
+            0.313441,
+            -0.330569
+          ],
+          "direction": [
+            -0.890213,
+            0.313441,
+            -0.330569
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 1080,
+          "dayOfYear": 266,
+          "name": "黄昏",
+          "phase": 1,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#506da6",
+          "fog": "#ffb28a",
+          "hemi": "#bfbde4",
+          "base": "#efae8f",
+          "light": "#ff9e57",
+          "halo": "#ff9c61",
+          "amb": 1.502098,
+          "key": 2.228323,
+          "cloud": 0.755273,
+          "day": 0.540476,
+          "far": 967.230899,
+          "sun": [
+            -0.886373,
+            0.084204,
+            -0.45525
+          ],
+          "direction": [
+            -0.886373,
+            0.145,
+            -0.45525
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 1140,
+          "dayOfYear": 266,
+          "name": "晚霞",
+          "phase": 1,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#283769",
+          "fog": "#b97793",
+          "hemi": "#b3ace2",
+          "base": "#977893",
+          "light": "#fd9a71",
+          "halo": "#fa8072",
+          "amb": 0.984184,
+          "key": 0.077191,
+          "cloud": 0.284551,
+          "day": 0.157551,
+          "far": 906.836654,
+          "sun": [
+            -0.822882,
+            -0.151466,
+            -0.547652
+          ],
+          "direction": [
+            0.822882,
+            0.151466,
+            0.547652
+          ],
+          "stars": 0.420746
+        },
+        {
+          "minute": 1200,
+          "dayOfYear": 266,
+          "name": "入夜",
+          "phase": 2,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#122556",
+          "fog": "#536690",
+          "hemi": "#98b7f0",
+          "base": "#727d9f",
+          "light": "#c4dcff",
+          "halo": "#6775ac",
+          "amb": 0.786721,
+          "key": 0.366036,
+          "cloud": 0.10536,
+          "day": 0.074567,
+          "far": 972.846971,
+          "sun": [
+            -0.704067,
+            -0.377509,
+            -0.601479
+          ],
+          "direction": [
+            0.704067,
+            0.377509,
+            0.601479
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 1260,
+          "dayOfYear": 266,
+          "name": "入夜",
+          "phase": 2,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#0b1c44",
+          "fog": "#435578",
+          "hemi": "#8bb4f1",
+          "base": "#727b95",
+          "light": "#c2d7ff",
+          "halo": "#475886",
+          "amb": 0.694273,
+          "key": 0.408058,
+          "cloud": 0.059137,
+          "day": 0.036748,
+          "far": 1027.474851,
+          "sun": [
+            -0.538024,
+            -0.57852,
+            -0.613062
+          ],
+          "direction": [
+            0.538024,
+            0.57852,
+            0.613062
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 1320,
+          "dayOfYear": 266,
+          "name": "入夜",
+          "phase": 2,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#0a193e",
+          "fog": "#3f5073",
+          "hemi": "#8ab2ee",
+          "base": "#717a94",
+          "light": "#c0d5ff",
+          "halo": "#3e507d",
+          "amb": 0.667453,
+          "key": 0.401801,
+          "cloud": 0.05372,
+          "day": 0.027826,
+          "far": 1011.552576,
+          "sun": [
+            -0.336069,
+            -0.740801,
+            -0.581611
+          ],
+          "direction": [
+            0.336069,
+            0.740801,
+            0.581611
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 1380,
+          "dayOfYear": 266,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 387,
+          "set": 1101,
+          "sky": "#091332",
+          "fog": "#38476a",
+          "hemi": "#8babe8",
+          "base": "#6e7693",
+          "light": "#bacfff",
+          "halo": "#2e406c",
+          "amb": 0.611657,
+          "key": 0.381512,
+          "cloud": 0.045605,
+          "day": 0.010073,
+          "far": 965.901334,
+          "sun": [
+            -0.111965,
+            -0.853292,
+            -0.509271
+          ],
+          "direction": [
+            0.111965,
+            0.853292,
+            0.509271
+          ],
+          "stars": 1
+        }
+      ]
+    },
+    {
+      "site": "new",
+      "day": 355,
+      "hours": [
+        {
+          "minute": 0,
+          "dayOfYear": 355,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#080f2b",
+          "fog": "#344265",
+          "hemi": "#8ca8e4",
+          "base": "#6d7492",
+          "light": "#b7ccff",
+          "halo": "#253763",
+          "amb": 0.58,
+          "key": 0.37,
+          "cloud": 0.041,
+          "day": 0,
+          "far": 940,
+          "sun": [
+            -0.065667,
+            -0.994872,
+            -0.076923
+          ],
+          "direction": [
+            0.065667,
+            0.994872,
+            0.076923
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 60,
+          "dayOfYear": 355,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#09102d",
+          "fog": "#364568",
+          "hemi": "#8ca9e4",
+          "base": "#6e7593",
+          "light": "#b8cdff",
+          "halo": "#263863",
+          "amb": 0.592145,
+          "key": 0.367398,
+          "cloud": 0.043255,
+          "day": 0.004337,
+          "far": 939.132527,
+          "sun": [
+            0.138184,
+            -0.989209,
+            0.0487
+          ],
+          "direction": [
+            -0.138184,
+            0.989209,
+            -0.0487
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 120,
+          "dayOfYear": 355,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#0b1332",
+          "fog": "#3b4c6f",
+          "hemi": "#8daae5",
+          "base": "#6f7695",
+          "light": "#bacfff",
+          "halo": "#2a3b64",
+          "amb": 0.621897,
+          "key": 0.361022,
+          "cloud": 0.048781,
+          "day": 0.014963,
+          "far": 937.007353,
+          "sun": [
+            0.320007,
+            -0.927758,
+            0.191992
+          ],
+          "direction": [
+            -0.320007,
+            0.927758,
+            -0.191992
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 180,
+          "dayOfYear": 355,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#0d1638",
+          "fog": "#425479",
+          "hemi": "#8face6",
+          "base": "#727998",
+          "light": "#bdd1ff",
+          "halo": "#2e3e65",
+          "amb": 0.659235,
+          "key": 0.353021,
+          "cloud": 0.055715,
+          "day": 0.028298,
+          "far": 934.340346,
+          "sun": [
+            0.467412,
+            -0.814708,
+            0.343187
+          ],
+          "direction": [
+            -0.467412,
+            0.814708,
+            -0.343187
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 240,
+          "dayOfYear": 355,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#0f1a3e",
+          "fog": "#485c82",
+          "hemi": "#90aee6",
+          "base": "#747b9a",
+          "light": "#bfd3ff",
+          "halo": "#324265",
+          "amb": 0.694137,
+          "key": 0.345542,
+          "cloud": 0.062197,
+          "day": 0.040763,
+          "far": 931.847373,
+          "sun": [
+            0.570353,
+            -0.657763,
+            0.491981
+          ],
+          "direction": [
+            -0.570353,
+            0.657763,
+            -0.491981
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 300,
+          "dayOfYear": 355,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#111c41",
+          "fog": "#4c6187",
+          "hemi": "#91afe7",
+          "base": "#757c9c",
+          "light": "#c1d5ff",
+          "halo": "#354466",
+          "amb": 0.71658,
+          "key": 0.340733,
+          "cloud": 0.066365,
+          "day": 0.048778,
+          "far": 930.244301,
+          "sun": [
+            0.621815,
+            -0.467619,
+            0.628234
+          ],
+          "direction": [
+            -0.621815,
+            0.467619,
+            -0.628234
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 360,
+          "dayOfYear": 355,
+          "name": "破晓",
+          "phase": 2,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#1e2f5c",
+          "fog": "#8b7c96",
+          "hemi": "#a3b2e3",
+          "base": "#8983a0",
+          "light": "#e4c4c1",
+          "halo": "#a67573",
+          "amb": 0.871508,
+          "key": 0.255829,
+          "cloud": 0.220192,
+          "day": 0.145394,
+          "far": 890.720068,
+          "sun": [
+            0.618291,
+            -0.257233,
+            0.742662
+          ],
+          "direction": [
+            -0.618291,
+            0.257233,
+            -0.742662
+          ],
+          "stars": 0.907272
+        },
+        {
+          "minute": 420,
+          "dayOfYear": 355,
+          "name": "破晓",
+          "phase": 1,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#5c75af",
+          "fog": "#f5b593",
+          "hemi": "#cacaee",
+          "base": "#e3a68d",
+          "light": "#ffa362",
+          "halo": "#ff9959",
+          "amb": 1.286767,
+          "key": 0.479561,
+          "cloud": 0.611329,
+          "day": 0.491329,
+          "far": 830.323347,
+          "sun": [
+            0.560022,
+            -0.040943,
+            0.827466
+          ],
+          "direction": [
+            0.560022,
+            0.145,
+            0.827466
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 480,
+          "dayOfYear": 355,
+          "name": "清晨",
+          "phase": 1,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#749dd4",
+          "fog": "#ffdfbd",
+          "hemi": "#ffe5ce",
+          "base": "#f2d2b1",
+          "light": "#ffcb87",
+          "halo": "#ffc685",
+          "amb": 1.580704,
+          "key": 2.559195,
+          "cloud": 0.960201,
+          "day": 0.920402,
+          "far": 955.981045,
+          "sun": [
+            0.450977,
+            0.166511,
+            0.876866
+          ],
+          "direction": [
+            0.450977,
+            0.166511,
+            0.876866
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 540,
+          "dayOfYear": 355,
+          "name": "上午",
+          "phase": 0,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#619dd8",
+          "fog": "#e9e9e2",
+          "hemi": "#ebebf0",
+          "base": "#f3dfc4",
+          "light": "#ffe1b1",
+          "halo": "#ffd79f",
+          "amb": 1.677139,
+          "key": 2.448984,
+          "cloud": 0.987754,
+          "day": 0.975508,
+          "far": 1090.301319,
+          "sun": [
+            0.298589,
+            0.350991,
+            0.887496
+          ],
+          "direction": [
+            0.298589,
+            0.350991,
+            0.887496
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 600,
+          "dayOfYear": 355,
+          "name": "上午",
+          "phase": 0,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#599dd9",
+          "fog": "#dfedf2",
+          "hemi": "#e2eeff",
+          "base": "#f3e5ce",
+          "light": "#ffecc5",
+          "halo": "#ffdfaa",
+          "amb": 1.723782,
+          "key": 2.393444,
+          "cloud": 1,
+          "day": 1,
+          "far": 1155.043111,
+          "sun": [
+            0.113242,
+            0.499927,
+            0.858632
+          ],
+          "direction": [
+            0.113242,
+            0.499927,
+            0.858632
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 660,
+          "dayOfYear": 355,
+          "name": "晴日",
+          "phase": 0,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#559cd4",
+          "fog": "#dbeaf0",
+          "hemi": "#e2eefe",
+          "base": "#f2e7d4",
+          "light": "#fff0d2",
+          "halo": "#ffe0ab",
+          "amb": 1.757048,
+          "key": 2.335784,
+          "cloud": 1,
+          "day": 1,
+          "far": 1199.396788,
+          "sun": [
+            -0.092433,
+            0.603167,
+            0.792241
+          ],
+          "direction": [
+            -0.092433,
+            0.603167,
+            0.792241
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 720,
+          "dayOfYear": 355,
+          "name": "晴日",
+          "phase": 0,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#519acf",
+          "fog": "#d6e6ed",
+          "hemi": "#e1edfc",
+          "base": "#f1e9db",
+          "light": "#fff4df",
+          "halo": "#ffe2ac",
+          "amb": 1.790782,
+          "key": 2.277311,
+          "cloud": 1,
+          "day": 1,
+          "far": 1244.375943,
+          "sun": [
+            -0.304418,
+            0.653676,
+            0.692847
+          ],
+          "direction": [
+            -0.304418,
+            0.653676,
+            0.692847
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 780,
+          "dayOfYear": 355,
+          "name": "晴日",
+          "phase": 0,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#519ace",
+          "fog": "#d8e6ea",
+          "hemi": "#e1edfc",
+          "base": "#f2e8da",
+          "light": "#fff3db",
+          "halo": "#ffe1a9",
+          "amb": 1.78738,
+          "key": 2.291337,
+          "cloud": 1,
+          "day": 1,
+          "far": 1244.919715,
+          "sun": [
+            -0.508269,
+            0.648012,
+            0.567224
+          ],
+          "direction": [
+            -0.508269,
+            0.648012,
+            0.567224
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 840,
+          "dayOfYear": 355,
+          "name": "晴日",
+          "phase": 0,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#5398cf",
+          "fog": "#e6e6dd",
+          "hemi": "#e2ebfe",
+          "base": "#f9e4cf",
+          "light": "#ffe9c3",
+          "halo": "#ffdf9f",
+          "amb": 1.754505,
+          "key": 2.383387,
+          "cloud": 1,
+          "day": 1,
+          "far": 1223.003065,
+          "sun": [
+            -0.690092,
+            0.586561,
+            0.423933
+          ],
+          "direction": [
+            -0.690092,
+            0.586561,
+            0.423933
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 900,
+          "dayOfYear": 355,
+          "name": "午后",
+          "phase": 0,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#5597cf",
+          "fog": "#f2e6d2",
+          "hemi": "#e2eaff",
+          "base": "#fee1c5",
+          "light": "#ffe0ad",
+          "halo": "#ffdc94",
+          "amb": 1.724228,
+          "key": 2.468161,
+          "cloud": 1,
+          "day": 1,
+          "far": 1202.818908,
+          "sun": [
+            -0.837497,
+            0.473511,
+            0.272738
+          ],
+          "direction": [
+            -0.837497,
+            0.473511,
+            0.272738
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 960,
+          "dayOfYear": 355,
+          "name": "午后",
+          "phase": 0,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#5690c8",
+          "fog": "#f7debe",
+          "hemi": "#d6e0fa",
+          "base": "#fad5b7",
+          "light": "#ffd396",
+          "halo": "#ffd38a",
+          "amb": 1.70525,
+          "key": 2.568503,
+          "cloud": 0.964599,
+          "day": 0.902647,
+          "far": 1146.898279,
+          "sun": [
+            -0.940438,
+            0.316567,
+            0.123944
+          ],
+          "direction": [
+            -0.940438,
+            0.316567,
+            0.123944
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 1020,
+          "dayOfYear": 355,
+          "name": "黄昏",
+          "phase": 1,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#587fb6",
+          "fog": "#ffca92",
+          "hemi": "#b9c8ed",
+          "base": "#efbb99",
+          "light": "#ffb765",
+          "halo": "#ffbd75",
+          "amb": 1.67,
+          "key": 2.78,
+          "cloud": 0.88,
+          "day": 0.67,
+          "far": 1020.000055,
+          "sun": [
+            -0.9919,
+            0.126422,
+            -0.01231
+          ],
+          "direction": [
+            -0.9919,
+            0.145,
+            -0.01231
+          ],
+          "stars": 0
+        },
+        {
+          "minute": 1080,
+          "dayOfYear": 355,
+          "name": "晚霞",
+          "phase": 1,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#334377",
+          "fog": "#d2828d",
+          "hemi": "#baaedf",
+          "base": "#b5858e",
+          "light": "#ff9161",
+          "halo": "#fe7e64",
+          "amb": 1.099969,
+          "key": 0.028308,
+          "cloud": 0.399969,
+          "day": 0.239977,
+          "far": 906.666194,
+          "sun": [
+            -0.988376,
+            -0.083964,
+            -0.126737
+          ],
+          "direction": [
+            -0.988376,
+            0.145,
+            -0.126737
+          ],
+          "stars": 0.110232
+        },
+        {
+          "minute": 1140,
+          "dayOfYear": 355,
+          "name": "入夜",
+          "phase": 2,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#14275a",
+          "fog": "#596994",
+          "hemi": "#9bb7ef",
+          "base": "#737da0",
+          "light": "#c6daf9",
+          "halo": "#7279af",
+          "amb": 0.807172,
+          "key": 0.352828,
+          "cloud": 0.118719,
+          "day": 0.08302,
+          "far": 962.735219,
+          "sun": [
+            -0.930107,
+            -0.300253,
+            -0.211541
+          ],
+          "direction": [
+            0.930107,
+            0.300253,
+            0.211541
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 1200,
+          "dayOfYear": 355,
+          "name": "入夜",
+          "phase": 2,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#0f214d",
+          "fog": "#4b5d84",
+          "hemi": "#91b5f1",
+          "base": "#727c9a",
+          "light": "#c3daff",
+          "halo": "#576799",
+          "amb": 0.740339,
+          "key": 0.387118,
+          "cloud": 0.08217,
+          "day": 0.055593,
+          "far": 1000.253954,
+          "sun": [
+            -0.821062,
+            -0.507707,
+            -0.260941
+          ],
+          "direction": [
+            0.821062,
+            0.507707,
+            0.260941
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 1260,
+          "dayOfYear": 355,
+          "name": "入夜",
+          "phase": 2,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#0b1c43",
+          "fog": "#425477",
+          "hemi": "#8ab4f1",
+          "base": "#727b94",
+          "light": "#c2d7ff",
+          "halo": "#455784",
+          "amb": 0.68881,
+          "key": 0.409567,
+          "cloud": 0.056827,
+          "day": 0.034621,
+          "far": 1029.026565,
+          "sun": [
+            -0.668674,
+            -0.692188,
+            -0.271572
+          ],
+          "direction": [
+            0.668674,
+            0.692188,
+            0.271572
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 1320,
+          "dayOfYear": 355,
+          "name": "入夜",
+          "phase": 2,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#0a183b",
+          "fog": "#3e4e71",
+          "hemi": "#8bb0ed",
+          "base": "#707993",
+          "light": "#bfd4ff",
+          "halo": "#3b4d7a",
+          "amb": 0.655318,
+          "key": 0.397388,
+          "cloud": 0.051955,
+          "day": 0.023965,
+          "far": 1001.623773,
+          "sun": [
+            -0.483327,
+            -0.841123,
+            -0.242708
+          ],
+          "direction": [
+            0.483327,
+            0.841123,
+            0.242708
+          ],
+          "stars": 1
+        },
+        {
+          "minute": 1380,
+          "dayOfYear": 355,
+          "name": "深夜",
+          "phase": 2,
+          "rise": 432,
+          "set": 1056,
+          "sky": "#091231",
+          "fog": "#374669",
+          "hemi": "#8cabe7",
+          "base": "#6e7692",
+          "light": "#bacfff",
+          "halo": "#2c3e6b",
+          "amb": 0.605569,
+          "key": 0.379298,
+          "cloud": 0.044719,
+          "day": 0.008136,
+          "far": 960.920046,
+          "sun": [
+            -0.277652,
+            -0.944363,
+            -0.176317
+          ],
+          "direction": [
+            0.277652,
+            0.944363,
+            0.176317
+          ],
+          "stars": 1
+        }
+      ]
+    }
+  ]
+}

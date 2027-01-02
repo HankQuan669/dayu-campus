@@ -14,7 +14,7 @@ async function test(browser){
  page.on('pageerror',e=>errors.push(e.message))
  await page.route('**/*',r=>{
   const url=new URL(r.request().url()),file=url.pathname.slice('/dayu-campus/'.length)
-  if(url.href.startsWith(base)&&r.request().method()==='GET'&&/^(?:join\.html|community\.json|fonts\/dayu-fang-2d55eb51\.woff2|fonts\/dayu-ink-[0-9a-f]{8}\.woff2?|mobile\/(?:school\.webp|school-name\.png|favicon\.png)|film\/[a-zA-Z0-9]+\.webp)$/.test(file))return r.fulfill({path:path.join(docs,file)})
+  if(url.href.startsWith(base)&&r.request().method()==='GET'&&/^(?:join\.html|community(?:-folded|-camera)?\.json|fonts\/dayu-fang-2d55eb51\.woff2|fonts\/dayu-ink-[0-9a-f]{8}\.woff2?|mobile\/(?:school\.webp|school-name\.png|favicon\.png)|film\/[a-zA-Z0-9]+\.webp)$/.test(file))return r.fulfill({path:path.join(docs,file)})
   errors.push('unexpected request '+url.origin);return r.abort()
  })
  const mail=require('./test-delivery.cjs')(page)
@@ -39,6 +39,10 @@ async function test(browser){
  await go()
  assert.equal(await page.inputValue('#body'),original.body)
  assert.equal(await page.locator('#allow').count(),0)
+ assert.equal(await page.inputValue('#contact'),'')
+ assert.equal((await get(scratch)).contact,'')
+ await page.fill('#contact',original.contact)
+ assert.equal((await get(scratch)).contact,'')
  mail.fail='offline'
  await post('fail')
  assert.equal(mail.sent.length,1)
@@ -59,6 +63,7 @@ async function test(browser){
  assert(await page.locator('.pocketOpener').innerText().then(t=>t.includes('1 封未确认')))
  assert.equal(await page.inputValue('#body'),original.body)
  await picture('recover')
+ await page.fill('#contact',original.contact)
  mail.fail='wrong'
  await post('fail')
  assert.equal(mail.sent.at(-1),token)
@@ -160,6 +165,14 @@ async function test(browser){
    await page.fill('#bodyInk','愿母校越来越好。'+'！'.repeat(initial))
    await page.fill('#contact',original.contact)
    mail.fail=fail
+   if(fail==='busy'){
+    await post('wait')
+    assert.equal(sent.length,prior)
+    assert.equal((await get(copies))[0].state,'pending')
+    assert.match(await page.innerText('[data-field=summary]'),/秒后重试/)
+    await page.tap('#edit')
+    continue
+   }
    await post('forwarded')
    assert.equal(mail.sent.length,initial+1)
    assert.deepEqual(sent.slice(prior),[mail.sent.at(-1)])
@@ -169,6 +182,7 @@ async function test(browser){
    assert(!(await page.innerText('#delivery')).includes(original.contact))
    if(fail==='offline')await picture('forwarded')
    await go()
+   await page.fill('#contact',original.contact)
    await post('forwarded')
    assert.equal(mail.sent.length,initial+1)
    assert.equal(sent.length,prior+1)

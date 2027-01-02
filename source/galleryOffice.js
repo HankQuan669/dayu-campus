@@ -1,5 +1,5 @@
 // 楼厅北侧的两间办公室、芷宾楼贯通方向来自现场指认。内部开间和家具为示意。
-import {at,box,cyl,sign,wall,mark,stair} from './world.js'
+import {at,box,glassPanel,cyl,sign,wall,mark,stair} from './world.js'
 import {PI} from './data.js'
 
 const trim='#435761',white='#f5f3e9',oak='#b68b5c',green='#1c5d50'
@@ -64,19 +64,17 @@ function sideEntry(width,depth){
  box(0,3.56,.27,width+.55,.17,1.04,white)
  box(0,3.22,.09,width,.49,.25,white)
  sign('芷宾楼',0,3.21,.225,1.28,.36,white,green,0,'sans')
- box(0,2.76,.02,width,.44,.13,trim)
- box(0,2.76,.1,width-.14,.32,.05,'#92b1b6','glass')
+ glassPanel(0,2.76,.02,width-.14,.38,{frame:trim,depth:.13})
  box(0,1.8,-depth,width,3.36,.12,white,'cream')
  for(const k of [-1,1]){
   // 门扇向内敞开，中间留足两人通行宽度。
   const u=k*(half+jamb)/2
-  box(u,1.35,0,half-jamb,2.4,.17,trim)
-  box(u,1.4,.1,half-jamb-.12,2.13,.04,'#a4bcc5','glass')
+  glassPanel(u,1.35,0,half-jamb-.062,2.34,{frame:trim,depth:.17})
   box(k*(half-.08),1.8,.09,.2,3.4,.39,white)
   box(k*half,1.8,-depth/2,.1,3.32,depth,white,'cream')
   box(k*half,.63,-depth/2,.14,.96,depth,'#cfceca','block')
-  box(k*jamb,1.34,-.51,.1,2.38,1.12,trim)
-  box(k*(jamb-.05),1.43,-.51,.034,2.04,.97,'#a2b8bf','glass')
+  glassPanel(k*jamb,1.34,-.51,1.055,2.31,{side:true,frame:trim,depth:.1,rail:.068})
+  for(const y of [1.04,1.56])box(k*(jamb-.063),y,-.92,.126,.035,.035,'#dcc791','metal')
   box(k*(jamb-.125),1.3,-.92,.05,.63,.05,'#dcc791','metal')
   box(k*.52,1.37,-depth+.09,1.04,2.46,.12,trim)
   box(k*.52,1.78,-depth+.16,.92,1.47,.04,'#acc5c9','glass')

@@ -1,4 +1,4 @@
-import {W,at,block,curb,box,cyl,beam,face,sign,mark,pad,shadow,wall,zone} from './world.js'
+import {W,at,block,curb,box,cyl,beam,face,sign,mark,seg,pad,shadow,wall,zone} from './world.js'
 import {schoolAxis} from './dimensions.js'
 import {PI,rng} from './data.js'
 import {tree} from './landscape.js'
@@ -84,6 +84,27 @@ function tiledHall(){
  }
 }
 
+// 南门全景中，门楼两翼的实墙向街面折出。墙高按门洞拱脚和柱座比例估计。
+function streetWing(s){
+ const tip=[13.74*s,6.78],h=3.28
+ for(const [a,b] of [[[9.16*s,.04],tip],[tip,[13.74*s,0]]])seg(a,b,w=>{
+  wall(0,0,w+.075,.411,h,'#d69060','flat')
+  box(0,.202,0,w+.079,.24,.458,'#a16346','stone')
+  for(const side of [-1,1]){
+   for(let k=0;k<19;k++)box(0,.369+k*.151,side*.209,w,.009,.011,'#ad6f50')
+   box(0,h-.233,side*.222,w,.066,.081,'#975439')
+  }
+  box(0,h+.018,0,w+.163,.143,.55,'#b57550','flat')
+  box(0,h+.109,0,w+.23,.062,.588,'#9b5b41','stone')
+  mark(0,0,w,.52,'#bd805f',4)
+ })
+ // 右侧墙垛旁可见落水管，一直贴墙到地面。
+ if(s>0){
+  cyl(9.29,2.46,.749,.067,4.658,'#67483d','metal')
+  for(const y of [.674,2.38,4.353])cyl(9.29,y,.749,.086,.055,'#503e33','metal')
+  beam([9.29,4.76,.749],[9.29,5.057,.519],.07,'#67483d','metal')
+ }
+}
 export function southGate(){
  at(schoolAxis,86,0,()=>{
   const oldRand=W.rand;W.rand=rng(67513)
@@ -117,7 +138,7 @@ export function southGate(){
    box(s*6.765,1.235,.503,3.729,.107,.118,deep)
    wall(9.16*s,0,.61,1.27,5.437,c,'flat')
    box(s*9.16,5.433,0,.733,.199,1.355,deep)
-   at(s*9.16,.06,0,()=>{wall(s*2.306,0,4.605,.45,3.81,c,'flat');box(s*2.306,3.828,0,4.613,.128,.56,deep)})
+   streetWing(s)
    // 窄面砖横缝沿拱券和两边的弧形墙收口。
    for(let j=1;j<=54;j++){
     const y=.123+j*.153
@@ -125,7 +146,6 @@ export function southGate(){
     const start=y<3.662?1.73:1.73*Math.sqrt(Math.max(0,1-((y-3.662)/1.11)**2))
     seam(start,4.461,.573)
     if(y<6.85)seam(4.461,y<5.338?8.93:8.93-4.544*((y-5.338)/1.577)**(1/2.36),.492)
-    if(y<3.79)seam(9.465,13.76,.288)
    }
    let u=3.392*s
    for(let [y,r,h,R,col] of [[.601,1.576,.963,1.577,stone],[1.165,1.63,.175,1.485,'#584940'],[1.341,1.476,.197,1.279,'#4e423e'],[1.503,1.308,.206,1.024,stone],[1.632,1.053,.104,.982,'#816558'],[8.611,1.073,.224,1.111,stone],[8.776,1.148,.137,1.152,'#e9d5bd'],[8.869,1.114,.099,1.11,stone]])cyl(u,y,.497,r,h,col,'stone',R,28)
@@ -142,6 +162,7 @@ export function southGate(){
    }
    box(s*1.948,2.296,-3.389,.587,4.326,6.341,'#766259','block')
   }
+  tree(-11.5,6.74,9.38,'camphor')
   southArch(c)
   box(0,5.807,-3.336,3.64,1.758,5.829,'#735143','block')
   box(0,8.517,0,9.207,.241,1.391,deep)

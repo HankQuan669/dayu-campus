@@ -1,0 +1,58 @@
+/* 校友信箱里的明信片与写信页共享顶栏。 */
+#letterCards{--post:#155746;text-align:left;padding:16px clamp(14px,3.3vw,34px) 17px;background:#f5f0df;color:#233f37}
+#letterCards[data-site=new]{--post:#963f2c}
+#postOffice:has(#letterCards:not([hidden])){width:min(630px,96vw);background:#f5f0df}
+#letterCards .postIntro,#letterCards .postControl,#letterCards .postSite{display:flex;align-items:center}
+#letterCards .postIntro{justify-content:space-between;gap:6px;margin:0 0 12px}
+#letterCards h2{margin:0;font:700 clamp(19px,3.5vw,24px)/1.3 var(--song);letter-spacing:.09em;color:var(--post)}
+#letterCards .postSite{gap:0;background:#fffcf4;border-radius:24px;padding:3px;border:1px solid #93783b33}
+#postOffice .postSite button{padding:3px 13px;font-size:13px;border-radius:21px;color:#505845;min-height:30px}
+#postOffice .postSite button[aria-pressed=true],#postOffice #postKeep{background:var(--post);color:white}
+#letterCards .postLight{background:radial-gradient(ellipse at 50% 68%,#ddc796,#e5dabc 70%,#e4dac1);padding:clamp(12px,2.2vw,21px);box-shadow:inset 0 1px 5px #68512726;border-radius:5px}
+#postOffice #postPage{display:block;padding:0;width:100%;border-radius:1px;color:#254438;box-shadow:0 5px 9px #2b291f36,0 1px 2px #887e60;background:#fffdf3;cursor:pointer}
+#postPage svg{display:block;width:100%;height:auto;max-width:100%}
+#postOffice #letterCards button:focus-visible{outline:3px solid #b77a25;outline-offset:3px}
+#letterCards .postControl{gap:5px;margin-top:13px;font-size:13px}
+#postOffice .postControl button{background:#fffdf3;color:var(--post);border:1px solid #a394745c;font-size:13px;padding:6px 15px}
+#postOffice .postControl button:is(#postPrev,#postNext){min-width:36px;padding:3px 9px;font:25px/1 serif}
+#postOffice #postKeep:disabled{opacity:.53}
+#postOffice #postTurn{margin-left:auto}
+#postOffice .postControl button:hover,#postOffice #postKeep:hover{filter:brightness(.96)}
+#postNumber{font:600 14px/1 Georgia,serif;min-width:57px;text-align:center;letter-spacing:1px}
+#postWriting{margin:12px 0 8px;font-size:13px}
+#postOffice #postWords:focus{outline:2px solid var(--post);outline-offset:1px}
+#postOffice #postWords{display:block;font:15px/1.6 var(--ui);color:#213f39;margin:5px 0;padding:9px 11px;background:#fffdf5;width:100%;min-width:0;min-height:58px;max-height:20vh;border:1px solid #81633273;border-radius:5px;resize:vertical;user-select:text}
+#postHint{color:#5b645c;font-size:12px}
+#postReport{font:600 13px/1.6 var(--ui);color:#91391f}
+#postOffice .postOrigin{font-size:12px;color:#595d52;margin:15px 0 0;display:flex;flex-wrap:wrap;gap:5px;justify-content:space-between}
+#postOffice #postRead,#postOffice #postGallery{color:var(--post);font-weight:600}
+#postOffice .deskHead nav button{padding-inline:13px}
+@media(max-width:620px){
+ #postOffice .deskHead{padding:6px 7px;gap:2px}
+ #postOffice .deskHead nav,#postOffice .deskHead nav:has(#myLetters:not([hidden])){flex:1;display:flex;justify-content:space-between;gap:0}
+ #postOffice .deskHead nav button,#postOffice .deskHead nav:has(#myLetters:not([hidden])) button{flex:auto;min-height:36px;min-width:0;font-size:clamp(12px,3.3vw,14px);padding:5px 3px;white-space:nowrap;letter-spacing:0}
+ #postOffice .deskHead nav svg{display:none}
+ #postOffice #closeDesk{width:32px;min-height:35px;height:35px}
+ #postOffice .postControl button{padding:6px 10px}
+ #postOffice #postWords{font-size:16px}
+}
+@media(max-width:380px){
+ #postOffice .deskHead nav:has(#myLetters:not([hidden])) .longTab{display:none}
+ #letterCards{padding:13px 10px}
+ #postOffice .postControl{gap:3px}
+ #postOffice .postControl button{padding:6px 8px;font-size:12px}
+ #postOffice .postControl button:is(#postPrev,#postNext){min-width:32px;padding:2px 6px}
+ #postNumber{font-size:13px;min-width:43px;letter-spacing:0}
+ #postOffice .postSite button{padding-inline:10px}
+}
+@media(max-height:540px) and (orientation:landscape) and (min-width:560px){
+ #postOffice:has(#letterCards:not([hidden])){width:min(860px,96vw)}
+ #letterCards:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.87fr);column-gap:16px;padding:12px 16px}
+ #letterCards .postLight{grid-area:1/1/6/2;align-self:center;padding:9px}
+ #letterCards .postIntro{margin-bottom:1px}
+ #letterCards .postControl button{padding-inline:9px}
+ #letterCards .postControl{margin-top:7px}
+ #letterCards .postOrigin{margin-top:9px}
+ #postWriting{margin:6px 0 0}
+ #postOffice #postWords{min-height:46px;padding:4px 6px}
+}

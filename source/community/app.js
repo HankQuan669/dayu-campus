@@ -1,12 +1,17 @@
+import {paperChoices} from './leaflet.js'
 import {stamp} from './postmark.js'
-import {specialLetters} from './special.js'
+import {readTools} from './reader-art.js'
+import {specialLetters,showOriginal} from './special.js'
+import {drawLetters,isOriginal} from './draw.cjs'
 import gallery from './gallery.json'
 import records from './records.json'
 import {locations,locate,caption} from './catalog.js'
 import {readFile,readContent,kinds,noteLimit,placeLimit} from './mail.cjs'
 import {consent} from './guard.cjs'
+import {signatureHint,byline} from './byline.js'
+import {foldedName} from './surname.cjs'
 import {letterFeed,unfold} from './board.js'
-import {letterFilter,isExcerpt,nameOfExcerpt,showExcerpt} from './memoir.js'
+import {letterFilter,letterTally,isExcerpt,nameOfExcerpt,excerptLabel,showExcerpt} from './memoir.js'
 import {readNote,writingGrid} from './manuscript.js'
 import {locationOf,readJSON,idOf} from '../rooms/replies.js'
 import {stationery,outbox} from './deliver.js'
@@ -80,22 +85,26 @@ function credits(){
   $('records').append(article)
  }
 }
+$('formTitle').insertAdjacentHTML('afterend',signatureHint)
+$('noteKinds').insertAdjacentHTML('beforebegin',signatureHint)
 function card(r){
  const entry=node('article','entry'),meta=node('div','meta')
  if(isExcerpt(r)){
   const paper=node('div')
-  meta.append(node('b','',nameOfExcerpt(r)),node('small','memoirMark','回忆录摘选'))
+  meta.append(node('b','',nameOfExcerpt(r)),node('small','memoirMark',excerptLabel(r)))
   entry.append(meta,paper)
   showExcerpt(paper,r)
+  entry.append(readTools(r,paper,excerptLabel(r)))
   return entry
  }
- meta.append(node('b','',[r.alias||'一位校友',r.year].filter(Boolean).join('　·　')))
+ meta.append(byline(node('b',''),r))
  if(r.type!=='note'||r.writtenOn)meta.append(node('time','',r.type==='note'?'收录于 '+r.date:r.date))
  entry.append(meta)
  if(r.type==='note'){
   const body=node('div')
   entry.append(body)
   readNote(body,r)
+  entry.append(readTools(r,body))
   return entry
  }
  entry.append(node('p','',r.body))
@@ -112,22 +121,23 @@ function empty(title,description){
 }
 const feed=letterFeed('./community.json',refreshFeed,r=>{if(r.type==='place')locate(r)})
 const inbox=feed.data
-let shown=8,addedCount=6,issueTime=0,syncing=false,openedAll=false
+let shown=8,addedCount=6,issueTime=0,syncing=false
 const cards=new WeakMap()
 function readyCard(row){
+ if(row.folds||foldedName(row.alias))return card(row)
  if(!cards.has(row))cards.set(row,card(row))
  return cards.get(row)
 }
 const special=specialLetters($('boardLetters'))
+const args=new URLSearchParams(location.search),from=args.get('from')
 const collection=letterFilter($('noteKinds'),$('filter'),()=>{
- openedAll=collection.kind==='all'
  reading=null;shown=8;listBoard()
-},new URLSearchParams(location.search).get('from')==='memoir'?'memoir':'all')
+},['memoir','press'].includes(from)?from:'all')
 function listBoard(){
  const notes=collection.items(inbox.entries)
  const filtered=collection.find(notes)
  const query=$('filter').value.trim()
- const pinned=collection.kind==='all'&&(openedAll||!!query)&&!reading?special.pinned(query):null
+ const pinned=collection.kind==='all'&&!reading?special.pinned(query):null
  const featured=Number(!!pinned)
  $('randomNote').disabled=!notes.length
  if(reading)return
@@ -135,7 +145,7 @@ function listBoard(){
  $('notes').replaceChildren(...filtered.slice(0,shown-featured).map(readyCard))
  if(pinned)$('notes').prepend(pinned)
  $('more').hidden=shown>=filtered.length+featured
- if(!filtered.length&&!featured&&(!inbox.pending||collection.kind==='memoir'))$('notes').append(notes.length?empty('没有找到这一条','试试标题、作者、正文或年份。'):
+ if(!filtered.length&&!featured&&(!inbox.pending||collection.curated))$('notes').append(notes.length?empty('没有找到这一条','试试标题、作者、正文或年份。'):
     collection.kind==='mine'?empty('还没有找到已公开的信','未收到回执或还在审核的信，请到写信区的本机信夹查看。'):
     empty('当年在食堂，你最常排哪一队？','还没有公开的留言。写一段你在余中的日子，等下一位同学来读。'))
  const edits=inbox.entries.filter(r=>r.type==='place')
@@ -143,12 +153,12 @@ function listBoard(){
  $('morePlaces').hidden=edits.length<=addedCount
  if(!edits.length)$('added').append(empty('再添一笔','你熟悉的那扇门、那棵树，或者一段走过许多次的路，都能帮大家把校园补完整。'),link('去补充细节','./join.html#add'))
  const stamp=inbox.time?new Date(inbox.time).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'}):''
- const count=query?'找到 '+(filtered.length+featured)+' 条留言':'共 '+(notes.length+featured)+' 条留言'
- const only=collection.kind==='memoir'
+ const count=(query?'找到 ':'共 ')+letterTally(filtered.length,pinned,collection.kind)
+ const only=collection.curated
  $('state').toggleAttribute('data-loading',inbox.pending&&!only)
  const fail=inbox.failed||inbox.partial
- status('state',only?count+'　·　摘自腾讯文档':inbox.pending?count+'　·　正在取信…':
-  inbox.failed?inbox.time?'暂时没有连上，保留上次打开的内容。':'来信暂时无法载入，仍可阅读《余中回忆录》摘选。':
+ status('state',only?count+(collection.kind==='press'?'　·　点篇名读原文':'　·　摘自腾讯文档'):inbox.pending?count+'　·　正在取信…':
+  inbox.failed?inbox.time?'暂时没有连上，保留上次打开的内容。':'来信暂时无法载入，仍可阅读回忆录和校园剪报。':
   inbox.partial?count+'　·　部分来信未取到，已保留可读内容。':count+(stamp?'　·　'+stamp+' 更新':''),!only&&fail)
  status('addedState',inbox.failed?'暂时没有连上，保留已有内容。':'共 '+edits.length+' 条校友补充'+(stamp?'　·　'+stamp+' 更新':''),inbox.failed)
 }
@@ -167,7 +177,7 @@ function refreshFeed(){
 function reload(force=false){
  if(force)feed.cancel()
  if(inbox.pending)return
- feed.load()
+ feed.load(force)
  if(!inbox.pending)return
  collection.load(false)
  refreshFeed()
@@ -198,24 +208,26 @@ function refresh(){
  if(page==='board'||page==='progress')reload()
  if(page==='progress')activity()
 }
-$('more').onclick=()=>{if(reading)openedAll=true;reading=null;shown+=8;listBoard()}
+$('more').onclick=()=>{reading=null;shown+=8;listBoard()}
 $('morePlaces').onclick=()=>{addedCount+=6;listBoard()}
 let lastNote,reading
+const draw=drawLetters()
 $('randomNote').disabled=true
 $('randomNote').onclick=()=>{
  const all=collection.items(inbox.entries)
  if(!all?.length)return
- const options=all.length===1?all:all.filter(r=>r.id!==lastNote)
- const r=options[Math.floor(Math.random()*options.length)]
+ const r=draw(all,collection.kind,lastNote)
+ if(!r)return
  lastNote=reading=r.id;$('filter').value=''
- showNote(r,all.length)
+ showNote(r)
 }
-function showNote(r,count){
+function showNote(r){
  $('state').removeAttribute('data-loading')
  $('state').removeAttribute('data-failed')
- $('notes').replaceChildren(readyCard(r))
+ const original=isOriginal(r)
+ $('notes').replaceChildren(original?showOriginal(r):readyCard(r))
  unfold($('notes').firstElementChild)
- text('state','从 '+count+' 条留言中抽取')
+ text('state',original?'ChatGPT 小笺':isExcerpt(r)?'抽到一篇摘选':'抽到一封校友来信')
  $('more').hidden=false;text('more','返回列表')
 }
 $('filter').oninput=()=>{reading=null;shown=8;listBoard()}
@@ -225,12 +237,13 @@ document.addEventListener('visibilitychange',refresh)
 window.addEventListener('focus',refresh)
 setInterval(refresh,120000)
 
-const drafts=new Map(),args=new URLSearchParams(location.search)
+const drafts=new Map()
 let generation=0,imported=[]
 const sealDraft={board:stationery(),add:stationery()}
 const destination={site:args.get('site')==='new'?'new':'old',room:args.get('room')||'',spot:args.get('spot')||''}
 const note=()=>page==='board'
 const editor=writingGrid($('body'),$('sender'),$('limit'))
+const paper=paperChoices($('compose'),'allowText',editor)
 const placeTip=$('postTip').textContent
 function pickSite(site,spot=''){
  $('site').value=site
@@ -276,6 +289,7 @@ function formError(e){
  $('error').hidden=!e;text('error',e||'')
 }
 function readyToPost(){
+ paper.ready()
  $('seal').disabled=$('spare').disabled=false
  text('seal','投信');text('spare','备用投递')
 }
@@ -318,6 +332,7 @@ function showWriter(){
  editor.title.value=data.title||''
  editor.writtenOn.value=data.writtenOn||''
  editor(board)
+ paper.sync(board)
  updateSelected()
 }
 $('site').onchange=()=>{pickSite($('site').value);$('room').value='';updateSelected()}
@@ -364,7 +379,8 @@ const dispatch=outbox($('sendStatus'),{
   if(relay)return
   if(published)reload(true)
   sealDraft[page]=stationery()
-  if(note())editor.sent()
+  if(paper.active()){paper.sent();return}
+  if(note()){editor.sent();paper.resetStyle()}
   drafts.delete(page)
   for(const id of ['body','alias','year','evidence','contact'])$(id).value=''
   $('guess').checked=false
@@ -378,7 +394,7 @@ function deliver(token,m,backup=false){
  text('envelopeInfo',m?.type==='note'?'校友寄语':m?caption(m)+(m.guess?' · 有些细节记不太准':''):'')
  text('signature',m?[m.alias||'一位校友',m.year].filter(Boolean).join('　·　'):'')
  $('sentPaper').hidden=!m;$('preview').hidden=!m
- if(m?.type==='note')readNote($('preview'),m)
+ if(m?.type==='note'){readNote($('preview'),m);paper.attach($('preview'),m)}
  else text('preview',m?.body||'')
  dispatch.start(token,!m,m,backup)
  $('delivery').hidden=false;$('relay').hidden=true;$('compose').hidden=true
@@ -393,7 +409,7 @@ $('compose').onsubmit=async e=>{
  try{
   const d=snapshot(),loc=where()
   for(const k of ['site','room','spot'])delete d[k]
-  const m=readContent({...d,...loc,schema:'dayu.mail.1',type:note()?'note':'place',guess:!note()&&d.guess,allow:true})
+  const m=paper.active()?paper.compose():readContent(paper.style({...d,...loc,schema:'dayu.mail.1',type:note()?'note':'place',guess:!note()&&d.guess,allow:true}))
   const token=await sealDraft[page](m)
   if(generation===own)deliver(token,m,backup)
  }catch(e){if(generation===own)formError(e.message)}
@@ -408,12 +424,13 @@ $('envelopeFile').onchange=async()=>{
 }
 collection.load(false)
 function navigate(){
+ paper.cancel()
  const letter=special.match(location.hash)
+ if(letter==='author'&&location.hash==='#letter-chatgpt')history.replaceState(null,'','#letter-author')
  const value=letter?'board':location.hash.slice(1),next=['board','add','progress'].includes(value)?value:'home'
  function showLetter(){
   $('writing').classList.toggle('letterOpen',!!letter)
   const title=special.show(letter,true)
-  if(letter)openedAll=true
   document.title=(title||document.querySelector('nav [aria-current]').textContent)+' · 余中共建簿'
  }
  if(page===next){
@@ -444,7 +461,9 @@ function navigate(){
  refresh()
  if(page==='board'&&!letter&&args.get('recover')==='1'){
   editor.recover();requestAnimationFrame(()=>{if(page==='board'&&!special.active)focusForm()})
- }else if(page==='board'&&!letter&&collection.kind==='memoir')$('noteKinds').scrollIntoView({block:'start'})
+ }else if(page==='board'&&!letter&&collection.curated){
+  requestAnimationFrame(()=>{if(page==='board'&&!special.active)$('feed').querySelector('.feedHead').scrollIntoView({block:'start'})})
+ }
 }
 window.addEventListener('hashchange',navigate)
 navigate()

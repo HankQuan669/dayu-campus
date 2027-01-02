@@ -1,3 +1,4 @@
+import {handheld,saveMedia} from '../save-media.js'
 import {recollections} from './memories.js'
 import {labelRoom,makePicture} from './annotate.js'
 import {sections,groups,byCode,floorCN} from './catalog.js'
@@ -28,9 +29,13 @@ function store(){
  try{localStorage.setItem(key,save(items));local=true}catch{local=false}
  render()
 }
+const siteStart=site=>site==='new'?'XA':'A'
 function render(){
  let b=current
  if(!b)return
+ const mark=document.querySelector('header .mark')
+ mark.setAttribute('href','#'+siteStart(b.site))
+ mark.setAttribute('aria-label','回到'+(b.site==='new'?'新':'老')+'校区房间图起点')
  $('alumni').hidden=b.site!=='old'||drawBatch
  $('alumni').setAttribute('aria-pressed',String(alumniMode()))
  text('alumni',alumniMode()?'回到我的标注':'看 2019 级回忆')
@@ -94,7 +99,7 @@ function locate(v){
  notify('没找到这个编号。可以试试 A303，或选择“补一处没画的”。')
 }
 $('which').onchange=e=>choose(e.target.value)
-$('sites').onclick=e=>{if(e.target.dataset.site)choose(e.target.dataset.site==='old'?'A':'XA')}
+$('sites').onclick=e=>{if(e.target.dataset.site)choose(siteStart(e.target.dataset.site))}
 $('paper').onclick=e=>{
  let a=e.target.closest('.strip a,.locatorBtn')
  if(a){e.preventDefault();choose(a.getAttribute('href').slice(1))}
@@ -203,6 +208,9 @@ on('saveView',async()=>{
   if(picURL)URL.revokeObjectURL(picURL)
   picURL=URL.createObjectURL(blob)
   $('preview').src=picURL;$('savePic').download='大余中学·'+b.code+'-'+b.name+'房间标注.png';$('savePic').href=picURL
+  if(handheld())$('savePic').onclick=e=>{
+   e.preventDefault();saveMedia(blob,$('savePic').download)
+  }
   $('picture').showModal()
  }catch(e){notify(e.message||'暂时不能保存，请先复制发群。')}
  finally{$('saveView').disabled=false}

@@ -1,4 +1,4 @@
-import {W,at,face,block,shadow,zone} from '../world.js'
+import {W,at,face,block,shadow,zone,sign} from '../world.js'
 import {inscription} from './inscription.js'
 import {rng} from '../data.js'
 
@@ -13,6 +13,42 @@ const strokes=[
  [[[201,335],[205,356],[181,378],[175,405],[179,377],[191,356]]]
 ].map(g=>g.map(r=>r.map(([x,y])=>[(x-203)*36.8,(223-y)*2.81])))
 const slope=.162,plane=(x,y,d=0)=>[x,y,.664-(y-.915)*slope+d]
+
+// 主干道二向图书馆转身：前石上窄下宽，刻面右倾，后石高出一截。
+// 轮廓按宽高比例描点。削平的刻面与有厚度的石身共边，背面按侧视推算。
+const profiles=[
+ [[-.47,0],[-.52,.23],[-.46,.61],[-.39,.93],[-.24,.996],[.31,1],[.45,.932],[.48,.62],[.54,.3],[.44,.079],[.21,.019]],
+ [[-.46,0],[-.53,.16],[-.44,.48],[-.47,.73],[-.3,.934],[.05,1],[.35,.987],[.45,.848],[.42,.44],[.53,.15],[.36,.028]],
+ [[-.5,.02],[-.47,.47],[-.36,.77],[-.13,.97],[.08,1],[.278,.868],[.441,.676],[.482,.43],[.432,.116],[.27,.019]]
+]
+export function hewnStone(w,h,d,text='',variant=0){
+ const rand=rng(1461+variant),outline=profiles[variant],front=d*.469
+ const point=([x,y],depth)=>[w*x,.094+y*h,depth]
+ const cut=outline.map(([x,y])=>point([x*.73+(y-.5)*.076,.5+(y-.5)*.896],front))
+ const rim=outline.map(p=>point(p,d*(.19+rand()*.182)))
+ const side=outline.map(([x,y])=>point([x*(.92+rand()*.138),y*(.923+rand()*.09)],-d*.189))
+ const rear=outline.map(([x,y])=>point([x*.811,y*.894],-d*(.367+rand()*.174)))
+ const tri=(a,b,c,tone)=>face([a,b,c],tone,'crag',[a,b,c].map(([x,y,z])=>[x+.41*z-.18*y,y+.25*z]))
+ const colors=['#857b6d','#94897f','#736a62','#706a64','#a49b8b']
+ const pick=()=>colors[Math.floor(rand()*colors.length)]
+ for(let i=0;i<outline.length;i++){
+  const j=(i+1)%outline.length
+  tri([0,h*.5,front],cut[j],cut[i],variant===1?'#68615c':'#a59b8d')
+  for(const [a,b] of [[cut,rim],[rim,side],[side,rear]]){
+   tri(a[i],a[j],b[j],pick());tri(a[i],b[j],b[i],pick())
+  }
+  tri([0,h*.43,-d*.424],rear[i],rear[j],pick())
+ }
+ if(text){
+  const size=Math.min(w*.209,h*.185)
+  for(let i=0;i<text.length;i++){
+   const t=(text.length-1)/2-i
+   sign(text[i],t*size*.107,.094+h*.504+t*size*1.079,front+.007,size,size,'#9c251f','',0,'kai')
+  }
+ }
+ block(0,0,w*.966,d*.971,h+.118)
+ shadow(0,0,w*1.762,d*2.116,.77,.199)
+}
 const profile=[
  [-1.211,.05,-.245],[-1.103,.587,-.143],[-.887,.757,-.101],[-.677,1.184,-.072],
  [-.47,1.314,-.206],[-.281,1.658,-.118],[-.016,1.856,-.213],[.258,1.915,-.313],[.419,1.809,-.123],

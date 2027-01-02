@@ -1,4 +1,5 @@
 // 仅下载本项目发布目录中列出的网页。场景、楼距图和角色卡作为同一版写入，影像按需保存。
+import {roomFor} from '../storage.js'
 const core=['scene','atlas','role']
 const caps={scene:16000000,atlas:7500000,role:7000000,guide:55000000}
 const decode=new TextDecoder()
@@ -20,27 +21,32 @@ async function hashOk(data,tag){
  const out=new Uint8Array(await crypto.subtle.digest('SHA-256',data))
  check(Array.from(out,b=>b.toString(16).padStart(2,'0')).join('')===tag.sha256)
 }
-async function getBytes(url,max,timeout){
- const ctl=new AbortController(),alarm=setTimeout(()=>ctl.abort(),timeout)
+async function getBytes(url,max,timeout,progress,signal,allowStreaming=false){
+ const ctl=new AbortController(),abort=()=>ctl.abort()
+ if(signal?.aborted)abort()
+ signal?.addEventListener('abort',abort,{once:true})
+ let alarm
+ const arm=()=>{clearTimeout(alarm);alarm=setTimeout(abort,timeout)}
+ arm()
  try{
   let r=await fetch(url,{signal:ctl.signal,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',redirect:'error'})
   if(!r.ok)throw Error('站点暂不可用')
   if(!r.body?.getReader){
    let u=new Uint8Array(await r.arrayBuffer());check(u.length<=max);return u
   }
-  const reader=r.body.getReader(),bufs=[]
+  const reader=r.body.getReader(),buf=new Uint8Array(max)
   let n=0
   while(true){
    let {done,value}=await reader.read()
    if(done)break
    n+=value.length
    if(n>max){ctl.abort();throw invalid()}
-   bufs.push(value)
+   buf.set(value,n-value.length)
+   if(allowStreaming)arm()
+   progress?.(n,max)
   }
-  let u=new Uint8Array(n),i=0
-  for(let part of bufs){u.set(part,i);i+=part.length}
-  return u
- }finally{clearTimeout(alarm)}
+  return n===max?buf:buf.slice(0,n)
+ }finally{clearTimeout(alarm);signal?.removeEventListener('abort',abort)}
 }
 function openStorage(name){
  let promise
@@ -66,7 +72,7 @@ function openStorage(name){
   })
  }
 }
-export function client(embedded){
+export function client(embedded,preview=false){
  const {config:c}=embedded,origin=[c.owner,c.repo,c.branch].join('/')
  const siteOwner=c.siteOwner||c.owner
  const site='https://'+siteOwner.toLowerCase()+'.github.io/'+c.repo+'/'
@@ -79,13 +85,21 @@ export function client(embedded){
  const all=new Map()
  let current,latest,baked,pin
  const imageCache=new Map()
+ const savedImages=new Set()
+ const changedGuide=new Set()
+ async function keep(build){
+  const size=core.reduce((n,k)=>n+build.files[k].byteLength,0)
+  if(!await roomFor(size))throw Error('本机空间有限，新版仅本次可用')
+  await run('builds','put',{ticket:build.ticket,files:build.files},build.m.revision)
+ }
+ const guideProgress=new Map()
  async function read(ticket,isEmbedded=false){
   check(ticket&&typeof ticket.payload==='string'&&ticket.payload.length<16000&&typeof ticket.signature==='string'&&ticket.signature.length<256)
   let data=bytes(ticket.payload)
   if(supported){
    key??=await crypto.subtle.importKey('spki',bytes(c.key),{name:'ECDSA',namedCurve:'P-256'},false,['verify'])
    check(await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,bytes(ticket.signature),data))
-  }else check(isEmbedded)
+  }else check(isEmbedded&&location.protocol==='file:')
   let m=JSON.parse(decode.decode(data))
   check(m.schema==='dycampus.1'&&m.origin===origin&&Number.isSafeInteger(m.revision)&&m.revision>0)
   check(/^\d+\.\d+\.\d+(?:-[\w.-]+)?$/.test(m.version)&&m.version.length<=56&&typeof m.notes==='string'&&m.notes.length<=240&&Number.isFinite(Date.parse(m.date)))
@@ -97,41 +111,46 @@ export function client(embedded){
  }
  async function validate(record,isEmbedded=false){
   const {ticket,files}=record,m=await read(ticket,isEmbedded)
+  const near=preview&&isEmbedded
+  if(near)check(supported&&m.preview?.bytes>0&&m.preview.bytes<m.files.scene.bytes)
   for(const name of core){
-   const d=files?.[name];check(d instanceof Uint8Array&&match(d,m.files[name]))
-   if(supported)await hashOk(d,m.files[name])
+   const tag=near&&name==='scene'?m.preview:m.files[name]
+   const d=files?.[name];check(d instanceof Uint8Array&&match(d,tag))
+   if(supported)await hashOk(d,tag)
   }
-  return {ticket,files,m}
+  return {ticket,files,m,near}
  }
  async function trim(){
   const keep=new Set([latest.m.revision,current.m.revision,pin,previous()?.m.revision].filter(Boolean))
-  const hashes=new Set([baked.m.files.guide.sha256])
-  for(let n of keep){const a=all.get(n);if(a)hashes.add(a.m.files.guide.sha256)}
+  const hash=current.m.files.guide.sha256
   for(let n of await run('builds','getAllKeys'))if(n<latest.m.revision&&!keep.has(n))await run('builds','delete',n)
-  for(let h of await run('images','getAllKeys'))if(!hashes.has(h))await run('images','delete',h)
+  for(let h of await run('images','getAllKeys'))if(h!==hash){await run('images','delete',h);savedImages.delete(h)}
   for(let n of all.keys())if(!keep.has(n)&&n!==baked.m.revision)all.delete(n)
  }
  function previous(){
-  return [...all.values()].filter(x=>x.m.revision<current.m.revision).sort((a,b)=>b.m.revision-a.m.revision)[0]
+  return [...all.values()].filter(x=>!x.near&&x.m.revision<current.m.revision).sort((a,b)=>b.m.revision-a.m.revision)[0]
  }
  async function init(){
   const files={}
   for(let name of core)files[name]=bytes(embedded[name])
   baked=latest=await validate({ticket:embedded.ticket,files},true)
+  embedded=null
   all.set(baked.m.revision,baked)
   if(supported)try{
-   const keys=await run('builds','getAllKeys')
+   const [keys,images]=await Promise.all([run('builds','getAllKeys'),run('images','getAllKeys')])
+   for(const hash of images)savedImages.add(hash)
    pin=await run('choices','get','pin')
    for(const n of keys.sort((a,b)=>b-a)){
-    if(n===baked.m.revision||!Number.isSafeInteger(n)||all.size>=5&&n!==pin)continue
+    if(n===baked.m.revision&&!baked.near||!Number.isSafeInteger(n)||all.size>=4&&n!==pin&&n!==baked.m.revision)continue
     try{
      const a=await validate(await run('builds','get',n))
      check(a.m.revision===n)
-     all.set(n,a);if(n>latest.m.revision)latest=a
+     if(n===baked.m.revision)baked=a
+     all.set(n,a);if(n>=latest.m.revision)latest=a
     }catch{}
    }
    current=all.get(pin)||latest
-   if(!keys.includes(baked.m.revision))await run('builds','put',{ticket:baked.ticket,files},baked.m.revision)
+   if(!baked.near&&!keys.includes(baked.m.revision))await keep(baked)
    if(!all.has(pin))pin=null
   }catch{writable=false}
   else writable=false
@@ -139,19 +158,31 @@ export function client(embedded){
   started=true
   if(writable)trim().catch(()=>{})
  }
- async function download(name,m,first){
+ async function complete(scene){
+  if(!baked.near)return
+  const full=bytes(scene)
+  await hashOk(full,baked.m.files.scene)
+  baked.files.scene=full
+  baked.near=false
+  try{
+   await keep(baked)
+   writable=true
+  }catch{writable=false}
+ }
+ async function download(name,m,first,progress,signal){
   const tag=m.files[name]
-  for(const r of all.values())if(r.m.files[name].sha256===tag.sha256&&r.files[name])return r.files[name]
+  for(const r of all.values())if(!(r.near&&name==='scene')&&r.m.files[name].sha256===tag.sha256&&r.files[name])return r.files[name]
   const order=[first,...sources.filter(s=>s!==first)]
   let reason
   for(const s of order){
    try{
-    let data=await getBytes(s+name+'.html?rev='+m.revision,tag.bytes,name==='guide'?65000:32000)
+    if(signal?.aborted)break
+    let data=await getBytes(s+name+'.html?rev='+m.revision,tag.bytes,32000,progress,signal,true)
     await hashOk(data,tag)
     return data
    }catch(e){reason=e}
   }
-  throw reason
+  throw reason||Error('已暂停')
  }
  async function find(progress){
   if(!started||!supported)return 'unsupported'
@@ -169,11 +200,17 @@ export function client(embedded){
   const files={}
   await Promise.all(core.map(async k=>files[k]=await download(k,m,s)))
   const pack=await validate({ticket,files})
-  try{await run('builds','put',{ticket,files},m.revision);writable=true}
+  try{await keep(pack);writable=true}
   catch{writable=false}
   all.set(m.revision,pack);latest=pack
   if(writable)await trim().catch(()=>{})
   return writable?'saved':'temporary'
+ }
+ // 自动更新不改动用户明确选择的回退版本。
+ function activate(){
+  if(pin||latest.m.revision<=current.m.revision)return false
+  current=latest
+  return true
  }
  async function select(goBack){
   let target=goBack?previous():latest
@@ -182,25 +219,47 @@ export function client(embedded){
   try{await run('choices','put',nextPin,'pin');writable=true}catch{writable=false}
   pin=nextPin;current=target
  }
- async function guide(pack=current){
+ async function guide(pack=current,signal){
   if(!supported)throw Error('请使用浏览器安全环境下载影像')
   const tag=pack.m.files.guide,h=tag.sha256
   if(!imageCache.has(h))imageCache.set(h,(async()=>{
    try{
     const data=await run('images','get',h)
-    if(data){await hashOk(data,tag);return data}
+    if(data){await hashOk(data,tag);savedImages.add(h);return data}
    }catch{}
-   const data=await download('guide',pack.m,site)
-   await run('images','put',data,h).catch(()=>{})
+   savedImages.delete(h)
+   const progress=n=>{
+    guideProgress.set(h,n)
+    for(const fn of changedGuide)fn(n,tag.bytes,h)
+   }
+   progress(0)
+   const data=await download('guide',pack.m,site,progress,signal)
+   if(pack===current&&await roomFor(data.byteLength))try{
+    await run('images','put',data,h);savedImages.add(h)
+    await trim()
+   }catch{}
    return data
-  })().catch(e=>{imageCache.delete(h);throw e}))
+  })().finally(()=>{
+   guideProgress.delete(h);imageCache.delete(h)
+   for(const fn of changedGuide)fn(null,tag.bytes,h)
+  }))
   return imageCache.get(h)
  }
- function exportData(){
-  const data={config:c,ticket:current.ticket}
-  for(const k of core)data[k]=b64(current.files[k])
+ async function clearGuide(){
+  const h=current.m.files.guide.sha256
+  if(imageCache.has(h))throw Error('正在下载')
+  await run('images','delete',h)
+  savedImages.delete(h)
+ }
+ function exportData(pack=current){
+  check(!pack.near)
+  const data={config:c,ticket:pack.ticket}
+  for(const k of core)data[k]=b64(pack.files[k])
   return JSON.stringify(data).replace(/</g,'\\u003c')
  }
- return {init,find,select,guide,exportData,previous,site,repo,supported,
+ return {init,find,activate,select,guide,complete,clearGuide,exportData,previous,site,repo,supported,
+  onGuide(fn){changedGuide.add(fn)},
+  get received(){return guideProgress.get(current.m.files.guide.sha256)},
+  get archived(){return savedImages.has(current.m.files.guide.sha256)},
   get current(){return current},get latest(){return latest},get baked(){return baked},get pin(){return pin},get writable(){return writable}}
 }

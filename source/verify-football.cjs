@@ -7,6 +7,7 @@ const src=require('esbuild').buildSync({stdin:{
 const mod={exports:{}}
 new Function('module',src)(mod)
 const {trackSite,oldGoal:g,advanceBall,kick,kickoff,fieldPoint,localPlayer,powerFor,chargeTime,canKick,atSpot,kickAngle,kickGuide,spotPitch,maxLoft,guideCount,turf,radius}=mod.exports
+const {stadiumField:stadium,schoolField,penaltyPose}=mod.exports
 const angle=trackSite.angle+Math.PI
 function attempt(power,aim=0,dt=1/60,loft){
  const b=kickoff()
@@ -16,6 +17,29 @@ function attempt(power,aim=0,dt=1/60,loft){
  return {...b,goals}
 }
 function physics(){
+ // 纪念图和地图的每个点球点、球门都应对准三维场地，生成表精度为厘米。
+ const plans=require('./meet/floors.json')
+ for(const [site,field] of [['old',schoolField],['new',stadium]]){
+  const marks=plans[site].filter(p=>p.layer===3.21)
+  assert.equal(marks.length,field.ends.length*2)
+  const {spot,z,brace}=field.goal
+  for(const end of field.ends)for(const d of [spot,z+brace/2]){
+   const p=fieldPoint(0,d*end,field)
+   assert(marks.some(m=>Math.hypot(m.x[0]-p.x,m.x[1]-p.z)<.01),site+' 球场标记位置')
+  }
+ }
+ for(const end of stadium.ends){
+  const pose=penaltyPose(stadium,end)
+  assert.equal(pose.tz,stadium.track.z+end*stadium.goal.z)
+  for(const aim of [0,.6]){
+   const b=kickoff(stadium,end)
+   assert.equal(b.z,end*stadium.goal.spot)
+   kick(b,(end>0?Math.PI:0)+aim,.8)
+   let scores=0
+   for(let i=0;i<160;i++)if(advanceBall(b,.04,null,null,stadium))scores++
+   assert.equal(scores,aim?0:1)
+  }
+ }
  const p=localPlayer({...fieldPoint(1.2,21),yaw:angle})
  assert(Math.abs(p.x-1.2)<1e-8&&Math.abs(p.z-21)<1e-8&&Math.abs(p.yaw-Math.PI)<1e-8)
  assert.equal(powerFor(chargeTime/2),.5)
@@ -134,7 +158,13 @@ async function game(touch){
    await tap('touchStart');await show('shotCharge')
    await wait(720);await shot('penalty-touch-held')
    await tap('touchEnd')
-   await goal();await shot('penalty-mobile-goal');await reset()
+   await goal()
+   const burst=await p.evaluate(()=>{
+    const mesh=art.session().viewer.model.getObjectByName('足球 · 进球礼花')
+    return [mesh.visible,mesh.count]
+   })
+   assert.deepEqual(burst,[true,48])
+   await shot('penalty-mobile-goal');await reset()
    await tap('touchStart');await show('shotCharge');await tap('touchCancel')
    assert(!(await state()).charge)
    assert.equal((await state()).z,g.spot)
@@ -179,7 +209,9 @@ async function game(touch){
    assert(next>first&&next<=100)
    await p.keyboard.up('f')
    assert(!await p.evaluate(()=>!!document.fullscreenElement))
-   await goal();await show('shotGoal');await wait(150);await shot('penalty-score')
+   await goal();await show('shotGoal');await wait(150)
+   assert(await p.evaluate(()=>art.session().viewer.model.getObjectByName('足球 · 进球礼花')?.visible))
+   await shot('penalty-score')
    await reset()
    await p.keyboard.down('f');await show('shotAngle')
    const a=await aim()
@@ -220,11 +252,32 @@ async function game(touch){
    await view(0,g.spot-1.55);await reset()
    await p.keyboard.down('f');await show('shotCharge')
    await call('site','new');await p.keyboard.up('f');await ready()
-   assert.equal(await state(),null)
+   assert(!(await state()).charge)
    assert(await p.locator('#penalty').isHidden())
+   const positions=()=>p.evaluate(()=>['南端足球','北端足球'].map(name=>art.session().viewer.model.getObjectByName(name).position.z))
+   const z=stadium.goal.spot
+   assert.deepEqual(await positions(),[z,-z])
+   for(const end of stadium.ends){
+    const {vx,vz}=penaltyPose(stadium,end)
+    await call('view',vx,vz,end>0?Math.PI:0,spotPitch)
+    await show('shootBall')
+    await p.keyboard.down('f');await show('shotCharge');await wait(680)
+    await p.keyboard.up('f');await goal();await show('shotGoal')
+    await wait(240)
+    const confetti=await p.evaluate(()=>{
+     const burst=art.session().viewer.model.getObjectByName('足球 · 进球礼花')
+     return [burst.visible,burst.count,burst.instanceMatrix.array[14]]
+    })
+    assert(confetti[0]&&confetti[1]===104&&end*confetti[2]>46)
+    await shot('new-score-'+(end>0?'south':'north'))
+    assert((await positions())[end>0?0:1]*end>z)
+    await press('e')
+    assert.deepEqual(await positions(),[z,-z])
+    assert(!(await state()).goal)
+   }
   }
   assert.deepEqual(errors,[])
   console.log('PASS 足球 '+label)
- },{hash:'#old/track/penalty',...touch?{width:390,height:844,settings:{hasTouch:true,isMobile:true}}:{width:1152,height:720}})
+ },{layout:'quick',hash:'#old/track/penalty',...touch?{width:390,height:844,settings:{hasTouch:true,isMobile:true,reducedMotion:'reduce'}}:{width:1152,height:720}})
 }
 if(!process.argv.includes('--physics'))game(false).then(()=>game(true)).catch(e=>{console.error(e);process.exitCode=1})

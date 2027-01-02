@@ -71,7 +71,8 @@ function makeTile(key,paper,rng){
   return
  }
  rect(0,0,N,N,'#f7f7f7')
- if(key==='marble'){
+ if(key==='marble'||key==='marbleTile'){
+  const tiled=key==='marbleTile'
   // 多层平滑噪声弯折矿物条带，整块景石共享同一片纹理坐标。
   const patch=Float32Array.from({length:65536},()=>seed()*2-1)
   function noise(x,y){
@@ -81,11 +82,17 @@ function makeTile(key,paper,rng){
   }
   const surface=g.createImageData(N,H),d=surface.data
   for(let i=0;i<N*H;i++){
-   let x=(i%N)*15/N,y=Math.floor(i/N)*2.81/H
+   let x=(i%N)*15/N,y=Math.floor(i/N)*(tiled?15:2.81)/H
    const u=x+.615*noise(x,y)+.089*noise(3*x,4*y)
    const v=y+.49*noise(.84*x,.95*y+8.6)+.069*noise(3*x+3.1,4*y)
    const vein=4.38*u-2.83*v+1.83*noise(u*2.37,v*2.11)+.188*noise(x*13,y*19)
    const c=212+33*noise(u,v)+13*noise(x*14,y*19)+8*noise(x*53,y*54)+12*Math.sin(vein*3.61)+21*Math.sin(vein)-47*Math.pow(Math.abs(Math.cos(vein*1.98)),17)+rnd(-14,14)
+   if(tiled){
+    const joint=(i%N)%128<2||Math.floor(i/N)%128<2
+    const white=joint?190:248+(c-212)*.29
+    d.set([white,white,white-2,255],i*4)
+    continue
+   }
    d[i*4]=c;d[i*4+1]=c-.5;d[i*4+2]=c+3;d[i*4+3]=255
   }
   g.putImageData(surface,0,0)
@@ -128,11 +135,10 @@ function makeTile(key,paper,rng){
  }
  if(key==='glass'||key==='lampglass'){
   let gr=g.createLinearGradient(0,0,0,N)
-  ;['#586678','#88a7bd','#abc6d0','#557275','#2a454f','#394b56'].forEach((c,i)=>gr.addColorStop([0,.08,.42,.6,.74,1][i],c))
+  // 无室内的远景窗以渐变表现天光，避免同一团树影和斜线在每扇窗上重复。
+  ;['#7e93a0','#acc3d0','#b9cdd4','#869f9e','#658181','#667a80'].forEach((c,i)=>gr.addColorStop([0,.12,.42,.62,.8,1][i],c))
   rect(0,0,N,N,gr)
-  for(let i=0;i<32;i++)circ(rnd(0,N),rnd(146,184),rnd(8,46),'rgba(30,57,56,0.24)')
-  for(let i=0;i<24;i++)rect(rnd(0,N),0,rnd(2,14),N,'rgba(255,255,255,.035)')
-  for(let i=0;i<3;i++)ln(i*131-46,246,i*131+64,1,rnd(7,19),'rgba(224,250,255,.11)')
+  for(let i=0;i<12;i++)rect(rnd(0,N),0,rnd(3,26),N,'rgba(255,255,255,.026)')
   rect(0,0,N,10,'#314555');rect(0,0,N,3,'#e6e6e4')
   for(let i of [0,84,168,252]){rect(i,0,5,N,'#243f4b');rect(i+1,0,1.75,N,'#e7eee9')}
   rect(0,56,N,5,'#253840');rect(0,55,N,2,'#e0e3dc')
@@ -259,6 +265,18 @@ function makeTile(key,paper,rng){
   grain(40,.016)
   return
  }
+ if(key==='yingTile'){
+  // 横贴的浅米色墙裙，淡色砖缝和稀疏的云纹。
+  rect(0,0,N,N,'#d4c9b7')
+  for(let j=0;j<8;j++)for(let i=0;i<4;i++){
+   const x=i*128,y=j*64
+   rect(x+1,y+1,126.8,62.8,pick(['#fff8ed','#fbf5e9','#fffbf2','#fdf7ef']))
+   rect(x+1,y+1,126,1,'#fff')
+   for(let k=0;k<14;k++)circ(x+rnd(11,117),y+rnd(9,55),rnd(3,11),'#bb8e4e0b')
+  }
+  grain(3)
+  return
+ }
  if(['brick','cream','block','paving','floor','terrazzo','slate'].includes(key)){
   let [w,h,offset,dust,noise]=({brick:[64,22.26,.5,18,13],cream:[32,64,0,7,4],block:[128,64,.5,25,24],paving:[128,128,0,11,13],floor:[128,128,0,8,6],terrazzo:[128,128,0,8,19],slate:[32,74,0,13,15]})[key]
   rect(0,0,N,N,key==='brick'?'#ffe8d6':key==='slate'?'#7e7e7e':'#bcbab7')
@@ -371,13 +389,13 @@ export function beginTextures(){
  return backgroundTask
 }
 export function makeMat(key,meshFaces=false,outdoor=null) {
- let metre={galleryTile:2.5,labStone:4.8,ringTile:1.28,crag:1.095,strips:1.48,pebble:3.34,board:3,brick:2,greyBrick:2.36,agedBrick:3.54,cream:2.4,block:3.4,paving:3.1,floor:2.5,terrazzo:2.4,slate:4.2,bark:2.9,wood:3.4,grass:5.2,canopy:5.2,hedge:2.5,asphalt:6.1,sport:6.8,stone:3.2,water:18,worn:9.82,tar:7.89}[key]
- let flat=['towerGold','towerWall','towerStone','blade','backboard','veil','clearPane','flat','trim','petal','metal','stainless','unlit','light','paint','ground','line','flag','silk','brass'].includes(key)
+ let metre={yingTile:2.4,galleryTile:2.5,labStone:4.8,ringTile:1.28,crag:1.095,strips:1.48,pebble:3.34,board:3,brick:2,greyBrick:2.36,agedBrick:3.54,cream:2.4,block:3.4,marbleTile:3.1,paving:3.1,floor:2.5,terrazzo:2.4,slate:4.2,bark:2.9,wood:3.4,grass:5.2,canopy:5.2,hedge:2.5,asphalt:6.1,sport:6.8,stone:3.2,water:18,worn:9.82,tar:7.89}[key]
+ let flat=['towerGold','towerWall','towerStone','blade','backboard','veil','clearPane','flat','trim','petal','metal','stainless','unlit','light','tube','coolLight','paint','ground','line','flag','silk','brass'].includes(key)
  let opt={side:meshFaces||key==='leaves'||key==='petal'?T.DoubleSide:T.FrontSide}
  if(!flat)opt.map=tile(key==='galleryTile'?'floor':key)
  let mat
  if(key==='unlit')mat=new T.MeshBasicMaterial(opt)
- else if(key==='galleryTile')mat=new T.MeshPhongMaterial({...opt,specular:0x787976,shininess:38})
+ else if(key==='galleryTile'||key==='yingTile')mat=new T.MeshPhongMaterial({...opt,specular:0x787976,shininess:38})
  else if(key==='stainless'){
   // 银色圆管的上下两面分别映出天空和地面，亮带随视线转动。
   mat=new T.MeshPhongMaterial({...opt,specular:0xecf6ff,shininess:92})
@@ -400,7 +418,7 @@ export function makeMat(key,meshFaces=false,outdoor=null) {
  mat.vertexColors=true
  if(key==='veil'){
    // 走廊窗面只在室外产生浅反射，室内望向操场仍能看到前景。
-   mat.side=T.FrontSide;mat.transparent=true;mat.depthWrite=false;mat.opacity=.56
+   mat.side=T.FrontSide;mat.transparent=true;mat.depthWrite=false;mat.opacity=.37
    mat.onBeforeCompile=shader=>{
      shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',[
       'vec3 eyeDir=normalize(vViewPosition);',
@@ -436,9 +454,19 @@ export function makeMat(key,meshFaces=false,outdoor=null) {
   // 夜色中檐下与栏板上的灯带从远处仍能看清，塔身保留山间雾色。
   mat.fog=false
  }
- if(key==='clearPane'){mat.transparent=true;mat.opacity=.185;mat.depthWrite=false;mat.side=T.DoubleSide;mat.forceSinglePass=true}
+ if(key==='clearPane'){
+   mat.transparent=true;mat.opacity=.185;mat.depthWrite=false;mat.side=T.DoubleSide;mat.forceSinglePass=true
+   // 正面能看清背景，斜看玻璃边缘时反光略强。夜间仍随环境光变暗。
+   mat.onBeforeCompile=shader=>{
+    shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',[
+     'float edge=1.0-clamp(abs(dot(normal, normalize(vViewPosition))),0.0,1.0);',
+     'diffuseColor.a=opacity+0.27*edge*edge;',
+     '#include <opaque_fragment>'
+    ].join('\n'))
+   }
+ }
  if(key==='backboard'){mat.transparent=true;mat.opacity=.326;mat.depthWrite=false}
- if(key==='leaves'){mat.alphaTest=.52;mat.shadowSide=T.DoubleSide}
+ if(key==='leaves'){mat.alphaTest=.52;mat.alphaToCoverage=true;mat.shadowSide=T.DoubleSide}
  if(key==='line'||key==='paint'){mat.polygonOffset=true;mat.polygonOffsetFactor=-.25;mat.polygonOffsetUnits=-1}
  if(metre) {
    opt.map.repeat.set(1/metre,1/metre)
@@ -446,7 +474,17 @@ export function makeMat(key,meshFaces=false,outdoor=null) {
     s.vertexShader=s.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\n#ifdef USE_MAP\nvec3 sc=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));vMapUv*=(abs(normal.y)>0.7?sc.xz:(abs(normal.x)>0.7?sc.zy:sc.xy));\n#endif')
    }
  }
- mat.customProgramCacheKey=()=>key==='veil'||key==='blade'||key==='stainless'?key:metre&&!meshFaces?'scaled':'plain'
- mat.userData.key=key;mat.userData.period=metre
+ // 斜视地面和薄砖缝按屏幕像素的两个梯度过滤，保留各向异性过滤，避免细线在相邻帧间明暗跳动。
+ const filter=['marbleTile','cream','brick','floor','paving','asphalt','stone','terrazzo','labStone','ringTile','yingTile','galleryTile','worn','slate','block','agedBrick','greyBrick','strips','sport','tar'].includes(key)
+ if(filter){
+  const compile=mat.onBeforeCompile
+  mat.onBeforeCompile=function(shader,renderer){
+   compile.call(this,shader,renderer)
+   shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',
+    T.ShaderChunk.map_fragment.replace('texture2D( map, vMapUv )','textureGrad( map, vMapUv, 2.35*dFdx(vMapUv), 2.35*dFdy(vMapUv) )'))
+  }
+ }
+ mat.customProgramCacheKey=()=>filter?(meshFaces?'filtered-face':'filtered-instance'):key==='veil'||key==='clearPane'||key==='blade'||key==='stainless'?key:metre&&!meshFaces?'scaled':'plain'
+ mat.userData.key=key==='marbleTile'?'paving':key;mat.userData.period=metre
  return mat
 }

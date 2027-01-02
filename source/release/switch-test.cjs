@@ -2,9 +2,21 @@
 const {chromium}=require('playwright-core')
 const assert=require('node:assert/strict')
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path')
-const dir=path.resolve(__dirname,'../../docs')
+const dir=path.resolve(__dirname,process.env.DAYU_TEST_DOCS||'../../docs')
 const pageBytes=fs.readFileSync(path.join(dir,'dayu-campus.html'))
 const links=[],errors=[]
+// 版本参数是静态分片的摘要，可能恰好含有入学年份。只豁免与文件逐字核对过的摘要。
+function privateLink(url){
+ const asset=/^\/(mobile\/(?:views\/)?[\w-]+\.(?:bin|webp))\?v=([0-9a-f]{16})$/.exec(url)
+ if(asset&&url.includes('2019')){
+  const digest=require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(dir,asset[1]))).digest('hex')
+  if(asset[2]===digest.slice(0,16))url=asset[1]
+ }
+ return url.includes('晨露')||url.includes('2019')
+}
+assert(privateLink('/mobile/campus-15.bin?v=2019'))
+assert(privateLink('/play.html?name=晨露'))
+assert(privateLink('/mobile/campus-15.bin?v=0000000000002019&year=2019'))
 async function run(){
  const hold=[]
  const server=http.createServer((req,res)=>{
@@ -67,13 +79,28 @@ async function run(){
     await key('Tab');await p.keyboard.type('2019');await key('Enter')
     await p.keyboard.insertText('晨露');await key('Enter')
     await key('Tab');await key('Enter')
-    await key('Tab');await key('Tab');await key('Enter')
-    const time=Date.now()
+    await key('Tab');await key('Tab')
+    // 截图在低速设备上可能跨过第八秒。记录提交按键和提示首次出现的时刻，独立于截图耗时。
+    await prompt.evaluate(node=>{
+     if(!node.hidden)throw Error('签收前已出现切换提示')
+     window.addEventListener('keydown',()=>{
+      const t=performance.now()
+      const observer=new MutationObserver(()=>{
+       if(!node.hidden){
+        observer.disconnect()
+        window.firstChoiceDelay=performance.now()-t
+       }
+      })
+      observer.observe(node,{attributes:true,attributeFilter:['hidden']})
+     },{once:true,capture:true})
+    })
+    await key('Enter')
     await p.waitForTimeout(900);await shot('one')
     await p.waitForTimeout(6000);await shot('two')
-    assert(!await prompt.isVisible())
     await pick.waitFor()
-    assert(Date.now()-time>=7750)
+    const delay=await p.evaluate(()=>window.firstChoiceDelay)
+    assert(delay>=7750,'切换提示出现过早或未测得时刻 '+delay)
+    console.log('签收至首次切换提示',Math.round(delay),'ms')
     assert.equal(await pick.textContent(),'切换轻量版')
     assert.equal(await p.locator('iframe').count(),0)
     await shot('choice')
@@ -102,18 +129,17 @@ async function run(){
     console.log('PASS 标准版仍停在首批数据，姓名和年份已带到轻量版并进校')
     await shot('playing')
     finish()
-    await pick.waitFor()
-    assert.equal(await pick.textContent(),'启用标准版')
+    await p.waitForFunction(()=>window.dayuLoading.enabled)
     await shot('ready')
-    await pick.tap()
-    await p.locator('#bar').waitFor()
+    if(await active.locator('#pkPhone').isVisible())await p.locator('body.phoneCampus').waitFor()
+    else await p.locator('#bar').waitFor()
     assert(!await prompt.isVisible())
     assert(await canvas.evaluate(c=>c.isConnected))
     assert.equal(await p.locator('#frame-scene').count(),1)
     assert.equal(await active.locator('#campus-pictures').count(),1)
-    assert(links.every(url=>!url.includes('晨露')&&!url.includes('2019')))
+    assert(!links.some(privateLink))
     assert.deepEqual(errors,[])
-    console.log('PASS 标准版就绪后由用户切换，原场景未重载，地址中无姓名和年份')
+    console.log('PASS 标准版就绪后自动启用，原场景未重载，地址中无姓名和年份')
    }catch(e){await shot('failure').catch(()=>{});throw e}
    finally{await ctx.close()}
   }

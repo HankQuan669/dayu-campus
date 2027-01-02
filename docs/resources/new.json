@@ -1,0 +1,7761 @@
+{
+  "schema": "dayu.campus.1",
+  "site": "new",
+  "name": "新校区",
+  "address": "庾岭大道中段",
+  "epoch": "2024 年启用",
+  "unit": "m",
+  "northDegrees": 31,
+  "bounds": [
+    -284,
+    -580,
+    395,
+    84
+  ],
+  "edge": [
+    [
+      -271,
+      38
+    ],
+    [
+      -269,
+      -94
+    ],
+    [
+      -275,
+      -117
+    ],
+    [
+      -271,
+      -142
+    ],
+    [
+      -250,
+      -169
+    ],
+    [
+      -241,
+      -230
+    ],
+    [
+      -228,
+      -286
+    ],
+    [
+      -207,
+      -320
+    ],
+    [
+      -192,
+      -372
+    ],
+    [
+      -151,
+      -389
+    ],
+    [
+      -184,
+      -527
+    ],
+    [
+      -167,
+      -557
+    ],
+    [
+      -95,
+      -569
+    ],
+    [
+      -12,
+      -562
+    ],
+    [
+      38,
+      -470
+    ],
+    [
+      75,
+      -407
+    ],
+    [
+      119,
+      -331
+    ],
+    [
+      179,
+      -219
+    ],
+    [
+      201,
+      -160
+    ],
+    [
+      172,
+      -144
+    ],
+    [
+      171,
+      -96
+    ],
+    [
+      168,
+      55
+    ],
+    [
+      -265,
+      55
+    ]
+  ],
+  "walkBoundary": [
+    [
+      -271,
+      38
+    ],
+    [
+      -269,
+      -94
+    ],
+    [
+      -275,
+      -117
+    ],
+    [
+      -271,
+      -142
+    ],
+    [
+      -250,
+      -169
+    ],
+    [
+      -241,
+      -230
+    ],
+    [
+      -228,
+      -286
+    ],
+    [
+      -207,
+      -320
+    ],
+    [
+      -192,
+      -372
+    ],
+    [
+      -151,
+      -389
+    ],
+    [
+      -184,
+      -527
+    ],
+    [
+      -167,
+      -557
+    ],
+    [
+      -95,
+      -569
+    ],
+    [
+      -12,
+      -562
+    ],
+    [
+      38,
+      -470
+    ],
+    [
+      75,
+      -407
+    ],
+    [
+      119,
+      -331
+    ],
+    [
+      179,
+      -219
+    ],
+    [
+      201,
+      -160
+    ],
+    [
+      172,
+      -144
+    ],
+    [
+      171,
+      -96
+    ],
+    [
+      168,
+      55
+    ],
+    [
+      168,
+      57
+    ],
+    [
+      299.870748,
+      57
+    ],
+    [
+      195.557823,
+      -130
+    ],
+    [
+      215.557823,
+      -130
+    ],
+    [
+      319.870748,
+      57
+    ],
+    [
+      394,
+      57
+    ],
+    [
+      394,
+      83
+    ],
+    [
+      -40,
+      83
+    ],
+    [
+      -40,
+      55
+    ],
+    [
+      -265,
+      55
+    ]
+  ],
+  "places": [
+    {
+      "id": "main",
+      "name": "正大门",
+      "x": 0,
+      "z": 0,
+      "vx": 0,
+      "vz": 45,
+      "tx": 0,
+      "tz": 0,
+      "pitch": 0.226893,
+      "rank": 0
+    },
+    {
+      "id": "rock",
+      "name": "校训石",
+      "x": 0,
+      "z": -26,
+      "vx": 0,
+      "vz": -12.7,
+      "tx": 0,
+      "tz": -26,
+      "pitch": 0.069813,
+      "rank": 1
+    },
+    {
+      "id": "clock",
+      "name": "钟楼",
+      "x": 56.95,
+      "z": -34,
+      "vx": 27,
+      "vz": -16,
+      "tx": 56.95,
+      "tz": -34,
+      "pitch": 0.349066,
+      "rank": 0
+    },
+    {
+      "id": "office",
+      "name": "办公楼",
+      "x": 0,
+      "z": -118,
+      "vx": 0,
+      "vz": -74,
+      "tx": 0,
+      "tz": -118,
+      "pitch": 0.226893,
+      "rank": 0
+    },
+    {
+      "id": "west",
+      "name": "光华楼",
+      "x": -94,
+      "z": -34,
+      "vx": -66,
+      "vz": -15,
+      "tx": -94,
+      "tz": -33,
+      "pitch": 0.244346,
+      "rank": 1
+    },
+    {
+      "id": "westclass",
+      "name": "萤竹楼",
+      "x": -94,
+      "z": -94,
+      "vx": -65,
+      "vz": -62,
+      "tx": -94,
+      "tz": -82,
+      "pitch": 0.20944,
+      "rank": 2
+    },
+    {
+      "id": "room",
+      "name": "萤竹楼教室",
+      "x": -93.905,
+      "z": -79.505,
+      "vx": -98.38,
+      "vz": -79.505,
+      "tx": -88.72,
+      "tz": -79.505,
+      "pitch": -0.05236,
+      "rank": 4
+    },
+    {
+      "id": "eastwing",
+      "name": "东风楼",
+      "x": 94,
+      "z": -34,
+      "vx": 73,
+      "vz": -13,
+      "tx": 94,
+      "tz": -34,
+      "pitch": 0.244346,
+      "rank": 2
+    },
+    {
+      "id": "eclass",
+      "name": "丽泽楼",
+      "x": 94,
+      "z": -92,
+      "vx": 66,
+      "vz": -61,
+      "tx": 94,
+      "tz": -79,
+      "pitch": 0.226893,
+      "rank": 1
+    },
+    {
+      "id": "emei",
+      "name": "梅国楼",
+      "x": 87,
+      "z": -189,
+      "vx": 63,
+      "vz": -149,
+      "tx": 87,
+      "tz": -172,
+      "pitch": 0.226893,
+      "rank": 2
+    },
+    {
+      "id": "academy",
+      "name": "道源书院",
+      "x": -53,
+      "z": -222,
+      "vx": -53,
+      "vz": -193.6,
+      "tx": -53,
+      "tz": -220,
+      "pitch": 0.191986,
+      "rank": 0
+    },
+    {
+      "id": "sports",
+      "name": "田径场",
+      "x": -191.2,
+      "z": -62,
+      "vx": -186.2,
+      "vz": -60,
+      "tx": -244.2,
+      "tz": -62,
+      "pitch": 0.087266,
+      "rank": 0
+    },
+    {
+      "id": "stand",
+      "name": "西看台",
+      "x": -245.2,
+      "z": -62,
+      "vx": -229.2,
+      "vz": -31,
+      "tx": -244.2,
+      "tz": -59,
+      "pitch": 0.174533,
+      "rank": 3
+    },
+    {
+      "id": "court",
+      "name": "篮球场",
+      "x": -187,
+      "z": -207,
+      "vx": -142,
+      "vz": -181,
+      "tx": -192,
+      "tz": -215,
+      "pitch": 0,
+      "rank": 2
+    },
+    {
+      "id": "food",
+      "name": "食堂",
+      "x": -124,
+      "z": -312,
+      "vx": -67,
+      "vz": -317,
+      "tx": -99,
+      "tz": -332,
+      "pitch": 0.122173,
+      "rank": 2
+    },
+    {
+      "id": "res",
+      "name": "生活区",
+      "x": -40,
+      "z": -398,
+      "vx": 54,
+      "vz": -309,
+      "tx": -28,
+      "tz": -374,
+      "pitch": 0.174533,
+      "rank": 1
+    },
+    {
+      "id": "courtHall",
+      "name": "书院内庭",
+      "x": -53,
+      "z": -231,
+      "vx": -53,
+      "vz": -213,
+      "tx": -53,
+      "tz": -233,
+      "pitch": 0.226893,
+      "rank": 3
+    }
+  ],
+  "buildings": [
+    {
+      "id": "westclass",
+      "name": "萤竹楼南楼",
+      "x": -94,
+      "z": -78,
+      "width": 64,
+      "depth": 14.13,
+      "heightPerFloor": 4.02,
+      "levels": [
+        {
+          "floor": 1,
+          "y": 0.173,
+          "rooms": [
+            {
+              "index": 3,
+              "unit": "103",
+              "kind": "C",
+              "open": true,
+              "cx": -104.915,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": -1,
+              "boardX": -99.73
+            },
+            {
+              "index": 2,
+              "unit": "102",
+              "kind": "C",
+              "open": true,
+              "cx": -93.905,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": -1,
+              "boardX": -88.72
+            },
+            {
+              "index": 1,
+              "unit": "101",
+              "kind": "C",
+              "open": true,
+              "cx": -82.895,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": -1,
+              "boardX": -77.71
+            },
+            {
+              "index": 4,
+              "unit": "",
+              "kind": "O",
+              "open": true,
+              "cx": -71.885,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": -77.07
+            }
+          ]
+        },
+        {
+          "floor": 2,
+          "y": 4.193,
+          "rooms": [
+            {
+              "index": 3,
+              "unit": "203",
+              "kind": "C",
+              "open": true,
+              "cx": -104.915,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": -1,
+              "boardX": -99.73
+            },
+            {
+              "index": 2,
+              "unit": "202",
+              "kind": "C",
+              "open": true,
+              "cx": -93.905,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": -1,
+              "boardX": -88.72
+            },
+            {
+              "index": 1,
+              "unit": "201",
+              "kind": "C",
+              "open": true,
+              "cx": -82.895,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": -1,
+              "boardX": -77.71
+            },
+            {
+              "index": 4,
+              "unit": "",
+              "kind": "O",
+              "open": true,
+              "cx": -71.885,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": -77.07
+            }
+          ]
+        },
+        {
+          "floor": 3,
+          "y": 8.213,
+          "rooms": [
+            {
+              "index": 3,
+              "unit": "303",
+              "kind": "C",
+              "open": true,
+              "cx": -104.915,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": -1,
+              "boardX": -99.73
+            },
+            {
+              "index": 2,
+              "unit": "302",
+              "kind": "C",
+              "open": true,
+              "cx": -93.905,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": -1,
+              "boardX": -88.72
+            },
+            {
+              "index": 1,
+              "unit": "301",
+              "kind": "C",
+              "open": true,
+              "cx": -82.895,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": -1,
+              "boardX": -77.71
+            },
+            {
+              "index": 4,
+              "unit": "",
+              "kind": "O",
+              "open": true,
+              "cx": -71.885,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": -77.07
+            }
+          ]
+        },
+        {
+          "floor": 4,
+          "y": 12.233,
+          "rooms": [
+            {
+              "index": 3,
+              "unit": "403",
+              "kind": "C",
+              "open": true,
+              "cx": -104.915,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": -1,
+              "boardX": -99.73
+            },
+            {
+              "index": 2,
+              "unit": "402",
+              "kind": "C",
+              "open": true,
+              "cx": -93.905,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": -1,
+              "boardX": -88.72
+            },
+            {
+              "index": 1,
+              "unit": "401",
+              "kind": "C",
+              "open": true,
+              "cx": -82.895,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": -1,
+              "boardX": -77.71
+            },
+            {
+              "index": 4,
+              "unit": "",
+              "kind": "O",
+              "open": true,
+              "cx": -71.885,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": -77.07
+            }
+          ]
+        },
+        {
+          "floor": 5,
+          "y": 16.253,
+          "rooms": [
+            {
+              "index": 3,
+              "unit": "503",
+              "kind": "C",
+              "open": true,
+              "cx": -104.915,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": -1,
+              "boardX": -99.73
+            },
+            {
+              "index": 2,
+              "unit": "502",
+              "kind": "C",
+              "open": true,
+              "cx": -93.905,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": -1,
+              "boardX": -88.72
+            },
+            {
+              "index": 1,
+              "unit": "501",
+              "kind": "C",
+              "open": true,
+              "cx": -82.895,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": -1,
+              "boardX": -77.71
+            },
+            {
+              "index": 4,
+              "unit": "",
+              "kind": "O",
+              "open": true,
+              "cx": -71.885,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": -77.07
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "westclassN",
+      "name": "萤竹楼北楼",
+      "x": -94,
+      "z": -117,
+      "width": 64,
+      "depth": 14.13,
+      "heightPerFloor": 4.02,
+      "levels": [
+        {
+          "floor": 1,
+          "y": 0.173,
+          "rooms": [
+            {
+              "index": 3,
+              "unit": "103",
+              "kind": "C",
+              "open": true,
+              "cx": -104.915,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": -1,
+              "boardX": -99.73
+            },
+            {
+              "index": 2,
+              "unit": "102",
+              "kind": "C",
+              "open": true,
+              "cx": -93.905,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": -1,
+              "boardX": -88.72
+            },
+            {
+              "index": 1,
+              "unit": "101",
+              "kind": "C",
+              "open": true,
+              "cx": -82.895,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": -1,
+              "boardX": -77.71
+            },
+            {
+              "index": 4,
+              "unit": "",
+              "kind": "O",
+              "open": true,
+              "cx": -71.885,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": -77.07
+            }
+          ]
+        },
+        {
+          "floor": 2,
+          "y": 4.193,
+          "rooms": [
+            {
+              "index": 3,
+              "unit": "203",
+              "kind": "C",
+              "open": true,
+              "cx": -104.915,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": -1,
+              "boardX": -99.73
+            },
+            {
+              "index": 2,
+              "unit": "202",
+              "kind": "C",
+              "open": true,
+              "cx": -93.905,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": -1,
+              "boardX": -88.72
+            },
+            {
+              "index": 1,
+              "unit": "201",
+              "kind": "C",
+              "open": true,
+              "cx": -82.895,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": -1,
+              "boardX": -77.71
+            },
+            {
+              "index": 4,
+              "unit": "",
+              "kind": "O",
+              "open": true,
+              "cx": -71.885,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": -77.07
+            }
+          ]
+        },
+        {
+          "floor": 3,
+          "y": 8.213,
+          "rooms": [
+            {
+              "index": 3,
+              "unit": "303",
+              "kind": "C",
+              "open": true,
+              "cx": -104.915,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": -1,
+              "boardX": -99.73
+            },
+            {
+              "index": 2,
+              "unit": "302",
+              "kind": "C",
+              "open": true,
+              "cx": -93.905,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": -1,
+              "boardX": -88.72
+            },
+            {
+              "index": 1,
+              "unit": "301",
+              "kind": "C",
+              "open": true,
+              "cx": -82.895,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": -1,
+              "boardX": -77.71
+            },
+            {
+              "index": 4,
+              "unit": "",
+              "kind": "O",
+              "open": true,
+              "cx": -71.885,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": -77.07
+            }
+          ]
+        },
+        {
+          "floor": 4,
+          "y": 12.233,
+          "rooms": [
+            {
+              "index": 3,
+              "unit": "403",
+              "kind": "C",
+              "open": true,
+              "cx": -104.915,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": -1,
+              "boardX": -99.73
+            },
+            {
+              "index": 2,
+              "unit": "402",
+              "kind": "C",
+              "open": true,
+              "cx": -93.905,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": -1,
+              "boardX": -88.72
+            },
+            {
+              "index": 1,
+              "unit": "401",
+              "kind": "C",
+              "open": true,
+              "cx": -82.895,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": -1,
+              "boardX": -77.71
+            },
+            {
+              "index": 4,
+              "unit": "",
+              "kind": "O",
+              "open": true,
+              "cx": -71.885,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": -77.07
+            }
+          ]
+        },
+        {
+          "floor": 5,
+          "y": 16.253,
+          "rooms": [
+            {
+              "index": 3,
+              "unit": "503",
+              "kind": "C",
+              "open": true,
+              "cx": -104.915,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": -1,
+              "boardX": -99.73
+            },
+            {
+              "index": 2,
+              "unit": "502",
+              "kind": "C",
+              "open": true,
+              "cx": -93.905,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": -1,
+              "boardX": -88.72
+            },
+            {
+              "index": 1,
+              "unit": "501",
+              "kind": "C",
+              "open": true,
+              "cx": -82.895,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": -1,
+              "boardX": -77.71
+            },
+            {
+              "index": 4,
+              "unit": "",
+              "kind": "O",
+              "open": true,
+              "cx": -71.885,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": -77.07
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eclass",
+      "name": "丽泽楼南楼",
+      "x": 94,
+      "z": -78,
+      "width": 64,
+      "depth": 14.13,
+      "heightPerFloor": 4.02,
+      "levels": [
+        {
+          "floor": 1,
+          "y": 0.173,
+          "rooms": [
+            {
+              "index": 4,
+              "unit": "",
+              "kind": "O",
+              "open": true,
+              "cx": 71.885,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 66.7
+            },
+            {
+              "index": 1,
+              "unit": "101",
+              "kind": "C",
+              "open": true,
+              "cx": 82.895,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 77.71
+            },
+            {
+              "index": 2,
+              "unit": "102",
+              "kind": "C",
+              "open": true,
+              "cx": 93.905,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 88.72
+            },
+            {
+              "index": 3,
+              "unit": "103",
+              "kind": "C",
+              "open": true,
+              "cx": 104.915,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 99.73
+            }
+          ]
+        },
+        {
+          "floor": 2,
+          "y": 4.193,
+          "rooms": [
+            {
+              "index": 4,
+              "unit": "",
+              "kind": "O",
+              "open": true,
+              "cx": 71.885,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 66.7
+            },
+            {
+              "index": 1,
+              "unit": "201",
+              "kind": "C",
+              "open": true,
+              "cx": 82.895,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 77.71
+            },
+            {
+              "index": 2,
+              "unit": "202",
+              "kind": "C",
+              "open": true,
+              "cx": 93.905,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 88.72
+            },
+            {
+              "index": 3,
+              "unit": "203",
+              "kind": "C",
+              "open": true,
+              "cx": 104.915,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 99.73
+            }
+          ]
+        },
+        {
+          "floor": 3,
+          "y": 8.213,
+          "rooms": [
+            {
+              "index": 4,
+              "unit": "",
+              "kind": "O",
+              "open": true,
+              "cx": 71.885,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 66.7
+            },
+            {
+              "index": 1,
+              "unit": "301",
+              "kind": "C",
+              "open": true,
+              "cx": 82.895,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 77.71
+            },
+            {
+              "index": 2,
+              "unit": "302",
+              "kind": "C",
+              "open": true,
+              "cx": 93.905,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 88.72
+            },
+            {
+              "index": 3,
+              "unit": "303",
+              "kind": "C",
+              "open": true,
+              "cx": 104.915,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 99.73
+            }
+          ]
+        },
+        {
+          "floor": 4,
+          "y": 12.233,
+          "rooms": [
+            {
+              "index": 4,
+              "unit": "",
+              "kind": "O",
+              "open": true,
+              "cx": 71.885,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 66.7
+            },
+            {
+              "index": 1,
+              "unit": "401",
+              "kind": "C",
+              "open": true,
+              "cx": 82.895,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 77.71
+            },
+            {
+              "index": 2,
+              "unit": "402",
+              "kind": "C",
+              "open": true,
+              "cx": 93.905,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 88.72
+            },
+            {
+              "index": 3,
+              "unit": "403",
+              "kind": "C",
+              "open": true,
+              "cx": 104.915,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 99.73
+            }
+          ]
+        },
+        {
+          "floor": 5,
+          "y": 16.253,
+          "rooms": [
+            {
+              "index": 4,
+              "unit": "",
+              "kind": "O",
+              "open": true,
+              "cx": 71.885,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 66.7
+            },
+            {
+              "index": 1,
+              "unit": "501",
+              "kind": "C",
+              "open": true,
+              "cx": 82.895,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 77.71
+            },
+            {
+              "index": 2,
+              "unit": "502",
+              "kind": "C",
+              "open": true,
+              "cx": 93.905,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 88.72
+            },
+            {
+              "index": 3,
+              "unit": "503",
+              "kind": "C",
+              "open": true,
+              "cx": 104.915,
+              "cz": -79.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 99.73
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eclassN",
+      "name": "丽泽楼北楼",
+      "x": 94,
+      "z": -117,
+      "width": 64,
+      "depth": 14.13,
+      "heightPerFloor": 4.02,
+      "levels": [
+        {
+          "floor": 1,
+          "y": 0.173,
+          "rooms": [
+            {
+              "index": 4,
+              "unit": "",
+              "kind": "O",
+              "open": true,
+              "cx": 71.885,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 66.7
+            },
+            {
+              "index": 1,
+              "unit": "101",
+              "kind": "C",
+              "open": true,
+              "cx": 82.895,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 77.71
+            },
+            {
+              "index": 2,
+              "unit": "102",
+              "kind": "C",
+              "open": true,
+              "cx": 93.905,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 88.72
+            },
+            {
+              "index": 3,
+              "unit": "103",
+              "kind": "C",
+              "open": true,
+              "cx": 104.915,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 99.73
+            }
+          ]
+        },
+        {
+          "floor": 2,
+          "y": 4.193,
+          "rooms": [
+            {
+              "index": 4,
+              "unit": "",
+              "kind": "O",
+              "open": true,
+              "cx": 71.885,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 66.7
+            },
+            {
+              "index": 1,
+              "unit": "201",
+              "kind": "C",
+              "open": true,
+              "cx": 82.895,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 77.71
+            },
+            {
+              "index": 2,
+              "unit": "202",
+              "kind": "C",
+              "open": true,
+              "cx": 93.905,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 88.72
+            },
+            {
+              "index": 3,
+              "unit": "203",
+              "kind": "C",
+              "open": true,
+              "cx": 104.915,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 99.73
+            }
+          ]
+        },
+        {
+          "floor": 3,
+          "y": 8.213,
+          "rooms": [
+            {
+              "index": 4,
+              "unit": "",
+              "kind": "O",
+              "open": true,
+              "cx": 71.885,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 66.7
+            },
+            {
+              "index": 1,
+              "unit": "301",
+              "kind": "C",
+              "open": true,
+              "cx": 82.895,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 77.71
+            },
+            {
+              "index": 2,
+              "unit": "302",
+              "kind": "C",
+              "open": true,
+              "cx": 93.905,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 88.72
+            },
+            {
+              "index": 3,
+              "unit": "303",
+              "kind": "C",
+              "open": true,
+              "cx": 104.915,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 99.73
+            }
+          ]
+        },
+        {
+          "floor": 4,
+          "y": 12.233,
+          "rooms": [
+            {
+              "index": 4,
+              "unit": "",
+              "kind": "O",
+              "open": true,
+              "cx": 71.885,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 66.7
+            },
+            {
+              "index": 1,
+              "unit": "401",
+              "kind": "C",
+              "open": true,
+              "cx": 82.895,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 77.71
+            },
+            {
+              "index": 2,
+              "unit": "402",
+              "kind": "C",
+              "open": true,
+              "cx": 93.905,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 88.72
+            },
+            {
+              "index": 3,
+              "unit": "403",
+              "kind": "C",
+              "open": true,
+              "cx": 104.915,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 99.73
+            }
+          ]
+        },
+        {
+          "floor": 5,
+          "y": 16.253,
+          "rooms": [
+            {
+              "index": 4,
+              "unit": "",
+              "kind": "O",
+              "open": true,
+              "cx": 71.885,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 66.7
+            },
+            {
+              "index": 1,
+              "unit": "501",
+              "kind": "C",
+              "open": true,
+              "cx": 82.895,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 77.71
+            },
+            {
+              "index": 2,
+              "unit": "502",
+              "kind": "C",
+              "open": true,
+              "cx": 93.905,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 88.72
+            },
+            {
+              "index": 3,
+              "unit": "503",
+              "kind": "C",
+              "open": true,
+              "cx": 104.915,
+              "cz": -118.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 99.73
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emei",
+      "name": "梅国楼南楼",
+      "x": 87,
+      "z": -174,
+      "width": 64,
+      "depth": 14.13,
+      "heightPerFloor": 4.02,
+      "levels": [
+        {
+          "floor": 1,
+          "y": 0.173,
+          "rooms": [
+            {
+              "index": 4,
+              "unit": "",
+              "kind": "O",
+              "open": true,
+              "cx": 64.885,
+              "cz": -175.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 59.7
+            },
+            {
+              "index": 1,
+              "unit": "101",
+              "kind": "C",
+              "open": true,
+              "cx": 75.895,
+              "cz": -175.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 70.71
+            },
+            {
+              "index": 2,
+              "unit": "102",
+              "kind": "C",
+              "open": true,
+              "cx": 86.905,
+              "cz": -175.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 81.72
+            },
+            {
+              "index": 3,
+              "unit": "103",
+              "kind": "C",
+              "open": true,
+              "cx": 97.915,
+              "cz": -175.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 92.73
+            }
+          ]
+        },
+        {
+          "floor": 2,
+          "y": 4.193,
+          "rooms": [
+            {
+              "index": 4,
+              "unit": "",
+              "kind": "O",
+              "open": true,
+              "cx": 64.885,
+              "cz": -175.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 59.7
+            },
+            {
+              "index": 1,
+              "unit": "201",
+              "kind": "C",
+              "open": true,
+              "cx": 75.895,
+              "cz": -175.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 70.71
+            },
+            {
+              "index": 2,
+              "unit": "202",
+              "kind": "C",
+              "open": true,
+              "cx": 86.905,
+              "cz": -175.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 81.72
+            },
+            {
+              "index": 3,
+              "unit": "203",
+              "kind": "C",
+              "open": true,
+              "cx": 97.915,
+              "cz": -175.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 92.73
+            }
+          ]
+        },
+        {
+          "floor": 3,
+          "y": 8.213,
+          "rooms": [
+            {
+              "index": 4,
+              "unit": "",
+              "kind": "O",
+              "open": true,
+              "cx": 64.885,
+              "cz": -175.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 59.7
+            },
+            {
+              "index": 1,
+              "unit": "301",
+              "kind": "C",
+              "open": true,
+              "cx": 75.895,
+              "cz": -175.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 70.71
+            },
+            {
+              "index": 2,
+              "unit": "302",
+              "kind": "C",
+              "open": true,
+              "cx": 86.905,
+              "cz": -175.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 81.72
+            },
+            {
+              "index": 3,
+              "unit": "303",
+              "kind": "C",
+              "open": true,
+              "cx": 97.915,
+              "cz": -175.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 92.73
+            }
+          ]
+        },
+        {
+          "floor": 4,
+          "y": 12.233,
+          "rooms": [
+            {
+              "index": 4,
+              "unit": "",
+              "kind": "O",
+              "open": true,
+              "cx": 64.885,
+              "cz": -175.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 59.7
+            },
+            {
+              "index": 1,
+              "unit": "401",
+              "kind": "C",
+              "open": true,
+              "cx": 75.895,
+              "cz": -175.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 70.71
+            },
+            {
+              "index": 2,
+              "unit": "402",
+              "kind": "C",
+              "open": true,
+              "cx": 86.905,
+              "cz": -175.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 81.72
+            },
+            {
+              "index": 3,
+              "unit": "403",
+              "kind": "C",
+              "open": true,
+              "cx": 97.915,
+              "cz": -175.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 92.73
+            }
+          ]
+        },
+        {
+          "floor": 5,
+          "y": 16.253,
+          "rooms": [
+            {
+              "index": 4,
+              "unit": "",
+              "kind": "O",
+              "open": true,
+              "cx": 64.885,
+              "cz": -175.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 59.7
+            },
+            {
+              "index": 1,
+              "unit": "501",
+              "kind": "C",
+              "open": true,
+              "cx": 75.895,
+              "cz": -175.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 70.71
+            },
+            {
+              "index": 2,
+              "unit": "502",
+              "kind": "C",
+              "open": true,
+              "cx": 86.905,
+              "cz": -175.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 81.72
+            },
+            {
+              "index": 3,
+              "unit": "503",
+              "kind": "C",
+              "open": true,
+              "cx": 97.915,
+              "cz": -175.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 92.73
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emeiN",
+      "name": "梅国楼北楼",
+      "x": 87,
+      "z": -218,
+      "width": 64,
+      "depth": 14.13,
+      "heightPerFloor": 4.02,
+      "levels": [
+        {
+          "floor": 1,
+          "y": 0.173,
+          "rooms": [
+            {
+              "index": 4,
+              "unit": "",
+              "kind": "O",
+              "open": true,
+              "cx": 64.885,
+              "cz": -219.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 59.7
+            },
+            {
+              "index": 1,
+              "unit": "101",
+              "kind": "C",
+              "open": true,
+              "cx": 75.895,
+              "cz": -219.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 70.71
+            },
+            {
+              "index": 2,
+              "unit": "102",
+              "kind": "C",
+              "open": true,
+              "cx": 86.905,
+              "cz": -219.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 81.72
+            },
+            {
+              "index": 3,
+              "unit": "103",
+              "kind": "C",
+              "open": true,
+              "cx": 97.915,
+              "cz": -219.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 92.73
+            }
+          ]
+        },
+        {
+          "floor": 2,
+          "y": 4.193,
+          "rooms": [
+            {
+              "index": 4,
+              "unit": "",
+              "kind": "O",
+              "open": true,
+              "cx": 64.885,
+              "cz": -219.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 59.7
+            },
+            {
+              "index": 1,
+              "unit": "201",
+              "kind": "C",
+              "open": true,
+              "cx": 75.895,
+              "cz": -219.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 70.71
+            },
+            {
+              "index": 2,
+              "unit": "202",
+              "kind": "C",
+              "open": true,
+              "cx": 86.905,
+              "cz": -219.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 81.72
+            },
+            {
+              "index": 3,
+              "unit": "203",
+              "kind": "C",
+              "open": true,
+              "cx": 97.915,
+              "cz": -219.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 92.73
+            }
+          ]
+        },
+        {
+          "floor": 3,
+          "y": 8.213,
+          "rooms": [
+            {
+              "index": 4,
+              "unit": "",
+              "kind": "O",
+              "open": true,
+              "cx": 64.885,
+              "cz": -219.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 59.7
+            },
+            {
+              "index": 1,
+              "unit": "301",
+              "kind": "C",
+              "open": true,
+              "cx": 75.895,
+              "cz": -219.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 70.71
+            },
+            {
+              "index": 2,
+              "unit": "302",
+              "kind": "C",
+              "open": true,
+              "cx": 86.905,
+              "cz": -219.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 81.72
+            },
+            {
+              "index": 3,
+              "unit": "303",
+              "kind": "C",
+              "open": true,
+              "cx": 97.915,
+              "cz": -219.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 92.73
+            }
+          ]
+        },
+        {
+          "floor": 4,
+          "y": 12.233,
+          "rooms": [
+            {
+              "index": 4,
+              "unit": "",
+              "kind": "O",
+              "open": true,
+              "cx": 64.885,
+              "cz": -219.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 59.7
+            },
+            {
+              "index": 1,
+              "unit": "401",
+              "kind": "C",
+              "open": true,
+              "cx": 75.895,
+              "cz": -219.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 70.71
+            },
+            {
+              "index": 2,
+              "unit": "402",
+              "kind": "C",
+              "open": true,
+              "cx": 86.905,
+              "cz": -219.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 81.72
+            },
+            {
+              "index": 3,
+              "unit": "403",
+              "kind": "C",
+              "open": true,
+              "cx": 97.915,
+              "cz": -219.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 92.73
+            }
+          ]
+        },
+        {
+          "floor": 5,
+          "y": 16.253,
+          "rooms": [
+            {
+              "index": 4,
+              "unit": "",
+              "kind": "O",
+              "open": true,
+              "cx": 64.885,
+              "cz": -219.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 59.7
+            },
+            {
+              "index": 1,
+              "unit": "501",
+              "kind": "C",
+              "open": true,
+              "cx": 75.895,
+              "cz": -219.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 70.71
+            },
+            {
+              "index": 2,
+              "unit": "502",
+              "kind": "C",
+              "open": true,
+              "cx": 86.905,
+              "cz": -219.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 81.72
+            },
+            {
+              "index": 3,
+              "unit": "503",
+              "kind": "C",
+              "open": true,
+              "cx": 97.915,
+              "cz": -219.505,
+              "width": 11.01,
+              "axis": 1,
+              "boardX": 92.73
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tour": [
+    "main",
+    "rock",
+    "clock",
+    "office",
+    "westclass",
+    "sports",
+    "court",
+    "academy",
+    "courtHall",
+    "food",
+    "res"
+  ],
+  "viewpoints": [
+    {
+      "id": "entrance",
+      "name": "正大门与台阶",
+      "poi": "main",
+      "party": false,
+      "wall": false,
+      "night": false,
+      "dusk": false
+    },
+    {
+      "id": "newpost",
+      "name": "正大门 · 校友信箱",
+      "walk": [
+        7.909756,
+        7.893189,
+        -0.39,
+        -0.153,
+        52
+      ],
+      "portrait": [
+        7.909756,
+        7.893189,
+        -0.39,
+        -0.153,
+        63
+      ],
+      "party": false,
+      "wall": false,
+      "night": false,
+      "dusk": false
+    },
+    {
+      "id": "atgate",
+      "name": "从台阶仰望校门",
+      "walk": [
+        0,
+        30.54,
+        0,
+        0.217,
+        52
+      ],
+      "portrait": [
+        0,
+        51.5,
+        0,
+        0.205,
+        73
+      ],
+      "party": false,
+      "wall": false,
+      "night": false,
+      "dusk": false
+    },
+    {
+      "id": "seal",
+      "name": "校徽与旗台",
+      "walk": [
+        0,
+        -98,
+        3.14159,
+        0.048,
+        38
+      ],
+      "portrait": [
+        0,
+        -98,
+        3.14159,
+        0.064,
+        71
+      ],
+      "party": false,
+      "wall": false,
+      "night": false,
+      "dusk": false
+    },
+    {
+      "id": "inscription",
+      "name": "校训石与办公楼",
+      "walk": [
+        0,
+        -4.91,
+        0,
+        0.083,
+        41
+      ],
+      "portrait": [
+        0,
+        -0.32,
+        0,
+        0.086,
+        70
+      ],
+      "party": false,
+      "wall": false,
+      "night": false,
+      "dusk": false
+    },
+    {
+      "id": "chime",
+      "name": "广场东侧钟楼",
+      "poi": "clock",
+      "party": false,
+      "wall": false,
+      "night": false,
+      "dusk": false
+    },
+    {
+      "id": "office",
+      "name": "办公楼正面",
+      "poi": "office",
+      "party": false,
+      "wall": false,
+      "night": false,
+      "dusk": false
+    },
+    {
+      "id": "terrace",
+      "name": "萤竹楼南楼",
+      "poi": "westclass",
+      "party": false,
+      "wall": false,
+      "night": false,
+      "dusk": false
+    },
+    {
+      "id": "woodhall",
+      "name": "萤竹楼 · 木格走廊",
+      "room": [
+        "westclass",
+        3,
+        0,
+        -86,
+        1
+      ],
+      "party": false,
+      "wall": false,
+      "night": false,
+      "dusk": false
+    },
+    {
+      "id": "classplate",
+      "name": "高二（8）班 · 门口",
+      "walk": [
+        -97.035,
+        -72.86,
+        1.27,
+        0.118,
+        52
+      ],
+      "level": 8.213,
+      "portrait": [
+        -97.035,
+        -72.86,
+        1.185,
+        0.142,
+        54
+      ],
+      "party": false,
+      "wall": false,
+      "night": false,
+      "dusk": false
+    },
+    {
+      "id": "examdesk",
+      "name": "考前 · 讲台边",
+      "walk": [
+        -93.355,
+        -81.696,
+        -1.945,
+        -0.101,
+        63
+      ],
+      "level": 8.213,
+      "portrait": [
+        -94.97,
+        -79.505,
+        -1.571,
+        -0.044,
+        81
+      ],
+      "party": false,
+      "wall": false,
+      "night": false,
+      "dusk": false
+    },
+    {
+      "id": "newlesson",
+      "name": "萤竹楼 · 教室",
+      "poi": "room",
+      "party": false,
+      "wall": false,
+      "night": false,
+      "dusk": false
+    },
+    {
+      "id": "foodhall",
+      "name": "学生食堂",
+      "poi": "food",
+      "party": false,
+      "wall": false,
+      "night": false,
+      "dusk": false
+    },
+    {
+      "id": "stoneflag",
+      "name": "田径场 · 夜色里的旗台",
+      "walk": [
+        -126.74,
+        -60.21,
+        1.687,
+        0.094,
+        52
+      ],
+      "portrait": [
+        -126.74,
+        -60.21,
+        1.69,
+        0.192,
+        76
+      ],
+      "party": false,
+      "wall": false,
+      "night": true,
+      "dusk": false
+    },
+    {
+      "id": "comingofage",
+      "name": "十八而志 · 高三成人礼",
+      "walk": [
+        -161.56,
+        -55.264,
+        1.479,
+        0.06,
+        24
+      ],
+      "portrait": [
+        -162.2,
+        -62,
+        1.571,
+        0.059,
+        57
+      ],
+      "party": false,
+      "wall": false,
+      "night": false,
+      "dusk": false
+    },
+    {
+      "id": "dragon",
+      "name": "成人礼 · 双龙拱门",
+      "walk": [
+        -228.99,
+        -62,
+        -1.515,
+        0.125,
+        32
+      ],
+      "portrait": [
+        -224.05,
+        -62,
+        -1.57,
+        0.087,
+        60
+      ],
+      "party": false,
+      "wall": false,
+      "night": false,
+      "dusk": false
+    },
+    {
+      "id": "sportsday",
+      "name": "第六十二届田径运动会",
+      "walk": [
+        -216.32,
+        -62,
+        1.570796,
+        0.142,
+        33
+      ],
+      "portrait": [
+        -184.2,
+        -62,
+        1.570796,
+        0.065,
+        57
+      ],
+      "party": false,
+      "wall": false,
+      "night": false,
+      "dusk": false
+    },
+    {
+      "id": "eastlane",
+      "name": "教学区东侧 · 彩色花箱",
+      "walk": [
+        137.25,
+        -33.84,
+        0.12,
+        -0.133,
+        59
+      ],
+      "party": false,
+      "wall": false,
+      "night": false,
+      "dusk": false
+    },
+    {
+      "id": "hillsideroad",
+      "name": "生活区 · 傍晚的校道",
+      "walk": [
+        62.435,
+        -306.087,
+        -2.427,
+        -0.036,
+        54
+      ],
+      "portrait": [
+        62.435,
+        -306.087,
+        -2.35,
+        -0.082,
+        74
+      ],
+      "party": false,
+      "wall": false,
+      "night": false,
+      "dusk": true
+    },
+    {
+      "id": "courtline",
+      "name": "山脚下的篮球场",
+      "walk": [
+        -160.62,
+        -181.62,
+        0.606,
+        0.024,
+        55
+      ],
+      "party": false,
+      "wall": false,
+      "night": false,
+      "dusk": false
+    },
+    {
+      "id": "tent",
+      "name": "田径场 · 四个膜顶",
+      "walk": [
+        -173.83,
+        -68.41,
+        1.621,
+        0.051,
+        32
+      ],
+      "party": false,
+      "wall": false,
+      "night": false,
+      "dusk": false
+    },
+    {
+      "id": "stage",
+      "name": "西看台 · 桁架",
+      "poi": "stand",
+      "party": false,
+      "wall": false,
+      "night": false,
+      "dusk": false
+    },
+    {
+      "id": "hillfront",
+      "name": "书院前的三段台阶",
+      "walk": [
+        -53,
+        -138.24,
+        0,
+        0.113,
+        26
+      ],
+      "portrait": [
+        -53,
+        -134.6,
+        0,
+        0.135,
+        68
+      ],
+      "party": false,
+      "wall": false,
+      "night": false,
+      "dusk": false
+    },
+    {
+      "id": "academyflowers",
+      "name": "书院石阶旁的茶花",
+      "walk": [
+        -48.96,
+        -163.92,
+        -2.356,
+        -0.456,
+        43
+      ],
+      "party": false,
+      "wall": false,
+      "night": false,
+      "dusk": false
+    },
+    {
+      "id": "academy",
+      "name": "道源书院",
+      "poi": "academy",
+      "party": false,
+      "wall": false,
+      "night": false,
+      "dusk": false
+    },
+    {
+      "id": "courtHall",
+      "name": "道源书院 · 内庭",
+      "poi": "courtHall",
+      "party": false,
+      "wall": false,
+      "night": false,
+      "dusk": false
+    }
+  ],
+  "covers": [
+    {
+      "name": "正大门内",
+      "x": 18,
+      "z": -6.5,
+      "y": 0.094
+    },
+    {
+      "name": "丽泽楼西侧",
+      "x": 45.5,
+      "z": -85,
+      "y": 0.086
+    },
+    {
+      "name": "梅国楼南侧路口",
+      "x": 66,
+      "z": -130.5,
+      "y": 0.087
+    },
+    {
+      "name": "田径场东侧",
+      "x": -137.5,
+      "z": -55,
+      "y": 0.092
+    },
+    {
+      "name": "食堂东侧路口",
+      "x": -51,
+      "z": -325,
+      "y": 0.084
+    }
+  ],
+  "trees": [
+    [
+      -109,
+      -62,
+      2.532841
+    ],
+    [
+      -79,
+      -62,
+      2.026175
+    ],
+    [
+      -109,
+      -104,
+      2.613582
+    ],
+    [
+      -79,
+      -104,
+      2.722489
+    ],
+    [
+      -31.345,
+      -34,
+      2.290594
+    ],
+    [
+      -18.655,
+      -34,
+      2.25039
+    ],
+    [
+      -31.345,
+      -60,
+      2.145645
+    ],
+    [
+      -18.655,
+      -60,
+      2.254455
+    ],
+    [
+      -29,
+      -91,
+      2.407546
+    ],
+    [
+      79,
+      -62,
+      2.563852
+    ],
+    [
+      109,
+      -62,
+      2.066693
+    ],
+    [
+      79,
+      -104,
+      2.496189
+    ],
+    [
+      109,
+      -104,
+      2.585692
+    ],
+    [
+      18.655,
+      -34,
+      2.043194
+    ],
+    [
+      31.345,
+      -34,
+      2.009322
+    ],
+    [
+      18.655,
+      -60,
+      2.363844
+    ],
+    [
+      31.345,
+      -60,
+      2.357761
+    ],
+    [
+      29,
+      -91,
+      2.80795
+    ],
+    [
+      -68,
+      -18.692,
+      1.626053
+    ],
+    [
+      -79,
+      -18.692,
+      1.896996
+    ],
+    [
+      -90,
+      -18.692,
+      1.880929
+    ],
+    [
+      -101,
+      -18.692,
+      2.043113
+    ],
+    [
+      -112,
+      -18.692,
+      1.587335
+    ],
+    [
+      68,
+      -18.692,
+      2.014713
+    ],
+    [
+      79,
+      -18.692,
+      1.985599
+    ],
+    [
+      90,
+      -18.692,
+      1.766521
+    ],
+    [
+      101,
+      -18.692,
+      1.866894
+    ],
+    [
+      112,
+      -18.692,
+      1.843303
+    ],
+    [
+      -204.2,
+      -165.5,
+      2.093211
+    ],
+    [
+      -178.2,
+      -165.5,
+      2.313509
+    ],
+    [
+      -152.2,
+      -165,
+      2.18779
+    ],
+    [
+      -61.64,
+      -222.53,
+      2.144992
+    ],
+    [
+      -44.36,
+      -222.53,
+      2.65478
+    ],
+    [
+      -75.3,
+      -158,
+      1.759937
+    ],
+    [
+      -30.7,
+      -158,
+      1.814166
+    ],
+    [
+      -27,
+      -293,
+      1.946833
+    ],
+    [
+      -14,
+      -293,
+      2.492507
+    ],
+    [
+      -1,
+      -293,
+      2.001241
+    ],
+    [
+      12,
+      -293,
+      2.510048
+    ],
+    [
+      -56,
+      -332,
+      2.214103
+    ],
+    [
+      -43,
+      -332,
+      1.910091
+    ],
+    [
+      -30,
+      -332,
+      2.359594
+    ],
+    [
+      -17,
+      -332,
+      1.898276
+    ],
+    [
+      -4,
+      -332,
+      2.028502
+    ],
+    [
+      9,
+      -332,
+      2.470746
+    ],
+    [
+      -87,
+      -373,
+      2.149806
+    ],
+    [
+      -74,
+      -373,
+      2.105439
+    ],
+    [
+      -61,
+      -373,
+      2.441885
+    ],
+    [
+      -48,
+      -373,
+      1.975522
+    ],
+    [
+      -35,
+      -373,
+      2.387964
+    ],
+    [
+      -22,
+      -373,
+      2.541841
+    ],
+    [
+      -9,
+      -373,
+      1.988054
+    ],
+    [
+      -110,
+      -412,
+      1.951802
+    ],
+    [
+      -97,
+      -412,
+      2.262961
+    ],
+    [
+      -84,
+      -412,
+      2.279146
+    ],
+    [
+      -71,
+      -412,
+      2.13441
+    ],
+    [
+      -58,
+      -412,
+      2.55378
+    ],
+    [
+      -45,
+      -412,
+      1.96893
+    ],
+    [
+      -32,
+      -412,
+      2.179889
+    ],
+    [
+      -122,
+      -453,
+      1.894287
+    ],
+    [
+      -109,
+      -453,
+      2.445791
+    ],
+    [
+      -96,
+      -453,
+      2.555147
+    ],
+    [
+      -83,
+      -453,
+      2.349196
+    ],
+    [
+      -70,
+      -453,
+      1.797675
+    ],
+    [
+      -57,
+      -453,
+      2.472144
+    ],
+    [
+      -111,
+      -491,
+      1.876652
+    ],
+    [
+      -98,
+      -491,
+      2.169129
+    ],
+    [
+      -85,
+      -491,
+      1.857123
+    ],
+    [
+      -72,
+      -491,
+      2.172081
+    ],
+    [
+      -155,
+      -508,
+      2.12088
+    ],
+    [
+      -142,
+      -508,
+      2.357676
+    ],
+    [
+      -129,
+      -508,
+      2.1707
+    ],
+    [
+      -129,
+      -526,
+      2.049542
+    ],
+    [
+      -116,
+      -526,
+      2.347521
+    ],
+    [
+      -103,
+      -526,
+      1.80586
+    ],
+    [
+      -90,
+      -526,
+      1.952666
+    ],
+    [
+      -167.580916,
+      -387.60626,
+      3.089358
+    ],
+    [
+      -169.507303,
+      -400.463098,
+      3.111922
+    ],
+    [
+      -171.343983,
+      -413.334057,
+      2.732179
+    ],
+    [
+      -173.500088,
+      -426.154735,
+      2.933266
+    ],
+    [
+      -175.422407,
+      -439.012214,
+      2.332252
+    ],
+    [
+      -177.600482,
+      -451.829434,
+      3.37618
+    ],
+    [
+      -179.298717,
+      -464.722185,
+      3.325406
+    ],
+    [
+      -181.399364,
+      -477.551593,
+      2.970507
+    ],
+    [
+      -183.784405,
+      -490.336236,
+      3.662934
+    ],
+    [
+      -146.189849,
+      -429.841319,
+      3.188686
+    ],
+    [
+      -150.513526,
+      -442.102375,
+      2.988393
+    ],
+    [
+      -155.064851,
+      -454.279864,
+      3.459411
+    ],
+    [
+      -159.617763,
+      -466.456771,
+      2.534339
+    ],
+    [
+      -164.176924,
+      -478.631383,
+      2.270654
+    ],
+    [
+      -168.418632,
+      -490.922529,
+      2.848338
+    ],
+    [
+      -172.745662,
+      -503.182354,
+      3.586572
+    ]
+  ],
+  "plan": [
+    {
+      "x": [
+        -90.3,
+        -53
+      ],
+      "r": 0,
+      "w": 87.4,
+      "d": 32,
+      "layer": 1.5,
+      "round": 0,
+      "paint": "#ebe6d8"
+    },
+    {
+      "x": [
+        -89.45,
+        -97.5
+      ],
+      "r": 0,
+      "w": 85.7,
+      "d": 25,
+      "layer": 1.5,
+      "round": 0,
+      "paint": "#ebe6d8"
+    },
+    {
+      "x": [
+        90,
+        -53
+      ],
+      "r": 0,
+      "w": 86.8,
+      "d": 32,
+      "layer": 1.5,
+      "round": 0,
+      "paint": "#ebe6d8"
+    },
+    {
+      "x": [
+        88.7,
+        -97.5
+      ],
+      "r": 0,
+      "w": 89.4,
+      "d": 25,
+      "layer": 1.5,
+      "round": 0,
+      "paint": "#ebe6d8"
+    },
+    {
+      "x": [
+        85.6,
+        -196
+      ],
+      "r": 0,
+      "w": 94,
+      "d": 29.8,
+      "layer": 1.5,
+      "round": 0,
+      "paint": "#ebe6d8"
+    },
+    {
+      "x": [
+        0,
+        -63
+      ],
+      "r": 0,
+      "w": 110,
+      "d": 127,
+      "layer": 1,
+      "round": 2,
+      "paint": "#f4ebdb"
+    },
+    {
+      "x": [
+        -94,
+        -62
+      ],
+      "r": 0,
+      "w": 45,
+      "d": 3.4,
+      "layer": 3,
+      "round": 1.65,
+      "paint": "#94af75"
+    },
+    {
+      "x": [
+        -94,
+        -104
+      ],
+      "r": 0,
+      "w": 45,
+      "d": 3.4,
+      "layer": 3,
+      "round": 1.65,
+      "paint": "#94af75"
+    },
+    {
+      "x": [
+        -25,
+        -34
+      ],
+      "r": 0,
+      "w": 24.16,
+      "d": 14.43,
+      "layer": 3,
+      "round": 6.31,
+      "paint": "#94af75"
+    },
+    {
+      "x": [
+        -25,
+        -60
+      ],
+      "r": 0,
+      "w": 24.16,
+      "d": 14.43,
+      "layer": 3,
+      "round": 6.31,
+      "paint": "#94af75"
+    },
+    {
+      "x": [
+        -27,
+        -91
+      ],
+      "r": 0,
+      "w": 21,
+      "d": 12,
+      "layer": 3,
+      "round": 3.167,
+      "paint": "#94af75"
+    },
+    {
+      "x": [
+        94,
+        -62
+      ],
+      "r": 0,
+      "w": 45,
+      "d": 3.4,
+      "layer": 3,
+      "round": 1.65,
+      "paint": "#94af75"
+    },
+    {
+      "x": [
+        79,
+        -104
+      ],
+      "r": 0,
+      "w": 13,
+      "d": 3.4,
+      "layer": 3,
+      "round": 1.65,
+      "paint": "#94af75"
+    },
+    {
+      "x": [
+        111,
+        -104
+      ],
+      "r": 0,
+      "w": 13,
+      "d": 3.4,
+      "layer": 3,
+      "round": 1.65,
+      "paint": "#94af75"
+    },
+    {
+      "x": [
+        25,
+        -34
+      ],
+      "r": 0,
+      "w": 24.16,
+      "d": 14.43,
+      "layer": 3,
+      "round": 6.31,
+      "paint": "#94af75"
+    },
+    {
+      "x": [
+        25,
+        -60
+      ],
+      "r": 0,
+      "w": 24.16,
+      "d": 14.43,
+      "layer": 3,
+      "round": 6.31,
+      "paint": "#94af75"
+    },
+    {
+      "x": [
+        27,
+        -91
+      ],
+      "r": 0,
+      "w": 21,
+      "d": 12,
+      "layer": 3,
+      "round": 3.167,
+      "paint": "#94af75"
+    },
+    {
+      "x": [
+        -94,
+        -78
+      ],
+      "r": 0,
+      "w": 64,
+      "d": 14.13,
+      "layer": 4,
+      "round": 0.6,
+      "paint": "#bb735e"
+    },
+    {
+      "x": [
+        -62,
+        -72.44
+      ],
+      "r": 0,
+      "w": 1.4,
+      "d": 3.01,
+      "layer": 4.1,
+      "round": 0,
+      "paint": "#d8c6a1"
+    },
+    {
+      "x": [
+        -94,
+        -117
+      ],
+      "r": 0,
+      "w": 64,
+      "d": 14.13,
+      "layer": 4,
+      "round": 0.6,
+      "paint": "#bb735e"
+    },
+    {
+      "x": [
+        -62,
+        -111.44
+      ],
+      "r": 0,
+      "w": 1.4,
+      "d": 3.01,
+      "layer": 4.1,
+      "round": 0,
+      "paint": "#d8c6a1"
+    },
+    {
+      "x": [
+        94,
+        -78
+      ],
+      "r": 0,
+      "w": 64,
+      "d": 14.13,
+      "layer": 4,
+      "round": 0.6,
+      "paint": "#bb735e"
+    },
+    {
+      "x": [
+        62,
+        -72.44
+      ],
+      "r": 0,
+      "w": 1.4,
+      "d": 3.01,
+      "layer": 4.1,
+      "round": 0,
+      "paint": "#d8c6a1"
+    },
+    {
+      "x": [
+        94,
+        -117
+      ],
+      "r": 0,
+      "w": 64,
+      "d": 14.13,
+      "layer": 4,
+      "round": 0.6,
+      "paint": "#bb735e"
+    },
+    {
+      "x": [
+        62,
+        -111.44
+      ],
+      "r": 0,
+      "w": 1.4,
+      "d": 3.01,
+      "layer": 4.1,
+      "round": 0,
+      "paint": "#d8c6a1"
+    },
+    {
+      "x": [
+        87,
+        -174
+      ],
+      "r": 0,
+      "w": 64,
+      "d": 14.13,
+      "layer": 4,
+      "round": 0.6,
+      "paint": "#bb735e"
+    },
+    {
+      "x": [
+        87,
+        -218
+      ],
+      "r": 0,
+      "w": 64,
+      "d": 14.13,
+      "layer": 4,
+      "round": 0.6,
+      "paint": "#bb735e"
+    },
+    {
+      "x": [
+        -60.14,
+        -72.605
+      ],
+      "r": 0,
+      "w": 3.72,
+      "d": 69.27,
+      "layer": 3.95,
+      "round": 0,
+      "paint": "#d4c5ad"
+    },
+    {
+      "x": [
+        -57.6,
+        -114.24
+      ],
+      "r": 0,
+      "w": 8.8,
+      "d": 14,
+      "layer": 3.95,
+      "round": 0,
+      "paint": "#c8a887"
+    },
+    {
+      "x": [
+        -57.6,
+        -118.44
+      ],
+      "r": 0,
+      "w": 8.8,
+      "d": 5.6,
+      "layer": 4,
+      "round": 0,
+      "paint": "#b37b62"
+    },
+    {
+      "x": [
+        -45.1,
+        -111.44
+      ],
+      "r": 0,
+      "w": 16.2,
+      "d": 3.72,
+      "layer": 3.95,
+      "round": 0,
+      "paint": "#d4c5ad"
+    },
+    {
+      "x": [
+        60.14,
+        -73.145
+      ],
+      "r": 0,
+      "w": 3.72,
+      "d": 68.19,
+      "layer": 3.95,
+      "round": 0,
+      "paint": "#d4c5ad"
+    },
+    {
+      "x": [
+        57.6,
+        -114.24
+      ],
+      "r": 0,
+      "w": 8.8,
+      "d": 14,
+      "layer": 3.95,
+      "round": 0,
+      "paint": "#c8a887"
+    },
+    {
+      "x": [
+        57.6,
+        -118.44
+      ],
+      "r": 0,
+      "w": 8.8,
+      "d": 5.6,
+      "layer": 4,
+      "round": 0,
+      "paint": "#b37b62"
+    },
+    {
+      "x": [
+        45.1,
+        -111.44
+      ],
+      "r": 0,
+      "w": 16.2,
+      "d": 3.72,
+      "layer": 3.95,
+      "round": 0,
+      "paint": "#d4c5ad"
+    },
+    {
+      "x": [
+        53.14,
+        -190.44
+      ],
+      "r": 0,
+      "w": 3.72,
+      "d": 47.72,
+      "layer": 3.95,
+      "round": 0,
+      "paint": "#d4c5ad"
+    },
+    {
+      "x": [
+        0,
+        -117.9
+      ],
+      "r": 0,
+      "w": 74,
+      "d": 23.6,
+      "layer": 4,
+      "round": 0.6,
+      "paint": "#ba755b"
+    },
+    {
+      "x": [
+        -35.275,
+        -111.44
+      ],
+      "r": -1.570796,
+      "w": 3.72,
+      "d": 4.45,
+      "layer": 4.1,
+      "round": 0,
+      "paint": "#d8c6a1"
+    },
+    {
+      "x": [
+        35.275,
+        -111.44
+      ],
+      "r": 1.570796,
+      "w": 3.72,
+      "d": 4.45,
+      "layer": 4.1,
+      "round": 0,
+      "paint": "#d8c6a1"
+    },
+    {
+      "x": [
+        0,
+        -111.44
+      ],
+      "r": 0,
+      "w": 74,
+      "d": 3.72,
+      "layer": 4.1,
+      "round": 0,
+      "paint": "#d8c6a1"
+    },
+    {
+      "x": [
+        0,
+        -93.321
+      ],
+      "r": 0,
+      "w": 21.5,
+      "d": 11.521,
+      "layer": 3,
+      "round": 0,
+      "paint": "#d1c7b8"
+    },
+    {
+      "x": [
+        -94,
+        -33.9
+      ],
+      "r": 0,
+      "w": 64,
+      "d": 19.75,
+      "layer": 4,
+      "round": 0.6,
+      "paint": "#ba755b"
+    },
+    {
+      "x": [
+        -58.16,
+        -34
+      ],
+      "r": 0,
+      "w": 7.68,
+      "d": 7.94,
+      "layer": 4,
+      "round": 0.6,
+      "paint": "#b0644d"
+    },
+    {
+      "x": [
+        94,
+        -33.9
+      ],
+      "r": 0,
+      "w": 64,
+      "d": 19.75,
+      "layer": 4,
+      "round": 0.6,
+      "paint": "#ba755b"
+    },
+    {
+      "x": [
+        56.95,
+        -34
+      ],
+      "r": 0,
+      "w": 10.1,
+      "d": 10.1,
+      "layer": 4,
+      "round": 0.6,
+      "paint": "#b0644d"
+    },
+    {
+      "x": [
+        87,
+        -184
+      ],
+      "r": 0,
+      "w": 44,
+      "d": 3.4,
+      "layer": 3,
+      "round": 1.65,
+      "paint": "#94af75"
+    },
+    {
+      "x": [
+        87,
+        -207
+      ],
+      "r": 0,
+      "w": 44,
+      "d": 3.4,
+      "layer": 3,
+      "round": 1.65,
+      "paint": "#94af75"
+    },
+    {
+      "x": [
+        0,
+        -66.724
+      ],
+      "r": 3.141593,
+      "w": 10,
+      "d": 2.089,
+      "layer": 3,
+      "round": 0,
+      "paint": "#789b52"
+    },
+    {
+      "x": [
+        0,
+        -26
+      ],
+      "r": 0,
+      "w": 19.38,
+      "d": 8.38,
+      "layer": 4,
+      "round": 4.169,
+      "paint": "#849d5a"
+    },
+    {
+      "x": [
+        -18.43,
+        0
+      ],
+      "r": 0,
+      "w": 7.48,
+      "d": 7.95,
+      "layer": 4,
+      "round": 0.6,
+      "paint": "#b06953"
+    },
+    {
+      "x": [
+        -28.64,
+        0
+      ],
+      "r": 0,
+      "w": 13.34,
+      "d": 5.17,
+      "layer": 4,
+      "round": 0.6,
+      "paint": "#ab9480"
+    },
+    {
+      "x": [
+        -13.15,
+        0
+      ],
+      "r": 0,
+      "w": 3.28,
+      "d": 5.564,
+      "layer": 4,
+      "round": 0.6,
+      "paint": "#ab9480"
+    },
+    {
+      "x": [
+        18.43,
+        0
+      ],
+      "r": 0,
+      "w": 7.48,
+      "d": 7.95,
+      "layer": 4,
+      "round": 0.6,
+      "paint": "#b06953"
+    },
+    {
+      "x": [
+        28.64,
+        0
+      ],
+      "r": 0,
+      "w": 13.34,
+      "d": 5.17,
+      "layer": 4,
+      "round": 0.6,
+      "paint": "#ab9480"
+    },
+    {
+      "x": [
+        13.15,
+        0
+      ],
+      "r": 0,
+      "w": 3.28,
+      "d": 5.564,
+      "layer": 4,
+      "round": 0.6,
+      "paint": "#ab9480"
+    },
+    {
+      "x": [
+        0,
+        21.5
+      ],
+      "r": 0,
+      "w": 20.9,
+      "d": 17,
+      "layer": 3,
+      "round": 0,
+      "paint": "#d1c7b8"
+    },
+    {
+      "x": [
+        9.21,
+        4.73
+      ],
+      "r": -0.39,
+      "w": 0.9,
+      "d": 0.67,
+      "layer": 5,
+      "round": 0.06,
+      "paint": "#08766b"
+    },
+    {
+      "x": [
+        -191.2,
+        -62
+      ],
+      "r": 0,
+      "w": 95.52,
+      "d": 179.91,
+      "layer": 3,
+      "round": 47.76,
+      "paint": "#d66f5d"
+    },
+    {
+      "x": [
+        -191.2,
+        -62
+      ],
+      "r": 0,
+      "w": 66.78,
+      "d": 104,
+      "layer": 3.1,
+      "round": 0,
+      "paint": "#90b878"
+    },
+    {
+      "pts": [
+        [
+          -199.2,
+          -127.6
+        ],
+        [
+          -196.8,
+          -117.6
+        ],
+        [
+          -214.8,
+          -117.95
+        ]
+      ],
+      "paint": "#d5bd8c",
+      "layer": 3.2
+    },
+    {
+      "x": [
+        -214.8,
+        -117.95
+      ],
+      "r": 0,
+      "w": 2.14,
+      "d": 2.14,
+      "layer": 3.3,
+      "round": 1.07,
+      "paint": "#c4c3b9"
+    },
+    {
+      "pts": [
+        [
+          -167.6,
+          -117.95
+        ],
+        [
+          -185.6,
+          -117.6
+        ],
+        [
+          -183.2,
+          -127.6
+        ]
+      ],
+      "paint": "#d5bd8c",
+      "layer": 3.2
+    },
+    {
+      "x": [
+        -167.6,
+        -117.95
+      ],
+      "r": 0,
+      "w": 2.14,
+      "d": 2.14,
+      "layer": 3.3,
+      "round": 1.07,
+      "paint": "#c4c3b9"
+    },
+    {
+      "x": [
+        -191.2,
+        -4
+      ],
+      "r": 0,
+      "w": 4,
+      "d": 4,
+      "layer": 4,
+      "round": 0,
+      "paint": "#347cbb"
+    },
+    {
+      "pts": [
+        [
+          -224.2,
+          -111.6
+        ],
+        [
+          -158.2,
+          -111.6
+        ],
+        [
+          -158.2,
+          -12.4
+        ],
+        [
+          -224.2,
+          -12.4
+        ],
+        [
+          -224.2,
+          -111.6
+        ]
+      ],
+      "w": 0.52,
+      "paint": "#f3f5dc",
+      "layer": 3.2
+    },
+    {
+      "pts": [
+        [
+          -224.2,
+          -62
+        ],
+        [
+          -158.2,
+          -62
+        ]
+      ],
+      "w": 0.52,
+      "paint": "#f3f5dc",
+      "layer": 3.2
+    },
+    {
+      "pts": [
+        [
+          -182.05,
+          -62
+        ],
+        [
+          -182.152198,
+          -60.636263
+        ],
+        [
+          -182.456509,
+          -59.30299
+        ],
+        [
+          -182.956135,
+          -58.029964
+        ],
+        [
+          -183.639915,
+          -56.845621
+        ],
+        [
+          -184.492575,
+          -55.776419
+        ],
+        [
+          -185.495068,
+          -54.846242
+        ],
+        [
+          -186.625,
+          -54.075868
+        ],
+        [
+          -187.85713,
+          -53.482505
+        ],
+        [
+          -189.163933,
+          -53.07941
+        ],
+        [
+          -190.51622,
+          -52.875585
+        ],
+        [
+          -191.88378,
+          -52.875585
+        ],
+        [
+          -193.236067,
+          -53.07941
+        ],
+        [
+          -194.54287,
+          -53.482505
+        ],
+        [
+          -195.775,
+          -54.075868
+        ],
+        [
+          -196.904932,
+          -54.846242
+        ],
+        [
+          -197.907425,
+          -55.776419
+        ],
+        [
+          -198.760085,
+          -56.845621
+        ],
+        [
+          -199.443865,
+          -58.029964
+        ],
+        [
+          -199.943491,
+          -59.30299
+        ],
+        [
+          -200.247802,
+          -60.636263
+        ],
+        [
+          -200.35,
+          -62
+        ],
+        [
+          -200.247802,
+          -63.363737
+        ],
+        [
+          -199.943491,
+          -64.69701
+        ],
+        [
+          -199.443865,
+          -65.970036
+        ],
+        [
+          -198.760085,
+          -67.154379
+        ],
+        [
+          -197.907425,
+          -68.223581
+        ],
+        [
+          -196.904932,
+          -69.153758
+        ],
+        [
+          -195.775,
+          -69.924132
+        ],
+        [
+          -194.54287,
+          -70.517495
+        ],
+        [
+          -193.236067,
+          -70.92059
+        ],
+        [
+          -191.88378,
+          -71.124415
+        ],
+        [
+          -190.51622,
+          -71.124415
+        ],
+        [
+          -189.163933,
+          -70.92059
+        ],
+        [
+          -187.85713,
+          -70.517495
+        ],
+        [
+          -186.625,
+          -69.924132
+        ],
+        [
+          -185.495068,
+          -69.153758
+        ],
+        [
+          -184.492575,
+          -68.223581
+        ],
+        [
+          -183.639915,
+          -67.154379
+        ],
+        [
+          -182.956135,
+          -65.970036
+        ],
+        [
+          -182.456509,
+          -64.69701
+        ],
+        [
+          -182.152198,
+          -63.363737
+        ],
+        [
+          -182.05,
+          -62
+        ]
+      ],
+      "w": 0.52,
+      "paint": "#f3f5dc",
+      "layer": 3.2
+    },
+    {
+      "pts": [
+        [
+          -211.36,
+          -12.4
+        ],
+        [
+          -211.36,
+          -28.9
+        ],
+        [
+          -171.04,
+          -28.9
+        ],
+        [
+          -171.04,
+          -12.4
+        ]
+      ],
+      "w": 0.52,
+      "paint": "#f3f5dc",
+      "layer": 3.2
+    },
+    {
+      "pts": [
+        [
+          -200.36,
+          -12.4
+        ],
+        [
+          -200.36,
+          -17.9
+        ],
+        [
+          -182.04,
+          -17.9
+        ],
+        [
+          -182.04,
+          -12.4
+        ]
+      ],
+      "w": 0.52,
+      "paint": "#f3f5dc",
+      "layer": 3.2
+    },
+    {
+      "x": [
+        -191.2,
+        -23.4
+      ],
+      "r": 0,
+      "w": 1.54,
+      "d": 1.54,
+      "layer": 3.21,
+      "round": 0.77,
+      "paint": "#fffef8"
+    },
+    {
+      "x": [
+        -191.2,
+        -11.415
+      ],
+      "r": 0,
+      "w": 7.32,
+      "d": 1.97,
+      "layer": 3.21,
+      "round": 0,
+      "paint": "#365f51"
+    },
+    {
+      "pts": [
+        [
+          -171.04,
+          -111.6
+        ],
+        [
+          -171.04,
+          -95.1
+        ],
+        [
+          -211.36,
+          -95.1
+        ],
+        [
+          -211.36,
+          -111.6
+        ]
+      ],
+      "w": 0.52,
+      "paint": "#f3f5dc",
+      "layer": 3.2
+    },
+    {
+      "pts": [
+        [
+          -182.04,
+          -111.6
+        ],
+        [
+          -182.04,
+          -106.1
+        ],
+        [
+          -200.36,
+          -106.1
+        ],
+        [
+          -200.36,
+          -111.6
+        ]
+      ],
+      "w": 0.52,
+      "paint": "#f3f5dc",
+      "layer": 3.2
+    },
+    {
+      "x": [
+        -191.2,
+        -100.6
+      ],
+      "r": 3.141593,
+      "w": 1.54,
+      "d": 1.54,
+      "layer": 3.21,
+      "round": 0.77,
+      "paint": "#fffef8"
+    },
+    {
+      "x": [
+        -191.2,
+        -112.585
+      ],
+      "r": 3.141593,
+      "w": 7.32,
+      "d": 1.97,
+      "layer": 3.21,
+      "round": 0,
+      "paint": "#365f51"
+    },
+    {
+      "x": [
+        -242.068,
+        -43.512
+      ],
+      "r": 1.570796,
+      "w": 3.476,
+      "d": 4.939,
+      "layer": 3,
+      "round": 0,
+      "paint": "#d1c7b8"
+    },
+    {
+      "x": [
+        -242.068,
+        -80.488
+      ],
+      "r": 1.570796,
+      "w": 3.476,
+      "d": 4.939,
+      "layer": 3,
+      "round": 0,
+      "paint": "#d1c7b8"
+    },
+    {
+      "x": [
+        -245.2,
+        -62
+      ],
+      "r": 1.570796,
+      "w": 102,
+      "d": 13,
+      "layer": 4,
+      "round": 0,
+      "paint": "#cec9bd"
+    },
+    {
+      "x": [
+        -245.2,
+        -62
+      ],
+      "r": 1.570796,
+      "w": 40.07,
+      "d": 14.437,
+      "layer": 5,
+      "round": 0,
+      "paint": "#ece5d2"
+    },
+    {
+      "x": [
+        -140.19,
+        -98
+      ],
+      "r": -1.570796,
+      "w": 9,
+      "d": 1.5,
+      "layer": 3,
+      "round": 0,
+      "paint": "#d1c7b8"
+    },
+    {
+      "pts": [
+        [
+          -139.44,
+          -102.5
+        ],
+        [
+          -139.44,
+          -93.5
+        ],
+        [
+          -136.562239,
+          -93.5
+        ],
+        [
+          -136.202239,
+          -102.5
+        ]
+      ],
+      "paint": "#b9b9b3",
+      "layer": 3.1
+    },
+    {
+      "x": [
+        -141.45,
+        -98
+      ],
+      "r": 0,
+      "w": 4.02,
+      "d": 9,
+      "layer": 3.1,
+      "round": 0,
+      "paint": "#b9b9b3"
+    },
+    {
+      "pts": [
+        [
+          -139.44,
+          -38.5
+        ],
+        [
+          -139.44,
+          -29.5
+        ],
+        [
+          -139.067834,
+          -29.5
+        ],
+        [
+          -138.856069,
+          -38.5
+        ]
+      ],
+      "paint": "#c2594b",
+      "layer": 3.1
+    },
+    {
+      "x": [
+        -141.45,
+        -34
+      ],
+      "r": 0,
+      "w": 4.02,
+      "d": 9,
+      "layer": 3.1,
+      "round": 0,
+      "paint": "#c2594b"
+    },
+    {
+      "pts": [
+        [
+          -137,
+          -6
+        ],
+        [
+          -96,
+          -6
+        ],
+        [
+          -44,
+          -7
+        ],
+        [
+          0,
+          -8
+        ],
+        [
+          44,
+          -8
+        ],
+        [
+          136,
+          -6
+        ]
+      ],
+      "w": 5.6,
+      "paint": "#faf6e9",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -137,
+          -6
+        ],
+        [
+          -136,
+          -48.5
+        ],
+        [
+          -134,
+          -92
+        ],
+        [
+          -132,
+          -142
+        ]
+      ],
+      "w": 5.6,
+      "paint": "#faf6e9",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -132,
+          -142
+        ],
+        [
+          136,
+          -142
+        ]
+      ],
+      "w": 9,
+      "paint": "#faf6e9",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -44,
+          -142
+        ],
+        [
+          -44,
+          -80
+        ],
+        [
+          -44,
+          -7
+        ]
+      ],
+      "w": 5.6,
+      "paint": "#faf6e9",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -44,
+          -80
+        ],
+        [
+          0,
+          -78
+        ],
+        [
+          44,
+          -80
+        ]
+      ],
+      "w": 5.6,
+      "paint": "#faf6e9",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          46,
+          -142
+        ],
+        [
+          44,
+          -92
+        ],
+        [
+          44,
+          -55
+        ],
+        [
+          44,
+          -8
+        ]
+      ],
+      "w": 5.6,
+      "paint": "#faf6e9",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          136,
+          -6
+        ],
+        [
+          136,
+          -55
+        ],
+        [
+          136,
+          -92
+        ],
+        [
+          136,
+          -132
+        ],
+        [
+          135,
+          -195
+        ],
+        [
+          135,
+          -212
+        ]
+      ],
+      "w": 5.6,
+      "paint": "#faf6e9",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -241.44,
+          -137.28
+        ],
+        [
+          -239.9,
+          -141.5
+        ],
+        [
+          -238,
+          -145.6
+        ],
+        [
+          -235.6,
+          -149.5
+        ],
+        [
+          -232.7,
+          -153
+        ],
+        [
+          -229.2,
+          -156.1
+        ],
+        [
+          -225.2,
+          -158.6
+        ],
+        [
+          -220.8,
+          -160.5
+        ],
+        [
+          -216.2,
+          -161.6
+        ],
+        [
+          -211.2,
+          -162
+        ],
+        [
+          -182.2,
+          -162
+        ],
+        [
+          -163,
+          -160
+        ],
+        [
+          -132,
+          -157
+        ],
+        [
+          -132,
+          -151
+        ]
+      ],
+      "w": 5.6,
+      "paint": "#faf6e9",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -199,
+          -248
+        ],
+        [
+          -158,
+          -244
+        ],
+        [
+          -144,
+          -246
+        ],
+        [
+          -126,
+          -256
+        ]
+      ],
+      "w": 5.6,
+      "paint": "#faf6e9",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -169,
+          -315
+        ],
+        [
+          -160,
+          -297
+        ],
+        [
+          -145,
+          -264
+        ],
+        [
+          -133,
+          -254
+        ],
+        [
+          -126,
+          -256
+        ]
+      ],
+      "w": 5.6,
+      "paint": "#faf6e9",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -169,
+          -315
+        ],
+        [
+          -157,
+          -324
+        ],
+        [
+          -119,
+          -348
+        ],
+        [
+          -91.216623,
+          -363
+        ],
+        [
+          -67.545262,
+          -322
+        ],
+        [
+          -66,
+          -303
+        ],
+        [
+          -72,
+          -282
+        ]
+      ],
+      "w": 5.6,
+      "paint": "#faf6e9",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -175,
+          -530
+        ],
+        [
+          -136.934591,
+          -442.185843
+        ],
+        [
+          -43.434591,
+          -280.239092
+        ],
+        [
+          -38,
+          -280
+        ],
+        [
+          -17,
+          -279
+        ]
+      ],
+      "w": 5.6,
+      "paint": "#faf6e9",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -175,
+          -530
+        ],
+        [
+          -148,
+          -532
+        ],
+        [
+          -131,
+          -553
+        ],
+        [
+          -85.1,
+          -556.405697
+        ]
+      ],
+      "w": 5.6,
+      "paint": "#faf6e9",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -163.296124,
+          -503
+        ],
+        [
+          -119,
+          -499
+        ]
+      ],
+      "w": 5.6,
+      "paint": "#faf6e9",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -154.193109,
+          -482
+        ],
+        [
+          -108,
+          -477
+        ],
+        [
+          -40.98715,
+          -480
+        ]
+      ],
+      "w": 5.6,
+      "paint": "#faf6e9",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -137.287509,
+          -443
+        ],
+        [
+          -20.779891,
+          -445
+        ]
+      ],
+      "w": 5.6,
+      "paint": "#faf6e9",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -115.465335,
+          -405
+        ],
+        [
+          -53,
+          -405
+        ],
+        [
+          2.31412,
+          -405
+        ]
+      ],
+      "w": 5.6,
+      "paint": "#faf6e9",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -91.216623,
+          -363
+        ],
+        [
+          -28,
+          -363
+        ],
+        [
+          24.830781,
+          -366
+        ]
+      ],
+      "w": 5.6,
+      "paint": "#faf6e9",
+      "layer": 2
+    },
+    {
+      "x": [
+        -249,
+        -129.4
+      ],
+      "r": 1.22,
+      "w": 20,
+      "d": 18,
+      "layer": 3.2,
+      "round": 0,
+      "paint": "#c76151"
+    },
+    {
+      "x": [
+        -255.420539,
+        -127.277105
+      ],
+      "r": 1.22,
+      "w": 2.74,
+      "d": 1.525,
+      "layer": 3.3,
+      "round": 0,
+      "paint": "#466194"
+    },
+    {
+      "x": [
+        -250.443312,
+        -125.455783
+      ],
+      "r": 1.22,
+      "w": 2.74,
+      "d": 1.525,
+      "layer": 3.3,
+      "round": 0,
+      "paint": "#466194"
+    },
+    {
+      "x": [
+        -245.466086,
+        -123.63446
+      ],
+      "r": 1.22,
+      "w": 2.74,
+      "d": 1.525,
+      "layer": 3.3,
+      "round": 0,
+      "paint": "#466194"
+    },
+    {
+      "x": [
+        -252.533914,
+        -135.16554
+      ],
+      "r": 1.22,
+      "w": 2.74,
+      "d": 1.525,
+      "layer": 3.3,
+      "round": 0,
+      "paint": "#466194"
+    },
+    {
+      "x": [
+        -247.556688,
+        -133.344217
+      ],
+      "r": 1.22,
+      "w": 2.74,
+      "d": 1.525,
+      "layer": 3.3,
+      "round": 0,
+      "paint": "#466194"
+    },
+    {
+      "x": [
+        -242.579461,
+        -131.522895
+      ],
+      "r": 1.22,
+      "w": 2.74,
+      "d": 1.525,
+      "layer": 3.3,
+      "round": 0,
+      "paint": "#466194"
+    },
+    {
+      "x": [
+        -222.92,
+        -199.525
+      ],
+      "r": 0,
+      "w": 18.64,
+      "d": 57.95,
+      "layer": 3,
+      "round": 0,
+      "paint": "#47988b"
+    },
+    {
+      "x": [
+        -222.92,
+        -212.5
+      ],
+      "r": 0,
+      "w": 7.8,
+      "d": 17,
+      "layer": 3.1,
+      "round": 0,
+      "paint": "#da896b"
+    },
+    {
+      "x": [
+        -222.92,
+        -182.5
+      ],
+      "r": 0,
+      "w": 7.8,
+      "d": 17,
+      "layer": 3.1,
+      "round": 0,
+      "paint": "#da896b"
+    },
+    {
+      "x": [
+        -204.46,
+        -219.49
+      ],
+      "r": 0,
+      "w": 18.25,
+      "d": 31.92,
+      "layer": 3,
+      "round": 0.4,
+      "paint": "#d47a77"
+    },
+    {
+      "x": [
+        -204.46,
+        -208.39
+      ],
+      "r": 0,
+      "w": 4.91,
+      "d": 5.8,
+      "layer": 3.1,
+      "round": 0,
+      "paint": "#54a298"
+    },
+    {
+      "x": [
+        -204.46,
+        -230.59
+      ],
+      "r": 3.141593,
+      "w": 4.91,
+      "d": 5.8,
+      "layer": 3.1,
+      "round": 0,
+      "paint": "#54a298"
+    },
+    {
+      "x": [
+        -204.46,
+        -186.51
+      ],
+      "r": 0,
+      "w": 18.25,
+      "d": 31.92,
+      "layer": 3,
+      "round": 0.4,
+      "paint": "#d47a77"
+    },
+    {
+      "x": [
+        -204.46,
+        -175.41
+      ],
+      "r": 0,
+      "w": 4.91,
+      "d": 5.8,
+      "layer": 3.1,
+      "round": 0,
+      "paint": "#54a298"
+    },
+    {
+      "x": [
+        -204.46,
+        -197.61
+      ],
+      "r": 3.141593,
+      "w": 4.91,
+      "d": 5.8,
+      "layer": 3.1,
+      "round": 0,
+      "paint": "#54a298"
+    },
+    {
+      "x": [
+        -186,
+        -219.49
+      ],
+      "r": 0,
+      "w": 18.25,
+      "d": 31.92,
+      "layer": 3,
+      "round": 0.4,
+      "paint": "#d47a77"
+    },
+    {
+      "x": [
+        -186,
+        -208.39
+      ],
+      "r": 0,
+      "w": 4.91,
+      "d": 5.8,
+      "layer": 3.1,
+      "round": 0,
+      "paint": "#54a298"
+    },
+    {
+      "x": [
+        -186,
+        -230.59
+      ],
+      "r": 3.141593,
+      "w": 4.91,
+      "d": 5.8,
+      "layer": 3.1,
+      "round": 0,
+      "paint": "#54a298"
+    },
+    {
+      "x": [
+        -186,
+        -186.51
+      ],
+      "r": 0,
+      "w": 18.25,
+      "d": 31.92,
+      "layer": 3,
+      "round": 0.4,
+      "paint": "#d47a77"
+    },
+    {
+      "x": [
+        -186,
+        -175.41
+      ],
+      "r": 0,
+      "w": 4.91,
+      "d": 5.8,
+      "layer": 3.1,
+      "round": 0,
+      "paint": "#54a298"
+    },
+    {
+      "x": [
+        -186,
+        -197.61
+      ],
+      "r": 3.141593,
+      "w": 4.91,
+      "d": 5.8,
+      "layer": 3.1,
+      "round": 0,
+      "paint": "#54a298"
+    },
+    {
+      "x": [
+        -167.54,
+        -219.49
+      ],
+      "r": 0,
+      "w": 18.25,
+      "d": 31.92,
+      "layer": 3,
+      "round": 0.4,
+      "paint": "#d47a77"
+    },
+    {
+      "x": [
+        -167.54,
+        -208.39
+      ],
+      "r": 0,
+      "w": 4.91,
+      "d": 5.8,
+      "layer": 3.1,
+      "round": 0,
+      "paint": "#54a298"
+    },
+    {
+      "x": [
+        -167.54,
+        -230.59
+      ],
+      "r": 3.141593,
+      "w": 4.91,
+      "d": 5.8,
+      "layer": 3.1,
+      "round": 0,
+      "paint": "#54a298"
+    },
+    {
+      "x": [
+        -167.54,
+        -186.51
+      ],
+      "r": 0,
+      "w": 18.25,
+      "d": 31.92,
+      "layer": 3,
+      "round": 0.4,
+      "paint": "#d47a77"
+    },
+    {
+      "x": [
+        -167.54,
+        -175.41
+      ],
+      "r": 0,
+      "w": 4.91,
+      "d": 5.8,
+      "layer": 3.1,
+      "round": 0,
+      "paint": "#54a298"
+    },
+    {
+      "x": [
+        -167.54,
+        -197.61
+      ],
+      "r": 3.141593,
+      "w": 4.91,
+      "d": 5.8,
+      "layer": 3.1,
+      "round": 0,
+      "paint": "#54a298"
+    },
+    {
+      "x": [
+        -149.08,
+        -219.49
+      ],
+      "r": 0,
+      "w": 18.25,
+      "d": 31.92,
+      "layer": 3,
+      "round": 0.4,
+      "paint": "#d47a77"
+    },
+    {
+      "x": [
+        -149.08,
+        -208.39
+      ],
+      "r": 0,
+      "w": 4.91,
+      "d": 5.8,
+      "layer": 3.1,
+      "round": 0,
+      "paint": "#54a298"
+    },
+    {
+      "x": [
+        -149.08,
+        -230.59
+      ],
+      "r": 3.141593,
+      "w": 4.91,
+      "d": 5.8,
+      "layer": 3.1,
+      "round": 0,
+      "paint": "#54a298"
+    },
+    {
+      "x": [
+        -149.08,
+        -186.51
+      ],
+      "r": 0,
+      "w": 18.25,
+      "d": 31.92,
+      "layer": 3,
+      "round": 0.4,
+      "paint": "#d47a77"
+    },
+    {
+      "x": [
+        -149.08,
+        -175.41
+      ],
+      "r": 0,
+      "w": 4.91,
+      "d": 5.8,
+      "layer": 3.1,
+      "round": 0,
+      "paint": "#54a298"
+    },
+    {
+      "x": [
+        -149.08,
+        -197.61
+      ],
+      "r": 3.141593,
+      "w": 4.91,
+      "d": 5.8,
+      "layer": 3.1,
+      "round": 0,
+      "paint": "#54a298"
+    },
+    {
+      "x": [
+        -198,
+        -274
+      ],
+      "r": 0,
+      "w": 31,
+      "d": 24,
+      "layer": 4,
+      "round": 0.6,
+      "paint": "#8caed5"
+    },
+    {
+      "x": [
+        -198,
+        -258
+      ],
+      "r": 0,
+      "w": 31,
+      "d": 7,
+      "layer": 4,
+      "round": 0.6,
+      "paint": "#b8aa94"
+    },
+    {
+      "x": [
+        -176,
+        -270
+      ],
+      "r": 1.570796,
+      "w": 31,
+      "d": 11,
+      "layer": 4,
+      "round": 0.6,
+      "paint": "#b8aa94"
+    },
+    {
+      "x": [
+        -53,
+        -245.065
+      ],
+      "r": 0,
+      "w": 47,
+      "d": 0.18,
+      "layer": 4,
+      "round": 0,
+      "paint": "#c99750"
+    },
+    {
+      "x": [
+        -53,
+        -224
+      ],
+      "r": 0,
+      "w": 47,
+      "d": 42,
+      "layer": 2,
+      "round": 2,
+      "paint": "#e9ddc4"
+    },
+    {
+      "x": [
+        -53,
+        -237.32
+      ],
+      "r": 0,
+      "w": 21.6,
+      "d": 10.64,
+      "layer": 4,
+      "round": 0.6,
+      "paint": "#766a5f"
+    },
+    {
+      "x": [
+        -69.47,
+        -224.86
+      ],
+      "r": 1.570796,
+      "w": 25.1,
+      "d": 8.34,
+      "layer": 4,
+      "round": 0.6,
+      "paint": "#766a5f"
+    },
+    {
+      "x": [
+        -67.41,
+        -209.19
+      ],
+      "r": 0,
+      "w": 15.5,
+      "d": 1.16,
+      "layer": 4,
+      "round": 0.6,
+      "paint": "#ab9480"
+    },
+    {
+      "x": [
+        -61.64,
+        -222.53
+      ],
+      "r": 0,
+      "w": 5.87,
+      "d": 8.93,
+      "layer": 3,
+      "round": 2.03,
+      "paint": "#94af75"
+    },
+    {
+      "x": [
+        -36.53,
+        -224.86
+      ],
+      "r": -1.570796,
+      "w": 25.1,
+      "d": 8.34,
+      "layer": 4,
+      "round": 0.6,
+      "paint": "#766a5f"
+    },
+    {
+      "x": [
+        -38.59,
+        -209.19
+      ],
+      "r": 0,
+      "w": 15.5,
+      "d": 1.16,
+      "layer": 4,
+      "round": 0.6,
+      "paint": "#ab9480"
+    },
+    {
+      "x": [
+        -44.36,
+        -222.53
+      ],
+      "r": 0,
+      "w": 5.87,
+      "d": 8.93,
+      "layer": 3,
+      "round": 2.03,
+      "paint": "#94af75"
+    },
+    {
+      "pts": [
+        [
+          -32,
+          -244
+        ],
+        [
+          -29.5,
+          -245
+        ],
+        [
+          -27,
+          -241
+        ],
+        [
+          -25,
+          -236
+        ],
+        [
+          -22,
+          -231
+        ],
+        [
+          -20.5,
+          -225
+        ],
+        [
+          -20,
+          -219
+        ],
+        [
+          -20.5,
+          -214
+        ],
+        [
+          -22,
+          -210
+        ],
+        [
+          -25,
+          -206
+        ],
+        [
+          -29.5,
+          -203
+        ],
+        [
+          -32,
+          -203
+        ]
+      ],
+      "paint": "#a2b772",
+      "layer": 3
+    },
+    {
+      "pts": [
+        [
+          -29.5,
+          -245
+        ],
+        [
+          -27,
+          -241
+        ],
+        [
+          -25,
+          -236
+        ],
+        [
+          -22,
+          -231
+        ],
+        [
+          -20.5,
+          -225
+        ],
+        [
+          -20,
+          -219
+        ],
+        [
+          -20.5,
+          -214
+        ],
+        [
+          -22,
+          -210
+        ],
+        [
+          -25,
+          -206
+        ],
+        [
+          -29.5,
+          -203
+        ]
+      ],
+      "w": 1.6,
+      "paint": "#706e68",
+      "layer": 3
+    },
+    {
+      "x": [
+        -53,
+        -209.3
+      ],
+      "r": 0,
+      "w": 15,
+      "d": 4.8,
+      "layer": 4,
+      "round": 0,
+      "paint": "#685f56"
+    },
+    {
+      "x": [
+        -53,
+        -166
+      ],
+      "r": 0,
+      "w": 9.04,
+      "d": 16,
+      "layer": 3,
+      "round": 0,
+      "paint": "#d1c7b8"
+    },
+    {
+      "x": [
+        -53,
+        -175.5
+      ],
+      "r": 0,
+      "w": 60,
+      "d": 3,
+      "layer": 2,
+      "round": 0,
+      "paint": "#ded1bf"
+    },
+    {
+      "x": [
+        -53,
+        -193.75
+      ],
+      "r": 0,
+      "w": 34.2,
+      "d": 3.5,
+      "layer": 2,
+      "round": 0,
+      "paint": "#ded1bf"
+    },
+    {
+      "x": [
+        -53,
+        -184.5
+      ],
+      "r": 0,
+      "w": 13.4,
+      "d": 15,
+      "layer": 2,
+      "round": 0,
+      "paint": "#e5e4dc"
+    },
+    {
+      "x": [
+        -64.15,
+        -184.5
+      ],
+      "r": 0,
+      "w": 7.1,
+      "d": 15,
+      "layer": 3,
+      "round": 0,
+      "paint": "#d1c7b8"
+    },
+    {
+      "x": [
+        -76,
+        -184.5
+      ],
+      "r": 0,
+      "w": 14,
+      "d": 15,
+      "layer": 3,
+      "round": 0,
+      "paint": "#d1c7b8"
+    },
+    {
+      "x": [
+        -41.85,
+        -184.5
+      ],
+      "r": 0,
+      "w": 7.1,
+      "d": 15,
+      "layer": 3,
+      "round": 0,
+      "paint": "#d1c7b8"
+    },
+    {
+      "x": [
+        -30,
+        -183.5
+      ],
+      "r": 0,
+      "w": 14,
+      "d": 13,
+      "layer": 3,
+      "round": 0,
+      "paint": "#d1c7b8"
+    },
+    {
+      "x": [
+        -53,
+        -199.25
+      ],
+      "r": 0,
+      "w": 11.83,
+      "d": 7.5,
+      "layer": 3,
+      "round": 0,
+      "paint": "#d1c7b8"
+    },
+    {
+      "pts": [
+        [
+          -46,
+          -253
+        ],
+        [
+          -46,
+          -266
+        ],
+        [
+          -57,
+          -268
+        ],
+        [
+          -53,
+          -282
+        ]
+      ],
+      "w": 3,
+      "paint": "#ddd1bd",
+      "layer": 3
+    },
+    {
+      "x": [
+        -46,
+        -260.55
+      ],
+      "r": 3.141593,
+      "w": 2.92,
+      "d": 6.4,
+      "layer": 3,
+      "round": 0,
+      "paint": "#d1c7b8"
+    },
+    {
+      "x": [
+        -51.5,
+        -267
+      ],
+      "r": -1.75065,
+      "w": 2.92,
+      "d": 6.68034,
+      "layer": 3,
+      "round": 0,
+      "paint": "#d1c7b8"
+    },
+    {
+      "x": [
+        -56.002732,
+        -271.490438
+      ],
+      "r": 2.863293,
+      "w": 2.92,
+      "d": 2.76022,
+      "layer": 3,
+      "round": 0,
+      "paint": "#d1c7b8"
+    },
+    {
+      "pts": [
+        [
+          -17,
+          -244
+        ],
+        [
+          -9,
+          -254
+        ],
+        [
+          3,
+          -248
+        ],
+        [
+          16,
+          -258
+        ]
+      ],
+      "w": 3,
+      "paint": "#ddd1bd",
+      "layer": 3
+    },
+    {
+      "x": [
+        -12.34407,
+        -249.819912
+      ],
+      "r": 2.466852,
+      "w": 2.92,
+      "d": 6.206248,
+      "layer": 3,
+      "round": 0,
+      "paint": "#d1c7b8"
+    },
+    {
+      "x": [
+        -3,
+        -251
+      ],
+      "r": 1.107149,
+      "w": 2.92,
+      "d": 8.916408,
+      "layer": 3,
+      "round": 0,
+      "paint": "#d1c7b8"
+    },
+    {
+      "x": [
+        8.053461,
+        -251.887278
+      ],
+      "r": 2.226492,
+      "w": 2.92,
+      "d": 8.251219,
+      "layer": 3,
+      "round": 0,
+      "paint": "#d1c7b8"
+    },
+    {
+      "pts": [
+        [
+          -65,
+          -408
+        ],
+        [
+          -175,
+          -530
+        ],
+        [
+          -148,
+          -532
+        ]
+      ],
+      "paint": "#ebe6d8",
+      "layer": 1
+    },
+    {
+      "pts": [
+        [
+          -65,
+          -408
+        ],
+        [
+          -148,
+          -532
+        ],
+        [
+          -131,
+          -553
+        ]
+      ],
+      "paint": "#ebe6d8",
+      "layer": 1
+    },
+    {
+      "pts": [
+        [
+          -65,
+          -408
+        ],
+        [
+          -131,
+          -553
+        ],
+        [
+          -85.1,
+          -556.405697
+        ]
+      ],
+      "paint": "#ebe6d8",
+      "layer": 1
+    },
+    {
+      "pts": [
+        [
+          -65,
+          -408
+        ],
+        [
+          -85.1,
+          -556.405697
+        ],
+        [
+          59.4,
+          -306.124356
+        ]
+      ],
+      "paint": "#ebe6d8",
+      "layer": 1
+    },
+    {
+      "pts": [
+        [
+          -65,
+          -408
+        ],
+        [
+          59.4,
+          -306.124356
+        ],
+        [
+          8.304501,
+          -276.624356
+        ]
+      ],
+      "paint": "#ebe6d8",
+      "layer": 1
+    },
+    {
+      "pts": [
+        [
+          -65,
+          -408
+        ],
+        [
+          8.304501,
+          -276.624356
+        ],
+        [
+          -17,
+          -279
+        ]
+      ],
+      "paint": "#ebe6d8",
+      "layer": 1
+    },
+    {
+      "pts": [
+        [
+          -65,
+          -408
+        ],
+        [
+          -17,
+          -279
+        ],
+        [
+          -43.434591,
+          -280.239092
+        ]
+      ],
+      "paint": "#ebe6d8",
+      "layer": 1
+    },
+    {
+      "pts": [
+        [
+          -65,
+          -408
+        ],
+        [
+          -43.434591,
+          -280.239092
+        ],
+        [
+          -136.934591,
+          -442.185843
+        ]
+      ],
+      "paint": "#ebe6d8",
+      "layer": 1
+    },
+    {
+      "pts": [
+        [
+          -65,
+          -408
+        ],
+        [
+          -136.934591,
+          -442.185843
+        ],
+        [
+          -175,
+          -530
+        ]
+      ],
+      "paint": "#ebe6d8",
+      "layer": 1
+    },
+    {
+      "pts": [
+        [
+          -116,
+          -309
+        ],
+        [
+          -169,
+          -315
+        ],
+        [
+          -157,
+          -324
+        ]
+      ],
+      "paint": "#ebe6d8",
+      "layer": 1
+    },
+    {
+      "pts": [
+        [
+          -116,
+          -309
+        ],
+        [
+          -157,
+          -324
+        ],
+        [
+          -119,
+          -348
+        ]
+      ],
+      "paint": "#ebe6d8",
+      "layer": 1
+    },
+    {
+      "pts": [
+        [
+          -116,
+          -309
+        ],
+        [
+          -119,
+          -348
+        ],
+        [
+          -91.216623,
+          -363
+        ]
+      ],
+      "paint": "#ebe6d8",
+      "layer": 1
+    },
+    {
+      "pts": [
+        [
+          -116,
+          -309
+        ],
+        [
+          -91.216623,
+          -363
+        ],
+        [
+          -67.545262,
+          -322
+        ]
+      ],
+      "paint": "#ebe6d8",
+      "layer": 1
+    },
+    {
+      "pts": [
+        [
+          -116,
+          -309
+        ],
+        [
+          -67.545262,
+          -322
+        ],
+        [
+          -66,
+          -303
+        ]
+      ],
+      "paint": "#ebe6d8",
+      "layer": 1
+    },
+    {
+      "pts": [
+        [
+          -116,
+          -309
+        ],
+        [
+          -66,
+          -303
+        ],
+        [
+          -72,
+          -282
+        ]
+      ],
+      "paint": "#ebe6d8",
+      "layer": 1
+    },
+    {
+      "pts": [
+        [
+          -116,
+          -309
+        ],
+        [
+          -72,
+          -282
+        ],
+        [
+          -82,
+          -282
+        ]
+      ],
+      "paint": "#ebe6d8",
+      "layer": 1
+    },
+    {
+      "pts": [
+        [
+          -116,
+          -309
+        ],
+        [
+          -82,
+          -282
+        ],
+        [
+          -105,
+          -276
+        ]
+      ],
+      "paint": "#ebe6d8",
+      "layer": 1
+    },
+    {
+      "pts": [
+        [
+          -116,
+          -309
+        ],
+        [
+          -105,
+          -276
+        ],
+        [
+          -126,
+          -256
+        ]
+      ],
+      "paint": "#ebe6d8",
+      "layer": 1
+    },
+    {
+      "pts": [
+        [
+          -116,
+          -309
+        ],
+        [
+          -126,
+          -256
+        ],
+        [
+          -133,
+          -254
+        ]
+      ],
+      "paint": "#ebe6d8",
+      "layer": 1
+    },
+    {
+      "pts": [
+        [
+          -116,
+          -309
+        ],
+        [
+          -133,
+          -254
+        ],
+        [
+          -145,
+          -264
+        ]
+      ],
+      "paint": "#ebe6d8",
+      "layer": 1
+    },
+    {
+      "pts": [
+        [
+          -116,
+          -309
+        ],
+        [
+          -145,
+          -264
+        ],
+        [
+          -160,
+          -297
+        ]
+      ],
+      "paint": "#ebe6d8",
+      "layer": 1
+    },
+    {
+      "pts": [
+        [
+          -116,
+          -309
+        ],
+        [
+          -160,
+          -297
+        ],
+        [
+          -169,
+          -315
+        ]
+      ],
+      "paint": "#ebe6d8",
+      "layer": 1
+    },
+    {
+      "pts": [
+        [
+          -67.545262,
+          -322
+        ],
+        [
+          -43.434591,
+          -280.239092
+        ],
+        [
+          -72,
+          -282
+        ]
+      ],
+      "paint": "#ebe6d8",
+      "layer": 1
+    },
+    {
+      "pts": [
+        [
+          -67.545262,
+          -322
+        ],
+        [
+          -72,
+          -282
+        ],
+        [
+          -66,
+          -303
+        ]
+      ],
+      "paint": "#ebe6d8",
+      "layer": 1
+    },
+    {
+      "x": [
+        22.243921,
+        -414.489231
+      ],
+      "r": 0.495956,
+      "w": 37.421543,
+      "d": 26,
+      "layer": 3,
+      "round": 0,
+      "paint": "#c5c4bb"
+    },
+    {
+      "x": [
+        -8,
+        -303
+      ],
+      "r": 0,
+      "w": 48,
+      "d": 13.856,
+      "layer": 4,
+      "round": 0.6,
+      "paint": "#c3806b"
+    },
+    {
+      "x": [
+        -19,
+        -342
+      ],
+      "r": 0,
+      "w": 84,
+      "d": 13.856,
+      "layer": 4,
+      "round": 0.6,
+      "paint": "#c3806b"
+    },
+    {
+      "x": [
+        -44,
+        -383
+      ],
+      "r": 0,
+      "w": 96,
+      "d": 13.856,
+      "layer": 4,
+      "round": 0.6,
+      "paint": "#c3806b"
+    },
+    {
+      "x": [
+        -67,
+        -422
+      ],
+      "r": 0,
+      "w": 96,
+      "d": 13.856,
+      "layer": 4,
+      "round": 0.6,
+      "paint": "#c3806b"
+    },
+    {
+      "x": [
+        -85,
+        -463
+      ],
+      "r": 0,
+      "w": 84,
+      "d": 13.856,
+      "layer": 4,
+      "round": 0.6,
+      "paint": "#c3806b"
+    },
+    {
+      "x": [
+        -90,
+        -501
+      ],
+      "r": 0,
+      "w": 52,
+      "d": 13.856,
+      "layer": 4,
+      "round": 0.6,
+      "paint": "#c3806b"
+    },
+    {
+      "x": [
+        -136,
+        -518
+      ],
+      "r": 0,
+      "w": 48,
+      "d": 13.856,
+      "layer": 4,
+      "round": 0.6,
+      "paint": "#c3806b"
+    },
+    {
+      "x": [
+        -110,
+        -536
+      ],
+      "r": 0,
+      "w": 48,
+      "d": 13.856,
+      "layer": 4,
+      "round": 0.6,
+      "paint": "#c3806b"
+    },
+    {
+      "pts": [
+        [
+          13.768603,
+          -275.160254
+        ],
+        [
+          57.069873,
+          -300.160254
+        ],
+        [
+          84.069873,
+          -253.394882
+        ],
+        [
+          40.768603,
+          -228.394882
+        ]
+      ],
+      "paint": "#ebe6d8",
+      "layer": 1
+    },
+    {
+      "pts": [
+        [
+          -17,
+          -279
+        ],
+        [
+          8.304501,
+          -276.624356
+        ],
+        [
+          59.4,
+          -306.124356
+        ]
+      ],
+      "w": 5.6,
+      "paint": "#faf6e9",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          36,
+          -142
+        ],
+        [
+          39.304501,
+          -222.930781
+        ]
+      ],
+      "w": 5.6,
+      "paint": "#faf6e9",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          90.4,
+          -252.430781
+        ],
+        [
+          112,
+          -245
+        ],
+        [
+          119,
+          -241
+        ],
+        [
+          126.95,
+          -232
+        ],
+        [
+          132.35,
+          -222
+        ],
+        [
+          135,
+          -212
+        ]
+      ],
+      "w": 5.6,
+      "paint": "#faf6e9",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          8.304501,
+          -276.624356
+        ],
+        [
+          39.304501,
+          -222.930781
+        ],
+        [
+          90.4,
+          -252.430781
+        ]
+      ],
+      "w": 5.6,
+      "paint": "#faf6e9",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          36.545,
+          -345.710377
+        ],
+        [
+          50.661214,
+          -353.860377
+        ],
+        [
+          52.516214,
+          -350.647423
+        ]
+      ],
+      "w": 7.42,
+      "paint": "#fcfbef",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          52.516214,
+          -350.647423
+        ],
+        [
+          64.516214,
+          -329.862813
+        ]
+      ],
+      "w": 7,
+      "paint": "#f9f7ed",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          90.255,
+          -252.681928
+        ],
+        [
+          104.371214,
+          -260.831928
+        ],
+        [
+          102.516214,
+          -264.044882
+        ]
+      ],
+      "w": 7.42,
+      "paint": "#fcfbef",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          102.516214,
+          -264.044882
+        ],
+        [
+          90.516214,
+          -284.829492
+        ]
+      ],
+      "w": 7,
+      "paint": "#f9f7ed",
+      "layer": 2
+    },
+    {
+      "x": [
+        77.516214,
+        -307.346152
+      ],
+      "r": 0.523599,
+      "w": 16.2,
+      "d": 52,
+      "layer": 2,
+      "round": 0,
+      "paint": "#bfcbd0"
+    },
+    {
+      "pts": [
+        [
+          -85.1,
+          -556.405697
+        ],
+        [
+          90.4,
+          -252.430781
+        ]
+      ],
+      "w": 8,
+      "paint": "#fcfbef",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -132,
+          -142
+        ],
+        [
+          -132,
+          -232
+        ],
+        [
+          -131.845867,
+          -235.922955
+        ],
+        [
+          -131.384417,
+          -239.821723
+        ],
+        [
+          -130.618496,
+          -243.672268
+        ],
+        [
+          -129.552826,
+          -247.45085
+        ],
+        [
+          -128.193977,
+          -251.134172
+        ],
+        [
+          -126.550326,
+          -254.699525
+        ],
+        [
+          -124.632008,
+          -258.124928
+        ],
+        [
+          -122.45085,
+          -261.389263
+        ],
+        [
+          -120.020298,
+          -264.472402
+        ],
+        [
+          -117.355339,
+          -267.355339
+        ],
+        [
+          -114.472402,
+          -270.020298
+        ],
+        [
+          -111.389263,
+          -272.45085
+        ],
+        [
+          -108.124928,
+          -274.632008
+        ],
+        [
+          -104.699525,
+          -276.550326
+        ],
+        [
+          -101.134172,
+          -278.193977
+        ],
+        [
+          -97.45085,
+          -279.552826
+        ],
+        [
+          -93.672268,
+          -280.618496
+        ],
+        [
+          -89.821723,
+          -281.384417
+        ],
+        [
+          -85.922955,
+          -281.845867
+        ],
+        [
+          -82,
+          -282
+        ],
+        [
+          -47,
+          -282
+        ]
+      ],
+      "w": 7.2,
+      "paint": "#faf6e9",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -97,
+          -142
+        ],
+        [
+          -97,
+          -144
+        ],
+        [
+          -97,
+          -148
+        ],
+        [
+          -97,
+          -152
+        ],
+        [
+          -97,
+          -156
+        ],
+        [
+          -97,
+          -160
+        ],
+        [
+          -97,
+          -164
+        ],
+        [
+          -97,
+          -168
+        ],
+        [
+          -97,
+          -172
+        ],
+        [
+          -97,
+          -176
+        ],
+        [
+          -97,
+          -180
+        ],
+        [
+          -97,
+          -184
+        ],
+        [
+          -97,
+          -188
+        ],
+        [
+          -97,
+          -192
+        ],
+        [
+          -97,
+          -196
+        ],
+        [
+          -97,
+          -200
+        ],
+        [
+          -97,
+          -204
+        ],
+        [
+          -97,
+          -208
+        ],
+        [
+          -97,
+          -212
+        ],
+        [
+          -97,
+          -216
+        ],
+        [
+          -97,
+          -220
+        ],
+        [
+          -97,
+          -224
+        ],
+        [
+          -97,
+          -225
+        ],
+        [
+          -96.913685,
+          -227.196855
+        ],
+        [
+          -96.655274,
+          -229.380165
+        ],
+        [
+          -96.226358,
+          -231.53647
+        ],
+        [
+          -95.629582,
+          -233.652476
+        ],
+        [
+          -94.868627,
+          -235.715136
+        ],
+        [
+          -93.948183,
+          -237.711734
+        ],
+        [
+          -92.873925,
+          -239.62996
+        ],
+        [
+          -91.652476,
+          -241.457987
+        ],
+        [
+          -90.291367,
+          -243.184545
+        ],
+        [
+          -88.79899,
+          -244.79899
+        ],
+        [
+          -87.184545,
+          -246.291367
+        ],
+        [
+          -85.457987,
+          -247.652476
+        ],
+        [
+          -83.62996,
+          -248.873925
+        ],
+        [
+          -81.711734,
+          -249.948183
+        ],
+        [
+          -79.715136,
+          -250.868627
+        ],
+        [
+          -77.652476,
+          -251.629582
+        ],
+        [
+          -75.53647,
+          -252.226358
+        ],
+        [
+          -73.380165,
+          -252.655274
+        ],
+        [
+          -71.196855,
+          -252.913685
+        ],
+        [
+          -69,
+          -253
+        ],
+        [
+          -38,
+          -253
+        ],
+        [
+          -35.803145,
+          -252.913685
+        ],
+        [
+          -33.619835,
+          -252.655274
+        ],
+        [
+          -31.46353,
+          -252.226358
+        ],
+        [
+          -29.347524,
+          -251.629582
+        ],
+        [
+          -27.284864,
+          -250.868627
+        ],
+        [
+          -25.288266,
+          -249.948183
+        ],
+        [
+          -23.37004,
+          -248.873925
+        ],
+        [
+          -21.542013,
+          -247.652476
+        ],
+        [
+          -19.815455,
+          -246.291367
+        ],
+        [
+          -18.20101,
+          -244.79899
+        ],
+        [
+          -16.708633,
+          -243.184545
+        ],
+        [
+          -15.347524,
+          -241.457987
+        ],
+        [
+          -14.126075,
+          -239.62996
+        ],
+        [
+          -13.051817,
+          -237.711734
+        ],
+        [
+          -12.131373,
+          -235.715136
+        ],
+        [
+          -11.370418,
+          -233.652476
+        ],
+        [
+          -10.773642,
+          -231.53647
+        ],
+        [
+          -10.344726,
+          -229.380165
+        ],
+        [
+          -10.086315,
+          -227.196855
+        ],
+        [
+          -10,
+          -225
+        ],
+        [
+          -10,
+          -213.75
+        ],
+        [
+          -10.061653,
+          -212.180818
+        ],
+        [
+          -10.246233,
+          -210.621311
+        ],
+        [
+          -10.552602,
+          -209.081093
+        ],
+        [
+          -10.97887,
+          -207.56966
+        ],
+        [
+          -11.522409,
+          -206.096331
+        ],
+        [
+          -12.17987,
+          -204.67019
+        ],
+        [
+          -12.947197,
+          -203.300029
+        ],
+        [
+          -13.81966,
+          -201.994295
+        ],
+        [
+          -14.791881,
+          -200.761039
+        ],
+        [
+          -15.857864,
+          -199.607864
+        ],
+        [
+          -17.011039,
+          -198.541881
+        ],
+        [
+          -18.244295,
+          -197.56966
+        ],
+        [
+          -19.550029,
+          -196.697197
+        ],
+        [
+          -20.92019,
+          -195.92987
+        ],
+        [
+          -22.346331,
+          -195.272409
+        ],
+        [
+          -23.81966,
+          -194.72887
+        ],
+        [
+          -25.331093,
+          -194.302602
+        ],
+        [
+          -26.871311,
+          -193.996233
+        ],
+        [
+          -28.430818,
+          -193.811653
+        ],
+        [
+          -30,
+          -193.75
+        ],
+        [
+          -31,
+          -193.75
+        ],
+        [
+          -32,
+          -193.75
+        ],
+        [
+          -33,
+          -193.75
+        ],
+        [
+          -34,
+          -193.75
+        ],
+        [
+          -35,
+          -193.75
+        ],
+        [
+          -36,
+          -193.75
+        ]
+      ],
+      "w": 7.2,
+      "paint": "#faf6e9",
+      "layer": 2
+    },
+    {
+      "x": [
+        -124,
+        -312
+      ],
+      "r": 3.690796,
+      "w": 65,
+      "d": 39,
+      "layer": 4,
+      "round": 0.6,
+      "paint": "#c3806b"
+    },
+    {
+      "x": [
+        -82.205916,
+        -337.578401
+      ],
+      "r": 2.12,
+      "w": 17,
+      "d": 9,
+      "layer": 2,
+      "round": 0,
+      "paint": "#d5cbb6"
+    },
+    {
+      "x": [
+        -98.872373,
+        -327.378361
+      ],
+      "r": 2.12,
+      "w": 35.6,
+      "d": 35.6,
+      "layer": 4,
+      "round": 17.8,
+      "paint": "#ba765c"
+    },
+    {
+      "pts": [
+        [
+          -128.4,
+          -146.5
+        ],
+        [
+          -128.4,
+          -232
+        ],
+        [
+          -123.4,
+          -231.901813
+        ],
+        [
+          -123.4,
+          -146.5
+        ]
+      ],
+      "paint": "#dedacc",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -128.4,
+          -232
+        ],
+        [
+          -128.256964,
+          -235.640502
+        ],
+        [
+          -123.268532,
+          -235.247904
+        ],
+        [
+          -123.4,
+          -231.901813
+        ]
+      ],
+      "paint": "#dedacc",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -128.256964,
+          -235.640502
+        ],
+        [
+          -127.828739,
+          -239.258559
+        ],
+        [
+          -122.886487,
+          -238.475783
+        ],
+        [
+          -123.268532,
+          -235.247904
+        ]
+      ],
+      "paint": "#dedacc",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -127.828739,
+          -239.258559
+        ],
+        [
+          -127.117964,
+          -242.831865
+        ],
+        [
+          -122.252364,
+          -241.663737
+        ],
+        [
+          -122.886487,
+          -238.475783
+        ]
+      ],
+      "paint": "#dedacc",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -127.117964,
+          -242.831865
+        ],
+        [
+          -126.129022,
+          -246.338389
+        ],
+        [
+          -121.370071,
+          -244.792111
+        ],
+        [
+          -122.252364,
+          -241.663737
+        ]
+      ],
+      "paint": "#dedacc",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -126.129022,
+          -246.338389
+        ],
+        [
+          -124.86801,
+          -249.756511
+        ],
+        [
+          -120.245049,
+          -247.841618
+        ],
+        [
+          -121.370071,
+          -244.792111
+        ]
+      ],
+      "paint": "#dedacc",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -124.86801,
+          -249.756511
+        ],
+        [
+          -123.342703,
+          -253.065159
+        ],
+        [
+          -118.884233,
+          -250.793455
+        ],
+        [
+          -120.245049,
+          -247.841618
+        ]
+      ],
+      "paint": "#dedacc",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -123.342703,
+          -253.065159
+        ],
+        [
+          -121.562504,
+          -256.243933
+        ],
+        [
+          -117.296013,
+          -253.629425
+        ],
+        [
+          -118.884233,
+          -250.793455
+        ]
+      ],
+      "paint": "#dedacc",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -121.562504,
+          -256.243933
+        ],
+        [
+          -119.538389,
+          -259.273236
+        ],
+        [
+          -115.490183,
+          -256.332042
+        ],
+        [
+          -117.296013,
+          -253.629425
+        ]
+      ],
+      "paint": "#dedacc",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -119.538389,
+          -259.273236
+        ],
+        [
+          -117.282837,
+          -262.134389
+        ],
+        [
+          -113.477873,
+          -258.884644
+        ],
+        [
+          -115.490183,
+          -256.332042
+        ]
+      ],
+      "paint": "#dedacc",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -117.282837,
+          -262.134389
+        ],
+        [
+          -114.809755,
+          -264.809755
+        ],
+        [
+          -111.271493,
+          -261.271493
+        ],
+        [
+          -113.477873,
+          -258.884644
+        ]
+      ],
+      "paint": "#dedacc",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -114.809755,
+          -264.809755
+        ],
+        [
+          -112.134389,
+          -267.282837
+        ],
+        [
+          -108.884644,
+          -263.477873
+        ],
+        [
+          -111.271493,
+          -261.271493
+        ]
+      ],
+      "paint": "#dedacc",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -112.134389,
+          -267.282837
+        ],
+        [
+          -109.273236,
+          -269.538389
+        ],
+        [
+          -106.332042,
+          -265.490183
+        ],
+        [
+          -108.884644,
+          -263.477873
+        ]
+      ],
+      "paint": "#dedacc",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -109.273236,
+          -269.538389
+        ],
+        [
+          -106.243933,
+          -271.562504
+        ],
+        [
+          -103.629425,
+          -267.296013
+        ],
+        [
+          -106.332042,
+          -265.490183
+        ]
+      ],
+      "paint": "#dedacc",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -106.243933,
+          -271.562504
+        ],
+        [
+          -103.065159,
+          -273.342703
+        ],
+        [
+          -100.793455,
+          -268.884233
+        ],
+        [
+          -103.629425,
+          -267.296013
+        ]
+      ],
+      "paint": "#dedacc",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -103.065159,
+          -273.342703
+        ],
+        [
+          -99.756511,
+          -274.86801
+        ],
+        [
+          -97.841618,
+          -270.245049
+        ],
+        [
+          -100.793455,
+          -268.884233
+        ]
+      ],
+      "paint": "#dedacc",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -99.756511,
+          -274.86801
+        ],
+        [
+          -96.338389,
+          -276.129022
+        ],
+        [
+          -94.792111,
+          -271.370071
+        ],
+        [
+          -97.841618,
+          -270.245049
+        ]
+      ],
+      "paint": "#dedacc",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -96.338389,
+          -276.129022
+        ],
+        [
+          -92.831865,
+          -277.117964
+        ],
+        [
+          -91.663737,
+          -272.252364
+        ],
+        [
+          -94.792111,
+          -271.370071
+        ]
+      ],
+      "paint": "#dedacc",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -92.831865,
+          -277.117964
+        ],
+        [
+          -89.258559,
+          -277.828739
+        ],
+        [
+          -88.475783,
+          -272.886487
+        ],
+        [
+          -91.663737,
+          -272.252364
+        ]
+      ],
+      "paint": "#dedacc",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -89.258559,
+          -277.828739
+        ],
+        [
+          -85.640502,
+          -278.256964
+        ],
+        [
+          -85.247904,
+          -273.268532
+        ],
+        [
+          -88.475783,
+          -272.886487
+        ]
+      ],
+      "paint": "#dedacc",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -85.640502,
+          -278.256964
+        ],
+        [
+          -82,
+          -278.4
+        ],
+        [
+          -81.901813,
+          -273.4
+        ],
+        [
+          -85.247904,
+          -273.268532
+        ]
+      ],
+      "paint": "#dedacc",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -82,
+          -278.4
+        ],
+        [
+          -47,
+          -278.4
+        ],
+        [
+          -47.682912,
+          -273.4
+        ],
+        [
+          -81.901813,
+          -273.4
+        ]
+      ],
+      "paint": "#dedacc",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -47,
+          -278.4
+        ],
+        [
+          -43.557657,
+          -277.441798
+        ],
+        [
+          -44.348128,
+          -272.471738
+        ],
+        [
+          -47.682912,
+          -273.4
+        ]
+      ],
+      "paint": "#dedacc",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -43.557657,
+          -277.441798
+        ],
+        [
+          -38.128124,
+          -277.202928
+        ],
+        [
+          -38.356918,
+          -272.208158
+        ],
+        [
+          -44.348128,
+          -272.471738
+        ]
+      ],
+      "paint": "#dedacc",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -38.128124,
+          -277.202928
+        ],
+        [
+          -17.197556,
+          -276.206235
+        ],
+        [
+          -17.550333,
+          -271.217368
+        ],
+        [
+          -38.356918,
+          -272.208158
+        ]
+      ],
+      "paint": "#dedacc",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          -17.197556,
+          -276.206235
+        ],
+        [
+          6.602791,
+          -273.971804
+        ],
+        [
+          3.564024,
+          -269.235104
+        ],
+        [
+          -17.550333,
+          -271.217368
+        ]
+      ],
+      "paint": "#dedacc",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          6.602791,
+          -273.971804
+        ],
+        [
+          36.473712,
+          -222.233852
+        ],
+        [
+          31.41873,
+          -220.989336
+        ],
+        [
+          3.564024,
+          -269.235104
+        ]
+      ],
+      "paint": "#dedacc",
+      "layer": 2
+    },
+    {
+      "pts": [
+        [
+          36.473712,
+          -222.233852
+        ],
+        [
+          33.381407,
+          -146.5
+        ],
+        [
+          28.38557,
+          -146.703986
+        ],
+        [
+          31.41873,
+          -220.989336
+        ]
+      ],
+      "paint": "#dedacc",
+      "layer": 2
+    },
+    {
+      "x": [
+        0,
+        5
+      ],
+      "r": 0,
+      "w": 29,
+      "d": 16,
+      "layer": 2,
+      "round": 0,
+      "paint": "#f4ebdb"
+    },
+    {
+      "x": [
+        -10.3,
+        52.29
+      ],
+      "r": 0,
+      "w": 7.62,
+      "d": 2.34,
+      "layer": 6,
+      "round": 0.23,
+      "paint": "#73878a"
+    },
+    {
+      "x": [
+        0,
+        43
+      ],
+      "r": 0,
+      "w": 51.5,
+      "d": 25,
+      "layer": 2,
+      "round": 0,
+      "paint": "#f1e9d9"
+    },
+    {
+      "x": [
+        0,
+        21
+      ],
+      "r": 0,
+      "w": 26,
+      "d": 19,
+      "layer": 2.1,
+      "round": 0,
+      "paint": "#e0d0b8"
+    },
+    {
+      "x": [
+        -80,
+        32
+      ],
+      "r": 0,
+      "w": 108,
+      "d": 42,
+      "layer": 2,
+      "round": 3,
+      "paint": "#deded1"
+    },
+    {
+      "x": [
+        99,
+        32
+      ],
+      "r": 0,
+      "w": 141,
+      "d": 42,
+      "layer": 2,
+      "round": 3,
+      "paint": "#deded1"
+    },
+    {
+      "x": [
+        100,
+        26.33
+      ],
+      "r": 0,
+      "w": 117,
+      "d": 22.12,
+      "layer": 2,
+      "round": 2,
+      "paint": "#d0d5cb"
+    },
+    {
+      "x": [
+        100,
+        43.63
+      ],
+      "r": 0,
+      "w": 117,
+      "d": 9.28,
+      "layer": 2,
+      "round": 2,
+      "paint": "#d0d5cb"
+    },
+    {
+      "x": [
+        38,
+        26.61
+      ],
+      "r": 0,
+      "w": 4.76,
+      "d": 19.51,
+      "layer": 3,
+      "round": 2,
+      "paint": "#94af75"
+    },
+    {
+      "x": [
+        38,
+        43.61
+      ],
+      "r": 0,
+      "w": 4.76,
+      "d": 7.43,
+      "layer": 3,
+      "round": 2,
+      "paint": "#94af75"
+    },
+    {
+      "x": [
+        74,
+        26.61
+      ],
+      "r": 0,
+      "w": 4.76,
+      "d": 19.51,
+      "layer": 3,
+      "round": 2,
+      "paint": "#94af75"
+    },
+    {
+      "x": [
+        74,
+        43.61
+      ],
+      "r": 0,
+      "w": 4.76,
+      "d": 7.43,
+      "layer": 3,
+      "round": 2,
+      "paint": "#94af75"
+    },
+    {
+      "x": [
+        159,
+        26.61
+      ],
+      "r": 0,
+      "w": 4.76,
+      "d": 19.51,
+      "layer": 3,
+      "round": 2,
+      "paint": "#94af75"
+    },
+    {
+      "x": [
+        159,
+        43.61
+      ],
+      "r": 0,
+      "w": 4.76,
+      "d": 7.43,
+      "layer": 3,
+      "round": 2,
+      "paint": "#94af75"
+    },
+    {
+      "x": [
+        -122,
+        21.78
+      ],
+      "r": 0,
+      "w": 4.27,
+      "d": 5.1,
+      "layer": 3,
+      "round": 1.41,
+      "paint": "#94af75"
+    },
+    {
+      "x": [
+        -36,
+        21.78
+      ],
+      "r": 0,
+      "w": 4.27,
+      "d": 5.1,
+      "layer": 3,
+      "round": 1.41,
+      "paint": "#94af75"
+    },
+    {
+      "x": [
+        -122,
+        32
+      ],
+      "r": 0,
+      "w": 4.27,
+      "d": 5.1,
+      "layer": 3,
+      "round": 1.41,
+      "paint": "#94af75"
+    },
+    {
+      "x": [
+        -36,
+        32
+      ],
+      "r": 0,
+      "w": 4.27,
+      "d": 5.1,
+      "layer": 3,
+      "round": 1.41,
+      "paint": "#94af75"
+    },
+    {
+      "x": [
+        -122,
+        42.22
+      ],
+      "r": 0,
+      "w": 4.27,
+      "d": 5.1,
+      "layer": 3,
+      "round": 1.41,
+      "paint": "#94af75"
+    },
+    {
+      "x": [
+        -36,
+        42.22
+      ],
+      "r": 0,
+      "w": 4.27,
+      "d": 5.1,
+      "layer": 3,
+      "round": 1.41,
+      "paint": "#94af75"
+    },
+    {
+      "pts": [
+        [
+          -137,
+          -6
+        ],
+        [
+          -138,
+          30
+        ],
+        [
+          -136,
+          53
+        ],
+        [
+          -135,
+          59
+        ]
+      ],
+      "w": 5.6,
+      "paint": "#faf6e9",
+      "layer": 2
+    },
+    {
+      "x": [
+        -231,
+        53.1
+      ],
+      "r": 0,
+      "w": 28,
+      "d": 3,
+      "layer": 3,
+      "round": 1.4,
+      "paint": "#94af75"
+    },
+    {
+      "x": [
+        -196,
+        53.1
+      ],
+      "r": 0,
+      "w": 28,
+      "d": 3,
+      "layer": 3,
+      "round": 1.4,
+      "paint": "#94af75"
+    },
+    {
+      "x": [
+        -161,
+        53.1
+      ],
+      "r": 0,
+      "w": 28,
+      "d": 3,
+      "layer": 3,
+      "round": 1.4,
+      "paint": "#94af75"
+    },
+    {
+      "x": [
+        0,
+        70
+      ],
+      "r": 0,
+      "w": 790,
+      "d": 27,
+      "layer": 2,
+      "round": 0,
+      "paint": "#cbc8be"
+    },
+    {
+      "pts": [
+        [
+          317.122449,
+          70
+        ],
+        [
+          287,
+          16
+        ],
+        [
+          205,
+          -131
+        ],
+        [
+          157,
+          -223
+        ],
+        [
+          83,
+          -360
+        ],
+        [
+          -29,
+          -567
+        ],
+        [
+          -71,
+          -649
+        ]
+      ],
+      "w": 17.87,
+      "paint": "#faf6e9",
+      "layer": 2
+    }
+  ]
+}

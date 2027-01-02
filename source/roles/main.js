@@ -2,23 +2,39 @@ import {campuses} from '../data.js'
 import {sections,roomIndex,byCode} from '../rooms/catalog.js'
 import {elevation} from '../rooms/front.js'
 import {photoStudio} from '../people/studio.js'
-import {choices,appearance} from '../people/figure.js'
+import {fitting} from '../people/fitting.js'
+import {choices,appearance,kitOrder} from '../people/profile.js'
 import {readPhoto} from '../people/passart.js'
 import {normalize,parseInterview,hints,usable,key,readRole,behavior,facing,spots,consent,address,fields} from './profile.js'
 import {zipSync,strToU8} from 'fflate'
 import longPrompt from './访谈提示词.txt'
 import shortPrompt from './简短提示词.txt'
 const $=id=>document.getElementById(id),txt=(id,v)=>$(id).textContent=v,val=id=>$(id).value,n=id=>Number(val(id)),on=(id,fn)=>$(id).onclick=fn
-const fill=(id,list,value)=>{const a=$(id);a.replaceChildren(...list.map((i,k)=>Array.isArray(i)?new Option(i[1],i[0]):new Option(i,k)));if(value!=null)a.value=value}
+const fill=(id,list,value)=>{const a=$(id);a.replaceChildren(...list.map((i,k)=>Array.isArray(i)?new Option(i[1],i[0]):new Option(i,k)));if(value!=null)a.value=value;if(a.selectedIndex<0&&a.options.length)a.selectedIndex=0}
 let page=0,studio,meetUntil=-5,phase=0,rotation=-.21,down=null,photos=[],id=key(),source={},inputError=false
 const simple=matchMedia('(prefers-reduced-motion: reduce)').matches
 const camera=$('look')
 const notice=(s)=>txt('alert',s)
 try{studio=photoStudio(camera,[480,700])}catch{$('bad').hidden=false;camera.hidden=true}
 const looks=['style','kit','hair','glasses','skin','bag','build']
-for(let k of looks.slice(0,-1))fill(k,choices[k],k==='skin'||k==='kit'?1:0)
+for(let k of looks.slice(0,-1))fill(k,k==='kit'?kitOrder.map(i=>[i,choices.kit[i]]):choices[k],k==='skin'||k==='kit'?1:0)
 fill('face',facing);fill('spot',spots);fill('idle',choices.action);fill('greet',behavior,4);fill('scope',consent,0)
-function style(){return appearance(Object.fromEntries(looks.map(k=>[k,n(k)])))}
+let features=appearance(),closeUp=false,wardrobe
+function style(){return appearance({...features,...Object.fromEntries(looks.map(k=>[k,n(k)]))})}
+function setLook(q){
+ features=appearance(q)
+ for(const k of looks)$(k).value=features[k]
+}
+if(studio){
+ wardrobe=fitting($('roleFit'),$('roleQuick'),studio.samples,()=>({...style(),action:n('idle')}),q=>{
+  setLook(q);$('idle').value=q.action
+  meetUntil=-1;doOnce=true;refresh()
+ },(tab,key,i)=>{
+  closeUp=tab===1||tab===2||tab===3||key==='glasses'
+  rotation=key==='bag'?(i===2?.56:2.74):key==='nose'?-.63:tab===1?(i===4||i===8?.94:.34):closeUp?0:-.21
+  doOnce=true;meetUntil=-1
+ },true)
+}
 function place(){return {site:val('site'),point:val('point'),room:val('room'),spot:n('spot'),face:n('face'),detail:val('place')}}
 function profile(){
  return normalize({id,look:style(),name:val('name'),when:val('when'),place:place(),words:[val('say1'),val('say2')],idle:n('idle'),greet:n('greet')})
@@ -27,7 +43,7 @@ function description(){
  const l=style(),q=place(),v={...source}
  Object.assign(v,{
   昵称:val('name'),时期:val('when'),校区:campuses[q.site].name,地点:address(q),房号:q.room,楼层:q.room?byCode(q.room).f+'层':'',站位:spots[q.spot]+' '+q.detail,朝向:facing[q.face],
-  外形:[choices.style[l.style],choices.skin[l.skin],l.build<30?'偏瘦':l.build>70?'偏胖':'中等',val('detail')].filter(Boolean).join('，'),
+  外形:[choices.style[l.style],choices.skin[l.skin],l.build<30?'偏瘦':l.build>70?'结实':'中等',...['shape','brow','eyes','nose','mouth'].map(k=>choices[k][l[k]]),val('detail')].filter(Boolean).join('，'),
   发型:choices.hair[l.hair],眼镜:choices.glasses[l.glasses],衣着:choices.kit[l.kit],随身物品:choices.bag[l.bag],
   平时动作:choices.action[n('idle')],靠近动作:behavior[n('greet')],台词一:val('say1')||'无',台词二:val('say2')||'无',
   图片说明:val('pics'),不要保留:val('avoid'),补充:val('more')
@@ -35,6 +51,7 @@ function description(){
  return ['【校园角色卡】',...fields.map(k=>k+'='+(usable(v[k],400)||'未指定')),'【结束】','使用范围='+consent[n('scope')]].join('\n')
 }
 function refresh(){
+ wardrobe?.sync()
  const q=place()
  txt('sceneSite',campuses[q.site].short)
  txt('who',val('name').trim()||'你的昵称')
@@ -53,12 +70,13 @@ function animate(ms){
  requestAnimationFrame(animate)
  if(!studio||document.hidden||ms-last<41&&!doOnce)return
  const t=ms*.001,active=t<meetUntil
- if(simple&&!doOnce&&!active&&$('speech').hidden)return
+ const near=closeUp&&!page&&!active
+ if((simple||near||studio.software)&&!doOnce&&!active&&$('speech').hidden)return
  let act=active&&n('greet')?n('greet')-1:n('idle')
  const words=[val('say1'),val('say2')].filter(Boolean)
  $('speech').hidden=!active||!words.length
  txt('speech',words[words.length>1&&meetUntil-t<2.25?1:0]||'')
- studio.show(style(),simple&&!active?.4:t+phase,act,true,rotation)
+ studio.show(style(),simple&&!active?.79:t+phase,near?0:act,!near,rotation,near&&[2,3].includes(wardrobe.page)?[.532,1.557]:null)
  last=ms;doOnce=false
 }
 function meet(){
@@ -124,7 +142,8 @@ $('unit').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();locate()}}
 selectSite('tree')
 function go(i,top=true){
  if(page===1&&i>1&&val('unit')!==val('room')&&!locate())return
- page=i;notice('')
+ if(page!==i){rotation=-.21;doOnce=true}
+ page=i;notice('');$('desk').classList.toggle('fitActive',!i)
  for(let [j,b]of [...$('tabs').children].entries()){
   b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',i===j?'true':'false')
   $('pages').children[j].hidden=i!==j
@@ -138,7 +157,7 @@ on('prev',()=>go(Math.max(0,page-1)));on('next',()=>{if(page!==0||nameReady())go
 $('pages').addEventListener('input',()=>{doOnce=true;notice('');refresh()})
 $('pages').addEventListener('change',refresh)
 function pasteBase(a){
- for(let k of looks)$(k).value=a.look[k]
+ setLook(a.look);wardrobe?.home()
  $('site').value=a.site;selectSite(a.point,a.room,a.spot)
  for(let k of ['face','idle','greet'])$(k).value=a[k]
  $('scope').value='0';doOnce=true

@@ -114,6 +114,8 @@ function shelter(x,z,angle,length,width,finish,number,seed){
     const v=(length-.36)*((i+.5)/n-.5)
     if(gap&&s*gap.x>0&&Math.abs(v-gap.v)<gap.r+1.79)continue
     if((seed+3*i+s+7)%6===0||hole!==null&&Math.abs(v-hole)<2.35)continue
+    // 萤竹楼西梯后门正对棚尾。最后一格空出供推车转向，保留原有棚柱和栏杆。
+    if(x===11.75&&s<0&&i===n-1)continue
     const count=(length-.36)/n>3.53?4:3
     // repeat 只平移，键中保留屋脊方位、左右侧和车数，防止跨棚共用错误朝向。
     repeat('棚内单车/'+angle+'/'+s+'/'+count,centre,.013,v,()=>{
@@ -154,13 +156,13 @@ export function cycleYard(){
 }
 export function sideShelters(){
  W.part='自行车棚'
- // 实验楼南面两条长脊和南侧短棚。沿南墙、河岸的棚随边界转角。
+ // 第二实验楼南面靠里的单车棚。临楼的长棚改在 oldAnnexes 中按汽车位建模。
  for(const [i,[x,z,a,length,width,finish]] of [
-  [-107.6,60.7,.04,34.3,5.46,'blue'],[-106,67.1,.04,32.9,5.46,'blue'],
+  [-106,67.1,.04,32.9,5.46,'blue'],
   [-101.8,75.15,.04,29.3,4.93,'silver'],
   [-15.9,80.28,.143,27.4,4.83,'blue'],[13.1,76.1,.143,30.2,4.83,'blue'],
   [38.3,72.46,.143,18.6,4.83,'blue'],
   [159.5,-36.7,-.174,54.6,4.88,'silver'],[161.3,-41.04,-.165,55.5,2.95,'blue']
- ].entries())shelter(x,z,PI/2+a,length,width,finish,null,i)
- zone('bikes',-109,64,34,13,3.23)
+ ].entries())shelter(x,z,PI/2+a,length,width,finish,null,i+1)
+ zone('bikes',-106,67.1,32.9,5.46,3.23)
 }

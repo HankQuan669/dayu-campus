@@ -1,0 +1,174 @@
+/* 同一个内屏在桌面分左右页，在竖屏分上下两段。应用标题不会压上折痕。 */
+#pkScreen .pxPane{display:none}
+#pkScreen[data-app] .pkInside:before{background:#f1f5f8}
+#pkScreen[data-app=campusBoard] .pkInside:before{background:#f7efe4}
+#pkScreen[data-app=places] .pkInside:before{background:#edf5fa}
+#pkScreen[data-app] .pkInside>:not(.pxPane){display:none!important}
+#pkScreen[data-app] .pxPane{
+ display:flex;flex-direction:column;min-height:0;position:absolute;inset:var(--frame);overflow:hidden;
+ --pad:calc(var(--u)*23);--circle:max(34px,calc(40*var(--u)));--hint:clamp(11px,calc(var(--u)*13),16px);
+ font-size:clamp(12px,calc(15*var(--u)),18px);line-height:1.42;letter-spacing:normal
+}
+#pkScreen .pxPane :is(h3,h4,p){padding:0;margin:0;letter-spacing:normal;line-height:1.42;color:inherit}
+#pkScreen .pxPane h3{font-size:clamp(16px,calc(21*var(--u)),26px)}
+#pkScreen .pxPane h4{font-size:clamp(15px,calc(18*var(--u)),23px);display:flex;align-items:center;gap:calc(9*var(--u));font-weight:680}
+#pkScreen .pxPane .pi{width:max(17px,calc(21*var(--u)));height:max(17px,calc(21*var(--u)))}
+#pkScreen .pxNav,#pkScreen .pxHeading{
+ padding:0 var(--pad);flex:none;height:max(48px,calc(73*var(--u)));display:flex;align-items:center;
+ gap:calc(11*var(--u));background:none;justify-content:flex-start;position:relative;inset:auto
+}
+#pkScreen .pxNav button,#pkScreen .pxHeading button{
+ width:var(--circle);height:var(--circle);border-radius:50%;background:#193c3510;flex:none
+}
+#pkScreen .pxClose{margin-left:auto}
+#pkScreen .pxNav .pxClose{display:none}
+#pkScreen .pxHeading{justify-content:space-between}
+#pkScreen .pxList{display:flex;flex-direction:column;gap:calc(9*var(--u));margin:0 var(--pad);min-height:0}
+#pkScreen .pxList .pxItem{
+ position:relative;width:100%;flex:1;min-height:0;justify-content:flex-start;padding:0 calc(var(--u)*15);text-align:left;
+ gap:calc(13*var(--u));border-radius:calc(17*var(--u));background:#fff;color:var(--pkInk);font-weight:550;box-shadow:0 1px 5px #15384b08;
+ font-size:clamp(13px,calc(16*var(--u)),20px)
+}
+#pkScreen .pxItem>.pi:first-child{
+ width:clamp(23px,calc(36*var(--u)),42px);height:clamp(23px,calc(36*var(--u)),42px);
+ color:#fff;background:linear-gradient(154deg,var(--badge,#139989),var(--shade,#047565));border-radius:30%;
+ padding:clamp(4px,calc(7*var(--u)),8px);box-shadow:inset 0 1px 1px #fff6
+}
+#pkScreen .pxItem:is([data-run=atlas],[data-run=page-rooms],[data-run=manual],[data-run=page-role],[data-run=mail-cards]){--badge:#509eea;--shade:#2064c9}
+#pkScreen .pxItem:is([data-run=page-join],[data-run=page-guide],[data-run=mail-random]){--badge:#ac91f3;--shade:#645cd3}
+#pkScreen .pxItem:is([data-run=floors],[data-run=mail-write],[data-run=time]){--badge:#ffb458;--shade:#ef732b}
+#pkScreen .pxItem:is([data-run=source],[data-run=mail-read]){--badge:#ff8274;--shade:#dd4740}
+#pkScreen .pxItem>.pi:last-child{margin-left:auto;width:calc(16*var(--u));color:#60827a}
+#pkScreen .pxPane small{display:block;font-weight:500;color:#536675;font-size:var(--hint);margin-top:calc(var(--u)*4)}
+#pkScreen .pxList .pxItem:hover,#pkScreen .pxNav button:hover,#pkScreen .pxHeading button:hover{background:#e4eff5}
+#pkScreen #pxPlan{
+ position:relative;flex:1;border-radius:calc(18*var(--u));overflow:hidden;background:#eef0e8;
+ margin:0 var(--pad);box-shadow:0 0 0 1px #bacfc386;display:block
+}
+#pxMap{display:block;width:100%;height:100%;position:absolute;inset:0}
+#pkScreen #pxPlan span{
+ display:flex;position:absolute;align-items:center;gap:calc(5*var(--u));bottom:calc(10*var(--u));right:calc(10*var(--u));padding:calc(7*var(--u)) calc(11*var(--u));background:#fffffff2;color:#20534b;
+ box-shadow:0 2px 6px #173c3220;border-radius:32px;font-size:var(--hint)
+}
+#pkScreen #pxPlan span .pi{width:max(13px,calc(15*var(--u)));height:auto}
+#pkScreen .pxHere{display:flex;align-items:center;gap:calc(12*var(--u));margin:0 var(--pad);height:calc(86*var(--u))}
+#pkScreen .pxHere .pi{background:#d9e5ec;color:#216ead;width:calc(40*var(--u));height:calc(40*var(--u));padding:calc(9*var(--u));border-radius:50%}
+#pkScreen .pxHere div{min-width:0}
+#pkScreen .pxHere strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:650;margin-top:2px}
+#pkScreen .pxFind{flex:1;margin-bottom:calc(20*var(--u))}
+#pkScreen .pxFav{margin:auto var(--pad) calc(26*var(--u))}
+#pkScreen .pxFav h4{font-size:clamp(14px,calc(var(--u)*16),20px);margin-bottom:calc(12*var(--u))}
+#pkScreen .pxFav h4 .pi{width:calc(18*var(--u));height:auto;fill:#d45e4a;color:#d45e4a}
+#pkScreen #pxFavorite{
+ width:100%;display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*10);text-align:left;
+ background:white;box-shadow:0 2px 11px #1d3c3413,0 0 0 1px #dce5e1;padding:calc(10*var(--u));
+ border-radius:calc(19*var(--u));font-size:clamp(14px,calc(18*var(--u)),22px)
+}
+#pkScreen #pxFavorite:hover{box-shadow:0 0 0 2px #438974;background:#fff}
+#pkScreen .pxGate{width:28%;aspect-ratio:1.03;background-size:cover;background-position:40% 50%;border-radius:calc(12*var(--u));flex-shrink:0}
+#pkScreen .pxDest{flex:1}
+#pkScreen .pxDest small{font-size:clamp(10px,calc(var(--u)*12),15px)}
+#pkScreen .pxCycle{padding:calc(9*var(--u)) calc(11*var(--u));color:white;background:#0878c9;border-radius:25px;display:flex;align-items:center;gap:calc(5*var(--u));font-size:clamp(12px,calc(var(--u)*14),17px)}
+#pkScreen .pxStation{
+ flex:1;display:flex;align-items:flex-end;justify-content:center;margin:0 var(--pad);
+ border-radius:calc(18*var(--u));padding-bottom:calc(27*var(--u));box-shadow:0 0 0 1px #9b764828
+}
+#pkScreen .pxLetter{
+ position:relative;display:flex;align-items:flex-start;justify-content:space-between;padding:calc(16*var(--u));
+ width:82%;height:calc(122*var(--u));border-radius:5px;transform:rotate(-5deg);color:#46382c;
+ text-align:left;box-shadow:0 9px 17px #432e2078,0 1px 3px #37261945;background:#fff9e7
+}
+#pkScreen .pxLetter:after{content:"";position:absolute;bottom:6%;left:4%;width:92%;height:4%;background:repeating-linear-gradient(118deg,#a33e36 0 3%,transparent 3% 6%,#385369 6% 9%,transparent 9% 12%);opacity:.84}
+#pkScreen .pxLetter div{margin:calc(14*var(--u)) 0 0 calc(7*var(--u))}
+#pkScreen .pxLetter b{font:700 calc(24*var(--u))/1.4 STZhongsong,'Songti SC','SimSun',serif;letter-spacing:.09em}
+#pkScreen .pxLetter div span{display:block;font-size:var(--hint);margin-top:calc(5*var(--u));letter-spacing:.06em;color:#72564b}
+#pkScreen .pxPostmark{display:block;padding:calc(5*var(--u));border:1.5px dashed #b18370;transform:rotate(9deg)}
+#pkScreen .pxPostmark svg{width:calc(34*var(--u));height:calc(34*var(--u));display:block}
+#pkScreen .pxByline{text-align:center;line-height:calc(62*var(--u));font-weight:600;color:#79634d;font-size:var(--hint)}
+#pkScreen .pxCollection{flex:1;padding-bottom:var(--pad)}
+#pkScreen[data-shape=phone][data-app=shelf] .pkLeaf{height:58%}
+#pkScreen[data-shape=phone][data-app=shelf] .pkRight{height:42%}
+#pkScreen[data-shape=phone] .pkLeaf .pxCollection{padding-bottom:0}
+#pkScreen .pxMail{flex:1}
+#pkScreen .pxMail .pxItem{background:#fffdf8;color:#5d3930}
+#pkScreen .pxMail .pxItem:hover{background:#f1e0d1}
+#pkScreen .pxMail .pxItem small{color:#79584e}
+#pkScreen .pxPrivacy,#pkScreen .pxHint{font-size:var(--hint);line-height:1.55;color:#4a665f}
+#pkScreen .pxPane .pxPrivacy{padding:calc(14*var(--u)) 0 calc(19*var(--u));margin:0 var(--pad)}
+#pkScreen .pxOwner{display:flex;align-items:center;gap:calc(14*var(--u));margin:0 var(--pad);padding:calc(14*var(--u)) 0 calc(30*var(--u))}
+#pkScreen .pxOwner svg{width:calc(65*var(--u));height:calc(65*var(--u))}
+#pkScreen .pxOwner div{min-width:0}
+#pkScreen .pxOwner b{display:block;font-size:clamp(16px,calc(22*var(--u)),24px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pkScreen .pxPersonal{flex:1;padding-bottom:var(--pad);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
+#pkScreen .pxPersonal .pxItem{min-height:42px}
+#pkScreen .pxPersonal [data-run=page-version]>span{min-width:0}
+#pkScreen .pxPersonal [data-run=page-version] small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#pkScreen .pxScroll{margin:0 var(--pad) var(--pad);padding-right:calc(5*var(--u));flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#7290876b transparent}
+#pkScreen .pxScroll label{display:flex;align-items:center;justify-content:space-between;min-height:max(38px,calc(44*var(--u)));gap:calc(9*var(--u));border-bottom:1px solid #dce5ed;font-weight:500}
+#pkScreen .pxScroll select{font-family:inherit;font-size:var(--hint);color:#193646;background:#fff;max-width:67%;height:max(30px,calc(34*var(--u)));padding:0 7px;border-radius:9px;border:1px solid #cadbe4;color-scheme:light;cursor:pointer}
+#pkScreen .pxGraphics{padding:0 calc(12*var(--u));background:#e6f1ec;border-radius:calc(14*var(--u));margin-bottom:calc(7*var(--u))}
+#pkScreen #pxGraphicsStatus{font-size:var(--hint);line-height:1.55;color:#35584d;white-space:normal;padding:7px 0 10px;margin:0}
+#pkScreen .pxScroll option,#pocketScheme option,#pocketMotion option{background:white;color:#173e33}
+#pkScreen .pxScroll input{cursor:pointer;accent-color:#087f71;margin:0}
+#pkScreen .pxScroll input[type=range]{width:44%;flex:1}
+#pkScreen .pxScroll output{font-size:var(--hint);min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
+#pkScreen .pxScroll input[type=checkbox]{appearance:none;-webkit-appearance:none;display:block;width:41px;height:24px;border-radius:22px;background:#758880;padding:3px}
+#pkScreen .pxScroll input[type=checkbox]:checked{background:#087f71}
+#pkScreen .pxScroll input[type=checkbox]:after{display:block;content:"";height:18px;width:18px;border-radius:50%;background:white;box-shadow:0 1px 3px #0001}
+#pkScreen .pxScroll input[type=checkbox]:checked:after{transform:translateX(17px)}
+#pkScreen .pxTools{display:flex;flex-wrap:wrap;gap:5px;margin:calc(10*var(--u)) 0 0}
+#pkScreen .pxTools button{min-height:32px;padding:5px 9px;background:#fff;color:#1d5466;font-size:var(--hint)}
+#pkScreen .pxTools button:hover{background:#deecef}
+#pkScreen .pxPane .pxHint{padding:calc(10*var(--u)) 0 3px}
+#pocketSettings{padding:14px 16px;margin:12px 0;border-radius:15px;background:#e9f1eb}
+#pocketSettings h3{font-size:15px;margin:0}
+#pocketSettings p{font-size:13px;margin:6px 0 0;color:#446258}
+#pocketSettings>div,#pocketSettings label{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#pocketSettings>div{justify-content:space-between;margin-top:8px}
+#pocketScheme,#pocketMotion{color:#13443b;background:#fff;border:1px solid #c8d9d1;border-radius:8px;padding:6px;font:inherit;color-scheme:light}
+#pkScreen[data-shape=phone] .pxPane{--pad:calc(17*var(--u));--circle:max(34px,calc(42*var(--u)))}
+#pkScreen[data-shape=phone] .pxNav{height:max(42px,calc(57*var(--u)))}
+#pkScreen[data-shape=phone] .pxNav .pxClose{display:flex}
+#pkScreen[data-shape=phone] .pxHeading{display:none}
+#pkScreen[data-shape=phone][data-app] .pkRight .pxPane{padding-top:calc(15*var(--u))}
+#pkScreen[data-shape=phone][data-app=places] .pkLeaf{height:51%}
+#pkScreen[data-shape=phone][data-app=places] .pkRight{height:49%}
+#pkScreen[data-shape=phone] .pxHere{height:calc(65*var(--u))}
+#pkScreen[data-shape=phone] .pxFav{margin-bottom:calc(18*var(--u))}
+#pkScreen[data-shape=phone] .pxFind{margin-bottom:calc(14*var(--u))}
+#pkScreen[data-shape=phone] .pxGate{width:25%}
+#pkScreen[data-shape=phone] .pxByline{line-height:calc(43*var(--u))}
+#pkScreen[data-shape=phone] .pxMail{gap:calc(7*var(--u))}
+#pkScreen[data-shape=phone][data-app=campusBoard] .pkLeaf{height:43%}
+#pkScreen[data-shape=phone][data-app=campusBoard] .pkRight{height:57%}
+#pkScreen[data-shape=phone] .pxPane .pxPrivacy{padding:calc(10*var(--u)) 0 calc(14*var(--u))}
+#pkScreen[data-shape=phone] .pxLetter{height:calc(105*var(--u));width:76%}
+#pkScreen[data-shape=phone] .pxLetter div{margin-top:calc(6*var(--u))}
+#pkScreen[data-shape=phone][data-app=help] .pkLeaf{height:45%}
+#pkScreen[data-shape=phone][data-app=help] .pkRight{height:55%}
+#pkScreen[data-shape=phone] .pxOwner{padding:0 0 calc(14*var(--u))}
+#pkScreen[data-shape=phone] .pxOwner svg{width:calc(48*var(--u));height:calc(48*var(--u))}
+#pkScreen[data-shape=phone] .pxPersonal small{display:none}
+#pkScreen[data-shape=phone] .pxPersonal .pxItem{min-height:36px}
+#pkScreen[data-shape=phone] .pxPersonal [data-run=page-version]>span{display:flex;align-items:center;gap:8px;white-space:nowrap;flex:1}
+#pkScreen[data-shape=phone] .pxPersonal [data-run=page-version] small{display:block;flex:1;text-align:right;margin:0}
+#pkScreen[data-shape=phone] .pxPersonal{gap:calc(6*var(--u));padding-bottom:calc(12*var(--u))}
+@media(max-height:650px){
+ #pkScreen[data-shape=phone] .pxOwner{display:none}
+}
+@media(max-height:560px){
+ #pkScreen[data-shape=phone] .pxPane .pxPrivacy{padding:5px 0 8px}
+}
+@media(max-height:420px){
+ #pkScreen .pxPane{--pad:calc(19*var(--u))}
+ #pkScreen .pxNav,#pkScreen .pxHeading{height:42px}
+ #pkScreen .pxItem small{display:none}
+ #pkScreen .pxPersonal .pxItem{min-height:34px}
+ #pkScreen .pxPane .pxPrivacy{line-height:1.3;padding:6px 0}
+ #pkScreen .pxCycle{padding:5px}
+ #pkScreen .pxFind{margin-bottom:7px}
+ #pkScreen .pxList .pxItem{gap:6px}
+ #pkScreen .pxDest small{font-size:10px}
+ #pkScreen .pxHere{height:53px}
+}
+@media(forced-colors:active){#pkScreen .pxScroll input[type=checkbox]{appearance:auto}#pkScreen .pxScroll input[type=checkbox]:after{display:none}}

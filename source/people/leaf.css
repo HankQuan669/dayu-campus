@@ -1,0 +1,8 @@
+.dayuLeaf{position:relative;box-sizing:border-box;background:#fffdf6;color:#263d34;box-shadow:0 2px 3px #4f391412,0 10px 34px #523b2019;display:grid;place-items:center;min-height:9.4em;font-size:17px;padding:2.2em 1.5em 1.9em;border-radius:6px}
+.dayuLeaf .leafWords{font:400 1em/1.66 "STZhongsong","华文中宋","Songti SC","Source Han Serif SC","Noto Serif CJK SC",SimSun,serif;letter-spacing:.018em;text-align:center;white-space:pre-line;text-wrap:balance;margin:0;color:inherit;overflow-wrap:anywhere}
+.dayuLeaf[data-size=short] .leafWords{font-size:1.12em}
+.dayuLeaf[data-size=long] .leafWords{font-size:.93em}
+.dayuLeaf .leafBy{position:absolute;inset:10px auto auto 14px;font:13px/1.4 KaiTi,"STKaiti",SimSun,serif;letter-spacing:.05em;color:#934931}
+.dayuLeaf.fromGPT{border-radius:18px;background:white;color:#222}
+.dayuLeaf.fromGPT .leafBy{inset:3px 6px auto auto}
+.dayuLeaf .leafBy img{display:block;width:108px;height:auto;max-width:none}
